@@ -340,6 +340,12 @@
         if(button&&!target.classList.contains("section-open")){
           button.click();
         }else if(shouldScroll&&target.classList.contains("section-open")){
+          window.requestAnimationFrame(function(){
+            var header=document.querySelector(".site-header");
+            var offset=(header?header.getBoundingClientRect().height:0)+12;
+            var top=target.getBoundingClientRect().top+window.pageYOffset-offset;
+            window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+          });
         }
       }
       window.ESCIE_SECTION_ACCORDION={open:function(id){
