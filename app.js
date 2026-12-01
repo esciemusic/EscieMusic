@@ -2417,7 +2417,17 @@ function renderClothing(){
       refreshNavigationState();
       const accordion = window.ESCIE_SECTION_ACCORDION;
       if (accordion && typeof accordion.open === "function" && activeRoute !== "entry") {
-        accordion.open(activeRoute, isDeepWorldRoute);
+        accordion.open(activeRoute, false);
+        if (isDeepWorldRoute) {
+          window.requestAnimationFrame(function () {
+            const target = byId("world");
+            if (!target) return;
+            const header = document.querySelector(".site-header");
+            const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+            const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? "auto" : "smooth" });
+          });
+        }
       }
       if (resolved && typeof router.navigate === "function") {
         router.navigate(resolved);
