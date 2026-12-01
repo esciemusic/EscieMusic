@@ -748,7 +748,7 @@ body.menu-open .index-navigation.is-open {
   .index-map-heading{font-size:11px}
   .index-map-link{font-size:9px!important}
   .index-map-link-description{font-size:8px}
-  .entry-globe-point::after{display:none}
+  .entry-globe-point:not(:focus-visible)::after{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   .index-map-link,.index-map-primary .nav-link,.entry-globe-point::after{transition:none!important}
