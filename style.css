@@ -635,6 +635,14 @@ body.menu-open .index-navigation.is-open {
   letter-spacing:.08em;
   text-transform:uppercase;
 }
+.index-map-count{
+  margin-left:auto;
+  margin-right:6px;
+  color:var(--faint);
+  font:500 7px/1 var(--escie-font-signal,monospace);
+  letter-spacing:.12em;
+  opacity:.7;
+}
 .index-map-plus{
   color:var(--escie-aesthetic-purple);
   font:400 15px/1 var(--escie-font-signal,monospace);
