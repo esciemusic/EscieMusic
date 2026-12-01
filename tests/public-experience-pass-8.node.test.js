@@ -26,7 +26,7 @@ test("Public Experience Pass 8 keeps the Index compact while exposing section de
 });
 
 test("Public Experience Pass 8 makes globe node identity visible to keyboard users",()=>{
-  const aesthetic=read("aesthetic.css");
+  const aesthetic=read("style.css");
   assert.match(aesthetic,/\.entry-globe-point:focus-visible::after/);
   assert.match(aesthetic,/\.entry-globe-point:hover::after/);
 });
