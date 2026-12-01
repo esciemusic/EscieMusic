@@ -557,9 +557,11 @@
       if (!section || !section.label) return "";
       const entries = normalizeCollection(section.entries).filter(entry => entry && entry.target && entry.label);
       if (!entries.length) return "";
+      const sectionName=String(section.label||"INDEX");
+      const entryCount=entries.length;
       return '<section class="index-map-section" data-index-section="' + escapeHTML(section.id || section.label) + '">' +
-        '<button type="button" class="index-map-section-toggle" aria-expanded="false">' +
-          '<span class="index-map-heading">' + escapeHTML(section.label) + '</span><span class="index-map-plus" aria-hidden="true">+</span>' +
+        '<button type="button" class="index-map-section-toggle" aria-expanded="false" aria-label="Open ' + escapeHTML(sectionName) + ' — ' + String(entryCount) + ' entries">' +
+          '<span class="index-map-heading">' + escapeHTML(sectionName) + '</span><span class="index-map-count" aria-hidden="true">' + String(entryCount).padStart(2,"0") + '</span><span class="index-map-plus" aria-hidden="true">+</span>' +
         '</button>' +
         (section.description ? '<p class="index-map-description" hidden>' + escapeHTML(section.description) + '</p>' : '') +
         '<div class="index-map-links" hidden>' +
