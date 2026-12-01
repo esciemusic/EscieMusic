@@ -2399,7 +2399,8 @@ function renderClothing(){
       const hashRoute = window.location.hash.replace(/^#/, "") || "entry";
       // Node links are deep links into THE WORLD, not standalone page sections.
       // Keep the world accordion open while world-engine.js resolves the selected node.
-      const route = /^(world-node=|world-tab=)/.test(hashRoute) ? "world" : hashRoute;
+      const isDeepWorldRoute=/^(world-node=|world-tab=)/.test(hashRoute);
+      const route = isDeepWorldRoute ? "world" : hashRoute;
       const resolved = typeof router.resolve === "function" ? router.resolve(route) : null;
       const activeRoute = resolved || route || "entry";
       document.body.dataset.route = activeRoute;
@@ -2414,7 +2415,7 @@ function renderClothing(){
       refreshNavigationState();
       const accordion = window.ESCIE_SECTION_ACCORDION;
       if (accordion && typeof accordion.open === "function" && activeRoute !== "entry") {
-        accordion.open(activeRoute, false);
+        accordion.open(activeRoute, isDeepWorldRoute);
       }
       if (resolved && typeof router.navigate === "function") {
         router.navigate(resolved);
