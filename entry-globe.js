@@ -30,8 +30,8 @@
       var pz=y*Math.sin(pitch)+z*Math.cos(pitch);
       var px=x;
       var visible=(pz>-0.05);
-      el.style.left=(50+px*43)+"%";
-      el.style.top=(50-py*43)+"%";
+      el.style.setProperty("--point-x",(px*43).toFixed(3)+"%");
+      el.style.setProperty("--point-y",(-py*43).toFixed(3)+"%");
       el.style.opacity=visible?(pz>.2?".95":".48"):".12";
       el.style.transform="translate(-50%,-50%) scale("+(visible?(0.88+Math.max(0,pz)*.32):".72")+")";
       el.style.filter=visible?"drop-shadow(0 0 7px rgba(255,255,255,"+(0.12+Math.max(0,pz)*.3)+"))":"none";
@@ -63,7 +63,6 @@
       });
       if(home){
         var p=projectPoint(home,pointData.home[0],pointData.home[1]);
-        home.style.width="7px";home.style.height="7px";
         home.style.opacity=p.z>.05?"1":".18";
       }
       globe.style.setProperty("--globe-yaw",ry+"deg");
