@@ -1687,3 +1687,12 @@ test("A-Z Pass 16 globe meridian runtime uses CSS variables instead of per-frame
   assert.match(css,/--meridian-scale/);
   assert.doesNotMatch(globe,/meridians\.forEach\(function\(el,i\)\{[\\s\\S]*el\.style\.transform=/);
 });
+
+test("A-Z Pass 17 globe point runtime uses CSS variables for scale instead of per-frame transform strings",()=>{
+  const globe=read("entry-globe.js");
+  const css=read("entry-globe.css");
+  assert.match(globe,/--point-scale/);
+  assert.match(css,/--point-scale/);
+  assert.match(css,/scale\(var\(--point-scale,1\)\)/);
+  assert.doesNotMatch(globe,/el\.style\.transform="translate\(-50%,-50%\) scale\(/);
+});
