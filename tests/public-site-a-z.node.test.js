@@ -1630,6 +1630,15 @@ test("A-Z Pass 11 globe points use compositor-friendly transforms instead of per
   assert.doesNotMatch(globe,/el\\.style\\.top=/);
 });
 
+test("A-Z Pass 14 globe interaction glow avoids filter transitions on point and symbol layers",()=>{
+  const css=read("entry-globe.css");
+  assert.doesNotMatch(css,/transition:[^;]*filter/);
+  assert.doesNotMatch(css,/entry-globe-point:hover[^\\{]*\\{[^}]*filter:/);
+  assert.doesNotMatch(css,/entry-globe-point:focus-visible[^\\{]*\\{[^}]*filter:/);
+  assert.doesNotMatch(css,/entry-globe-point-symbol\\{[^}]*filter:/);
+  assert.match(css,/entry-globe-point-symbol::after/);
+});
+
 test("A-Z Pass 13 globe points use fixed CSS glow treatment instead of per-frame filter writes",()=>{
   const globe=read("entry-globe.js");
   const css=read("entry-globe.css");
