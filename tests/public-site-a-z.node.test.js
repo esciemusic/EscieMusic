@@ -1618,3 +1618,12 @@ test("A-Z Pass 4 visual language stays authored and restrained",()=>{
   assert.match(typography,/fonts\/release\/ESCIE\.woff2/,"authored ESCIE display font must remain locally loaded");
   assert.match(typography,/fonts\/release\/ESCIE-SIGNAL\.woff2/,"authored ESCIE signal font must remain locally loaded");
 });
+
+
+test("A-Z Pass 10 mobile globe keeps the 3D sphere while reducing expensive compositing",()=>{
+  const globe=read("entry-globe.css");
+  assert.match(globe,/@media\(max-width:600px\)/);
+  assert.match(globe,/filter:\s*none/);
+  assert.match(globe,/box-shadow:\s*inset/);
+  assert.match(globe,/entry-globe-point::before/);
+});
