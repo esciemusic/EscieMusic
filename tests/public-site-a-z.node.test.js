@@ -1630,6 +1630,16 @@ test("A-Z Pass 11 globe points use compositor-friendly transforms instead of per
   assert.doesNotMatch(globe,/el\\.style\\.top=/);
 });
 
+test("A-Z Pass 12 globe latitude positioning uses compositor-friendly transforms instead of per-frame layout positioning",()=>{
+  const globe=read("entry-globe.js");
+  const css=read("entry-globe.css");
+  assert.match(globe,/--latitude-y/);
+  assert.match(globe,/translate3d\(/);
+  assert.doesNotMatch(globe,/el\\.style\\.top=/);
+  assert.match(css,/--latitude-y/);
+  assert.match(css,/translate3d\(0,calc\(-50% \+ var\(--latitude-y,0%\)\),0\)/);
+});
+
 test("A-Z Pass 10 mobile globe keeps the 3D sphere while reducing expensive compositing",()=>{
   const globe=read("entry-globe.css");
   assert.match(globe,/@media\(max-width:600px\)/);
