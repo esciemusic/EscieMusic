@@ -159,6 +159,10 @@ test("A-Z Pass 5 makes the World globe the first-contact doorway",()=>{
   assert.match(index,/entry-globe\.js/);
   assert.match(index,/section\.hidden=true;/);
   assert.doesNotMatch(index,/className="section-depth-gate"/);
+  const globeRuntime=read("entry-globe.js");
+  assert.match(globeRuntime,/IntersectionObserver/);
+  assert.match(globeRuntime,/visibilitychange/);
+  assert.match(globeRuntime,/document\.visibilityState/);
 });
 
 test("A-Z Pass 1 accordion labels are section-local",()=>{

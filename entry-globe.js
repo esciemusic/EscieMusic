@@ -7,7 +7,7 @@
     globe.dataset.ready="1";
 
     var down=false,startX=0,startY=0,lastTime=0,frame=0;
-    var ry=0,rx=0,vy=0,vx=0,attentive=false;
+    var ry=0,rx=0,vy=0,vx=0,attentive=false,active=document.visibilityState==="visible";
     var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var meridians=[].slice.call(globe.querySelectorAll(".entry-globe-meridian"));
     var latitudes=[].slice.call(globe.querySelectorAll(".entry-globe-latitude"));
@@ -96,10 +96,12 @@
 
     function startAutomatic(){
       cancelAnimationFrame(frame);
+      if(!active)return;
       if(reducedMotion){apply();return;}
       var last=performance.now();
       function step(now){
         var dt=Math.min(40,now-last);last=now;
+        if(!active||document.visibilityState!=="visible")return;
         if(down)return;
         ry+=(attentive?0.0035:0.012)*dt;
         apply();
@@ -137,6 +139,22 @@
 
     function reset(){
       cancelAnimationFrame(frame);vy=0;vx=0;rx=0;ry=0;apply();startAutomatic();
+    }
+
+    function setActive(next){
+      var wasActive=active;
+      active=!!next&&document.visibilityState==="visible";
+      if(!active){cancelAnimationFrame(frame);return;}
+      if(!wasActive)startAutomatic();
+    }
+
+    document.addEventListener("visibilitychange",function(){setActive(document.visibilityState==="visible");});
+
+    if("IntersectionObserver" in window){
+      var observer=new IntersectionObserver(function(entries){
+        if(entries[0])setActive(entries[0].isIntersecting);
+      },{threshold:0.05});
+      observer.observe(globe);
     }
 
     globe.addEventListener("dblclick",reset);
