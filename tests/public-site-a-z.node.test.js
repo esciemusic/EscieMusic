@@ -1332,7 +1332,7 @@ test("A-Z World home architecture uses Montréal as home and direct room routes"
    assert.match(engine,/function mountWorld\(\)/);
    assert.match(engine,/container\.classList\.add\("world-engine"\)/);
    assert.match(engine,/world-node=/);
-   assert.match(app,/const route = \/\^\(world-node=\|world-tab=\)\/\.test\(hashRoute\) \? "world" : hashRoute;/);
+   assert.match(app,/const isDeepWorldRoute=\/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\)/);\n   assert.match(app,/if \(isDeepWorldRoute\)/);\n   assert.match(app,/window\.scrollTo\(\{ top: Math\.max\(0, top\), behavior: reduceMotion\(\) \? "auto" : "smooth" \}\)/);
 });
 
 test("A-Z Pass 5 makes Trace a thread discovery layer",()=>{
