@@ -1620,6 +1620,16 @@ test("A-Z Pass 4 visual language stays authored and restrained",()=>{
 });
 
 
+test("A-Z Pass 11 globe points use compositor-friendly transforms instead of per-frame layout positioning",()=>{
+  const globe=read("entry-globe.js");
+  const css=read("entry-globe.css");
+  assert.match(globe,/--point-x/);
+  assert.match(globe,/--point-y/);
+  assert.match(css,/translate3d\(/);
+  assert.doesNotMatch(globe,/el\\.style\\.left=/);
+  assert.doesNotMatch(globe,/el\\.style\\.top=/);
+});
+
 test("A-Z Pass 10 mobile globe keeps the 3D sphere while reducing expensive compositing",()=>{
   const globe=read("entry-globe.css");
   assert.match(globe,/@media\(max-width:600px\)/);
