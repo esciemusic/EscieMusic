@@ -635,6 +635,14 @@ body.menu-open .index-navigation.is-open {
   letter-spacing:.08em;
   text-transform:uppercase;
 }
+.index-map-count{
+  margin-left:auto;
+  margin-right:6px;
+  color:var(--faint);
+  font:500 7px/1 var(--escie-font-signal,monospace);
+  letter-spacing:.12em;
+  opacity:.7;
+}
 .index-map-plus{
   color:var(--escie-aesthetic-purple);
   font:400 15px/1 var(--escie-font-signal,monospace);
@@ -740,7 +748,7 @@ body.menu-open .index-navigation.is-open {
   .index-map-heading{font-size:11px}
   .index-map-link{font-size:9px!important}
   .index-map-link-description{font-size:8px}
-  .entry-globe-point::after{display:none}
+  .entry-globe-point:not(:focus-visible)::after{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   .index-map-link,.index-map-primary .nav-link,.entry-globe-point::after{transition:none!important}

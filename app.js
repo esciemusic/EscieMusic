@@ -557,9 +557,11 @@
       if (!section || !section.label) return "";
       const entries = normalizeCollection(section.entries).filter(entry => entry && entry.target && entry.label);
       if (!entries.length) return "";
+      const sectionName=String(section.label||"INDEX");
+      const entryCount=entries.length;
       return '<section class="index-map-section" data-index-section="' + escapeHTML(section.id || section.label) + '">' +
-        '<button type="button" class="index-map-section-toggle" aria-expanded="false">' +
-          '<span class="index-map-heading">' + escapeHTML(section.label) + '</span><span class="index-map-plus" aria-hidden="true">+</span>' +
+        '<button type="button" class="index-map-section-toggle" aria-expanded="false" aria-label="Open ' + escapeHTML(sectionName) + ' — ' + String(entryCount) + ' entries">' +
+          '<span class="index-map-heading">' + escapeHTML(sectionName) + '</span><span class="index-map-count" aria-hidden="true">' + String(entryCount).padStart(2,"0") + '</span><span class="index-map-plus" aria-hidden="true">+</span>' +
         '</button>' +
         (section.description ? '<p class="index-map-description" hidden>' + escapeHTML(section.description) + '</p>' : '') +
         '<div class="index-map-links" hidden>' +
@@ -2399,7 +2401,8 @@ function renderClothing(){
       const hashRoute = window.location.hash.replace(/^#/, "") || "entry";
       // Node links are deep links into THE WORLD, not standalone page sections.
       // Keep the world accordion open while world-engine.js resolves the selected node.
-      const route = /^(world-node=|world-tab=)/.test(hashRoute) ? "world" : hashRoute;
+      const isDeepWorldRoute=/^(world-node=|world-tab=)/.test(hashRoute);
+      const route = isDeepWorldRoute ? "world" : hashRoute;
       const resolved = typeof router.resolve === "function" ? router.resolve(route) : null;
       const activeRoute = resolved || route || "entry";
       document.body.dataset.route = activeRoute;
@@ -2415,6 +2418,16 @@ function renderClothing(){
       const accordion = window.ESCIE_SECTION_ACCORDION;
       if (accordion && typeof accordion.open === "function" && activeRoute !== "entry") {
         accordion.open(activeRoute, false);
+        if (isDeepWorldRoute) {
+          window.requestAnimationFrame(function () {
+            const target = byId("world");
+            if (!target) return;
+            const header = document.querySelector(".site-header");
+            const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+            const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? "auto" : "smooth" });
+          });
+        }
       }
       if (resolved && typeof router.navigate === "function") {
         router.navigate(resolved);

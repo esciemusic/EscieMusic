@@ -481,7 +481,7 @@ test("A-Z Pass 3 hero vertical hierarchy keeps identity primary without runtime 
   assert.match(index,/hero-identity-link[^>]*data-depth-door="surface"/);
   assert.match(index,/hero-skyline-link[^>]*data-depth-door="deep"/);
   assert.match(read("world-engine.js"),/data-depth/);
-  assert.match(read("app.js"),/const route = \/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\) \? "world" : hashRoute/);
+  assert.match(read("app.js"),/const isDeepWorldRoute=\/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\)/);
 });
 
 test("A-Z Pass 3 desktop hero scales without over-constraining identity",()=>{
@@ -1332,7 +1332,9 @@ test("A-Z World home architecture uses Montréal as home and direct room routes"
    assert.match(engine,/function mountWorld\(\)/);
    assert.match(engine,/container\.classList\.add\("world-engine"\)/);
    assert.match(engine,/world-node=/);
-   assert.match(app,/const route = \/\^\(world-node=\|world-tab=\)\/\.test\(hashRoute\) \? "world" : hashRoute;/);
+   assert.match(app,/const isDeepWorldRoute=\/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\)/);
+   assert.match(app,/if \(isDeepWorldRoute\)/);
+   assert.match(app,/window\.scrollTo\(\{ top: Math\.max\(0, top\), behavior: reduceMotion\(\) \? "auto" : "smooth" \}\)/);
 });
 
 test("A-Z Pass 5 makes Trace a thread discovery layer",()=>{
