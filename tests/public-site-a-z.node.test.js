@@ -1630,6 +1630,14 @@ test("A-Z Pass 11 globe points use compositor-friendly transforms instead of per
   assert.doesNotMatch(globe,/el\\.style\\.top=/);
 });
 
+test("A-Z Pass 15 globe shell avoids filter-based shadow compositing",()=>{
+  const css=read("entry-globe.css");
+  assert.doesNotMatch(css,/\.entry-world-globe \.world-globe\{[^}]*filter:/);
+  assert.doesNotMatch(css,/\.entry-world-globe::before\{[^}]*filter:/);
+  assert.match(css,/\.entry-world-globe \.world-globe\{[^}]*box-shadow:/);
+  assert.match(css,/\.entry-world-globe::before\{[^}]*box-shadow:/);
+});
+
 test("A-Z Pass 14 globe interaction glow avoids filter transitions on point and symbol layers",()=>{
   const css=read("entry-globe.css");
   assert.doesNotMatch(css,/transition:[^;]*filter/);
