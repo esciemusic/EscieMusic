@@ -44,8 +44,9 @@
         var base=[0,Math.PI/2,-Math.PI/2,Math.PI/4,-Math.PI/4][i]||0;
         var a=base+ry*Math.PI/180;
         var width=Math.max(.08,Math.abs(Math.cos(a)));
-        el.style.transform="rotateY("+(Math.sin(a)*8)+"deg) scaleX("+width.toFixed(3)+")";
-        el.style.opacity=(0.18+width*.18).toFixed(2);
+        el.style.setProperty("--meridian-angle",(Math.sin(a)*8).toFixed(3)+"deg");
+        el.style.setProperty("--meridian-scale",width.toFixed(3));
+        el.style.setProperty("--meridian-opacity",(0.18+width*.18).toFixed(3));
       });
       latitudes.forEach(function(el,i){
         var tilt=[62,62,-62,-62][i]||62;
