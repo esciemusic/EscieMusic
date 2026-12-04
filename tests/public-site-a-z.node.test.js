@@ -1635,8 +1635,8 @@ test("A-Z Pass 13 globe points use fixed CSS glow treatment instead of per-frame
   const css=read("entry-globe.css");
   assert.match(globe,/--point-glow/);
   assert.match(globe,/--home-glow/);
-  assert.doesNotMatch(globe,/el\\.style\\.filter=/);
-  assert.doesNotMatch(globe,/home\\.style\\.filter=/);
+  assert.doesNotMatch(globe,/el\.style\.filter=/);
+  assert.doesNotMatch(globe,/home\.style\.filter=/);
   assert.match(css,/--point-glow/);
   assert.match(css,/--home-glow/);
   assert.match(css,/entry-globe-point::before/);
