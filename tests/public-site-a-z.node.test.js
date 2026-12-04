@@ -481,7 +481,7 @@ test("A-Z Pass 3 hero vertical hierarchy keeps identity primary without runtime 
   assert.match(index,/hero-identity-link[^>]*data-depth-door="surface"/);
   assert.match(index,/hero-skyline-link[^>]*data-depth-door="deep"/);
   assert.match(read("world-engine.js"),/data-depth/);
-  assert.match(read("app.js"),/const route = \/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\) \? "world" : hashRoute/);
+  assert.match(read("app.js"),/const isDeepWorldRoute=\/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\)/);
 });
 
 test("A-Z Pass 3 desktop hero scales without over-constraining identity",()=>{
