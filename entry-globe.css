@@ -20,7 +20,7 @@
 .entry-globe-enter:focus-visible{outline:1px solid rgba(255,255,255,.8);outline-offset:8px}
 @media(prefers-reduced-motion:reduce){.entry-globe-point{transition:none}.entry-world-globe .world-globe{scroll-behavior:auto}}
 .entry-section .hero-symbol-doors{display:flex;align-items:center;justify-content:center;gap:clamp(18px,3.2vw,34px);margin:24px auto 0;max-width:760px;}
-@media(max-width:600px){.entry-world-globe{width:190px;margin-top:18px}.entry-globe-label{bottom:-18px}.entry-section .hero-symbol-doors{gap:12px;margin-top:18px;padding:0 4px}}
+@media(max-width:600px){.entry-world-globe{width:190px;margin-top:18px}.entry-world-globe .world-globe{filter:none;box-shadow:inset -28px -18px 48px rgba(0,0,0,.9),inset 16px 10px 30px rgba(255,255,255,.05),0 0 0 1px rgba(255,255,255,.04)}.entry-globe-point::before{filter:blur(3px)}.entry-globe-point-symbol{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--node-signal,white) 40%,transparent))}.entry-globe-label{bottom:-18px}.entry-section .hero-symbol-doors{gap:12px;margin-top:18px;padding:0 4px}}
 /* Canonical World marks: symbols identify nodes without permanent labels. */
 .entry-globe-point-symbol{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);color:var(--node-signal,rgba(255,255,255,.82));opacity:.78;pointer-events:none;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--node-signal,white) 45%,transparent))}
 .entry-globe-point-symbol .escie-symbol-glyph{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
