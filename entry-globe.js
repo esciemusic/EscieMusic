@@ -33,7 +33,7 @@
       el.style.setProperty("--point-x",(px*43).toFixed(3)+"%");
       el.style.setProperty("--point-y",(-py*43).toFixed(3)+"%");
       el.style.opacity=visible?(pz>.2?".95":".48"):".12";
-      el.style.transform="translate(-50%,-50%) scale("+(visible?(0.88+Math.max(0,pz)*.32):".72")+")";
+      el.style.setProperty("--point-scale",(visible?(0.88+Math.max(0,pz)*.32):".72"));
       el.style.setProperty("--point-glow",(visible?(12+Math.max(0,pz)*30):0).toFixed(1)+"%");
       return {x:px,y:py,z:pz};
     }
