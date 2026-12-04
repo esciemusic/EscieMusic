@@ -1630,6 +1630,18 @@ test("A-Z Pass 11 globe points use compositor-friendly transforms instead of per
   assert.doesNotMatch(globe,/el\\.style\\.top=/);
 });
 
+test("A-Z Pass 13 globe points use fixed CSS glow treatment instead of per-frame filter writes",()=>{
+  const globe=read("entry-globe.js");
+  const css=read("entry-globe.css");
+  assert.match(globe,/--point-glow/);
+  assert.match(globe,/--home-glow/);
+  assert.doesNotMatch(globe,/el\.style\.filter=/);
+  assert.doesNotMatch(globe,/home\.style\.filter=/);
+  assert.match(css,/--point-glow/);
+  assert.match(css,/--home-glow/);
+  assert.match(css,/entry-globe-point::before/);
+});
+
 test("A-Z Pass 12 globe latitude positioning uses compositor-friendly transforms instead of per-frame layout positioning",()=>{
   const globe=read("entry-globe.js");
   const css=read("entry-globe.css");

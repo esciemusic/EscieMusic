@@ -34,7 +34,7 @@
       el.style.setProperty("--point-y",(-py*43).toFixed(3)+"%");
       el.style.opacity=visible?(pz>.2?".95":".48"):".12";
       el.style.transform="translate(-50%,-50%) scale("+(visible?(0.88+Math.max(0,pz)*.32):".72")+")";
-      el.style.filter=visible?"drop-shadow(0 0 7px rgba(255,255,255,"+(0.12+Math.max(0,pz)*.3)+"))":"none";
+      el.style.setProperty("--point-glow",(visible?(12+Math.max(0,pz)*30):0).toFixed(1)+"%");
       return {x:px,y:py,z:pz};
     }
 
@@ -64,6 +64,7 @@
       if(home){
         var p=projectPoint(home,pointData.home[0],pointData.home[1]);
         home.style.opacity=p.z>.05?"1":".18";
+        home.style.setProperty("--home-glow",(p.z>.05?42:12)+"%");
       }
       globe.style.setProperty("--globe-yaw",ry+"deg");
       globe.style.setProperty("--globe-pitch",rx+"deg");
