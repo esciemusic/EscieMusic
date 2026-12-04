@@ -1676,3 +1676,14 @@ test("A-Z Pass 10 mobile globe keeps the 3D sphere while reducing expensive comp
   assert.match(globe,/box-shadow:\s*inset/);
   assert.match(globe,/entry-globe-point::before/);
 });
+
+
+test("A-Z Pass 16 globe meridian runtime uses CSS variables instead of per-frame transform strings",()=>{
+  const globe=read("entry-globe.js");
+  const css=read("entry-globe.css");
+  assert.match(globe,/--meridian-angle/);
+  assert.match(globe,/--meridian-scale/);
+  assert.match(css,/--meridian-angle/);
+  assert.match(css,/--meridian-scale/);
+  assert.doesNotMatch(globe,/meridians\.forEach\(function\(el,i\)\{[\\s\\S]*el\.style\.transform=/);
+});
