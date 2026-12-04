@@ -53,8 +53,8 @@
         var pitch=rx*Math.PI/180;
         var scale=Math.max(.48,.82-Math.abs(Math.sin(latitude)*Math.sin(pitch))*.22);
         var lift=Math.sin(latitude)*Math.sin(pitch)*36;
-        el.style.top=(50-lift)+"%";
-        el.style.transform="rotateX("+tilt+"deg) scaleX("+scale.toFixed(3)+")";
+        el.style.setProperty("--latitude-y",(-lift).toFixed(3)+"%");
+        el.style.transform="translate3d(0,calc(-50% + var(--latitude-y,0%)),0) rotateX("+tilt+"deg) scaleX("+scale.toFixed(3)+")";
         el.style.opacity=(0.12+Math.max(0,.26-Math.abs(Math.sin(latitude)*Math.sin(pitch))*.18)).toFixed(2);
       });
       points.forEach(function(el){
