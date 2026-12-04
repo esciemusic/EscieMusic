@@ -1672,7 +1672,7 @@ test("A-Z Pass 12 globe latitude positioning uses compositor-friendly transforms
 test("A-Z Pass 10 mobile globe keeps the 3D sphere while reducing expensive compositing",()=>{
   const globe=read("entry-globe.css");
   assert.match(globe,/@media\(max-width:600px\)/);
-  assert.match(globe,/filter:\s*none/);
+  assert.doesNotMatch(globe,/\.entry-world-globe \.world-globe\{[^}]*filter:/);
   assert.match(globe,/box-shadow:\s*inset/);
   assert.match(globe,/entry-globe-point::before/);
 });
