@@ -2668,6 +2668,7 @@ function renderClothing(){
     ESCIE_RUNTIME.initialized = true;
     initializeSystemContracts();
     render();
+    setupHeaderOrientation();
     setupMobileMenu();
     bindEntryLogo();
     setupRecordInspector();
