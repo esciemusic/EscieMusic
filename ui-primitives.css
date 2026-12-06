@@ -1,0 +1,432 @@
+/* =========================================================
+   ESCIE UI PRIMITIVES
+   Pass 1 — visual language
+   Glyph / Node / Signal / Field Label / Trace / Lens / Index
+   ========================================================= */
+
+:root{
+  --escie-ui-hairline:rgba(216,212,202,.12);
+  --escie-ui-hairline-active:rgba(77,163,255,.42);
+  --escie-ui-signal:var(--escie-atmo-blue-bright,#4da3ff);
+  --escie-ui-distortion:var(--escie-atmo-purple-bright,#9b59ff);
+  --escie-ui-text:var(--escie-atmo-text,#d8d4ca);
+  --escie-ui-muted:var(--escie-atmo-muted,rgba(216,212,202,.62));
+  --escie-ui-faint:var(--escie-atmo-faint,rgba(216,212,202,.34));
+  --escie-ui-surface:var(--escie-atmo-panel,rgba(8,10,13,.78));
+  --escie-ui-radius:2px;
+}
+
+/* ---------------------------------------------------------
+   GLYPH
+   Symbols are the primary visual action language.
+   --------------------------------------------------------- */
+
+.escie-symbol-glyph{
+  display:block;
+  width:1em;
+  height:1em;
+  flex:0 0 auto;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.25;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.escie-glyph,
+.glyph,
+.hero-symbol-door,
+.hero-now-node,
+.entry-globe-point{
+  -webkit-tap-highlight-color:transparent;
+}
+
+.hero-symbol-door,
+.hero-now-node{
+  color:var(--escie-ui-muted);
+}
+
+.hero-symbol-door:hover,
+.hero-symbol-door:focus-visible,
+.hero-now-node:hover,
+.hero-now-node:focus-visible{
+  color:var(--escie-ui-signal);
+  filter:drop-shadow(0 0 9px rgba(77,163,255,.18));
+}
+
+.hero-symbol-door:focus-visible,
+.hero-now-node:focus-visible{
+  outline:1px solid var(--escie-ui-signal);
+  outline-offset:7px;
+}
+
+/* ---------------------------------------------------------
+   NODE
+   A node is an entity in the World, not a menu item.
+   --------------------------------------------------------- */
+
+.escie-node,
+.trace-thread-node,
+.atlas-field-node{
+  position:relative;
+}
+
+.escie-node{
+  display:grid;
+  gap:5px;
+  min-width:0;
+  padding:10px 0;
+  border-top:1px solid var(--escie-ui-hairline);
+  color:var(--escie-ui-text);
+  background:transparent;
+  text-align:left;
+  transition:border-color 180ms ease,transform 180ms ease,color 180ms ease;
+}
+
+.escie-node:hover,
+.escie-node:focus-visible{
+  border-color:var(--escie-ui-hairline-active);
+  color:var(--escie-ui-signal);
+}
+
+.escie-node:focus-visible{
+  outline:1px solid var(--escie-ui-signal);
+  outline-offset:5px;
+}
+
+.escie-node-symbol{
+  width:22px;
+  height:22px;
+  color:var(--escie-ui-muted);
+}
+
+.escie-node:hover .escie-node-symbol,
+.escie-node:focus-visible .escie-node-symbol{
+  color:var(--escie-ui-signal);
+}
+
+.escie-node-label{
+  font:600 9px/1.15 var(--escie-font-mono,monospace);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.escie-node-type{
+  color:var(--escie-ui-faint);
+  font:500 7px/1.2 var(--escie-font-mono,monospace);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+/* Existing relationship nodes inherit the same primitive. */
+.trace-thread-node{
+  border-color:var(--escie-ui-hairline);
+  background:transparent;
+}
+
+.trace-thread-node:hover,
+.trace-thread-node:focus-visible,
+.trace-thread-node-current{
+  border-color:var(--escie-ui-hairline-active);
+}
+
+/* ---------------------------------------------------------
+   SIGNAL
+   Active information should be a point of light, not a panel.
+   --------------------------------------------------------- */
+
+.escie-signal{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--escie-ui-muted);
+  font:600 8px/1 var(--escie-font-mono,monospace);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.escie-signal::before{
+  content:"";
+  width:5px;
+  height:5px;
+  flex:0 0 5px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  box-shadow:0 0 9px rgba(77,163,255,.20);
+}
+
+.escie-signal[data-active="true"],
+.escie-signal.is-active{
+  color:var(--escie-ui-signal);
+}
+
+.escie-signal[data-active="true"]::before,
+.escie-signal.is-active::before{
+  background:currentColor;
+  box-shadow:0 0 12px rgba(77,163,255,.42);
+}
+
+/* Existing NOW signal stays quiet but inherits the primitive. */
+.hero-now-node .hero-now-label{
+  font:600 7px/1 var(--escie-font-mono,monospace);
+  letter-spacing:.18em;
+}
+
+/* ---------------------------------------------------------
+   FIELD LABEL
+   Context sits around the object instead of becoming furniture.
+   --------------------------------------------------------- */
+
+.escie-field-label,
+.trace-field-label,
+.field-label{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 0;
+  color:var(--escie-ui-faint);
+  font:600 8px/1 var(--escie-font-mono,monospace);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.escie-field-label strong,
+.escie-field-label > :first-child{
+  color:var(--escie-ui-muted);
+  font-weight:600;
+}
+
+.escie-field-label small,
+.escie-field-label > :last-child{
+  color:var(--escie-ui-faint);
+  font-size:7px;
+}
+
+/* ---------------------------------------------------------
+   TRACE
+   A path is evidence accumulated through discovery.
+   --------------------------------------------------------- */
+
+.escie-trace{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:4px 0 10px;
+}
+
+.escie-trace::-webkit-scrollbar{display:none}
+
+.escie-trace-step{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  flex:0 0 auto;
+  color:var(--escie-ui-muted);
+  font:600 8px/1 var(--escie-font-mono,monospace);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.escie-trace-step::after{
+  content:"/";
+  color:var(--escie-ui-faint);
+}
+
+.escie-trace-step:last-child::after{content:""}
+
+.escie-trace-step.is-current{
+  color:var(--escie-ui-signal);
+}
+
+.escie-trace-line{
+  height:1px;
+  min-width:18px;
+  flex:0 0 18px;
+  background:linear-gradient(90deg,rgba(77,163,255,.12),rgba(77,163,255,.45));
+  transform-origin:left center;
+}
+
+/* Existing trail inherits the same path language. */
+.trace-trail-step{
+  color:var(--escie-ui-muted);
+}
+
+.trace-trail-step > i{
+  color:var(--escie-ui-signal);
+}
+
+/* ---------------------------------------------------------
+   LENS / GLASS EYE
+   The lens changes perception; it is not a generic glass card.
+   --------------------------------------------------------- */
+
+ .escie-lens{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  min-height:48px;
+  border:1px solid rgba(77,163,255,.20);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(77,163,255,.06),transparent 64%);
+  color:var(--escie-ui-muted);
+  cursor:pointer;
+  transition:border-color 180ms ease,box-shadow 180ms ease,color 180ms ease;
+}
+
+.escie-lens::before,
+.escie-lens::after{
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px solid rgba(77,163,255,.10);
+  border-radius:50%;
+}
+
+.escie-lens::after{
+  inset:13px;
+  border-color:rgba(155,89,255,.18);
+}
+
+.escie-lens:hover,
+.escie-lens:focus-visible,
+.escie-lens.is-active{
+  border-color:rgba(77,163,255,.52);
+  color:var(--escie-ui-signal);
+  box-shadow:0 0 24px rgba(47,128,255,.10),inset 0 0 18px rgba(47,128,255,.05);
+}
+
+.escie-lens:focus-visible{
+  outline:1px solid var(--escie-ui-signal);
+  outline-offset:5px;
+}
+
+/* Existing Glass Eye controls use the same restrained material. */
+.glass-eye-actions button{
+  border-color:var(--escie-ui-hairline);
+  background:transparent;
+  color:var(--escie-ui-muted);
+}
+
+.glass-eye-actions button:hover,
+.glass-eye-actions button:focus-visible{
+  border-color:var(--escie-ui-hairline-active);
+  color:var(--escie-ui-signal);
+}
+
+/* ---------------------------------------------------------
+   INDEX
+   Orientation is a field guide: compact, layered, progressive.
+   --------------------------------------------------------- */
+
+.escie-index{
+  display:grid;
+  gap:2px;
+}
+
+.escie-index-group{
+  border-top:1px solid var(--escie-ui-hairline);
+}
+
+.escie-index-group > summary,
+.escie-index-group-trigger{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:42px;
+  padding:9px 2px;
+  color:var(--escie-ui-muted);
+  background:transparent;
+  cursor:pointer;
+  list-style:none;
+  font:600 9px/1 var(--escie-font-mono,monospace);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.escie-index-group > summary::-webkit-details-marker{display:none}
+
+.escie-index-group > summary:hover,
+.escie-index-group > summary:focus-visible,
+.escie-index-group-trigger:hover,
+.escie-index-group-trigger:focus-visible{
+  color:var(--escie-ui-signal);
+}
+
+.escie-index-group > summary:focus-visible,
+.escie-index-group-trigger:focus-visible{
+  outline:1px solid var(--escie-ui-signal);
+  outline-offset:4px;
+}
+
+.escie-index-group > summary::after,
+.escie-index-group-trigger::after{
+  content:"+";
+  color:var(--escie-ui-faint);
+  font-size:13px;
+  font-weight:400;
+}
+
+.escie-index-group[open] > summary::after{
+  content:"−";
+  color:var(--escie-ui-signal);
+}
+
+.escie-index-items{
+  display:grid;
+  gap:0;
+  padding:0 0 8px 12px;
+}
+
+.escie-index-items a,
+.escie-index-items button{
+  min-height:36px;
+  padding:8px 4px;
+  border:0;
+  border-left:1px solid var(--escie-ui-hairline);
+  background:transparent;
+  color:var(--escie-ui-faint);
+  text-align:left;
+  font:500 8px/1.25 var(--escie-font-mono,monospace);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.escie-index-items a:hover,
+.escie-index-items a:focus-visible,
+.escie-index-items button:hover,
+.escie-index-items button:focus-visible{
+  border-left-color:var(--escie-ui-signal);
+  color:var(--escie-ui-signal);
+  background:rgba(47,128,255,.025);
+}
+
+/* ---------------------------------------------------------
+   COMMON CONTROL GOVERNANCE
+   --------------------------------------------------------- */
+
+:is(.escie-node,.escie-lens,.hero-symbol-door,.hero-now-node,.index-trigger,.preference-button,.trace-participate-link):focus-visible{
+  outline:1px solid var(--escie-ui-signal);
+  outline-offset:4px;
+}
+
+@media(max-width:700px){
+  .escie-node{padding:12px 0}
+  .escie-node-symbol{width:24px;height:24px}
+  .escie-lens{width:48px;height:48px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .escie-node,
+  .escie-lens,
+  .hero-symbol-door,
+  .hero-now-node{
+    transition:none!important;
+  }
+}
