@@ -32,7 +32,7 @@
   --escie-font-escie:"ESCIE",Arial,Helvetica,sans-serif;
   --escie-font-signal:"ESCIE SIGNAL","Courier New",Courier,monospace;
   --escie-font-script:"ESCIE SCRIPT","Segoe Script","Brush Script MT",cursive;
-  --escie-font-body:Arial,Helvetica,sans-serif;
+  --escie-font-body:"ESCIE SIGNAL","Courier New",Courier,monospace;
 }
 
 .site-logo,
