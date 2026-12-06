@@ -264,12 +264,12 @@
    The lens changes perception; it is not a generic glass card.
    --------------------------------------------------------- */
 
-.escie-lens{
+ .escie-lens{
   position:relative;
   display:grid;
   place-items:center;
-  width:44px;
-  height:44px;
+  width:48px;
+  height:48px;
   border:1px solid rgba(77,163,255,.20);
   border-radius:50%;
   background:radial-gradient(circle,rgba(77,163,255,.06),transparent 64%);
