@@ -270,6 +270,7 @@
   place-items:center;
   width:48px;
   height:48px;
+  min-height:48px;
   border:1px solid rgba(77,163,255,.20);
   border-radius:50%;
   background:radial-gradient(circle,rgba(77,163,255,.06),transparent 64%);
