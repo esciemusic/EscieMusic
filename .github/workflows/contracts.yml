@@ -48,6 +48,7 @@ jobs:
           - animated-series-contract.node.test.js
           - visual-atmosphere.node.test.js
           - ui-primitives.node.test.js
+          - typography-contract.node.test.js
     runs-on: ubuntu-latest
     name: Contract · ${{ matrix.test }}
     steps:
