@@ -681,14 +681,11 @@
       .map(entry => nowEntryRecord(entry))
       .filter(Boolean);
     const active = entries.length > 0;
-    trigger.hidden = !active;
-    trigger.setAttribute("aria-hidden", active ? "false" : "true");
-    if (active) {
-      const title = recordTitle(entries[0]);
-      trigger.setAttribute("aria-label", "Open NOW" + (title ? " — " + title : ""));
-    } else {
-      trigger.setAttribute("aria-label", "Open NOW");
-    }
+    // NOW is a stable doorway even when its live registry is intentionally empty.
+    trigger.hidden = false;
+    trigger.setAttribute("aria-hidden", "false");
+    const title = active ? recordTitle(entries[0]) : "";
+    trigger.setAttribute("aria-label", "Open NOW" + (title ? " — " + title : ""));
   }
 
   function renderNow() {
