@@ -717,26 +717,22 @@ test("A-Z Pass 3 public header identity and index stay compact",()=>{
   assert.match(style,/\.index-trigger-glyph\s*\{[\s\S]*width:\s*22px[\s\S]*height:\s*22px/);
 });
 
-test("A-Z Pass 3 public hero typography contract supports the temporary system-font isolation mode",()=>{
+test("A-Z authored typography uses the released ESCIE font family across all primary roles",()=>{
   const typography=read("typography.css");
   const aesthetic=read("aesthetic.css");
-  assert.match(typography,/--escie-font-escie/);
-  assert.match(typography,/--escie-font-signal/);
-  assert.match(typography,/--escie-font-script/);
-  const temporaryFallback=typography.includes("TEMPORARY TYPOGRAPHY FALLBACK");
-  if(temporaryFallback){
-    assert.match(typography,/--escie-font-escie:Arial,Helvetica,sans-serif/);
-    assert.match(typography,/--escie-font-signal:"Courier New",Courier,monospace/);
-    assert.match(typography,/--escie-font-script:"Segoe Script","Brush Script MT",cursive/);
-  }else{
-    assert.ok(typography.includes("Oswald") || typography.includes("Arial,Helvetica,sans-serif"));
-    assert.ok(typography.includes("Space Grotesk") || typography.includes("Courier New"));
-    assert.ok(typography.includes("Segoe Script") || typography.includes("cursive"));
-    assert.ok(typography.includes("--escie-font-escie"));
-    assert.ok(typography.includes("--escie-font-signal"));
-    assert.ok(typography.includes("--escie-font-script"));
-  }
-  assert.match(aesthetic,/entry-section #entry-container h1\{[^}]*font-family:var\(--escie-font-escie\)/);
+  assert.match(typography,/font-family:"ESCIE"/);
+  assert.match(typography,/src:url\("fonts\/release\/ESCIE\.woff2"\)/);
+  assert.match(typography,/font-family:"ESCIE SIGNAL"/);
+  assert.match(typography,/src:url\("fonts\/release\/ESCIE-SIGNAL\.woff2"\)/);
+  assert.match(typography,/font-family:"ESCIE SCRIPT"/);
+  assert.match(typography,/src:url\("fonts\/release\/ESCIE-SCRIPT\.woff2"\)/);
+  assert.match(typography,/--escie-font-escie:"ESCIE"/);
+  assert.match(typography,/--escie-font-signal:"ESCIE SIGNAL"/);
+  assert.match(typography,/--escie-font-script:"ESCIE SCRIPT"/);
+  assert.match(typography,/--escie-font-body:"ESCIE SIGNAL"/);
+  assert.match(aesthetic,/--escie-font-body:"ESCIE SIGNAL"/);
+  assert.match(aesthetic,/--escie-font-mono:"ESCIE SIGNAL"/);
+  assert.doesNotMatch(typography,/TEMPORARY TYPOGRAPHY FALLBACK/);
   assert.doesNotMatch(aesthetic,/Flesh Wound/);
   assert.doesNotMatch(aesthetic,/fonts\.googleapis\.com|fonts\.gstatic\.com/);
 });

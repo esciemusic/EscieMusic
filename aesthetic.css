@@ -149,8 +149,8 @@
   --escie-aesthetic-purple-line:rgba(155,89,255,.58);
 
   --escie-font-display:var(--escie-font-escie,Arial,Helvetica,sans-serif);
-  --escie-font-body:Arial,Helvetica,sans-serif;
-  --escie-font-mono:"Courier New",Courier,monospace;
+  --escie-font-body:"ESCIE SIGNAL","Courier New",Courier,monospace;
+  --escie-font-mono:"ESCIE SIGNAL","Courier New",Courier,monospace;
 
   --escie-motion-fast:180ms cubic-bezier(.2,.7,.2,1);
   --escie-motion-standard:350ms cubic-bezier(.22,1,.36,1);
