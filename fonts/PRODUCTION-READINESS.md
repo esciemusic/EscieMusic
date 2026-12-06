@@ -1,6 +1,6 @@
 # ESCIE Typography Production Gate
 
-Status: **PROTOTYPE APPROVED FOR PRODUCTION PREPARATION — NOT YET PRODUCTION**
+Status: **PUBLIC PRODUCTION TYPOGRAPHY APPROVED — AUTHORED RELEASE FAMILY**
 
 The current three-face letterform system has passed the prototype gates on the ESCIE font branch:
 
@@ -50,6 +50,6 @@ Before production binaries can replace the existing fallbacks:
 
 ## Current boundary
 
-The public site still uses the existing safe fallback stack. The prototype binaries are not loaded by production pages.
+The authored release binaries are approved for public-site use. `typography.css` loads the repository-controlled WOFF2 release files directly; system fonts remain fallback-only safety nets.
 
-**Do not merge production binaries automatically.**
+The public site must not introduce external font services or replace the authored family with generic display/body fonts.
