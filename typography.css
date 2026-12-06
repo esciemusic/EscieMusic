@@ -69,8 +69,45 @@ main > .site-section:not(#entry) h2,
 body,
 .section-lede,
 .content-container,
-.font-body{
+.font-body,
+.hero-tagline,
+.now-section,
+.art-section,
+.world-section,
+.glass-eye-section,
+.escie-section{
   font-family:var(--escie-font-body);
+  font-weight:400;
+  font-synthesis:none;
+}
+
+.hero-tagline,
+.hero-now-label,
+.eyebrow,
+.field-label,
+.signal-label,
+.ui-label{
+  font-family:var(--escie-font-signal);
+  font-weight:500;
+  font-synthesis:none;
+  letter-spacing:.12em;
+}
+
+.entry-inner h1,
+main > .site-section:not(#entry) h2,
+.hero h1,
+.escie-display,
+.font-escie{
+  font-family:var(--escie-font-escie);
+  font-weight:600;
+  font-synthesis:none;
+}
+
+.font-script,
+.glass-eye-personal,
+.visitor-trace,
+.personal-note{
+  font-family:var(--escie-font-script);
   font-weight:400;
   font-synthesis:none;
 }
