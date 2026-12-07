@@ -711,10 +711,11 @@ test("A-Z Pass 3 public header identity and index stay compact",()=>{
   assert.match(index,/class="site-logo" aria-label="ESCIE — return to top"/);
   assert.match(index,/class="index-trigger"/);
   assert.match(index,/class="index-trigger-glyph"/);
-  assert.doesNotMatch(index,/class="index-trigger-label"/);
-  assert.match(style,/\.site-logo\s*\{[\s\S]*font-family:\s*var\(--escie-font-escie\)/);
-  assert.match(style,/\.index-trigger\s*\{[\s\S]*min-width:\s*40px/);
-  assert.match(style,/\.index-trigger-glyph\s*\{[\s\S]*width:\s*22px[\s\S]*height:\s*22px/);
+  assert.match(index,/class="index-trigger-label"/);
+  const header=read("header.css");
+  assert.match(header,/\.site-logo\{[^}]*opacity:\.78/);
+  assert.match(header,/\.index-trigger\{[^}]*min-width:var\(--header-control-size\)/);
+  assert.match(header,/\.index-trigger-glyph\{[^}]*width:18px;height:18px/);
 });
 
 test("A-Z authored typography uses the released ESCIE font family across all primary roles",()=>{

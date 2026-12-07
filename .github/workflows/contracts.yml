@@ -49,6 +49,7 @@ jobs:
           - visual-atmosphere.node.test.js
           - ui-primitives.node.test.js
           - typography-contract.node.test.js
+          - header-contract.node.test.js
     runs-on: ubuntu-latest
     name: Contract · ${{ matrix.test }}
     steps:

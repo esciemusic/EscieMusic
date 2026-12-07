@@ -2661,6 +2661,47 @@ function renderClothing(){
     });
   }
 
+  function setupHeaderOrientation() {
+    const header = document.querySelector(".site-header");
+    if (!header) return;
+
+    let lastScrollY = window.scrollY || 0;
+    let ticking = false;
+
+    const apply = () => {
+      const currentY = window.scrollY || 0;
+      const menuOpen = document.body.classList.contains("menu-open");
+      const scrollingDown = currentY > lastScrollY;
+      const beyondEntry = currentY > 96;
+
+      if (!menuOpen && beyondEntry && scrollingDown) {
+        header.classList.add("site-header--quiet");
+      } else if (!scrollingDown || currentY <= 96 || menuOpen) {
+        header.classList.remove("site-header--quiet");
+      }
+
+      lastScrollY = currentY;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      if (typeof window.requestAnimationFrame === "function") {
+        window.requestAnimationFrame(apply);
+      } else {
+        apply();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("escie:index-state", (event) => {
+      if (event && event.detail && event.detail.open) {
+        header.classList.remove("site-header--quiet");
+      }
+    });
+  }
+
   function initialize() {
     if (ESCIE_RUNTIME.initialized) return ESCIE_RUNTIME;
 
@@ -2668,6 +2709,7 @@ function renderClothing(){
     ESCIE_RUNTIME.initialized = true;
     initializeSystemContracts();
     render();
+    setupHeaderOrientation();
     setupMobileMenu();
     bindEntryLogo();
     setupRecordInspector();
