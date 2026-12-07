@@ -50,6 +50,7 @@ jobs:
           - ui-primitives.node.test.js
           - typography-contract.node.test.js
           - header-contract.node.test.js
+          - hero-contract.node.test.js
     runs-on: ubuntu-latest
     name: Contract · ${{ matrix.test }}
     steps:

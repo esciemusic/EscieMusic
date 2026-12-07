@@ -1,0 +1,15 @@
+const fs = require("fs");
+const assert = require("assert");
+
+const html = fs.readFileSync("index.html", "utf8");
+const doors = [...html.matchAll(/class="hero-art-door hero-symbol-door"[\s\S]*?<span>([^<]+)<\/span>/g)].map(match => match[1]);
+
+assert.deepStrictEqual(doors, ["SEE", "HEAR", "READ", "MEET", "GO", "CONNECT"], "hero must expose the canonical six experiential backdoors in order");
+assert.match(html, /aria-label="World entry doors"/, "hero backdoors must remain an accessible navigation group");
+assert.doesNotMatch(html, /<span>(VISUAL|AUDIO|WRITING|PEOPLE|PLACES|TRACES)<\/span>/, "legacy portfolio-style hero labels must not return");
+assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#art\/visual"/, "SEE must enter visual work");
+assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#art\/music"/, "HEAR must enter music");
+assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#art\/words"/, "READ must enter writing");
+assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#world"/, "MEET/GO must enter THE WORLD");
+assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#trace"/, "CONNECT must enter TRACE");
+console.log("ESCIE HERO BACKDOORS CONTRACT: PASS");
