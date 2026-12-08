@@ -18,6 +18,14 @@ assert(/function scheduleSearchRender\(render,filtered\)/.test(src), "search sch
 assert(/caf\(searchFrame\);/.test(src)&&/searchFrame=raf\(\(\)=>\{/.test(src)&&/render\(filtered\(\)\)/.test(src), "search rendering must use the compatibility scheduler");
 assert(/const el=container\.querySelector\("\.world-detail"\)/.test(src)&&/const focused=focusElement\(el\)/.test(src),"node navigation must restore keyboard focus");
 assert(/role="tablist".*aria-label="ESCIE World navigation"/.test(src),"world navigation needs tab semantics");
+assert(/world-discovery-field/.test(src),"World must expose a discovery field rather than a navigation bar");
+assert(/world-node-door/.test(src),"World discovery controls must be node doors");
+assert(!/role="tablist"/.test(src),"World must not model conceptual layers as tab navigation");
+assert(!/role="tab"/.test(src),"World must not expose tab semantics for conceptual layers");
+assert(!/aria-selected=/.test(src),"World node doors must not expose selected-tab semantics");
+assert(/PEOPLE/.test(src)&&/PLACES/.test(src)&&/MOMENTS/.test(src)&&/OBJECTS/.test(src),"World must expose canonical Level 2 layer nodes");
+assert(/FRAGMENTS/.test(src)&&/PROOF/.test(src)&&/BODIES/.test(src)&&/ARCHIVES/.test(src)&&/CONNECTIONS/.test(src),"World must expose canonical deeper layer nodes");
+
 assert(/aria-selected="/.test(src)&&/state\.tab===t\[0\]/.test(src),"world tabs need selected-state semantics");
 assert(/id=\\"glass-eye-panel\\" role=\\"region\\" aria-label=\\"The Glass Eye\\"/.test(src),"Glass Eye needs an accessible region");
 assert(/const reduceMotion=\(\)=>typeof window\.matchMedia==="function"/.test(src),"World Engine needs reduced-motion detection");
