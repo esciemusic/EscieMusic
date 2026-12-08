@@ -10,53 +10,57 @@ permissions:
 
 jobs:
   contracts:
-    strategy:
-      fail-fast: false
-      matrix:
-        test:
-          - repository-boundary.node.test.js
-          - health.node.test.js
-          - ingestion.node.test.js
-          - module-references.node.test.js
-          - performance.node.test.js
-          - layer-balance.node.test.js
-          - universe-contract.node.test.js
-          - service-contract.node.test.js
-          - syntax-all.node.test.js
-          - surface-architecture.node.test.js
-          - gameplay-3d-contract.node.test.js
-          - publishing.node.test.js
-          - record.node.test.js
-          - release-firewall.node.test.js
-          - release-injector.node.test.js
-          - release-runtime.node.test.js
-          - site-loads.node.test.js
-          - public-site-a-z.node.test.js
-          - system.node.test.js
-          - world-engine.node.test.js
-          - integration-contract.node.test.js
-          - glass-eye-pass-1.node.test.js
-          - unified-entity-contract.node.test.js
-          - web-foundation.node.test.js
-          - web-experience-pass-2.node.test.js
-          - web-experience-pass-3.node.test.js
-          - web-experience-pass-4.node.test.js
-          - world-synthetic.node.test.js
-          - content-lifecycle.node.test.js
-          - world-elements-contract.node.test.js
-          - symbol-consistency.node.test.js
-          - animated-series-contract.node.test.js
-          - visual-atmosphere.node.test.js
-          - ui-primitives.node.test.js
-          - typography-contract.node.test.js
-          - header-contract.node.test.js
-          - hero-contract.node.test.js
-          - live-public-audit.node.test.js
     runs-on: ubuntu-latest
-    name: Contract · ${{ matrix.test }}
+    name: ESCIE Contracts
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - run: node --test tests/${{ matrix.test }}
+      - name: Run all contract tests
+        run: |
+          set -e
+          tests=(
+            "repository-boundary.node.test.js"
+            "health.node.test.js"
+            "ingestion.node.test.js"
+            "module-references.node.test.js"
+            "performance.node.test.js"
+            "layer-balance.node.test.js"
+            "universe-contract.node.test.js"
+            "service-contract.node.test.js"
+            "syntax-all.node.test.js"
+            "surface-architecture.node.test.js"
+            "gameplay-3d-contract.node.test.js"
+            "publishing.node.test.js"
+            "record.node.test.js"
+            "release-firewall.node.test.js"
+            "release-injector.node.test.js"
+            "release-runtime.node.test.js"
+            "site-loads.node.test.js"
+            "public-site-a-z.node.test.js"
+            "system.node.test.js"
+            "world-engine.node.test.js"
+            "integration-contract.node.test.js"
+            "glass-eye-pass-1.node.test.js"
+            "unified-entity-contract.node.test.js"
+            "web-foundation.node.test.js"
+            "web-experience-pass-2.node.test.js"
+            "web-experience-pass-3.node.test.js"
+            "web-experience-pass-4.node.test.js"
+            "world-synthetic.node.test.js"
+            "content-lifecycle.node.test.js"
+            "world-elements-contract.node.test.js"
+            "symbol-consistency.node.test.js"
+            "animated-series-contract.node.test.js"
+            "visual-atmosphere.node.test.js"
+            "ui-primitives.node.test.js"
+            "typography-contract.node.test.js"
+            "header-contract.node.test.js"
+            "hero-contract.node.test.js"
+            "live-public-audit.node.test.js"
+          )
+          for test in "${tests[@]}"; do
+            echo "=== $test ==="
+            node --test "tests/$test"
+          done
