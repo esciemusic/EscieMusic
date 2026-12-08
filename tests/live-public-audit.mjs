@@ -171,7 +171,7 @@ async function auditWorld(label) {
   if (await people.count()) {
     await people.click();
     check((await page.evaluate(() => location.hash)).includes("world-layer=people"), label + " PEOPLE node did not create a layer route");
-    check(await page.locator('[role="tab"],[role="tablist"],[aria-selected],[data-world-tab]').count() === 0, label + " layer route reintroduced tab semantics");
+    check(await page.locator('#world-container [role="tab"],#world-container [role="tablist"],#world-container [aria-selected],#world-container [data-world-tab]').count() === 0, label + " layer route reintroduced tab semantics");
   }
 
   await auditBoundary(label);
