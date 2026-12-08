@@ -1,0 +1,26 @@
+name: ESCIE Contracts Diagnostic 2
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/contracts-diagnostic-2.yml"
+      - "tests/**"
+      - "world-engine.js"
+      - "navigation.js"
+      - "app.js"
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          set +e
+          failed=0
+          for test in service-contract.node.test.js system.node.test.js surface-architecture.node.test.js world-synthetic.node.test.js world-elements-contract.node.test.js symbol-consistency.node.test.js live-public-audit.node.test.js repository-boundary.node.test.js
+          do
+            echo "=== $test ==="
+            node --test "tests/$test" || failed=1
+          done
+          exit $failed
