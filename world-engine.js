@@ -1035,7 +1035,7 @@ function homeRooms(){
 // Canonical World entry contracts: discovery-field node doors for people, places, moments, objects and art; deeper nodes for fragments, proof, bodies, archives and connections.
 // Entry tone: Come in. Look around.
 function worldLensMarkup(){
- const lensAttrs={objects:'data-world-layer="objects"',people:'data-world-layer="people"',places:'data-world-layer="places"',moments:'data-world-layer="moments"',fragments:'data-world-layer="fragments"',bodies:'data-world-layer="bodies"',proof:'data-world-layer="proof"',path:'data-world-layer="path"',timeline:'data-world-layer="timeline"',symbols:'data-world-layer="symbols"',trails:'data-world-layer="trails"'};
+ const lensAttrs={objects:'data-world-layer="objects"',people:'data-world-layer="people"',places:'data-world-layer="places"',moments:'data-world-layer="moments"',fragments:'data-world-layer="fragments"',bodies:'data-world-layer="body"',proof:'data-world-layer="proof"'};
  const primary=[
   ["people","PEOPLE","people"],
   ["places","PLACES","place"],
@@ -1122,8 +1122,8 @@ function worldHome(){ const returnWelcome=returnWelcomeMarkup(); rememberWorldRe
    '<div class="world-home-intro"><span class="world-kicker">THE WORLD</span><h3>START HERE</h3><p>Montréal is home. Everything else is still the world.</p></div>'+worldNowMarkup()+returnWelcome+returnChange+contentChange+returnThread+
    (atlasActive?atlasMarkup():(currentLayer?worldLensContent():'<div class="world-home-house"><button type="button" class="world-home-city" data-node="world-montreal"><span class="world-kicker">HOME / PLACE</span><strong>'+esc(city&&city.title||"MONTRÉAL")+'</strong><p>WHERE HOME AND THE WORLD INTERTWINE.</p><span class="world-arrow" aria-hidden="true">↗</span></button><div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">WHAT’S HERE</span><p>Look around first. People, places, moments, objects and art can enter through what is actually here.</p></div>'+(roomCards||'<span class="world-empty">Nothing has been opened yet.</span>')+'</div></div>'))+
    worldLensMarkup()+
-   (currentTab?'':'<button type="button" class="world-home-outside" data-outside-world aria-expanded="'+(state.outsideOpen?"true":"false")+'"><span class="world-kicker">WANDER</span><strong>'+(state.outsideOpen?"COME BACK INSIDE":"THE WORLD CONTINUES")+'</strong><p>'+(state.outsideOpen?"Return to Montréal home.":"Leave the immediate thread and see what exists beyond Home.")+'</p></button>'+outside)+
-   (currentTab?'':'<p class="world-home-note">The World gets deeper as you move through it. Nothing here asks you to solve it.</p>')+
+   (currentLayer?'':'<button type="button" class="world-home-outside" data-outside-world aria-expanded="'+(state.outsideOpen?"true":"false")+'"><span class="world-kicker">WANDER</span><strong>'+(state.outsideOpen?"COME BACK INSIDE":"THE WORLD CONTINUES")+'</strong><p>'+(state.outsideOpen?"Return to Montréal home.":"Leave the immediate thread and see what exists beyond Home.")+'</p></button>'+outside)+
+   (currentLayer?'':'<p class="world-home-note">The World gets deeper as you move through it. Nothing here asks you to solve it.</p>')+
  '</div>';
 }
 function mountWorld(){
