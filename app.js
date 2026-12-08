@@ -2398,7 +2398,7 @@ function renderClothing(){
       const hashRoute = window.location.hash.replace(/^#/, "") || "entry";
       // Node links are deep links into THE WORLD, not standalone page sections.
       // Keep the world accordion open while world-engine.js resolves the selected node.
-      const isDeepWorldRoute=/^(world-node=|world-tab=)/.test(hashRoute);
+      const isDeepWorldRoute=/^(world-node=|world-layer=)/.test(hashRoute);
       const route = isDeepWorldRoute ? "world" : hashRoute;
       const resolved = typeof router.resolve === "function" ? router.resolve(route) : null;
       const activeRoute = resolved || route || "entry";
