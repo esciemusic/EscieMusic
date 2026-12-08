@@ -2,421 +2,237 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 
 const baseURL = process.env.LIVE_URL;
-const expectedSha = process.env.EXPECTED_SHA || '';
-if (!baseURL) throw new Error('LIVE_URL is required');
-if (expectedSha && !/^[0-9a-f]{40}$/i.test(expectedSha)) throw new Error('EXPECTED_SHA must be a 40-character commit SHA');
+const expectedSha = process.env.EXPECTED_SHA || "";
+if (!baseURL) throw new Error("LIVE_URL is required");
+if (expectedSha && !/^[0-9a-f]{40}$/i.test(expectedSha)) throw new Error("EXPECTED_SHA must be a 40-character commit SHA");
 
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
 const failures = [];
 const checks = [];
-const check = (ok, msg) => {
-  checks.push({ ok: Boolean(ok), message: msg });
-  if (!ok) failures.push(msg);
+const check = (ok, message) => {
+  checks.push({ ok: Boolean(ok), message });
+  if (!ok) failures.push(message);
 };
 
-const forbidden = [
+const forbiddenRuntime = [
   "Dallas ’63",
   "Dallas '63",
   "Pumpy to the Chest",
   "BACC 2 BASICS",
-  "ESCIE_RELEASE_QUEUE_JSON",
   "EscieCentral",
   "central-api",
   "SUPABASE_SERVICE_ROLE_KEY",
   "SUPABASE_ACCESS_TOKEN",
-  "SIGNAL //",
-  "TRANSMISSION COUNTDOWN",
-  "SIGNAL STATUS"
+  "ESCIE_RELEASE_QUEUE_JSON"
+];
+const obsoletePublicLanguage = [
+  /SIGNAL STATUS/i,
+  /TRANSMISSION COUNTDOWN/i,
+  /CURRENT TRANSMISSION/i
 ];
 
 const sameOrigin = new URL(baseURL).origin;
-const visibleVoiceDenylist = [
-  /\\bTHE WEB\\b/i,
-  /\\bARG\\b/i,
-  /\\bMETADATA\\b/i,
-  /TRANSMISSION PLAYER/i,
-  /CURRENT TRANSMISSION/i,
-  /SIGNAL STATUS/i,
-  /TRANSMISSION COUNTDOWN/i,
-  /REALITY FILTER/i
-];
+const auditURL = new URL(baseURL);
+auditURL.searchParams.set("escie_audit_sha", expectedSha || Date.now().toString());
 
-const transientConsoleErrors = [];
-page.on("console", m => {
-  if (m.type() === "error") {
-    const location = m.location();
-    const message = "console error: " + m.text() + (location?.url ? " [" + location.url + "]" : "");
-    // Chromium can report a transient Pages 5xx asset failure before the
-    // explicit retrying asset check below gets a successful response.
-    if (/Failed to load resource: the server responded with 5\d\d/i.test(m.text())) {
-      transientConsoleErrors.push(message);
-      return;
-    }
-    failures.push(message);
-  }
+page.on("pageerror", error => failures.push("page error: " + error.message));
+page.on("console", message => {
+  if (message.type() === "error") failures.push("console error: " + message.text());
 });
-page.on("pageerror", e => failures.push("page error: " + e.message));
 page.on("response", response => {
-  if (/central-api|supabase\.co\/functions\/v1\/central|esciecentral/i.test(response.url())) failures.push("public runtime contacted Central/private API: " + response.url());
-  const status = response.status();
+  if (/central-api|supabase\.co\/functions\/v1\/central|esciecentral/i.test(response.url())) {
+    failures.push("public runtime contacted Central/private API: " + response.url());
+  }
   const type = response.request().resourceType();
   if (!["document", "script", "stylesheet", "xhr", "fetch"].includes(type)) return;
-  if (status >= 400) {
-    const message = (response.url().startsWith(sameOrigin) ? "same-origin " : "external ") + type + " request failed: " + status + " " + response.url();
-    // Defer same-origin 5xx failures to scanRenderedBoundary(), which retries
-    // the affected asset before deciding whether the deployment is unhealthy.
-    if (status >= 500 && response.url().startsWith(sameOrigin)) {
-      return;
-    }
-    failures.push(message);
-  }
+  if (response.status() >= 400) failures.push("runtime request failed: " + response.status() + " " + response.url());
 });
 
-async function scanRenderedBoundary(label) {
+async function openRoute(hash) {
+  const url = new URL(auditURL);
+  url.hash = hash.replace(/^#/, "");
+  await page.goto(url.toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+  await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+}
+
+async function auditBoundary(label) {
   const html = await page.locator("html").evaluate(el => el.outerHTML);
   const visibleText = await page.locator("body").innerText();
-  for (const pattern of visibleVoiceDenylist) check(!pattern.test(visibleText), label + " visible copy drifted outside the ESCIE voice: " + pattern);
-  for (const secret of forbidden) {
-    check(!html.toLowerCase().includes(secret.toLowerCase()), label + " exposes forbidden material: " + secret);
+
+  for (const pattern of obsoletePublicLanguage) {
+    check(!pattern.test(visibleText), label + " exposes obsolete public language: " + pattern);
   }
+  for (const secret of forbiddenRuntime) {
+    check(!html.toLowerCase().includes(secret.toLowerCase()), label + " exposes forbidden runtime material: " + secret);
+  }
+
   const assets = await page.locator("script[src],link[rel='stylesheet'][href]").evaluateAll(nodes =>
-    nodes.map(node => new URL(node.getAttribute("src") || node.getAttribute("href"), location.href).href)
+    [...new Set(nodes.map(node => new URL(node.getAttribute("src") || node.getAttribute("href"), location.href).href))]
   );
-  const loadedAssets = await page.evaluate(async urls => Promise.all([...new Set(urls)].map(async url => {
-    let last = { url, status: 0, text: "", error: "" };
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 3000);
-      try {
-        const response = await fetch(url, { cache: "no-store", signal: controller.signal });
-        last = { url, status: response.status, text: response.ok ? await response.text() : "" };
-        if (response.ok || response.status < 500) return last;
-      } catch (error) {
-        last = { url, status: 0, text: "", error: String(error) };
-      } finally {
-        clearTimeout(timer);
-      }
-      await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+  const sameOriginAssets = assets.filter(url => url.startsWith(sameOrigin + "/"));
+  const results = await page.evaluate(async urls => Promise.all(urls.map(async url => {
+    try {
+      const response = await fetch(url, { cache: "no-store" });
+      return {
+        url,
+        status: response.status,
+        contentType: response.headers.get("content-type") || "",
+        text: response.ok ? await response.text() : ""
+      };
+    } catch (error) {
+      return { url, status: 0, contentType: "", text: "", error: String(error) };
     }
-    return last;
-  })), assets);
+  })), sameOriginAssets);
 
-  for (const asset of loadedAssets) {
-    check(asset.status >= 200 && asset.status < 400, label + " loaded asset failed: " + asset.status + " (" + asset.url + ")");
-    for (const secret of forbidden) {
-      check(!asset.text.toLowerCase().includes(secret.toLowerCase()), label + " loaded asset exposes forbidden material: " + secret + " (" + asset.url + ")");
-    }
-  }
-}
-
-async function auditAccordions(label) {
-  const depthGate = page.locator(".section-depth-trigger").first();
-  check(await depthGate.count()===0, label + " obsolete public depth gate is still present");
-  const triggers = page.locator(".section-drop-trigger");
-  const count = await triggers.count();
-  check(count >= 8, label + " expected canonical section dropdown triggers");
-  const sections = page.locator("main > section:not(#entry)[id]");
-  for (let i = 0; i < await sections.count(); i++) {
-    const section = sections.nth(i);
-    check(await section.isHidden().catch(() => false), label + " non-entry section should be hidden at first contact: " + await section.getAttribute("id"));
-  }
-  for (let i = 0; i < count; i++) {
-    const trigger = triggers.nth(i);
-    const section = trigger.locator("xpath=ancestor::section[1]");
-    const id = await section.getAttribute("id");
-    await page.evaluate(id => {
-      if (window.ESCIE_SECTION_ACCORDION && typeof window.ESCIE_SECTION_ACCORDION.open === "function") {
-        window.ESCIE_SECTION_ACCORDION.open(id);
-      }
-    }, id);
-    await page.waitForTimeout(80);
-    const opened = await section.evaluate(el => ({
-      hidden: el.hasAttribute("hidden"),
-      open: el.classList.contains("section-open")
-    }));
-    check(!opened.hidden && opened.open, label + " section failed to open: " + id);
-
-    const panel = section.locator(".section-drop-panel");
-    if (!(await panel.count())) continue;
-    const panelState = await panel.evaluate(el => ({
-      hidden: el.hasAttribute("hidden"),
-      height: el.getBoundingClientRect().height,
-      display: getComputedStyle(el).display
-    }));
-    check(!panelState.hidden && panelState.display !== "none" && panelState.height > 0, label + " section panel failed to open: " + id);
-
-    const media = panel.locator("img,video,iframe");
-    for (let m = 0; m < await media.count(); m++) {
-      const item = media.nth(m);
-      const tag = await item.evaluate(el => el.tagName.toLowerCase());
-      const src = await item.getAttribute("src");
-      check(Boolean(src), label + " media missing src in section: " + id + " (" + tag + ")");
-      if (tag === "img") {
-        check(await item.evaluate(el => el.complete && el.naturalWidth > 0).catch(() => true), label + " image failed to load in section: " + id);
-      }
-    }
-
-    await trigger.click();
-    const closed = await section.evaluate(el => ({
-      hidden: el.hasAttribute("hidden"),
-      open: el.classList.contains("section-open")
-    }));
-    check(closed.hidden && !closed.open, label + " left section visible after close: " + id);
-  }
-}
-
-async function auditWorldLenses(label){
-  const world=page.locator("#world");
-  check(await world.count()===1, label+" THE WORLD section missing");
-  const trigger=world.locator(".section-drop-trigger");
-  if(await trigger.count() && !(await world.evaluate(el=>el.classList.contains("section-open")).catch(()=>false))) await trigger.click();
-
-  const primaryTabs=["people","places","moments","objects"];
-  for(const tab of primaryTabs){
-    const button=page.locator('[data-world-tab="'+tab+'"]').first();
-    check(await button.count()===1, label+" THE WORLD primary lens missing: "+tab);
-    if(await button.count()){
-      await button.click();
-      check((await button.getAttribute("aria-selected"))==="true", label+" THE WORLD primary lens did not activate: "+tab);
-      check((await page.locator("#world-container").innerText()).trim().length>0, label+" THE WORLD primary lens rendered empty shell: "+tab);
-    }
-  }
-
-  const art=world.locator('a.world-primary-link[href="#art"]').first();
-  check(await art.count()===1, label+" THE WORLD ART doorway missing");
-  if(await art.count()) check((await art.innerText()).trim()==="ART", label+" THE WORLD ART doorway label drifted");
-
-  const explorer=world.locator("[data-world-explore]").first();
-  check(await explorer.count()===1, label+" THE WORLD deeper toggle missing");
-  if(await explorer.count()){
-    check((await explorer.getAttribute("aria-expanded"))==="false", label+" THE WORLD deeper toggle should start closed");
-    await explorer.click();
-    await page.waitForTimeout(80);
-    check((await explorer.getAttribute("aria-expanded"))==="true", label+" THE WORLD deeper toggle did not open");
-  }
-
-  const deeperTabs=["fragments","proof","bodies"];
-  for(const tab of deeperTabs){
-    const button=page.locator('[data-world-tab="'+tab+'"]').first();
-    check(await button.count()===1, label+" THE WORLD deeper lens missing: "+tab);
-    if(await button.count()){
-      await button.click();
-      check((await button.getAttribute("aria-selected"))==="true", label+" THE WORLD deeper lens did not activate: "+tab);
-      check((await page.locator("#world-container").innerText()).trim().length>0, label+" THE WORLD deeper lens rendered empty shell: "+tab);
-    }
-  }
-
-  const archives=world.locator('a.world-deeper-door[href="#archives"]').first();
-  const connections=world.locator('a.world-deeper-door[href="#trace"]').first();
-  check(await archives.count()===1, label+" THE WORLD ARCHIVES doorway missing");
-  check(await connections.count()===1, label+" THE WORLD CONNECTIONS doorway missing");
-
-  const legacyAdvanced=page.locator('[data-world-more], [data-world-tab="timeline"], [data-world-tab="symbols"], [data-world-tab="trails"]');
-  check(await legacyAdvanced.count()===0, label+" obsolete advanced World controls are still exposed");
-}
-async function auditCurrentExperience(label){
-  const entryNodes = page.locator("#world .world-entry-node");
-  if (await entryNodes.count()) {
-    for (let i=0;i<Math.min(4,await entryNodes.count());i++) {
-      const node=entryNodes.nth(i);
-      check(await node.isVisible().catch(()=>false), label+' World entry node is not visible: '+i);
-    }
-  }
-  const player=page.locator('#escie-player-node, .escie-player-node').first();
-  check(await player.count()===1, label+' floating audio player node missing');
-  if(await player.count()){
-    const position=await player.evaluate(el=>getComputedStyle(el).position);
-    check(position==='fixed' || position==='sticky', label+' audio player is not a floating node');
-  }
-  const whiteBlocks=await page.locator('.section-inner,.content-container,.section-drop-panel').evaluateAll(nodes=>nodes.filter(el=>{
-    const bg=getComputedStyle(el).backgroundColor;
-    return /^rgb\(255, 255, 255\)$/.test(bg);
-  }).length);
-  check(whiteBlocks===0, label+' generic white section blocks detected: '+whiteBlocks);
-}
-
-async function auditCarousels(label){
-  const carousels = page.locator('[data-record-carousel], #art-forms');
-  const count = await carousels.count();
-  check(count >= 1, label + ' expected at least one public carousel');
-  for(let i=0;i<count;i++){
-    const carousel = carousels.nth(i);
-    if(!(await carousel.isVisible().catch(()=>false))) continue;
-    const slides = carousel.locator('.record-carousel-slide, .art-carousel-slide');
-    const slideCount = await slides.count();
-    if(slideCount < 2) continue;
-    const visible = carousel.locator('.record-carousel-slide:not([hidden]), .art-carousel-slide:not([hidden])');
-    check(await visible.count() === 1, label + ' carousel must expose exactly one active slide');
-    const position = carousel.locator('.record-carousel-position, .art-carousel-position').first();
-    check(await position.count() === 1, label + ' carousel position indicator missing');
-    const viewport = carousel.locator('.record-carousel-viewport, .art-carousel-viewport').first();
-    check(await viewport.count() === 1, label + ' carousel viewport missing');
-    if(await viewport.count()){
-      await viewport.focus();
-      await page.keyboard.press('ArrowRight');
-      check(await visible.count() === 1, label + ' carousel keyboard navigation broke active-slide invariant');
-      await page.keyboard.press('ArrowLeft');
-      check(await visible.count() === 1, label + ' carousel reverse keyboard navigation broke active-slide invariant');
+  for (const asset of results) {
+    check(asset.status >= 200 && asset.status < 400, label + " same-origin asset failed: " + asset.status + " " + asset.url);
+    const isScript = /\.js(?:[?#]|$)/i.test(asset.url);
+    const isStyle = /\.css(?:[?#]|$)/i.test(asset.url);
+    if (isScript) check(/javascript|ecmascript|text\/plain/i.test(asset.contentType), label + " JavaScript asset has unexpected content type: " + asset.url + " (" + asset.contentType + ")");
+    if (isStyle) check(/css|text\/plain/i.test(asset.contentType), label + " stylesheet has unexpected content type: " + asset.url + " (" + asset.contentType + ")");
+    for (const secret of forbiddenRuntime) {
+      check(!asset.text.toLowerCase().includes(secret.toLowerCase()), label + " runtime asset exposes forbidden material: " + secret + " (" + asset.url + ")");
     }
   }
 }
-async function auditSymbols(label) {
-  const symbols = page.locator(".section-motif-item");
-  let visibleCount = 0;
-  for (let i = 0; i < await symbols.count(); i++) {
-    const candidate = symbols.nth(i);
-    if (!(await candidate.isVisible().catch(() => false))) continue;
-    visibleCount++;
-    if (visibleCount > 3) break;
-    await candidate.click();
-    check(await page.locator("#record-inspector").isVisible().catch(() => false), label + " symbol did not open inspector");
-    const close = page.locator(".record-inspector-close").first();
-    if (await close.count()) await close.click();
+
+async function auditSharedShell(label) {
+  check((await page.title()).includes("ESCIE"), label + " ESCIE title missing");
+  check(await page.locator("#main-content").count() === 1, label + " main content missing");
+  check(await page.locator(".site-header").count() === 1, label + " site header missing");
+  check(await page.locator(".site-logo").count() === 1, label + " ESCIE glyph logo missing");
+  check(await page.locator(".site-preferences").count() === 1, label + " preference controls missing");
+  check(await page.locator(".index-trigger").count() === 1, label + " Index trigger missing");
+  check(await page.locator(".index-trigger").getAttribute("aria-controls") === "main-navigation", label + " Index trigger is not bound to the Index");
+  check(await page.locator(".index-trigger").getAttribute("aria-expanded") === "false", label + " Index should start closed");
+  await page.locator(".index-trigger").click();
+  check(await page.locator(".index-trigger").getAttribute("aria-expanded") === "true", label + " Index did not open");
+  check(await page.locator("#main-navigation").isVisible(), label + " Index did not become visible");
+  await page.locator(".index-trigger").click();
+  check(await page.locator(".index-trigger").getAttribute("aria-expanded") === "false", label + " Index did not close");
+
+  for (const language of ["en", "fr", "es"]) {
+    const button = page.locator('[data-language="' + language + '"]');
+    check(await button.count() === 1, label + " language control missing: " + language);
   }
-  if (visibleCount === 0) check(true, label + " no live motif controls rendered; source contract covers symbol wiring");
+  check(await page.locator("#theme-toggle").count() === 1, label + " theme control missing");
+
+  for (const door of ["SEE", "HEAR", "READ", "MEET", "GO", "CONNECT"]) {
+    check(await page.locator(".hero-symbol-door").filter({ hasText: door }).count() === 1, label + " hero backdoor missing: " + door);
+  }
+  check(await page.locator(".entry-world-globe").count() === 1, label + " real World globe doorway missing");
+  check(await page.locator('.world-globe[role="group"]').count() === 1, label + " globe accessibility surface missing");
+
+  const targetControls = page.locator(".index-trigger,.preference-button,.hero-symbol-door,.hero-now-node");
+  for (let i = 0; i < Math.min(await targetControls.count(), 20); i++) {
+    const box = await targetControls.nth(i).boundingBox();
+    if (box) check(box.width >= 40 && box.height >= 40, label + " primary control is too small: " + i);
+  }
 }
 
-async function auditGlassEye(label) {
-  const section = page.locator("section#glass-eye");
-  if (!(await section.count())) {
-    check(false, label + " Glass Eye section missing");
-    return;
-  }
-  const trigger = section.locator(".section-drop-trigger");
-  if (await trigger.count() && !(await section.evaluate(el => el.classList.contains("section-open")).catch(() => false))) {
-    await page.evaluate(() => {
-      if (window.ESCIE_SECTION_ACCORDION && typeof window.ESCIE_SECTION_ACCORDION.open === "function") {
-        window.ESCIE_SECTION_ACCORDION.open("glass-eye");
-      }
-    });
-    await page.waitForTimeout(80);
-  }
+async function auditWorld(label) {
+  await openRoute("#world");
+  check(await page.locator("#world").count() === 1, label + " THE WORLD section missing");
+  check(await page.locator("#world-container").count() === 1, label + " World container missing");
+  await page.waitForSelector("#world-container .world-discovery-field", { timeout: 15000 }).catch(() => {});
+  check(await page.locator("#world-container .world-discovery-field").count() >= 1, label + " World discovery field missing");
+  check(await page.locator("#world-container .world-node-door").count() >= 5, label + " World node doors missing");
 
-  const actions = ["observe", "hear", "follow", "return", "info"];
-  for (const action of actions) {
-    const button = page.locator('[data-glass-eye-action="' + action + '"]').first();
-    check(await button.count() === 1, label + " Glass Eye action missing: " + action);
-    if (await button.count()) {
-      const disabled = await button.isDisabled().catch(() => false);
-      await button.click().catch(() => {});
-      if (!disabled && action !== "info") {
-        check((await button.getAttribute("aria-pressed")) === "true", label + " Glass Eye action did not respond: " + action);
-      }
+  const text = await page.locator("#world-container").innerText();
+  for (const node of ["PEOPLE", "PLACES", "MOMENTS", "OBJECTS", "ART"]) {
+    check(text.includes(node), label + " canonical Level 2 World node missing: " + node);
+  }
+  check(text.includes("Montréal is home. Everything else is still the world."), label + " canonical World statement missing");
+
+  check(await page.locator('[role="tab"],[role="tablist"],[aria-selected],[data-world-tab]').count() === 0, label + " World still exposes tab semantics");
+  check(await page.locator(".world-discovery-field-deeper").count() === 1, label + " deeper World field missing");
+
+  const deeperToggle = page.locator("[data-world-explore]").first();
+  check(await deeperToggle.count() === 1, label + " deeper World control missing");
+  if (await deeperToggle.count()) {
+    check(await deeperToggle.getAttribute("aria-expanded") === "false", label + " deeper World field should start closed");
+    await deeperToggle.click();
+    check(await deeperToggle.getAttribute("aria-expanded") === "true", label + " deeper World field did not open");
+    const deeper = await page.locator(".world-discovery-field-deeper").innerText();
+    for (const node of ["FRAGMENTS", "PROOF", "BODIES", "ARCHIVES", "CONNECTIONS"]) {
+      check(deeper.includes(node), label + " canonical deeper World node missing: " + node);
     }
   }
 
-  const iframe = page.locator("#glass-eye iframe, .glass-video-frame iframe").first();
-  if (await iframe.count()) {
-    const src = await iframe.getAttribute("src");
-    check(Boolean(src && src.includes("youtube-nocookie.com/embed/")), label + " Glass Eye iframe is not privacy-enhanced YouTube");
-  } else {
-    check(await page.locator(".glass-video-window-empty").count() === 1, label + " Glass Eye lacks approved-video gate");
+  const people = page.locator('[data-world-layer="people"]').first();
+  check(await people.count() === 1, label + " PEOPLE node door missing");
+  if (await people.count()) {
+    await people.click();
+    check((await page.evaluate(() => location.hash)).includes("world-layer=people"), label + " PEOPLE node did not create a layer route");
+    check(await page.locator('[role="tab"],[role="tablist"],[aria-selected],[data-world-tab]').count() === 0, label + " layer route reintroduced tab semantics");
   }
+
+  await auditBoundary(label);
+  check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), label + " horizontal overflow");
 }
 
-const auditURL = new URL(baseURL);
-if (expectedSha) auditURL.searchParams.set("escie_audit_sha", expectedSha);
-else auditURL.searchParams.set("escie_audit", Date.now().toString());
+async function auditTypographyAndTheme(label) {
+  await openRoute("#entry");
+  await page.evaluate(() => document.fonts.ready);
+  const bodyFont = await page.locator("body").evaluate(el => getComputedStyle(el).fontFamily);
+  check(/ESCIE SIGNAL/i.test(bodyFont), label + " body is not using authored ESCIE SIGNAL typography: " + bodyFont);
+  check(await page.evaluate(() => document.fonts.check('12px "ESCIE SIGNAL"')), label + " ESCIE SIGNAL font is not loaded");
+  check(await page.evaluate(() => document.fonts.check('12px "ESCIE"')), label + " ESCIE display font is not loaded");
 
-await page.goto(auditURL.toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
-await page.waitForLoadState("networkidle", { timeout: 30000 }).catch(() => {});
-check((await page.title()).includes('ESCIE'), 'ESCIE title missing');
-let observedSha = '';
-let deploymentMeta = page.locator('meta[name="escie-deployment-sha"]').first();
-for (let attempt = 0; attempt < 6 && !(await deploymentMeta.count()); attempt++) {
-  await page.waitForTimeout(10000);
+  const theme = page.locator("#theme-toggle");
+  await theme.click();
+  check(await page.locator("html").getAttribute("data-theme") === "light", label + " light mode did not activate");
+  await theme.click();
+  check(await page.locator("html").getAttribute("data-theme") !== "light", label + " dark mode did not restore");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
-  deploymentMeta = page.locator('meta[name="escie-deployment-sha"]').first();
+  const animationDuration = await page.locator("#entry-tagline").evaluate(el => getComputedStyle(el).animationDuration);
+  check(animationDuration === "0s" || animationDuration === "0.001s", label + " reduced-motion hero animation is not disabled");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
 }
-check(await deploymentMeta.count() === 1, 'deployment revision marker missing');
-if (await deploymentMeta.count()) {
-  observedSha = (await deploymentMeta.getAttribute('content')) || '';
-  check(/^[0-9a-f]{40}$/i.test(observedSha), 'deployment revision marker is invalid');
-  if (expectedSha) check(observedSha.toLowerCase() === expectedSha.toLowerCase(), 'live deployment revision mismatch: expected ' + expectedSha + ' but observed ' + observedSha);
+
+async function auditViewport(label, width, height) {
+  await page.setViewportSize({ width, height });
+  await openRoute("#entry");
+  await auditSharedShell(label);
+  await auditTypographyAndTheme(label);
+  await auditWorld(label);
+  check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), label + " horizontal overflow");
+  await page.screenshot({ path: "artifacts/public-" + label + ".png", fullPage: true });
 }
-check(await page.locator('#main-content').count() === 1, 'main content missing');
-check(await page.locator("#mobile-menu-button").count() === 1, "public doorway/menu missing");
 
-const menu = page.locator("#mobile-menu-button");
-await menu.click();
-check((await menu.getAttribute("aria-expanded")) === "true", "mobile index did not open");
-await menu.click();
-check((await menu.getAttribute("aria-expanded")) === "false", "mobile index did not close");
-
-await auditAccordions("mobile");
-await auditGlassEye("mobile");
-await auditCurrentExperience("mobile");
-await auditWorldLenses("mobile");
-await auditCarousels("mobile");
-check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "mobile public layout has horizontal overflow");
-
-for (const lang of ["en", "fr", "es"]) {
-  const button = page.locator('[data-language="' + lang + '"]');
-  check(await button.count() === 1, "language control missing: " + lang);
-  if (await button.count()) await button.click();
-}
-const theme = page.locator("#theme-toggle");
-check(await theme.count() === 1, "theme control missing");
-if (await theme.count()) await theme.click();
-
-await auditSymbols("mobile");
-
-await scanRenderedBoundary("mobile");
-check(await menu.isVisible(), "public doorway not visible on mobile");
-await page.screenshot({ path: "artifacts/public-mobile.png", fullPage: true });
-
-await page.setViewportSize({ width: 1440, height: 900 });
 await page.goto(auditURL.toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
-// The mobile pass intentionally exercises all languages; reset to canonical English before desktop assertions.
-await page.evaluate(() => localStorage.setItem("escie-language", "en"));
-await page.reload({ waitUntil: "domcontentloaded", timeout: 30000 });
-await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
-check(await page.locator("#main-content").isVisible(), "desktop main content not visible");
-await auditAccordions("desktop");
-await auditGlassEye("desktop");
-await auditCurrentExperience("desktop");
-await auditWorldLenses("desktop");
-await auditCarousels("desktop");
-check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), "desktop public layout has horizontal overflow");
-await auditSymbols("desktop");
-await scanRenderedBoundary("desktop");
-await page.screenshot({ path: "artifacts/public-desktop.png", fullPage: true });
+await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+let observedSha = "";
+const deploymentMeta = page.locator('meta[name="escie-deployment-sha"]').first();
+check(await deploymentMeta.count() === 1, "deployment revision marker missing");
+if (await deploymentMeta.count()) {
+  observedSha = (await deploymentMeta.getAttribute("content")) || "";
+  check(/^[0-9a-f]{40}$/i.test(observedSha), "deployment revision marker is invalid");
+  if (expectedSha) check(observedSha.toLowerCase() === expectedSha.toLowerCase(), "live deployment revision mismatch: expected " + expectedSha + " but observed " + observedSha);
+}
 
+await auditViewport("mobile", 390, 844);
+await auditViewport("desktop", 1440, 900);
+
+fs.mkdirSync("artifacts", { recursive: true });
 fs.writeFileSync("artifacts/audit-manifest.json", JSON.stringify({
   status: failures.length ? "FAIL" : "PASS",
   baseURL,
   checkedAt: new Date().toISOString(),
   expectedSha: expectedSha || null,
   observedSha: observedSha || null,
-  deploymentIdentity: expectedSha ? observedSha.toLowerCase() === expectedSha.toLowerCase() : 'not-required',
+  deploymentIdentity: expectedSha ? observedSha.toLowerCase() === expectedSha.toLowerCase() : "not-required",
   viewports: [{ width: 390, height: 844 }, { width: 1440, height: 900 }],
-  checks: checks.filter(c => c.ok).map(c => c.message),
+  checks,
   failures
 }, null, 2));
 
 await browser.close();
-
 if (failures.length) {
   console.error(JSON.stringify({ status: "FAIL", failures }, null, 2));
   process.exit(1);
 }
-
-console.log(JSON.stringify({
-  status: "PASS",
-  checked: [
-    "reachability",
-    "doorway",
-    "navigation",
-    "accordion open/close",
-    "closed-row zero-space",
-    "interactive symbols",
-    "ART, Archives, and Case Files carousel behavior",
-    "Glass Eye actions and media gate",
-    "language/theme controls",
-    "same-origin request health",
-    "rendered HTML and loaded-asset release/private boundary",
-    "mobile",
-    "desktop"
-  ]
-}, null, 2));
+console.log(JSON.stringify({ status: "PASS", checks: checks.length }, null, 2));
