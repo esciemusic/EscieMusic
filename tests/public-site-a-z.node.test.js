@@ -1397,7 +1397,9 @@ test("A-Z Pass 9 protects Trace thread path navigation",()=>{
 
 test("A-Z Pass 9 Trace is the single public path/trail destination",()=>{
   const engine=read("world-engine.js");
-  assert.match(engine,/\["trace","TRACE","web"\]/);
+  assert.match(engine,/function traceView\(\)/);
+  assert.match(engine,/world-trace/);
+  assert.match(engine,/state\.layer==="trace"/);
   assert.match(engine,/const publicTrails=trails\(trailRows\)/);
   assert.match(engine,/world-trace-trails/);
   assert.match(engine,/WHERE CONNECTIONS LEAD\./);
