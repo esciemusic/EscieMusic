@@ -5,8 +5,8 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const safeDecode=value=>{try{return decodeURIComponent(String(value??""));}catch(_e){return String(value??"");}};
 const coll=(name,fallback=[])=>{const v=window[name];return Array.isArray(v)?v:(v&&Array.isArray(v.records)?v.records:fallback)};
-const state={tab:"atlas",q:"",type:"ALL",selected:null,trail:[],visited:[],eyeOpen:false,exploreOpen:false,outsideOpen:false,returningFrom:null,returnFlash:null,street:null,roomOrigin:null,depthOpenFor:null,attentionSince:0,attentionNoticed:false,focusOrigin:null,focusDetailRequest:false,focusRestoreRequest:false};
-const tabs=[["atlas","ATLAS","world"],["people","THE PEOPLE","people"],["places","PLACES","place"],["moments","MOMENTS","moment"],["objects","OBJECTS","object"],["fragments","FRAGMENTS","fragment"],["bodies","BODIES","body"],["proof","PROOF","proof"],["path","PATH","trace"],["timeline","TIMELINE","moment"],["symbols","SYMBOLS","daisy"],["trace","TRACE","web"],["trails","TRAILS","connection"]];function glyph(name,label){const safe=String(name||"").replace(/[^a-z0-9-]/gi,"");if(!safe)return "";return '<svg class="escie-symbol-glyph world-entry-glyph symbol-'+esc(safe)+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+esc(safe)+'"></use></svg>';}
+const state={layer:"atlas",q:"",type:"ALL",selected:null,trail:[],visited:[],eyeOpen:false,exploreOpen:false,outsideOpen:false,returningFrom:null,returnFlash:null,street:null,roomOrigin:null,depthOpenFor:null,attentionSince:0,attentionNoticed:false,focusOrigin:null,focusDetailRequest:false,focusRestoreRequest:false};
+function glyph(name,label){const safe=String(name||"").replace(/[^a-z0-9-]/gi,"");if(!safe)return "";return '<svg class="escie-symbol-glyph world-entry-glyph symbol-'+esc(safe)+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+esc(safe)+'"></use></svg>';}
 const raf=typeof requestAnimationFrame==="function"?requestAnimationFrame:fn=>setTimeout(fn,0);
 const caf=typeof cancelAnimationFrame==="function"?cancelAnimationFrame:clearTimeout;
 const reduceMotion=()=>typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1032,10 +1032,10 @@ function homeRooms(){
  const map=new Map(records().map(function(r){return [String(r.id),r];}));
  return wanted.map(function(id){return map.get(id);}).filter(function(r){return r&&isPublicWorldRecord(r);});
 }
-// Canonical World entry contracts: data-world-tab="places" data-world-tab="people" data-world-tab="moments" href="#art"
+// Canonical World entry contracts: discovery-field node doors for people, places, moments, objects and art; deeper nodes for fragments, proof, bodies, archives and connections.
 // Entry tone: Come in. Look around.
 function worldLensMarkup(){
- const lensAttrs={objects:'data-world-tab="objects"',people:'data-world-tab="people"',places:'data-world-tab="places"',moments:'data-world-tab="moments"',fragments:'data-world-tab="fragments"',bodies:'data-world-tab="bodies"',proof:'data-world-tab="proof"',path:'data-world-tab="path"',timeline:'data-world-tab="timeline"',symbols:'data-world-tab="symbols"',trails:'data-world-tab="trails"'};
+ const lensAttrs={objects:'data-world-layer="objects"',people:'data-world-layer="people"',places:'data-world-layer="places"',moments:'data-world-layer="moments"',fragments:'data-world-layer="fragments"',bodies:'data-world-layer="bodies"',proof:'data-world-layer="proof"',path:'data-world-layer="path"',timeline:'data-world-layer="timeline"',symbols:'data-world-layer="symbols"',trails:'data-world-layer="trails"'};
  const primary=[
   ["people","PEOPLE","people"],
   ["places","PLACES","place"],
@@ -1068,7 +1068,7 @@ function worldLensMarkup(){
 }
 function lensRows(){
  const map={people:"ESCIE_PEOPLE",places:"ESCIE_LOCATIONS",moments:"ESCIE_MOMENTS",objects:"ESCIE_OBJECTS",fragments:"ESCIE_FRAGMENTS",bodies:"ESCIE_BODIES",proof:"ESCIE_PROOF",path:"ESCIE_PATHS",timeline:"ESCIE_MOMENTS",symbols:"ESCIE_SYMBOLS",trails:"ESCIE_PATHS",trace:"ESCIE_PATHS"};
- const rows=state.tab==="atlas"?records():coll(map[state.tab],[]);
+ const rows=state.layer==="atlas"?records():coll(map[state.layer],[]);
  return rows.filter(function(r){return r&&String(r.visibility||"").toLowerCase()!=="withheld"&&r.public_disclosure!==false;}).slice(0,60);
 }
 function atlasMarkup(){
@@ -1092,8 +1092,8 @@ function atlasMarkup(){
  return '<section class="world-atlas" aria-label="World atlas"><div class="world-atlas-head"><div><span class="world-kicker">ATLAS // THE WORLD</span><h4>HOME IS A CENTER, NOT AN EDGE.</h4><p>The globe is the first view. This is what its signal becomes when you enter it: a living set of places, people, moments and things connected around what you chose to notice.</p></div><div class="world-atlas-meta"><span>'+esc(String(rs.length))+' PUBLIC RECORDS</span><span>'+esc(String(rels().length))+' PUBLIC LINKS</span><span>'+esc(String(directCount))+' HOME LINKS</span></div></div><div class="world-atlas-field"><div class="world-atlas-rings" aria-hidden="true"></div><button type="button" class="world-atlas-home" data-node="'+esc(homeId)+'"><span class="world-kicker">HOME</span><strong>MONTRÉAL</strong><small>'+esc(String(directCount))+' direct connections</small></button>'+nodeMarkup+'</div><div class="world-atlas-foot"><span>NETWORK DENSITY · '+esc(String(density))+'</span><span>SELECT A NODE TO ENTER IT</span></div></section>';
 }
 function worldLensContent(){
- if(state.tab==="atlas")return atlasMarkup();
- if(state.tab==="trace")return traceView();
+ if(state.layer==="atlas")return atlasMarkup();
+ if(state.layer==="trace")return traceView();
  const rows=lensRows();
  return '<div class="world-list">'+(rows.length?rows.map(card).join(""):'<div class="world-empty">Nothing has been opened here yet.</div>')+'</div>';
 }
@@ -1115,12 +1115,12 @@ function worldHome(){ const returnWelcome=returnWelcomeMarkup(); rememberWorldRe
  const roomCards=rooms.map(function(room){
    return '<button type="button" class="world-room" data-node="'+esc(room.id)+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">ROOM</span><strong>'+esc(title(room))+'</strong><p>'+esc(room.description||"A room in the Montréal home.")+'</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
  }).join("");
- const currentTab=state.tab!=="atlas";
- const atlasActive=state.tab==="atlas";
+ const currentLayer=state.layer!=="atlas";
+ const atlasActive=state.layer==="atlas";
  const outside=outsideWorldMarkup();
  const returnChange=returnChangeMarkup(); const contentChange=worldContentChangeMarkup(); const returnThread=worldReturnTrailMarkup(); rememberWorldSnapshot(); return '<div class="world-home">'+
    '<div class="world-home-intro"><span class="world-kicker">THE WORLD</span><h3>START HERE</h3><p>Montréal is home. Everything else is still the world.</p></div>'+worldNowMarkup()+returnWelcome+returnChange+contentChange+returnThread+
-   (atlasActive?atlasMarkup():(currentTab?worldLensContent():'<div class="world-home-house"><button type="button" class="world-home-city" data-node="world-montreal"><span class="world-kicker">HOME / PLACE</span><strong>'+esc(city&&city.title||"MONTRÉAL")+'</strong><p>WHERE HOME AND THE WORLD INTERTWINE.</p><span class="world-arrow" aria-hidden="true">↗</span></button><div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">WHAT’S HERE</span><p>Look around first. People, places, moments, objects and art can enter through what is actually here.</p></div>'+(roomCards||'<span class="world-empty">Nothing has been opened yet.</span>')+'</div></div>'))+
+   (atlasActive?atlasMarkup():(currentLayer?worldLensContent():'<div class="world-home-house"><button type="button" class="world-home-city" data-node="world-montreal"><span class="world-kicker">HOME / PLACE</span><strong>'+esc(city&&city.title||"MONTRÉAL")+'</strong><p>WHERE HOME AND THE WORLD INTERTWINE.</p><span class="world-arrow" aria-hidden="true">↗</span></button><div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">WHAT’S HERE</span><p>Look around first. People, places, moments, objects and art can enter through what is actually here.</p></div>'+(roomCards||'<span class="world-empty">Nothing has been opened yet.</span>')+'</div></div>'))+
    worldLensMarkup()+
    (currentTab?'':'<button type="button" class="world-home-outside" data-outside-world aria-expanded="'+(state.outsideOpen?"true":"false")+'"><span class="world-kicker">WANDER</span><strong>'+(state.outsideOpen?"COME BACK INSIDE":"THE WORLD CONTINUES")+'</strong><p>'+(state.outsideOpen?"Return to Montréal home.":"Leave the immediate thread and see what exists beyond Home.")+'</p></button>'+outside)+
    (currentTab?'':'<p class="world-home-note">The World gets deeper as you move through it. Nothing here asks you to solve it.</p>')+
@@ -1241,12 +1241,12 @@ function draw(){
    if(traceNode){const id=traceNode.getAttribute("data-trace-node");if(id){if(state.focusDetailRequest)state.focusOrigin={nodeId:String(id)};openWorldNode(id,{preserveTrail:true});}return;}
    const traceClear=event.target.closest("[data-trace-clear]");
    if(traceClear){state.trail=[];state.visited=[];try{localStorage.removeItem("escie_world_trail");localStorage.removeItem("escie_world_visited")}catch(e){}draw();return;}
-   const lens=event.target.closest("[data-world-tab]");
+   const lens=event.target.closest("[data-world-layer]");
    if(lens){
-     state.tab=lens.getAttribute("data-world-tab")||"atlas";
+     state.layer=lens.getAttribute("data-world-layer")||"atlas";
      state.outsideOpen=false;
      state.selected=null;
-     writeWorldHash("#world","replace");
+     writeWorldHash("#world-layer="+encodeURIComponent(state.layer),"push");
      draw();
      return;
    }
@@ -1254,7 +1254,7 @@ function draw(){
    if(explore){
      state.exploreOpen=!state.exploreOpen;
      state.outsideOpen=false;
-     if(!state.exploreOpen){state.tab="atlas";}
+     if(!state.exploreOpen){state.layer="atlas";}
      state.selected=null;
      history.replaceState(null,"","#world");
      draw();
@@ -1265,7 +1265,7 @@ function draw(){
      state.outsideOpen=!state.outsideOpen;
      state.exploreOpen=false;
      state.moreOpen=false;
-     state.tab="atlas";
+     state.layer="atlas";
      state.selected=null;
      history.replaceState(null,"","#world");
      draw();
@@ -1327,7 +1327,7 @@ function draw(){
    }
    const wanderWorld=event.target.closest("[data-wander-world]");
    if(wanderWorld){
-     state.selected=null;state.street=null;state.placeStreet=null;state.roomOrigin=null;state.outsideOpen=true;state.exploreOpen=false;state.moreOpen=false;state.tab="atlas";history.replaceState(null,"","#world");draw();
+     state.selected=null;state.street=null;state.placeStreet=null;state.roomOrigin=null;state.outsideOpen=true;state.exploreOpen=false;state.moreOpen=false;state.layer="atlas";history.replaceState(null,"","#world");draw();
      return;
    }
    const returnNew=event.target.closest("[data-return-new]");
@@ -1400,7 +1400,7 @@ function draw(){
    state.exploreOpen=false;
    state.outsideOpen=false;
    state.moreOpen=false;
-   state.tab="atlas";
+   state.layer="atlas";
    const h=String(location.hash||"");
    const sm=h.match(/(?:world-street=)([^&]+)/);
    const pm=h.match(/(?:world-place=)([^&]+)/);
