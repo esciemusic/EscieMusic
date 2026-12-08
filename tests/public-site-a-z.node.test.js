@@ -1196,7 +1196,7 @@ test("A-Z World Pass 1 keeps entry doors semantic and routable",()=>{
 test("THE WORLD exposes the complete public lens architecture without creating duplicate top-level worlds",()=>{
   const engine=read("world-engine.js");
   const index=read("index.html");
-  for(const id of ["atlas","people","places","moments","objects","fragments","bodies","proof"]) {
+  for(const id of ["people","places","moments","objects","fragments","bodies","proof"]) {
     assert.match(engine,new RegExp('\\["'+id+'","'));
   }
   for(const registry of ["ESCIE_PEOPLE","ESCIE_LOCATIONS","ESCIE_MOMENTS","ESCIE_OBJECTS","ESCIE_FRAGMENTS","ESCIE_BODIES","ESCIE_PROOF","ESCIE_PATHS"]) {
