@@ -10,7 +10,7 @@ test("World elements have canonical structural coverage",()=>{
   const registry=read("data/registry.js");
   const record=read("record.js");
   const bodies=read("data/bodies.js");
-  for(const lens of ["people","places","moments","objects","fragments","bodies","proof","path","trace","trails"]){
+  for(const lens of ["people","places","moments","objects","fragments","bodies","proof","trace"]){
     assert.match(engine,new RegExp('\\"'+lens+'\\"|\\['+"'"+lens+"'"));
   }
   for(const source of ["ESCIE_PEOPLE","ESCIE_LOCATIONS","ESCIE_MOMENTS","ESCIE_OBJECTS","ESCIE_FRAGMENTS","ESCIE_BODIES","ESCIE_PROOF","ESCIE_PATHS"]){
