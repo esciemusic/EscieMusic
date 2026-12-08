@@ -1035,7 +1035,7 @@ function homeRooms(){
 // Canonical World entry contracts: data-world-tab="places" data-world-tab="people" data-world-tab="moments" href="#art"
 // Entry tone: Come in. Look around.
 function worldLensMarkup(){
- const lensAttrs={atlas:'data-world-tab="atlas"',objects:'data-world-tab="objects"',people:'data-world-tab="people"',places:'data-world-tab="places"',moments:'data-world-tab="moments"',fragments:'data-world-tab="fragments"',bodies:'data-world-tab="bodies"',proof:'data-world-tab="proof"',path:'data-world-tab="path"',timeline:'data-world-tab="timeline"',symbols:'data-world-tab="symbols"',trails:'data-world-tab="trails"'};
+ const lensAttrs={objects:'data-world-tab="objects"',people:'data-world-tab="people"',places:'data-world-tab="places"',moments:'data-world-tab="moments"',fragments:'data-world-tab="fragments"',bodies:'data-world-tab="bodies"',proof:'data-world-tab="proof"',path:'data-world-tab="path"',timeline:'data-world-tab="timeline"',symbols:'data-world-tab="symbols"',trails:'data-world-tab="trails"'};
  const primary=[
   ["people","PEOPLE","people"],
   ["places","PLACES","place"],
@@ -1048,24 +1048,21 @@ function worldLensMarkup(){
   ["bodies","BODIES","body"]
  ];
  const advanced=state.exploreOpen;
+ const door=(t,deep)=>'<button type="button" class="world-node-door '+(deep?"world-node-door-deeper":"")+'" '+lensAttrs[t[0]]+' aria-label="'+esc(t[1])+'">'+glyph(t[2],t[1])+'<span>'+esc(t[1])+'</span></button>';
  return '<div class="world-index-shell">'+
-   '<div class="world-discovery-bar">'+
+   '<div class="world-discovery-field" aria-label="World discovery field">'+
     '<span class="world-kicker">THE WORLD</span>'+
-    (!advanced?'<div class="world-lens-nav world-primary-nav" role="tablist" aria-label="ESCIE World navigation">'+primary.map(function(t){
-      const active=state.tab===t[0];
-      return '<button type="button" role="tab" class="world-primary-door" '+lensAttrs[t[0]]+' aria-selected="'+(active?"true":"false")+'" aria-label="'+esc(t[1])+'">'+glyph(t[2],t[1])+'<span>'+esc(t[1])+'</span></button>';
-    }).join("")+'</div>':"")+
-    (!advanced?'<a class="world-primary-door world-primary-link" href="#art" aria-label="ART">'+glyph("art","ART")+'<span>ART</span></a>':"")+
+    '<div class="world-discovery-nodes">'+primary.map(function(t){return door(t,false);}).join("")+
+      '<a class="world-node-door world-node-door-art" href="#art" aria-label="ART">'+glyph("art","ART")+'<span>ART</span></a>'+
+    '</div>'+
     '<button type="button" class="world-index-toggle" data-world-explore aria-expanded="'+(advanced?"true":"false")+'"><span class="world-kicker">'+(advanced?"LOOK CLOSER":"DEEPER")+'</span><strong>'+(advanced?"CLOSE":"OPEN")+'</strong><span aria-hidden="true">'+(advanced?"−":"+")+'</span></button>'+
    '</div>'+
-   '<div class="world-lens-nav world-deeper-nav" role="tablist" aria-label="Deeper World navigation"'+(advanced?"":" hidden")+'>'+
+   '<div class="world-discovery-field world-discovery-field-deeper"'+(advanced?"":" hidden")+' aria-label="Deeper World discovery field">'+
     '<span class="world-deeper-label">DEEPER</span>'+
-    deeper.map(function(t){
-      const active=state.tab===t[0];
-      return '<button type="button" role="tab" aria-selected="'+(active?"true":"false")+'" '+lensAttrs[t[0]]+'>'+glyph(t[2],t[1])+'<span>'+esc(t[1])+'</span></button>';
-    }).join("")+
-    '<a class="world-deeper-door" href="#archives" aria-label="ARCHIVES">'+glyph("archives","ARCHIVES")+'<span>ARCHIVES</span></a>'+
-    '<a class="world-deeper-door" href="#trace" aria-label="CONNECTIONS">'+glyph("web","CONNECTIONS")+'<span>CONNECTIONS</span></a>'+
+    '<div class="world-discovery-nodes">'+deeper.map(function(t){return door(t,true);}).join("")+
+      '<a class="world-node-door world-node-door-deeper" href="#archives" aria-label="ARCHIVES">'+glyph("archives","ARCHIVES")+'<span>ARCHIVES</span></a>'+
+      '<a class="world-node-door world-node-door-deeper" href="#trace" aria-label="CONNECTIONS">'+glyph("web","CONNECTIONS")+'<span>CONNECTIONS</span></a>'+
+    '</div>'+
    '</div>'+
   '</div>';
 }
