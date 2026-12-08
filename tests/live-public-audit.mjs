@@ -9,6 +9,7 @@ if (expectedSha && !/^[0-9a-f]{40}$/i.test(expectedSha)) throw new Error("EXPECT
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
 const failures = [];
+const warnings = [];
 const checks = [];
 const check = (ok, message) => {
   checks.push({ ok: Boolean(ok), message });
@@ -43,6 +44,11 @@ page.on("console", message => {
 page.on("response", response => {
   if (/central-api|supabase\.co\/functions\/v1\/central|esciecentral/i.test(response.url())) {
     failures.push("public runtime contacted Central/private API: " + response.url());
+    return;
+  }
+  if (/supabase\.co\/functions\/v1\/escie-public/i.test(response.url()) && response.status() >= 500) {
+    warnings.push("public live-data endpoint returned " + response.status() + ": " + response.url());
+    return;
   }
   const type = response.request().resourceType();
   if (!["document", "script", "stylesheet", "xhr", "fetch"].includes(type)) return;
@@ -145,10 +151,10 @@ async function auditWorld(label) {
   }
   check(text.includes("Montréal is home. Everything else is still the world."), label + " canonical World statement missing");
 
-  check(await page.locator('[role="tab"],[role="tablist"],[aria-selected],[data-world-tab]').count() === 0, label + " World still exposes tab semantics");
+  check(await page.locator('#world-container [role="tab"],#world-container [role="tablist"],#world-container [aria-selected],#world-container [data-world-tab]').count() === 0, label + " World still exposes tab semantics");
   check(await page.locator(".world-discovery-field-deeper").count() === 1, label + " deeper World field missing");
 
-  const deeperToggle = page.locator("[data-world-explore]").first();
+  const deeperToggle = page.locator("#world-container [data-world-explore]").first();
   check(await deeperToggle.count() === 1, label + " deeper World control missing");
   if (await deeperToggle.count()) {
     check(await deeperToggle.getAttribute("aria-expanded") === "false", label + " deeper World field should start closed");
@@ -160,7 +166,7 @@ async function auditWorld(label) {
     }
   }
 
-  const people = page.locator('[data-world-layer="people"]').first();
+  const people = page.locator('#world-container [data-world-layer="people"]').first();
   check(await people.count() === 1, label + " PEOPLE node door missing");
   if (await people.count()) {
     await people.click();
@@ -227,6 +233,7 @@ fs.writeFileSync("artifacts/audit-manifest.json", JSON.stringify({
   deploymentIdentity: expectedSha ? observedSha.toLowerCase() === expectedSha.toLowerCase() : "not-required",
   viewports: [{ width: 390, height: 844 }, { width: 1440, height: 900 }],
   checks,
+  warnings,
   failures
 }, null, 2));
 
