@@ -1,0 +1,51 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.resolve(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+
+test("live public audit contract follows the current ESCIE doorway architecture",()=>{
+  const audit=read("tests/live-public-audit.mjs");
+  assert.match(audit,/.site-header/);
+  assert.match(audit,/.index-trigger/);
+  assert.match(audit,/SEE/);
+  assert.match(audit,/HEAR/);
+  assert.match(audit,/READ/);
+  assert.match(audit,/MEET/);
+  assert.match(audit,/GO/);
+  assert.match(audit,/CONNECT/);
+  assert.match(audit,/entry-world-globe/);
+  assert.match(audit,/world-discovery-field/);
+  assert.match(audit,/world-node-door/);
+  assert.match(audit,/world-discovery-field-deeper/);
+  assert.match(audit,/world-layer=people/);
+  assert.match(audit,/Montréal is home\. Everything else is still the world\./);
+  assert.match(audit,/ESCIE SIGNAL/);
+  assert.match(audit,/document\.fonts\.check/);
+  assert.match(audit,/reducedMotion/);
+  assert.match(audit,/390, 844/);
+  assert.match(audit,/1440, 900/);
+  assert.doesNotMatch(audit,/section-drop-trigger/);
+  assert.doesNotMatch(audit,/data-world-tab/);
+  assert.doesNotMatch(audit,/aria-selected/);
+  assert.doesNotMatch(audit,/floating audio player node missing/);
+  assert.doesNotMatch(audit,/expected canonical section dropdown triggers/);
+});
+
+test("World runtime is no longer expressed as tab navigation",()=>{
+  const world=read("world-engine.js");
+  const navigation=read("navigation.js");
+  assert.match(world,/world-discovery-field/);
+  assert.match(world,/world-node-door/);
+  assert.match(world,/data-world-layer="people"/);
+  assert.match(world,/data-world-layer="places"/);
+  assert.match(world,/data-world-layer="moments"/);
+  assert.match(world,/data-world-layer="objects"/);
+  assert.doesNotMatch(world,/data-world-tab/);
+  assert.doesNotMatch(world,/role="tablist"/);
+  assert.doesNotMatch(world,/role="tab"/);
+  assert.doesNotMatch(world,/aria-selected=/);
+  assert.doesNotMatch(navigation,/#world-tab=/);
+  assert.match(navigation,/#world-layer=people/);
+});
