@@ -485,7 +485,7 @@ test("A-Z Pass 3 hero vertical hierarchy keeps identity primary without runtime 
   assert.match(index,/hero-identity-link[^>]*data-depth-door="surface"/);
   assert.match(index,/hero-skyline-link[^>]*data-depth-door="deep"/);
   assert.match(read("world-engine.js"),/data-depth/);
-  assert.match(read("app.js"),/const isDeepWorldRoute=\/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\)/);
+  assert.match(read("app.js"),/const isDeepWorldRoute=\/\^\(world-node=\|world-layer=\)\/.test\(hashRoute\)/);
 });
 
 test("A-Z Pass 3 desktop hero scales without over-constraining identity",()=>{
@@ -1177,11 +1177,15 @@ test("A-Z World Pass 1 keeps entry doors semantic and routable",()=>{
   const world=read("world-engine.js");
   const svg=read("assets/escie-symbols.svg");
   assert.match(world,/function glyph\(name,label\)/);
-  assert.match(world,/data-world-tab="places"/);
-  assert.match(world,/data-world-tab="people"/);
-  assert.match(world,/data-world-tab="moments"/);
+  assert.match(world,/data-world-layer="places"/);
+  assert.match(world,/data-world-layer="people"/);
+  assert.match(world,/data-world-layer="moments"/);
   assert.match(world,/href="#art"/);
-  assert.doesNotMatch(world,/data-world-tab="art"/);
+  assert.doesNotMatch(world,/data-world-layer="art"/);
+  assert.match(world,/world-discovery-field/);
+  assert.match(world,/world-node-door/);
+  assert.match(world,/world-discovery-field-deeper/);
+  assert.doesNotMatch(world,/role="tablist"|role="tab"|aria-selected=/);
   assert.match(world,/THE WORLD/);
   assert.match(world,/Come in\. Look around\./);
   assert.doesNotMatch(world,/Follow the signal/);
@@ -1192,7 +1196,7 @@ test("A-Z World Pass 1 keeps entry doors semantic and routable",()=>{
 test("THE WORLD exposes the complete public lens architecture without creating duplicate top-level worlds",()=>{
   const engine=read("world-engine.js");
   const index=read("index.html");
-  for(const id of ["atlas","people","places","moments","objects","fragments","bodies","proof","path","timeline","symbols","trails"]) {
+  for(const id of ["people","places","moments","objects","fragments","bodies","proof"]) {
     assert.match(engine,new RegExp('\\["'+id+'","'));
   }
   for(const registry of ["ESCIE_PEOPLE","ESCIE_LOCATIONS","ESCIE_MOMENTS","ESCIE_OBJECTS","ESCIE_FRAGMENTS","ESCIE_BODIES","ESCIE_PROOF","ESCIE_PATHS"]) {
@@ -1333,7 +1337,7 @@ test("A-Z World home architecture uses Montréal as home and direct room routes"
    assert.match(engine,/function mountWorld\(\)/);
    assert.match(engine,/container\.classList\.add\("world-engine"\)/);
    assert.match(engine,/world-node=/);
-   assert.match(app,/const isDeepWorldRoute=\/\^\(world-node=\|world-tab=\)\/.test\(hashRoute\)/);
+   assert.match(app,/const isDeepWorldRoute=\/\^\(world-node=\|world-layer=\)\/.test\(hashRoute\)/);
    assert.match(app,/if \(isDeepWorldRoute\)/);
    assert.match(app,/window\.scrollTo\(\{ top: Math\.max\(0, top\), behavior: reduceMotion\(\) \? "auto" : "smooth" \}\)/);
 });

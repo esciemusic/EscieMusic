@@ -43,10 +43,10 @@ const ESCIE_INDEX=[
     description:"The shared place where people, places, moments, objects, and art meet.",
     entries:[
       {label:"MONTRÉAL",target:"#world-node=world-montreal",description:"HOME / THE PLACE WHERE THE WORLD IS HERE.",symbol:"montreal-mark"},
-      {label:"PEOPLE",target:"#world-tab=people",description:"The people inside the World." ,symbol:"people"},
-      {label:"PLACES",target:"#world-tab=places",description:"Places with memory, presence, and connection." ,symbol:"place"},
-      {label:"MOMENTS",target:"#world-tab=moments",description:"Moments that give the World its time." ,symbol:"moment"},
-      {label:"OBJECTS",target:"#world-tab=objects",description:"Physical things that carry meaning." ,symbol:"object"},
+      {label:"PEOPLE",target:"#world-layer=people",description:"The people inside the World." ,symbol:"people"},
+      {label:"PLACES",target:"#world-layer=places",description:"Places with memory, presence, and connection." ,symbol:"place"},
+      {label:"MOMENTS",target:"#world-layer=moments",description:"Moments that give the World its time." ,symbol:"moment"},
+      {label:"OBJECTS",target:"#world-layer=objects",description:"Physical things that carry meaning." ,symbol:"object"},
       {label:"ART",target:"#art",description:"Where life becomes the medium." ,symbol:"art"}
     ]
   },
@@ -55,9 +55,9 @@ const ESCIE_INDEX=[
     label:"DEEPER",
     description:"The layers beneath the first view.",
     entries:[
-      {label:"FRAGMENTS",target:"#world-tab=fragments",description:"Pieces that do not tell the whole story alone." ,symbol:"fragment"},
-      {label:"PROOF",target:"#world-tab=proof",description:"Records, sources, and things that can be examined." ,symbol:"proof"},
-      {label:"BODIES",target:"#world-tab=bodies",description:"The physical and human record." ,symbol:"body"},
+      {label:"FRAGMENTS",target:"#world-layer=fragments",description:"Pieces that do not tell the whole story alone." ,symbol:"fragment"},
+      {label:"PROOF",target:"#world-layer=proof",description:"Records, sources, and things that can be examined." ,symbol:"proof"},
+      {label:"BODIES",target:"#world-layer=bodies",description:"The physical and human record." ,symbol:"body"},
       {label:"ARCHIVES",target:"#archives",description:"What has been preserved." ,symbol:"archives"},
       {label:"CONNECTIONS",target:"#trace",description:"Where separate records begin to touch." ,symbol:"connection"}
     ]
@@ -89,13 +89,13 @@ const ESCIE_INDEX=[
     label:"RECORDS",
     description:"The forms the World can take when something is kept.",
     entries:[
-      {label:"PEOPLE",target:"#world-tab=people",symbol:"people"},
-      {label:"PLACES",target:"#world-tab=places",symbol:"place"},
-      {label:"MOMENTS",target:"#world-tab=moments",symbol:"moment"},
-      {label:"OBJECTS",target:"#world-tab=objects",symbol:"object"},
-      {label:"FRAGMENTS",target:"#world-tab=fragments",symbol:"fragment"},
-      {label:"PROOF",target:"#world-tab=proof",symbol:"proof"},
-      {label:"BODIES",target:"#world-tab=bodies",symbol:"body"},
+      {label:"PEOPLE",target:"#world-layer=people",symbol:"people"},
+      {label:"PLACES",target:"#world-layer=places",symbol:"place"},
+      {label:"MOMENTS",target:"#world-layer=moments",symbol:"moment"},
+      {label:"OBJECTS",target:"#world-layer=objects",symbol:"object"},
+      {label:"FRAGMENTS",target:"#world-layer=fragments",symbol:"fragment"},
+      {label:"PROOF",target:"#world-layer=proof",symbol:"proof"},
+      {label:"BODIES",target:"#world-layer=bodies",symbol:"body"},
       {label:"ARCHIVES",target:"#archives",symbol:"archives"}
     ]
   },

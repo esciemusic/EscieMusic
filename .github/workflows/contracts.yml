@@ -51,6 +51,7 @@ jobs:
           - typography-contract.node.test.js
           - header-contract.node.test.js
           - hero-contract.node.test.js
+          - live-public-audit.node.test.js
     runs-on: ubuntu-latest
     name: Contract · ${{ matrix.test }}
     steps:
