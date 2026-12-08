@@ -1,5 +1,6 @@
 const fs = require("fs");
 const assert = require("assert");
+const primitives = fs.readFileSync("ui-primitives.css", "utf8");
 
 const html = fs.readFileSync("index.html", "utf8");
 const doors = [...html.matchAll(/class="hero-art-door hero-symbol-door"[\s\S]*?<span>([^<]+)<\/span>/g)].map(match => match[1]);
@@ -12,4 +13,5 @@ assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#art\/music"/, "HEA
 assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#art\/words"/, "READ must enter writing");
 assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#world"/, "MEET/GO must enter THE WORLD");
 assert.match(html, /hero-art-door hero-symbol-door[^>]*href="#trace"/, "CONNECT must enter TRACE");
+assert.match(primitives,/\.hero-symbol-door,[\s\S]*?min-width:44px,[\s\S]*?min-height:44px/, "hero backdoors must retain reachable touch targets");
 console.log("ESCIE HERO BACKDOORS CONTRACT: PASS");
