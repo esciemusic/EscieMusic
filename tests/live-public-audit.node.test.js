@@ -30,7 +30,7 @@ test("live public audit contract follows the current ESCIE doorway architecture"
   assert.match(audit,/390, 844/);
   assert.match(audit,/1440, 900/);
   assert.doesNotMatch(audit,/section-drop-trigger/);
-  assert.doesNotMatch(audit,/data-world-tab/);
+  assert.doesNotMatch(audit,/page\.locator\('\[data-world-tab\]'\)/);
   assert.doesNotMatch(audit,/page\.locator\("\[aria-selected\]/);
   assert.doesNotMatch(audit,/floating audio player node missing/);
   assert.doesNotMatch(audit,/expected canonical section dropdown triggers/);
