@@ -20,6 +20,9 @@ test("live public audit contract follows the current ESCIE doorway architecture"
   assert.match(audit,/world-node-door/);
   assert.match(audit,/world-discovery-field-deeper/);
   assert.match(audit,/world-layer=people/);
+  assert.match(audit,/#world-container \[role="tab"\]/);
+  assert.match(audit,/#world-container \[data-world-explore\]/);
+  assert.match(audit,/warnings/);
   assert.match(audit,/Montréal is home\. Everything else is still the world\./);
   assert.match(audit,/ESCIE SIGNAL/);
   assert.match(audit,/document\.fonts\.check/);
@@ -28,7 +31,7 @@ test("live public audit contract follows the current ESCIE doorway architecture"
   assert.match(audit,/1440, 900/);
   assert.doesNotMatch(audit,/section-drop-trigger/);
   assert.doesNotMatch(audit,/data-world-tab/);
-  assert.doesNotMatch(audit,/aria-selected/);
+  assert.doesNotMatch(audit,/page\.locator\("\[aria-selected\]/);
   assert.doesNotMatch(audit,/floating audio player node missing/);
   assert.doesNotMatch(audit,/expected canonical section dropdown triggers/);
 });
