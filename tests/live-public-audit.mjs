@@ -41,7 +41,7 @@ page.on("pageerror", error => failures.push("page error: " + error.message));
 page.on("console", message => {
   if (message.type() !== "error") return;
   const text = message.text();
-  if (/Failed to load resource: the server responded with a 5\d\d/i.test(text)) {
+  if (/Failed to load resource: the server responded with (?:a status of )?5\d\d/i.test(text)) {
     warnings.push("console resource warning: " + text);
     return;
   }
