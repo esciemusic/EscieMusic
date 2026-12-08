@@ -1229,6 +1229,19 @@ function draw(){
      state.selected=null;
    }
    container.innerHTML=worldHome();
+   const exploreButton=container.querySelector("[data-world-explore]");
+   if(exploreButton){
+     exploreButton.addEventListener("click",function(event){
+       event.preventDefault();
+       event.stopPropagation();
+       state.exploreOpen=!state.exploreOpen;
+       state.outsideOpen=false;
+       if(!state.exploreOpen)state.layer="atlas";
+       state.selected=null;
+       history.replaceState(null,"","#world");
+       draw();
+     });
+   }
    state.returningFrom=null;
    state.returnFlash=null;
  }
@@ -1247,16 +1260,6 @@ function draw(){
      state.outsideOpen=false;
      state.selected=null;
      writeWorldHash("#world-layer="+encodeURIComponent(state.layer),"push");
-     draw();
-     return;
-   }
-   const explore=event.target.closest("[data-world-explore]");
-   if(explore){
-     state.exploreOpen=!state.exploreOpen;
-     state.outsideOpen=false;
-     if(!state.exploreOpen){state.layer="atlas";}
-     state.selected=null;
-     history.replaceState(null,"","#world");
      draw();
      return;
    }
