@@ -1035,7 +1035,7 @@ function homeRooms(){
 // Canonical World entry contracts: discovery-field node doors for people, places, moments, objects and art; deeper nodes for fragments, proof, bodies, archives and connections.
 // Entry tone: Come in. Look around.
 function worldLensMarkup(){
- const lensAttrs={objects:'data-world-layer="objects"',people:'data-world-layer="people"',places:'data-world-layer="places"',moments:'data-world-layer="moments"',fragments:'data-world-layer="fragments"',bodies:'data-world-layer="body"',proof:'data-world-layer="proof"'};
+ const lensAttrs={objects:'data-world-layer="objects"',people:'data-world-layer="people"',places:'data-world-layer="places"',moments:'data-world-layer="moments"',fragments:'data-world-layer="fragments"',bodies:'data-world-layer="bodies"',proof:'data-world-layer="proof"'};
  const primary=[
   ["people","PEOPLE","people"],
   ["places","PLACES","place"],
