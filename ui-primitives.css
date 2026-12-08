@@ -44,6 +44,11 @@
 .hero-symbol-door,
 .hero-now-node{
   color:var(--escie-ui-muted);
+  min-width:44px;
+  min-height:44px;
+  padding:8px 6px;
+  box-sizing:border-box;
+  touch-action:manipulation;
 }
 
 .hero-symbol-door:hover,
