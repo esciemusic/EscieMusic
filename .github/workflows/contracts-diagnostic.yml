@@ -16,7 +16,8 @@ jobs:
         with:
           node-version: 24
       - run: |
-          set -e
+          set +e
+          failed=0
           for test in \
             service-contract.node.test.js \
             system.node.test.js \
@@ -28,5 +29,6 @@ jobs:
             repository-boundary.node.test.js
           do
             echo "=== $test ==="
-            node --test "tests/$test"
+            node --test "tests/$test" || failed=1
           done
+          exit $failed
