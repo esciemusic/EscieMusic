@@ -1100,7 +1100,7 @@
       '<div class="trace-record-results">'+recordResults+'</div>'+
       trailMarkup+
       networkMap+
-      (list?'<div class="trace-connection-field"><div class="trace-field-label"><span>PUBLIC CONNECTIONS</span><span>'+relationships.length+'</span></div>'+list+'</div>':'<div class="trace-empty-state"><p class="eyebrow">THE PUBLIC GRAPH IS QUIET</p><h3>NO PUBLIC THREADS HAVE BEEN ESTABLISHED HERE YET.</h3><p>The system stays honest when a connection does not exist. Public findings can enter through Glass Eye and become a thread only after they earn a place in the record.</p><button type="button" class="trace-participate-link" data-trace-participate>BRING A FINDING THROUGH GLASS EYE</button></div>')+
+      (list?'<div class="trace-connection-field"><div class="trace-field-label"><span>PUBLIC CONNECTIONS</span><span>'+relationships.length+'</span></div>'+list+'</div>':'<div class="trace-empty-state"><p class="eyebrow">THE PUBLIC WEB IS QUIET</p><h3>NO PUBLIC THREADS HAVE BEEN ESTABLISHED HERE YET.</h3><p>The system stays honest when a connection does not exist. Public findings can enter through Glass Eye and become a thread only after they earn a place in the record.</p><button type="button" class="trace-participate-link" data-trace-participate>BRING A FINDING THROUGH GLASS EYE</button></div>')+
       '<p class="trace-governing-principle">EVERYTHING CAN CONNECT. NOTHING CONNECTS WITHOUT A REASON.</p>'+
       '</div>';
   }
