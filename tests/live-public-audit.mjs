@@ -187,6 +187,27 @@ async function auditWorld(label) {
   check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), label + " horizontal overflow");
 }
 
+async function auditTrace(label) {
+  await openRoute("#trace");
+  check(await page.locator("#trace").count() === 1, label + " TRACE section missing");
+  check(await page.locator("#trace-container").count() === 1, label + " TRACE container missing");
+  check(await page.locator("#trace-container .escie-trace").count() === 1, label + " TRACE shared primitive missing");
+  const text = await page.locator("#trace-container").innerText();
+  check(text.includes("FOLLOW THE THREAD."), label + " TRACE path language missing");
+  check(text.includes("YOUR THREAD") || text.includes("START ANYWHERE."), label + " TRACE thread entry state missing");
+  check(!text.includes("PUBLIC GRAPH"), label + " TRACE still exposes graph-product language");
+  check(await page.locator("#trace-container .trace-connection").count() >= 1, label + " public TRACE connections missing");
+  const firstConnection = page.locator("#trace-container .trace-connection-main").first();
+  if (await firstConnection.count()) {
+    check(await firstConnection.getAttribute("aria-expanded") === "false", label + " TRACE connection should start closed");
+    await firstConnection.scrollIntoViewIfNeeded();
+    await firstConnection.click({ force: true });
+    check(await firstConnection.getAttribute("aria-expanded") === "true", label + " TRACE connection did not open");
+    check(await firstConnection.locator("xpath=..").locator(".trace-connection-detail").isVisible(), label + " TRACE connection detail did not become visible");
+  }
+  check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), label + " TRACE horizontal overflow");
+}
+
 async function auditTypographyAndTheme(label) {
   await openRoute("#entry");
   await page.evaluate(() => document.fonts.ready);
@@ -214,6 +235,7 @@ async function auditViewport(label, width, height) {
   await auditSharedShell(label);
   await auditTypographyAndTheme(label);
   await auditWorld(label);
+  await auditTrace(label);
   check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2), label + " horizontal overflow");
   await page.screenshot({ path: "artifacts/public-" + label + ".png", fullPage: true });
 }

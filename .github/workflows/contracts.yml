@@ -59,6 +59,7 @@ jobs:
             "header-contract.node.test.js"
             "hero-contract.node.test.js"
             "live-public-audit.node.test.js"
+            "trace-concept.node.test.js"
           )
           for test in "${tests[@]}"; do
             echo "=== $test ==="
