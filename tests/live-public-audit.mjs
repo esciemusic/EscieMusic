@@ -10,6 +10,7 @@ const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
 const failures = [];
 const warnings = [];
+let publicDataDegraded = false;
 const checks = [];
 const check = (ok, message) => {
   checks.push({ ok: Boolean(ok), message });
@@ -53,6 +54,7 @@ page.on("response", response => {
     return;
   }
   if (/supabase\.co\/functions\/v1\/escie-public/i.test(response.url()) && response.status() >= 500) {
+    publicDataDegraded = true;
     warnings.push("public live-data endpoint returned " + response.status() + ": " + response.url());
     return;
   }
@@ -196,7 +198,13 @@ async function auditTrace(label) {
   check(text.includes("FOLLOW THE THREAD."), label + " TRACE path language missing");
   check(text.includes("YOUR THREAD") || text.includes("START ANYWHERE."), label + " TRACE thread entry state missing");
   check(!text.includes("PUBLIC GRAPH"), label + " TRACE still exposes graph-product language");
-  check(await page.locator("#trace-container .trace-connection").count() >= 1, label + " public TRACE connections missing");
+  const traceConnections = await page.locator("#trace-container .trace-connection").count();
+  if (publicDataDegraded && traceConnections === 0) {
+    warnings.push(label + " TRACE is in the honest empty state because the public data endpoint is degraded");
+    check(text.includes("THE PUBLIC WEB IS QUIET"), label + " TRACE degraded state is not explicit");
+  } else {
+    check(traceConnections >= 1, label + " public TRACE connections missing");
+  }
   const firstConnection = page.locator("#trace-container .trace-connection-main").first();
   if (await firstConnection.count()) {
     check(await firstConnection.getAttribute("aria-expanded") === "false", label + " TRACE connection should start closed");
