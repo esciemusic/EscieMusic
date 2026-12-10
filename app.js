@@ -1049,7 +1049,7 @@
         '<button type="button" class="trace-thread-node trace-thread-node-current" data-record-id="'+escapeHTML(recordId(selected))+'"><strong>'+escapeHTML(recordTitle(selected))+'</strong><small>STARTING NODE</small></button>'+
         selectedNeighbours.map(node=>'<button type="button" class="trace-thread-node" data-record-id="'+escapeHTML(recordId(node))+'"><strong>'+escapeHTML(recordTitle(node))+'</strong><small>'+escapeHTML(node.type||"record")+' · FOLLOW THREAD</small></button>').join("")+
         '</div></div>'
-      : '<div class="trace-thread-map trace-thread-map-idle"><div class="trace-thread-map-head"><div><span class="eyebrow">THREAD MAP</span><h4>START ANYWHERE.</h4></div><span>PUBLIC GRAPH</span></div><p>Select a connected node to see its immediate neighbours. The map only draws relationships that the public record actually establishes.</p></div>';
+      : '<div class="trace-thread-map trace-thread-map-idle"><div class="trace-thread-map-head"><div><span class="eyebrow">THREAD MAP</span><h4>START ANYWHERE.</h4></div><span>PUBLIC WEB</span></div><p>Select a connected node to see its immediate neighbours. The map only draws relationships that the public record actually establishes.</p></div>';
 
     const list=relationships.map((relationship,index)=>{
       const from=byIdMap.get(relationship.from),to=byIdMap.get(relationship.to);
@@ -1089,7 +1089,7 @@
       ? '<button type="button" class="trace-filter-clear" data-trace-filter-clear>CLEAR THREAD</button>' : "";
 
     container.innerHTML=
-      '<div class="trace-experience trace-identity-field" data-trace-identity="montreal-signal">'+motifMarkup("trace")+
+      '<div class="trace-experience escie-trace trace-identity-field" data-trace-identity="montreal-signal">'+motifMarkup("trace")+
       '<div class="trace-signal-grid" aria-hidden="true"></div><div class="trace-montreal-trace" aria-hidden="true">MONTRÉAL / SIGNAL FIELD / HERE</div>'+
       '<div class="trace-experience-head"><p class="eyebrow">TRACE</p><h3>FOLLOW THE THREAD.</h3><p>THE SPACE BETWEEN THINGS. START WITH ONE RECORD. FOLLOW WHERE IT LEADS.</p></div>'+
       '<div class="trace-discovery-tools">'+
