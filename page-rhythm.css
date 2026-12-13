@@ -1,0 +1,248 @@
+/* ESCIE PAGE RHYTHM — Pass 7
+   One spatial grammar across the public homepage.
+   This pass changes visual consistency only; routes, records and interactions stay intact.
+*/
+:root{
+  --escie-page-gutter:clamp(14px,3.2vw,40px);
+  --escie-page-max:1120px;
+  --escie-page-content:900px;
+  --escie-section-gap:clamp(24px,4vw,48px);
+  --escie-section-line:rgba(216,212,202,.11);
+  --escie-section-line-active:rgba(77,163,255,.36);
+  --escie-section-muted:rgba(216,212,202,.58);
+  --escie-section-faint:rgba(216,212,202,.30);
+  --escie-section-signal:var(--escie-atmo-blue-bright,#4da3ff);
+}
+
+/* One width, one gutter, one reading edge. */
+main > .site-section:not(#entry){
+  padding-inline:var(--escie-page-gutter);
+  border-top:1px solid var(--escie-section-line);
+  background:transparent;
+}
+
+main > .site-section:not(#entry) .section-inner{
+  width:min(100%,var(--escie-page-max));
+  margin-inline:auto;
+  min-width:0;
+}
+
+main > .site-section:not(#entry) .section-drop-panel > .section-inner,
+main > .site-section:not(#entry) .section-drop-panel .content-container{
+  width:min(100%,var(--escie-page-content));
+  margin-inline:auto;
+}
+
+/* Section rows share the same instrument-like construction. */
+main > .site-section:not(#entry) .section-drop-trigger{
+  width:100%;
+  min-height:54px;
+  padding:10px 2px;
+  border-top:1px solid transparent;
+  border-bottom:1px solid transparent;
+  background:transparent;
+  color:var(--escie-section-muted);
+  font:500 9px/1 var(--escie-font-signal);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+main > .site-section:not(#entry) .section-drop-trigger:hover,
+main > .site-section:not(#entry) .section-drop-trigger:focus-visible{
+  color:var(--escie-section-signal);
+  border-bottom-color:var(--escie-section-line-active);
+  background:linear-gradient(90deg,rgba(77,163,255,.035),transparent 68%);
+}
+
+main > .site-section:not(#entry).section-open .section-drop-trigger{
+  color:var(--escie-section-signal);
+  border-bottom-color:var(--escie-section-line-active);
+  background:linear-gradient(90deg,rgba(77,163,255,.045),transparent 72%);
+}
+
+main > .site-section:not(#entry) .section-drop-trigger .section-drop-symbol{
+  width:22px;
+  height:22px;
+  color:currentColor;
+  filter:none;
+}
+
+main > .site-section:not(#entry) .section-drop-trigger .section-drop-meaning{
+  color:var(--escie-section-faint);
+  font-size:7px;
+  letter-spacing:.16em;
+}
+
+main > .site-section:not(#entry).section-open .section-drop-trigger .section-drop-meaning{
+  color:var(--escie-section-muted);
+}
+
+/* Open rooms all begin at the same distance from the index row. */
+main > .site-section:not(#entry).section-open{
+  padding-top:0;
+  padding-bottom:clamp(28px,5vw,58px);
+}
+
+main > .site-section:not(#entry).section-open .section-drop-panel{
+  padding:var(--escie-section-gap) 0 0;
+}
+
+main > .site-section:not(#entry) .section-drop-panel > .section-inner > h2,
+main > .site-section:not(#entry) .section-drop-panel > .section-inner > .section-lede{
+  max-width:var(--escie-page-content);
+  margin-inline:auto;
+}
+
+main > .site-section:not(#entry) .section-drop-panel > .section-inner > h2{
+  margin-top:0;
+  margin-bottom:14px;
+  font:600 clamp(34px,6vw,70px)/.95 var(--escie-font-escie);
+  letter-spacing:.035em;
+}
+
+main > .site-section:not(#entry) .section-drop-panel > .section-inner > .section-lede{
+  margin-top:0;
+  margin-bottom:var(--escie-section-gap);
+  color:var(--escie-section-muted);
+  font:400 clamp(10px,1.15vw,13px)/1.8 var(--escie-font-signal);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+/* Section visuals become one quiet atmospheric layer rather than separate designs. */
+main > .site-section:not(#entry) .section-visual{
+  width:min(100%,var(--escie-page-content));
+  height:clamp(52px,9vw,92px);
+  margin:0 auto var(--escie-section-gap);
+  opacity:.34;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+main > .site-section:not(#entry) .section-visual.visual-visible{opacity:.42;}
+main > .site-section:not(#entry) .section-visual.visual-active{opacity:.58;}
+
+main > .site-section:not(#entry) .section-visual::after{
+  opacity:.5;
+}
+
+/* Content fields use the same edge, border weight and density. */
+main > .site-section:not(#entry) .content-container{
+  width:min(100%,var(--escie-page-content));
+  margin-inline:auto;
+  min-width:0;
+}
+
+main > .site-section:not(#entry) .empty-state,
+main > .site-section:not(#entry) .now-state,
+main > .site-section:not(#entry) .trace-empty-state{
+  border-top:1px solid var(--escie-section-line);
+  border-bottom:1px solid var(--escie-section-line);
+  background:transparent;
+}
+
+main > .site-section:not(#entry) button,
+main > .site-section:not(#entry) select,
+main > .site-section:not(#entry) input{
+  font-family:var(--escie-font-signal);
+}
+
+/* Hero and page rooms share the same horizontal instrument line. */
+.entry-section .entry-inner{
+  width:min(100%,var(--escie-page-max));
+}
+
+.entry-section .hero-symbol-doors{
+  width:min(100%,var(--escie-page-content));
+  display:grid;
+  grid-template-columns:repeat(6,minmax(44px,1fr));
+  align-items:start;
+  gap:clamp(8px,2vw,22px);
+  margin:clamp(18px,3vw,30px) auto 0;
+}
+
+.entry-section .hero-symbol-door{
+  width:100%;
+  min-width:44px;
+  min-height:48px;
+  padding:8px 4px;
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:6px;
+  color:var(--escie-section-muted);
+  font:500 7px/1 var(--escie-font-signal);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.entry-section .hero-symbol-door .escie-symbol-glyph{
+  width:22px;
+  height:22px;
+}
+
+.entry-section .hero-symbol-door:hover,
+.entry-section .hero-symbol-door:focus-visible{
+  color:var(--escie-section-signal);
+}
+
+.entry-section .hero-now-node{
+  color:var(--escie-section-signal);
+}
+
+@media(max-width:700px){
+  :root{
+    --escie-page-gutter:14px;
+    --escie-section-gap:24px;
+  }
+
+  main > .site-section:not(#entry){
+    padding-inline:var(--escie-page-gutter);
+  }
+
+  main > .site-section:not(#entry) .section-drop-trigger{
+    min-height:48px;
+    padding:9px 0;
+  }
+
+  main > .site-section:not(#entry).section-open{
+    padding-bottom:32px;
+  }
+
+  main > .site-section:not(#entry).section-open .section-drop-panel{
+    padding-top:var(--escie-section-gap);
+  }
+
+  main > .site-section:not(#entry) .section-drop-panel > .section-inner > h2{
+    font-size:clamp(32px,12vw,52px);
+    margin-bottom:12px;
+  }
+
+  main > .site-section:not(#entry) .section-drop-panel > .section-inner > .section-lede{
+    font-size:9px;
+    line-height:1.75;
+    margin-bottom:24px;
+  }
+
+  main > .site-section:not(#entry) .section-visual{
+    height:58px;
+    margin-bottom:20px;
+  }
+
+  .entry-section .hero-symbol-doors{
+    grid-template-columns:repeat(3,minmax(44px,1fr));
+    gap:8px 10px;
+    padding-inline:4px;
+  }
+
+  .entry-section .hero-symbol-door{
+    min-height:50px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  main > .site-section:not(#entry) .section-drop-trigger,
+  main > .site-section:not(#entry) .section-visual{
+    transition:none!important;
+  }
+}
