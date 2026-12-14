@@ -691,7 +691,6 @@ body.menu-open .index-navigation.is-open {
   color:var(--white)!important;
   letter-spacing:.06em!important;
   background:rgba(155,89,255,.045);
-  outline:none;
 }
 .index-map-link:hover .index-map-link-description,
 .index-map-link:focus-visible .index-map-link-description{color:var(--muted)}
