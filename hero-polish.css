@@ -1,0 +1,205 @@
+/* ESCIE HERO — Pass 9
+   The entry is a threshold: identity first, Montréal second, World third,
+   verbs last. The hierarchy is felt before it is read.
+*/
+
+.entry-section{
+  --hero-ink:rgba(242,242,237,.94);
+  --hero-muted:rgba(216,212,202,.68);
+  --hero-faint:rgba(216,212,202,.42);
+  --hero-signal:var(--escie-atmo-blue-bright,#4da3ff);
+  position:relative;
+}
+
+.entry-section::after{
+  content:"";
+  position:absolute;
+  inset:14% 8% 8%;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 28%,rgba(77,163,255,.055),transparent 30%),
+    radial-gradient(circle at 50% 58%,rgba(155,89,255,.028),transparent 34%);
+  opacity:.9;
+}
+
+.entry-section .entry-inner{
+  position:relative;
+  z-index:1;
+  width:min(100%,960px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+.entry-section .entry-inner h1{
+  margin:0;
+  font:600 clamp(72px,14vw,156px)/.80 var(--escie-font-escie);
+  letter-spacing:.015em;
+  text-wrap:balance;
+}
+
+.entry-section .entry-inner h1 .hero-identity-link{
+  color:var(--hero-ink);
+  text-decoration:none;
+}
+
+.entry-section .hero-tagline{
+  max-width:34ch;
+  margin:clamp(18px,2.4vw,28px) auto 0;
+  color:var(--hero-muted);
+  font:500 clamp(9px,1.05vw,12px)/1.65 var(--escie-font-signal);
+  letter-spacing:.18em;
+  text-wrap:balance;
+}
+
+.entry-section .hero-location{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  margin:10px auto 0;
+  padding:6px 10px;
+  color:var(--hero-faint);
+  font:500 8px/1.2 var(--escie-font-signal);
+  letter-spacing:.20em;
+  text-decoration:none;
+  transition:color var(--escie-motion-fast),border-color var(--escie-motion-fast);
+}
+
+.entry-section .hero-location:hover,
+.entry-section .hero-location:focus-visible{
+  color:var(--hero-signal);
+}
+
+.entry-section .hero-skyline{
+  width:min(100%,900px);
+  height:clamp(78px,13vw,132px);
+  margin:4px auto 0;
+  opacity:.68;
+}
+
+.entry-section .entry-world-globe{
+  width:min(72vw,340px);
+  margin:clamp(12px,2.2vw,22px) auto 0;
+}
+
+.entry-section .entry-globe-label{
+  color:var(--hero-muted);
+  font-family:var(--escie-font-signal);
+  letter-spacing:.20em;
+}
+
+.entry-section .hero-symbol-doors{
+  position:relative;
+  width:min(100%,720px);
+  margin:clamp(22px,3vw,32px) auto 0;
+  padding-top:12px;
+}
+
+.entry-section .hero-symbol-doors::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:20%;
+  right:20%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--escie-ui-line,rgba(216,212,202,.14)),transparent);
+}
+
+.entry-section .hero-symbol-door{
+  position:relative;
+  min-height:48px;
+  color:var(--hero-faint);
+  font:500 7px/1 var(--escie-font-signal);
+  letter-spacing:.18em;
+  text-decoration:none;
+  transition:color var(--escie-motion-fast),opacity var(--escie-motion-fast),transform var(--escie-motion-fast);
+}
+
+.entry-section .hero-symbol-door .escie-symbol-glyph{
+  width:24px;
+  height:24px;
+  opacity:.76;
+  transition:opacity var(--escie-motion-fast),filter var(--escie-motion-fast),transform var(--escie-motion-fast);
+}
+
+.entry-section .hero-symbol-door:hover,
+.entry-section .hero-symbol-door:focus-visible{
+  color:var(--hero-signal);
+}
+
+.entry-section .hero-symbol-door:hover .escie-symbol-glyph,
+.entry-section .hero-symbol-door:focus-visible .escie-symbol-glyph{
+  opacity:1;
+  filter:drop-shadow(0 0 6px currentColor);
+  transform:translateY(-1px);
+}
+
+.entry-section .hero-now-node{
+  color:var(--hero-signal);
+  opacity:.72;
+  transition:opacity var(--escie-motion-fast),transform var(--escie-motion-fast);
+}
+
+.entry-section .hero-now-node:hover,
+.entry-section .hero-now-node:focus-visible{
+  opacity:1;
+}
+
+@media(max-width:700px){
+  .entry-section{
+    padding-top:76px;
+    padding-bottom:58px;
+  }
+
+  .entry-section .entry-inner h1{
+    font-size:clamp(68px,19vw,96px);
+    line-height:.82;
+  }
+
+  .entry-section .hero-tagline{
+    max-width:30ch;
+    margin-top:16px;
+    font-size:9px;
+    letter-spacing:.15em;
+  }
+
+  .entry-section .hero-location{
+    margin-top:7px;
+    font-size:7px;
+    letter-spacing:.16em;
+  }
+
+  .entry-section .hero-skyline{
+    height:72px;
+    margin-top:2px;
+    opacity:.58;
+  }
+
+  .entry-section .entry-world-globe{
+    width:min(72vw,220px);
+    margin-top:12px;
+  }
+
+  .entry-section .hero-symbol-doors{
+    width:min(100%,430px);
+    margin-top:24px;
+    padding-top:10px;
+  }
+
+  .entry-section .hero-symbol-doors::before{
+    left:12%;
+    right:12%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .entry-section .hero-location,
+  .entry-section .hero-symbol-door,
+  .entry-section .hero-symbol-door .escie-symbol-glyph,
+  .entry-section .hero-now-node{
+    transition:none;
+  }
+}
