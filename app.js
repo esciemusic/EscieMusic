@@ -1467,7 +1467,7 @@ function renderClothing(){
         '<div class="glass-readout"><span>THE GLASS EYE</span><span>VIEWER LAYER / LOCAL MEMORY</span></div>'+
 
         '<div class="glass-center glass-center-minimal">'+
-          '<span class="glass-dot"></span>'+
+          '<span class="glass-aperture" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#aperture"></use></svg></span>'+
           '<strong>'+esc(t.side)+'</strong>'+
           '<span class="glass-core-line">'+esc(t.core)+'</span>'+
         '</div>'+
