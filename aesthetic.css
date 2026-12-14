@@ -1826,7 +1826,7 @@ html[data-theme="light"] .site-footer{
 .entry-section #entry-container h1 .hero-identity-link{display:inline-block;color:inherit;text-decoration:none;cursor:pointer;transition:color 180ms ease,filter 180ms ease,transform 180ms ease}
 .entry-section #entry-container h1 .hero-identity-link:hover{color:var(--escie-blue-bright);filter:drop-shadow(0 0 18px rgba(47,128,255,.16))}
 .entry-section #entry-container h1 .hero-identity-link:focus-visible{outline:2px solid var(--escie-blue-bright);outline-offset:8px}
-.hero-skyline-link{position:relative;z-index:1;display:block;width:min(1040px,98vw);margin:clamp(16px,2.8vw,28px) auto 0;color:inherit;text-decoration:none;cursor:pointer;border-radius:2px;outline:none;-webkit-tap-highlight-color:transparent;}
+.hero-skyline-link{position:relative;z-index:1;display:block;width:min(1040px,98vw);margin:clamp(16px,2.8vw,28px) auto 0;color:inherit;text-decoration:none;cursor:pointer;border-radius:2px;-webkit-tap-highlight-color:transparent;}
 .hero-skyline-map{position:relative;width:min(1040px,98vw);margin:clamp(16px,2.8vw,28px) auto 0;}
 .hero-skyline-map .hero-skyline-link{width:100%;margin:0;}
 .hero-skyline-link .hero-skyline{width:100%;margin:0;pointer-events:none;transition:opacity 220ms ease,transform 220ms ease,filter 220ms ease;}
@@ -3207,7 +3207,7 @@ html[data-theme="light"] .world-room-item small{color:rgba(23,23,26,.55)}
 .world-room-mark{width:7px;height:7px;border:1px solid var(--escie-aesthetic-purple);border-radius:50%;opacity:.8}
 .world-room strong{display:block;font-size:clamp(17px,2.5vw,24px);letter-spacing:.045em;color:var(--escie-white)}
 .world-room p{margin:7px 0 0;color:rgba(216,212,202,.58);font-size:10px;line-height:1.55}
-.world-room:hover,.world-room:focus-visible{background:rgba(47,128,255,.035);outline:none}
+.world-room:hover,.world-room:focus-visible{background:rgba(47,128,255,.035)}
 .world-home-outside{width:100%;margin-top:26px;padding:18px 4px;border:0;border-top:1px solid rgba(155,89,255,.16);background:transparent;text-align:left;color:var(--escie-paper);cursor:pointer}
 .world-home-outside strong{display:block;margin:4px 0;color:var(--escie-white);font-size:14px;letter-spacing:.08em}
 .world-home-outside p{margin:0;color:rgba(216,212,202,.58);font-size:10px}
