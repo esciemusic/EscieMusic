@@ -1120,7 +1120,7 @@ main > .site-section:not(#entry) .section-drop-trigger[data-section="escie"]::be
 .glass-participation-form input:focus,
 .glass-participation-form textarea:focus,
 .trace-record-search input:focus{
-  outline:none;border-color:rgba(47,128,255,.62);
+  border-color:rgba(47,128,255,.62);
   box-shadow:0 0 0 1px rgba(47,128,255,.12),0 0 22px rgba(47,128,255,.05);
 }
 .glass-submit:hover{
@@ -1221,7 +1221,7 @@ main > .site-section:not(#entry) .nested-drop-trigger:hover,
 main > .site-section:not(#entry) .nested-drop-trigger:focus-visible{
   border-color:rgba(155,89,255,.42);
   background:rgba(20,16,27,.78);
-  outline:none;
+  
 }
 .nested-drop-index,
 .nested-drop-state{
@@ -2256,7 +2256,7 @@ html[data-theme="light"] .escie-player-node .escie-player-label{color:#245fbe}
 .world-entry-node:hover,.world-entry-node:focus-visible{
   transform:translateY(-2px);border-color:rgba(155,89,255,.46);
   background:linear-gradient(145deg,rgba(155,89,255,.10),rgba(47,128,255,.035));
-  outline:none;
+  
 }
 @media(max-width:700px){.world-entry-nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.world-entry-node{min-height:96px}}
 html[data-theme="light"] .world-entry-node{
@@ -2278,13 +2278,13 @@ html[data-theme="light"] .world-entry-node:hover,html[data-theme="light"] .world
 
 
 .hero-location-link{display:inline-block;color:inherit;text-decoration:none;cursor:pointer;transition:color 180ms ease,opacity 180ms ease,text-shadow 180ms ease;}
-.hero-location-link:hover,.hero-location-link:focus-visible{color:var(--escie-blue-bright);text-shadow:0 0 16px rgba(47,128,255,.14);outline:none;}
+.hero-location-link:hover,.hero-location-link:focus-visible{color:var(--escie-blue-bright);text-shadow:0 0 16px rgba(47,128,255,.14);}
 .hero-location-link:focus-visible{text-decoration:underline;text-underline-offset:5px;}
 .hero-art-doors{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,38px);margin:clamp(16px,2.4vw,24px) auto 0;}
 .hero-art-door{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:54px;color:rgba(216,212,202,.48);text-decoration:none;transition:color 180ms ease,transform 180ms ease,filter 180ms ease;}
 .hero-art-door .escie-symbol-glyph{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;}
 .hero-art-door span{font-size:7px;letter-spacing:.16em;opacity:0;transform:translateY(-2px);transition:opacity 180ms ease,transform 180ms ease;}
-.hero-art-door:hover,.hero-art-door:focus-visible{color:var(--escie-blue-bright);transform:translateY(-2px);filter:drop-shadow(0 0 12px rgba(47,128,255,.12));outline:none;}
+.hero-art-door:hover,.hero-art-door:focus-visible{color:var(--escie-blue-bright);transform:translateY(-2px);filter:drop-shadow(0 0 12px rgba(47,128,255,.12));}
 .hero-art-door:hover span,.hero-art-door:focus-visible span{opacity:.82;transform:translateY(0);}
 html[data-theme="light"] .hero-art-door{color:rgba(23,23,26,.48);}
 html[data-theme="light"] .hero-art-door:hover,html[data-theme="light"] .hero-art-door:focus-visible{color:var(--escie-blue);}
@@ -2331,7 +2331,7 @@ html[data-theme="light"] .hero-art-door:hover,html[data-theme="light"] .hero-art
 .montreal-neighbourhood small{color:var(--muted);font-size:10px;line-height:1.4}
 .montreal-neighbourhood b{color:var(--escie-blue-bright);font-size:16px}
 .montreal-neighbourhood:hover,.montreal-neighbourhood:focus-visible{
-  transform:translateX(3px);outline:none;border-color:rgba(77,163,255,.34);
+  transform:translateX(3px);border-color:rgba(77,163,255,.34);
   background:linear-gradient(90deg,rgba(47,128,255,.07),rgba(155,89,255,.04));
 }
 @media(max-width:700px){
@@ -3661,7 +3661,7 @@ html[data-theme="light"] .world-trace-constellation-point small,html[data-theme=
 .world-trace-subhead p{max-width:38rem;margin:0;color:rgba(216,212,202,.52);font-size:10px;line-height:1.65}
 .world-trace-music-list{display:grid;gap:.5rem}
 .world-trace-music{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;width:100%;padding:.9rem 0;text-align:left;border:0;border-bottom:1px solid rgba(216,212,202,.08);background:transparent;color:inherit;cursor:pointer}
-.world-trace-music:hover,.world-trace-music:focus-visible{background:rgba(132,105,255,.035);outline:none;padding-left:.35rem}
+.world-trace-music:hover,.world-trace-music:focus-visible{background:rgba(132,105,255,.035);padding-left:.35rem}
 .world-trace-music strong{grid-column:1;font-size:13px;color:var(--escie-white)}
 .world-trace-music small{grid-column:1;font:8px/1.4 var(--escie-font-mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(216,212,202,.42)}
 .world-trace-music>span:last-child{grid-column:2;grid-row:1/3;align-self:center;color:rgba(155,89,255,.65)}
@@ -3722,7 +3722,7 @@ body.light .world-home-place-atmosphere,.body.light .world-home-place .world-roo
  transition:transform .28s ease,border-color .28s ease,background .28s ease;
 }
 .world-street-neighbor:hover,.world-street-neighbor:focus-visible{
- transform:translateY(-2px);border-color:rgba(125,102,255,.55);background:rgba(125,102,255,.06);outline:none;
+ transform:translateY(-2px);border-color:rgba(125,102,255,.55);background:rgba(125,102,255,.06);
 }
 .world-street-place{min-height:100px}
 @media (max-width:680px){
@@ -4506,7 +4506,7 @@ html[data-theme="light"] .site-logo,html[data-theme="light"] .index-trigger{colo
 .world-deeper-door:focus-visible{
   color:var(--escie-paper);
   background:rgba(47,128,255,.035);
-  outline:none;
+  
 }
 .world-primary-door:hover:after,
 .world-primary-door:focus-visible:after,
@@ -4829,7 +4829,7 @@ html[data-theme="light"] .site-logo,html[data-theme="light"] .index-trigger{colo
 .world-node-card:focus-visible{
   padding-left:6px;
   background:linear-gradient(90deg,color-mix(in srgb,var(--record-signal) 5%,transparent),transparent 58%);
-  outline:none;
+  
 }
 .world-node-card:hover:before,
 .world-node-card:focus-visible:before{opacity:.72}
@@ -5317,7 +5317,7 @@ html[data-theme="light"] .world-home-presence span{border-color:rgba(23,23,26,.0
   border-color:rgba(47,128,255,.38);
   background:rgba(17,18,22,.94);
   transform:translateY(-2px);
-  outline:none;
+  
 }
 .world-atlas-node.is-home-linked{border-left-color:var(--escie-blue-bright)}
 .world-atlas-node-symbol{
@@ -5448,7 +5448,7 @@ html[data-theme="light"] .world-home-presence span{border-color:rgba(23,23,26,.0
   color:var(--escie-white);
   border-color:rgba(47,128,255,.34);
   background:rgba(47,128,255,.035);
-  outline:none;
+  
   transform:translateY(-1px);
 }
 .world-node-door .world-entry-glyph{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.1}
