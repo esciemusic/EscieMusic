@@ -271,3 +271,255 @@
     transition:none!important;
   }
 }
+
+
+/* =========================================================
+   TRACE / Pass 8 — composition refinement
+   One readable field. Decorative signal stays behind the thread.
+   ========================================================= */
+
+.trace-section .escie-trace{
+  max-width:900px;
+  padding:clamp(18px,3vw,34px) 0 clamp(28px,5vw,54px);
+  border:0;
+  background:transparent;
+  overflow:visible;
+}
+
+.trace-section .escie-trace::before{
+  left:6px;
+  opacity:.28;
+}
+
+.trace-section .escie-trace > .section-motif{
+  position:relative;
+  z-index:3;
+  max-width:720px;
+  margin:0 0 22px clamp(24px,5vw,72px);
+  padding-bottom:12px;
+  border-bottom:1px solid var(--escie-ui-line);
+  opacity:.62;
+}
+
+.trace-section .section-motif-item{
+  min-height:32px;
+}
+
+.trace-section .section-motif-glyph{
+  width:24px;
+  height:24px;
+  border-color:var(--escie-ui-line);
+}
+
+.trace-section .trace-signal-grid{
+  opacity:.055;
+  background-size:42px 42px;
+  mask-image:linear-gradient(180deg,black,transparent 78%);
+  -webkit-mask-image:linear-gradient(180deg,black,transparent 78%);
+}
+
+.trace-section .trace-montreal-trace{
+  max-width:720px;
+  margin:0 0 18px clamp(24px,5vw,72px);
+  color:var(--escie-atmo-blue-bright);
+  font:500 8px/1.3 var(--escie-font-signal);
+  letter-spacing:.20em;
+}
+
+.trace-section .trace-experience-head,
+.trace-section .trace-discovery-tools,
+.trace-section .trace-thread-trail,
+.trace-section .trace-thread-map,
+.trace-section .trace-connection-field,
+.trace-section .trace-empty-state,
+.trace-section .trace-governing-principle{
+  width:min(calc(100% - clamp(24px,5vw,72px)),900px);
+  box-sizing:border-box;
+}
+
+.trace-section .trace-experience-head{
+  padding-bottom:clamp(26px,4vw,42px);
+}
+
+.trace-section .trace-experience-head h3{
+  max-width:720px;
+  margin:0 0 12px;
+  font-size:clamp(34px,6vw,64px);
+  line-height:.98;
+  letter-spacing:.035em;
+}
+
+.trace-section .trace-experience-head p:not(.eyebrow){
+  max-width:52ch;
+  margin:0;
+  color:var(--escie-ui-muted);
+  font-size:11px;
+  line-height:1.85;
+}
+
+.trace-section .trace-discovery-tools{
+  max-width:720px;
+  padding:18px 0 20px;
+}
+
+.trace-section .trace-record-results{
+  max-width:720px;
+}
+
+.trace-section .trace-thread-trail,
+.trace-section .trace-thread-map{
+  max-width:720px;
+  margin-top:28px;
+  padding:18px 0;
+}
+
+.trace-section .trace-connection-field{
+  max-width:900px;
+  margin-top:34px;
+}
+
+.trace-section .trace-connection-main{
+  min-width:0;
+}
+
+.trace-section .trace-node{
+  min-width:0;
+}
+
+.trace-section .trace-node strong,
+.trace-section .trace-node em{
+  overflow-wrap:anywhere;
+}
+
+.trace-section .trace-connection-detail{
+  max-width:720px;
+}
+
+.trace-section .trace-empty-state{
+  max-width:720px;
+  margin-top:28px;
+  padding:30px 0;
+}
+
+.trace-section .trace-empty-state h3{
+  max-width:620px;
+  margin:8px 0 12px;
+  font:500 clamp(20px,3vw,34px)/1.08 var(--escie-font-escie);
+  letter-spacing:.025em;
+}
+
+.trace-section .trace-empty-state p:not(.eyebrow){
+  max-width:58ch;
+  margin:0;
+  color:var(--escie-ui-muted);
+  line-height:1.8;
+}
+
+.trace-section .trace-governing-principle{
+  max-width:720px;
+  margin-top:28px;
+  padding-top:14px;
+  border-top:1px solid var(--escie-ui-line);
+}
+
+@media(max-width:700px){
+  .trace-section .escie-trace{
+    padding:16px 0 34px;
+  }
+
+  .trace-section .escie-trace::before{
+    left:4px;
+  }
+
+  .trace-section .escie-trace > .section-motif,
+  .trace-section .trace-montreal-trace,
+  .trace-section .trace-experience-head,
+  .trace-section .trace-discovery-tools,
+  .trace-section .trace-thread-trail,
+  .trace-section .trace-thread-map,
+  .trace-section .trace-connection-field,
+  .trace-section .trace-empty-state,
+  .trace-section .trace-governing-principle{
+    width:calc(100% - 28px);
+    margin-left:28px;
+    margin-right:0;
+  }
+
+  .trace-section .escie-trace > .section-motif{
+    margin-bottom:16px;
+    padding-bottom:10px;
+  }
+
+  .trace-section .trace-montreal-trace{
+    margin-bottom:14px;
+    font-size:7px;
+    letter-spacing:.16em;
+  }
+
+  .trace-section .trace-experience-head{
+    padding-bottom:24px;
+  }
+
+  .trace-section .trace-experience-head h3{
+    max-width:300px;
+    font-size:clamp(32px,11vw,48px);
+    line-height:.94;
+  }
+
+  .trace-section .trace-experience-head p:not(.eyebrow){
+    max-width:31ch;
+    font-size:10px;
+    line-height:1.75;
+  }
+
+  .trace-section .trace-discovery-tools{
+    padding:16px 0 18px;
+  }
+
+  .trace-section .trace-record-results{
+    margin-top:14px;
+  }
+
+  .trace-section .trace-connection-field{
+    margin-top:26px;
+  }
+
+  .trace-section .trace-connection-main{
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+    padding:16px 0;
+  }
+
+  .trace-section .trace-connection-line{
+    justify-content:flex-start;
+    padding:0;
+  }
+
+  .trace-section .trace-connection-line i:first-child,
+  .trace-section .trace-connection-line i:last-child{
+    max-width:30px;
+  }
+
+  .trace-section .trace-node{
+    padding:0;
+  }
+
+  .trace-section .trace-node strong{
+    font-size:11px;
+    line-height:1.3;
+  }
+
+  .trace-section .trace-node em{
+    font-size:7px;
+  }
+
+  .trace-section .trace-empty-state{
+    padding:24px 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .trace-section .trace-experience::before{
+    animation:none;
+  }
+}
