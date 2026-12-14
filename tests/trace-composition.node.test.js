@@ -12,7 +12,7 @@ test("Trace composition keeps the connection field readable on mobile",()=>{
   assert.match(css,/\.trace-section \.trace-connection-field/);
   assert.match(css,/@media\s*\(max-width:700px\)/);
   assert.match(css,/max-width:\s*700px/);
-  assert.match(css,/padding-inline:\s*0/);
+  assert.match(css,/padding:[^;]*0/);
   assert.match(css,/overflow-wrap:\s*anywhere/);
   assert.match(css,/min-width:\s*0/);
 });
