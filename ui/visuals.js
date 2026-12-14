@@ -75,7 +75,7 @@
      ' aria-hidden="true"><source src="'+escapeHTML(item.url)+'"></video>';
   }
   if(item.type==="iframe"){
-   return '<iframe class="section-visual-media" src="'+escapeHTML(item.url)+'" title="ESCIE visual" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin" aria-hidden="true"></iframe>';
+   return '<iframe class="section-visual-media" src="'+escapeHTML(item.url)+'" title="ESCIE visual" loading="lazy" tabindex="-1" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin" aria-hidden="true"></iframe>';
   }
   return '<img class="section-visual-media" src="'+escapeHTML(item.url)+'" alt="'+escapeHTML(item.alt)+'" loading="lazy" decoding="async">';
  }
