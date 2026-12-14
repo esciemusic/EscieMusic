@@ -64,6 +64,7 @@ jobs:
             "trace-composition.node.test.js"
             "hero-hierarchy.node.test.js"
             "glass-eye-presentation.node.test.js"
+            "accessibility-performance.node.test.js"
           )
           for test in "${tests[@]}"; do
             echo "=== $test ==="
