@@ -62,6 +62,7 @@ jobs:
             "trace-concept.node.test.js"
             "page-consistency.node.test.js"
             "trace-composition.node.test.js"
+            "hero-hierarchy.node.test.js"
           )
           for test in "${tests[@]}"; do
             echo "=== $test ==="
