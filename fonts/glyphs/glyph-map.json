@@ -6,61 +6,60 @@
   "fallback": "assets/escie-symbols.svg",
   "portals": [
     {
-      "id": "symbol-oju",
-      "glyph": "oju",
-      "codepoint": "U+E100",
-      "class": "derived",
-      "verb": "SEE",
-      "source": "Yorùbá",
-      "sourceNote": "ojú òde / ojú inú"
-    },
-    {
-      "id": "symbol-maya-speech",
-      "glyph": "maya-speech",
-      "codepoint": "U+E101",
-      "class": "derived",
-      "verb": "HEAR",
-      "source": "Maya / Mesoamerican",
-      "sourceNote": "speech-scroll convention"
-    },
-    {
-      "id": "symbol-thoth",
-      "glyph": "thoth",
-      "codepoint": "U+E102",
-      "class": "derived",
-      "verb": "READ",
-      "source": "Ancient Egyptian",
-      "sourceNote": "Thoth / scribal tradition"
-    },
-    {
-      "id": "symbol-vitruvian-man",
-      "glyph": "vitruvian-man",
+      "id": "symbol-see",
+      "glyph": "camera",
       "codepoint": null,
-      "class": "source-artwork",
+      "class": "original",
+      "verb": "SEE",
+      "source": "ESCIE original mark",
+      "sourceNote": "camera as a physical sign of looking and recording"
+    },
+    {
+      "id": "symbol-hear",
+      "glyph": "music",
+      "codepoint": null,
+      "class": "original",
+      "verb": "HEAR",
+      "source": "ESCIE original mark",
+      "sourceNote": "music as a physical sign of sound"
+    },
+    {
+      "id": "symbol-read",
+      "glyph": "words",
+      "codepoint": null,
+      "class": "original",
+      "verb": "READ",
+      "source": "ESCIE original mark",
+      "sourceNote": "written marks as the record of language"
+    },
+    {
+      "id": "symbol-meet",
+      "glyph": "people",
+      "codepoint": null,
+      "class": "original",
       "verb": "MEET",
-      "source": "Leonardo da Vinci",
-      "sourceNote": "Use the original artwork; do not redraw",
-      "productionGate": "source-artwork-provenance"
+      "source": "ESCIE original mark",
+      "sourceNote": "people as the sign of encounter"
     },
     {
-      "id": "symbol-stargate",
-      "glyph": "stargate",
-      "codepoint": "U+E104",
-      "class": "derived",
+      "id": "symbol-go",
+      "glyph": "path",
+      "codepoint": null,
+      "class": "original",
       "verb": "GO",
-      "source": "ESCIE original interpretation",
-      "sourceNote": "celestial threshold / passage"
+      "source": "ESCIE original mark",
+      "sourceNote": "a path between known places"
     },
     {
-      "id": "symbol-orion",
-      "glyph": "orion",
-      "codepoint": "U+E105",
-      "class": "derived",
+      "id": "symbol-connect",
+      "glyph": "connection",
+      "codepoint": null,
+      "class": "original",
       "verb": "CONNECT",
-      "source": "Orion constellation",
-      "sourceNote": "actual Orion star pattern"
+      "source": "ESCIE original mark",
+      "sourceNote": "points joined by a relationship"
     }
-  ],
+
   "structural": [
     {
       "id": "symbol-home",
