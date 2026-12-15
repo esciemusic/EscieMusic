@@ -4,58 +4,63 @@ The ESCIE Glyph System is the non-verbal layer of the ESCIE visual language.
 
 It is a companion to the ESCIE, ESCIE SIGNAL, and ESCIE SCRIPT typefaces. It carries portals, relationships, recurring motifs, and structural marks.
 
-Core rule:
+## Visual-language rule
 
-**historical source → faithful reference → ESCIE interpretation → navigation purpose**
+The public interface should feel like it belongs to a lived world: Montréal, streets, people, records, objects, writing, photographs, music, and traces.
 
-A historical source is never presented as though the ESCIE derivative were the original cultural glyph.
+Portal glyphs therefore use **grounded ESCIE marks** rather than borrowed cultural glyphs, source artworks, constellations, or science-fiction thresholds.
+
+The six public portal verbs are:
+
+| Glyph | Meaning | Visual source |
+| --- | --- | --- |
+| CAMERA | SEE | observation / recording |
+| MUSIC | HEAR | sound / listening |
+| WORDS | READ | writing / language |
+| PEOPLE | MEET | human presence / encounter |
+| PATH | GO | movement / place |
+| CONNECTION | CONNECT | relationship / trace |
+
+These are ESCIE's navigation marks. Their meaning is authored by ESCIE and remains stable even when the destination changes.
 
 ## Two symbol classes
 
-### ESCIE GLYPHS
+### ESCIE PORTALS
 
-Original ESCIE-derived marks may live in the private-use area of the ESCIE GLYPH font.
+The six portal marks are original semantic assignments to existing ESCIE glyph forms. They are not presented as historical or culturally authentic symbols.
 
-Primary portal glyphs:
+### STRUCTURAL GLYPHS
 
-| Glyph | Code point | Meaning | Source relationship |
-| --- | --- | --- | --- |
-| OJÚ | U+E100 | SEE | Derived from Yorùbá ojú òde / ojú inú concepts |
-| MAYA SPEECH | U+E101 | HEAR | Derived from the Maya/Mesoamerican speech-scroll convention |
-| THOTH | U+E102 | READ | Derived from Ancient Egyptian scribal / Thoth associations |
-| STARGATE | U+E104 | GO | Original ESCIE interpretation of celestial threshold / passage |
-| ORION | U+E105 | CONNECT | Derived from the actual Orion constellation geometry |
+- HOME — return / origin
+- NOW — present
+- PATH — follow
+- GRAVITY — follow the pull
+- UNKNOWN — go deeper
 
-Structural glyphs:
-- HOME — U+E110
-- NOW — U+E111
-- PATH — U+E112
-- GRAVITY — U+E113
-- UNKNOWN — U+E114
+### RECURRING MOTIFS
 
-Recurring motifs occupy U+E120 onward.
+- CAMERA
+- DAISY
+- CHILD'S SHOE
+- NIGHTLIGHT
+- KEY
+- EMPTY CHAIR
+- VHS
 
-### SOURCE ARTWORK MARKS
-
-Some references are artworks rather than glyph traditions.
-
-**VITRUVIAN MAN is intentionally not redrawn into a fake historical glyph.**
-
-The Leonardo artwork remains an artwork asset/mark. ESCIE can reference it, position it, animate its container, and use it as a portal, but the production system must not claim a newly drawn approximation is Leonardo's work.
-
-Its production gate therefore requires a provenance-cleared source artwork before promotion into a font or reusable binary asset.
+Other type marks identify records and content categories: MUSIC, WORDS, VISUAL, PROJECT, PEOPLE, PLACE, MOMENT, OBJECT, FRAGMENT, PROOF, BODY, ARCHIVES, CASE FILES, CONNECTION, TRACE, WEB, APERTURE, ESCIE.
 
 ## Design rules
 
-1. Symbols are verbs, not labels:
-   OJÚ = SEE; MAYA SPEECH = HEAR; THOTH = READ; VITRUVIAN MAN = MEET; STARGATE = GO; ORION = CONNECT.
-2. Meaning remains stable; destination is contextual.
-3. A symbol may recur. Repetition creates language; indiscriminate repetition creates decoration.
-4. The same glyph can appear as portal, contextual mark, trail node, metadata mark, or transition.
-5. Symbols must work without color. Color, glow, distortion, and motion are secondary states.
-6. Never use a culturally borrowed sign as though ESCIE invented its historical meaning.
-7. Never fabricate an authentic historical glyph when the design is actually an ESCIE derivative.
-8. The font is a delivery system, not the meaning. Registry metadata remains authoritative.
+1. Symbols are verbs, not decorative logos.
+2. Symbols should look as though they could exist physically inside ESCIE's world.
+3. The glyph remains usable without color.
+4. Color, glow, distortion, and motion are secondary states, never the identity of the mark.
+5. Do not use cultural or historical imagery as though ESCIE invented its original meaning.
+6. Do not use source artwork as a navigation glyph unless the artwork itself is intentionally the content.
+7. Avoid sci-fi, HUD, constellation, or franchise-coded imagery in ordinary navigation.
+8. A symbol should remain legible at 20–24px and recognizable at larger sizes.
+9. Repetition creates language; indiscriminate repetition creates decoration.
+10. The interface must remain usable when the symbol is removed.
 
 ## Visual grammar
 
@@ -65,22 +70,12 @@ Every glyph has three states:
 - ACTIVE — clear enough to invite interaction
 - CONNECTED — responds to a relationship, route, or discovered trace
 
-Do not add permanent glow to every symbol.
-
-## Font architecture
-
-ESCIE GLYPH uses private-use codepoints so the symbol language cannot replace normal letters or punctuation.
-
-- U+E100–U+E105 — six experiential portal channels
-- U+E110–U+E114 — structural World concepts
-- U+E120–U+E126 — recurring motifs
-
-The codepoint is an implementation address. The semantic symbol-id in data/symbols.js remains canonical.
+Permanent glow is not part of the base glyph.
 
 ## Production boundary
 
-The existing SVG symbols remain the rendering fallback.
+The SVG symbols remain the rendering fallback.
 
-The font becomes production-ready only when every glyph has a provenance classification, every derived glyph is self-authored, source artwork is separated from derivatives, PUA mappings are stable, 16px–128px rendering is clean, phone/desktop specimens pass, accessibility labels remain text-based, and no external font service is required.
+The font is a delivery system, not the semantic authority. Registry metadata remains authoritative, and accessibility labels remain text-based.
 
 The public site must continue to function if the glyph font fails to load.

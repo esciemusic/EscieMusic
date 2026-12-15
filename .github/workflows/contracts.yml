@@ -65,6 +65,7 @@ jobs:
             "hero-hierarchy.node.test.js"
             "glass-eye-presentation.node.test.js"
             "accessibility-performance.node.test.js"
+            "visual-language-reset.node.test.js"
           )
           for test in "${tests[@]}"; do
             echo "=== $test ==="
