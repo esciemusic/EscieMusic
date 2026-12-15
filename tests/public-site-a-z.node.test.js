@@ -1693,3 +1693,16 @@ test("A-Z Pass 17 globe point runtime uses CSS variables for scale instead of pe
   assert.match(css,/scale\(var\(--point-scale,1\)\)/);
   assert.doesNotMatch(globe,/el\.style\.transform="translate\(-50%,-50%\) scale\(/);
 });
+
+
+test("A-Z Pass 20 globe node spacing uses globe-relative coordinates so nodes cannot collapse at the center",()=>{
+  const css=read("entry-globe.css");
+  const globe=read("entry-globe.js");
+  assert.match(globe,/el\.style\.setProperty\("--point-x"/);
+  assert.match(globe,/el\.style\.setProperty\("--point-y"/);
+  assert.match(css,/left:calc\(50% \+ var\(--point-x,0%\)\)/);
+  assert.match(css,/top:calc\(50% \+ var\(--point-y,0%\)\)/);
+  assert.match(css,/transform:translate3d\(-50%,-50%,0\) scale\(var\(--point-scale,1\)\)/);
+  assert.doesNotMatch(css,/transform:translate3d\(calc\(-50% \+ var\(--point-x,0%\)\),calc\(-50% \+ var\(--point-y,0%\)/);
+  assert.match(css,/\.entry-globe-point-symbol[\s\S]*transform:translate3d\(-50%,-50%,0\)/);
+});
