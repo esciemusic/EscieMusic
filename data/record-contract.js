@@ -1,15 +1,25 @@
 /* ESCIE RECORD CONTRACT
  * One reusable metadata shape for every record type.
  * Empty arrays are intentional: absence of data is not permission to invent it.
+ *
+ * GLOBAL IDENTITY:
+ * Every cross-project record is representable by entity_id,
+ * entity_type/type, canonical_owner, status, version,
+ * created_at and updated_at. Legacy records may derive
+ * entity_id from id and owner from this public system until
+ * an explicit cross-project identity is supplied.
  */
 const ESCIE_RECORD_CONTRACT={
-  version:"1.3.0",
+  version:"1.4.0",
+  identity_contract_version:"1.0.0",
+  canonical_owner:"ESCIE_MUSIC",
   visibilities:["public","private","withheld","limited"],
   statuses:["development","active","published","archived","silence"],
   release_statuses:["locked","released"],
   release_modes:["progressive"],
   fields:[
-    "id","type","title","description","status","visibility","published",
+    "id","entity_id","type","entity_type","canonical_owner","version","created_at","updated_at",
+    "title","description","status","visibility","published",
     "certainty","knowledge",
     "date","date_start","date_end",
     "people","locations","media","evidence","symbols","tags",
@@ -24,7 +34,13 @@ function normalizeEscieRecord(record,type){
   if(!record||typeof record!=="object") return null;
   const normalized=Object.assign({},record);
   normalized.id=record.id||record.recordId||null;
-  normalized.type=record.type||type||"record";
+  normalized.entity_id=record.entity_id||record.id||record.recordId||null;
+  normalized.type=record.type||record.entity_type||type||"record";
+  normalized.entity_type=record.entity_type||normalized.type;
+  normalized.canonical_owner=record.canonical_owner||ESCIE_RECORD_CONTRACT.canonical_owner;
+  normalized.version=record.version||"1.0.0";
+  normalized.created_at=record.created_at||new Date().toISOString();
+  normalized.updated_at=record.updated_at||normalized.created_at;
   normalized.title=record.title||record.name||"UNTITLED";
   normalized.description=record.description||"";
   normalized.visibility=record.visibility||"public";
@@ -73,6 +89,11 @@ function validateEscieRecord(record){
   const warnings=[];
   if(!record||typeof record!=="object") return {ok:false,errors:["record is not an object"],warnings:[]};
   if(!record.id) errors.push("missing id");
+  if(!record.entity_id) errors.push("missing entity_id");
+  if(!record.canonical_owner) errors.push("missing canonical_owner");
+  if(!record.version) errors.push("missing version");
+  if(!record.created_at) errors.push("missing created_at");
+  if(!record.updated_at) errors.push("missing updated_at");
   if(!record.title||record.title==="UNTITLED") warnings.push("missing title");
   if(!ESCIE_RECORD_CONTRACT.visibilities.includes(String(record.visibility||"public").toLowerCase())) warnings.push("unknown visibility: "+record.visibility);
   if(!ESCIE_RECORD_CONTRACT.statuses.includes(String(record.status||"development").toLowerCase())) warnings.push("unknown status: "+record.status);
@@ -98,7 +119,6 @@ function validateEscieRecord(record){
       }
     });
   }
-
   return {ok:errors.length===0,errors,warnings};
 }
 
