@@ -7,7 +7,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "visual-language-reset.css"), "utf8");
 const svg = fs.readFileSync(path.join(root, "assets", "escie-symbols.svg"), "utf8");
 const map = JSON.parse(fs.readFileSync(path.join(root, "fonts", "glyphs", "glyph-map.json"), "utf8"));
-const registry = fs.readFileSync(path.join(root, "data", "symbols.js"), "utf8"));
+const registry = fs.readFileSync(path.join(root, "data", "symbols.js"), "utf8");
 
 const expected = [
   ["SEE", "camera"],
