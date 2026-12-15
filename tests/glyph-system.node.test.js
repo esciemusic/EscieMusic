@@ -12,42 +12,26 @@ assert.strictEqual(map.family, "ESCIE GLYPH");
 assert.strictEqual(map.semanticAuthority, "data/symbols.js");
 assert.strictEqual(map.fallback, "assets/escie-symbols.svg");
 
-const portalIds = ["symbol-oju","symbol-maya-speech","symbol-thoth","symbol-vitruvian-man","symbol-stargate","symbol-orion"];
-const codepoints = new Set();
+const portalIds = ["symbol-see","symbol-hear","symbol-read","symbol-meet","symbol-go","symbol-connect"];
+assert.deepStrictEqual(map.portals.map(item => item.id), portalIds);
 map.portals.forEach(item => {
-  assert(portalIds.includes(item.id), "unknown portal in glyph map: " + item.id);
-  if (item.codepoint) {
-    assert(!codepoints.has(item.codepoint), "duplicate glyph codepoint: " + item.codepoint);
-    codepoints.add(item.codepoint);
-  }
-  assert(["derived", "source-artwork"].includes(item.class));
+  assert(portalIds.includes(item.id));
+  assert.strictEqual(item.class, "original");
+  assert.strictEqual(item.codepoint, null);
 });
 
-const vitruvian = map.portals.find(item => item.id === "symbol-vitruvian-man");
-assert.strictEqual(vitruvian.class, "source-artwork");
-assert.strictEqual(vitruvian.codepoint, null);
+for (const id of portalIds) assert(registry.includes('id:"' + id + '"'));
+for (const glyph of ["camera","music","words","people","path","connection"]) {
+  assert(svg.includes('id="' + glyph + '"'), "missing grounded fallback glyph: " + glyph);
+}
 
-["symbol-oju","symbol-maya-speech","symbol-thoth","symbol-stargate","symbol-orion"].forEach(id => {
-  assert(registry.includes('id:"' + id + '"'));
-});
-
-assert(docs.includes("historical source → faithful reference → ESCIE interpretation → navigation purpose"));
-assert(docs.includes("VITRUVIAN MAN is intentionally not redrawn"));
-assert(docs.includes("U+E100–U+E105"));
-assert(spec.includes("## OJÚ — SEE"));
-assert(spec.includes("## MAYA SPEECH — HEAR"));
-assert(spec.includes("## THOTH — READ"));
-assert(spec.includes("## VITRUVIAN MAN — MEET"));
-assert(spec.includes("## STARGATE — GO"));
-assert(spec.includes("## ORION — CONNECT"));
-
-["oju","maya-speech","thoth","vitruvian-man","stargate","orion"].forEach(id => {
-  assert(svg.includes('id="' + id + '"'), "missing SVG fallback glyph: " + id);
-});
-
-assert(
-  svg.includes('id="vitruvian-man" viewBox="0 0 32 32"><image href="https://upload.wikimedia.org/wikipedia/commons/1/17/Vitruvian.jpg"'),
-  "Vitruvian fallback must use the source artwork"
-);
+assert(!svg.includes("upload.wikimedia.org"));
+assert(!svg.includes('id="vitruvian-man"'));
+assert(docs.includes("Grounded ESCIE"));
+assert(docs.includes("CAMERA | SEE"));
+assert(docs.includes("CONNECTION | CONNECT"));
+assert(spec.includes("## Six portal marks"));
+assert(spec.includes("### PATH — GO"));
+assert(spec.includes("### CONNECTION — CONNECT"));
 
 console.log("ESCIE glyph system: PASS");
