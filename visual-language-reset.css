@@ -1,0 +1,246 @@
+/* ESCIE VISUAL LANGUAGE RESET
+ * Pass 12: ground the public interface in Montréal, objects, records, people,
+ * paths, writing, music, and traces. Futuristic effects are reserved for
+ * exceptional perceptual states rather than ordinary navigation.
+ */
+
+:root{
+  --escie-signal-blue:#91a4ae;
+  --escie-signal-blue-soft:rgba(145,164,174,.10);
+  --escie-signal-blue-line:rgba(145,164,174,.28);
+  --escie-signal-purple:#756879;
+  --escie-signal-purple-soft:rgba(117,104,121,.08);
+  --escie-signal-purple-line:rgba(117,104,121,.22);
+  --escie-atmo-blue:#91a4ae;
+  --escie-atmo-blue-bright:#b8c3c8;
+  --escie-atmo-blue-soft:rgba(145,164,174,.08);
+  --escie-atmo-blue-line:rgba(145,164,174,.25);
+  --escie-atmo-blue-glow:rgba(145,164,174,.08);
+  --escie-atmo-purple:#756879;
+  --escie-atmo-purple-bright:#8b7b8e;
+  --escie-atmo-purple-soft:rgba(117,104,121,.07);
+  --escie-atmo-purple-line:rgba(117,104,121,.20);
+  --escie-atmo-purple-glow:rgba(117,104,121,.06);
+  --escie-blue:#91a4ae;
+  --escie-blue-bright:#b8c3c8;
+  --escie-blue-soft:rgba(145,164,174,.08);
+  --escie-blue-line:rgba(145,164,174,.25);
+  --escie-purple:#756879;
+  --escie-ultraviolet:#8b7b8e;
+  --escie-purple-soft:rgba(117,104,121,.07);
+  --escie-aesthetic-purple:#756879;
+  --escie-aesthetic-purple-soft:rgba(117,104,121,.08);
+  --escie-aesthetic-purple-line:rgba(117,104,121,.22);
+  --escie-ui-signal:var(--escie-signal-blue);
+  --escie-ui-signal-active:var(--escie-signal-blue);
+  --escie-ui-distortion:var(--escie-signal-purple);
+  --escie-symbol-signal:var(--escie-signal-blue);
+}
+
+html[data-theme="light"]{
+  --escie-signal-blue:#596b73;
+  --escie-signal-blue-soft:rgba(89,107,115,.08);
+  --escie-signal-blue-line:rgba(89,107,115,.28);
+  --escie-signal-purple:#685d6a;
+  --escie-signal-purple-soft:rgba(104,93,106,.07);
+  --escie-signal-purple-line:rgba(104,93,106,.22);
+  --escie-atmo-blue:#596b73;
+  --escie-atmo-blue-bright:#46585f;
+  --escie-atmo-blue-soft:rgba(89,107,115,.08);
+  --escie-atmo-blue-line:rgba(89,107,115,.28);
+  --escie-atmo-blue-glow:rgba(89,107,115,.06);
+  --escie-atmo-purple:#685d6a;
+  --escie-atmo-purple-bright:#685d6a;
+  --escie-atmo-purple-soft:rgba(104,93,106,.07);
+  --escie-atmo-purple-line:rgba(104,93,106,.22);
+  --escie-atmo-purple-glow:rgba(104,93,106,.05);
+  --escie-blue:#596b73;
+  --escie-blue-bright:#46585f;
+  --escie-blue-soft:rgba(89,107,115,.08);
+  --escie-blue-line:rgba(89,107,115,.28);
+  --escie-purple:#685d6a;
+  --escie-ultraviolet:#685d6a;
+  --escie-purple-soft:rgba(104,93,106,.07);
+  --escie-aesthetic-purple:#685d6a;
+  --escie-aesthetic-purple-soft:rgba(104,93,106,.08);
+  --escie-aesthetic-purple-line:rgba(104,93,106,.22);
+  --escie-ui-signal:var(--escie-signal-blue);
+  --escie-ui-distortion:var(--escie-signal-purple);
+  --escie-symbol-signal:var(--escie-signal-blue);
+}
+
+.site-preferences,
+.index-navigation,
+.escie-node,
+.escie-lens,
+.section-drop-trigger,
+.hero-symbol-door{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+
+.site-preferences,
+.index-navigation{
+  background:transparent!important;
+  border-color:var(--escie-atmo-hairline)!important;
+}
+
+.index-navigation{
+  border-radius:0!important;
+}
+
+.index-navigation .nav-link,
+.index-navigation .nav-link.is-current{
+  color:var(--escie-atmo-text)!important;
+  text-shadow:none!important;
+}
+
+.index-navigation .nav-link:hover,
+.index-navigation .nav-link:focus-visible,
+.index-navigation .nav-link.is-current .node-link-symbol{
+  color:var(--escie-signal-blue)!important;
+  text-shadow:none!important;
+}
+
+.preference-button,
+.index-trigger{
+  color:var(--escie-atmo-text)!important;
+  border-color:var(--escie-atmo-hairline)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+.preference-button:hover,
+.preference-button:focus-visible,
+.index-trigger:hover,
+.index-trigger:focus-visible{
+  color:var(--escie-signal-blue)!important;
+  border-color:var(--escie-signal-blue-line)!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+.entry-section .hero-symbol-doors{
+  border-top:1px solid var(--escie-atmo-hairline);
+  padding-top:14px;
+}
+
+.entry-section .hero-symbol-doors::before{
+  display:none!important;
+}
+
+.entry-section .hero-symbol-door{
+  color:var(--escie-atmo-muted)!important;
+  text-shadow:none!important;
+  filter:none!important;
+}
+
+.entry-section .hero-symbol-door .escie-symbol-glyph{
+  color:currentColor!important;
+  filter:none!important;
+  opacity:.72;
+}
+
+.entry-section .hero-symbol-door:hover,
+.entry-section .hero-symbol-door:focus-visible{
+  color:var(--escie-signal-blue)!important;
+  transform:none!important;
+  text-shadow:none!important;
+}
+
+.entry-section .hero-symbol-door:hover .escie-symbol-glyph,
+.entry-section .hero-symbol-door:focus-visible .escie-symbol-glyph{
+  filter:none!important;
+  transform:none!important;
+  opacity:1;
+}
+
+.entry-globe-orbit{
+  display:none!important;
+}
+
+.entry-globe-point::before,
+.entry-globe-point-symbol::after{
+  display:none!important;
+}
+
+.entry-globe-point:hover,
+.entry-globe-point:focus-visible{
+  box-shadow:none!important;
+}
+
+.entry-globe-point.home,
+.entry-globe-point.music,
+.entry-globe-point.archive,
+.entry-globe-point.case,
+.entry-globe-point.glass{
+  --node-signal:var(--escie-signal-blue);
+}
+
+.entry-globe-point-symbol{
+  color:var(--escie-signal-blue)!important;
+  filter:none!important;
+}
+
+.entry-section #entry-tagline{
+  animation:none!important;
+  text-shadow:none!important;
+}
+
+.entry-section #entry-container h1{
+  text-shadow:none!important;
+}
+
+.entry-section #entry-container h1 .hero-identity-link:hover{
+  filter:none!important;
+  text-shadow:none!important;
+}
+
+.section-visual,
+.section-visual::before,
+.section-visual::after{
+  filter:none!important;
+}
+
+.visual-map-grid{
+  opacity:.08!important;
+}
+
+.visual-route-line,
+.visual-wire{
+  box-shadow:none!important;
+  filter:none!important;
+}
+
+.section-drop-trigger .section-drop-symbol{
+  text-shadow:none!important;
+}
+
+main > .site-section:not(#entry) .section-drop-state{
+  border-color:var(--escie-atmo-hairline)!important;
+  color:var(--escie-atmo-muted)!important;
+  background:transparent!important;
+}
+
+.glass-eye-section .glass-eye-interface{
+  box-shadow:none!important;
+}
+
+@media(max-width:700px){
+  .site-preferences{
+    border-color:transparent!important;
+  }
+  .entry-section .hero-symbol-doors{
+    padding-top:10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .entry-section #entry-tagline{
+    animation:none!important;
+  }
+  .entry-globe-orbit{
+    display:none!important;
+  }
+}
