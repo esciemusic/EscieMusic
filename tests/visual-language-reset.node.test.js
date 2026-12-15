@@ -19,7 +19,7 @@ const expected = [
 ];
 
 for (const [verb, glyph] of expected) {
-  assert.match(index, new RegExp('data-symbol-id="symbol-' + glyph + '"[\\s\\S]*?<span>' + verb + '</span>'));
+  assert.match(index, new RegExp('data-symbol-id="symbol-' + {camera:"see",music:"hear",words:"read",people:"meet",path:"go",connection:"connect"}[glyph] + '"[\\s\\S]*?<span>' + verb + '</span>'));
 }
 
 for (const legacy of ["symbol-oju","symbol-maya-speech","symbol-thoth","symbol-vitruvian-man","symbol-stargate","symbol-orion"]) {
