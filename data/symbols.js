@@ -2,24 +2,20 @@
  * Symbols are recurring signs inside the World.
  * They are portals: meaning stays stable; destination is contextual.
  *
- * Cultural-source notes:
- * - OJÚ draws from Yorùbá concepts of ojú òde / ojú inú (outer / inner eye).
- * - MAYA SPEECH uses the historical speech-scroll convention found in Maya/Mesoamerican art.
- * - THOTH / WRITING draws from ancient Egyptian scribal and Thoth traditions.
- * - VITRUVIAN MAN remains Leonardo's artwork; it is not redrawn into a generic people icon.
- * - STARGATE is an ESCIE interpretation of celestial threshold / passage.
- * - ORION uses the actual Orion constellation as the trace/connection sign.
+ * Visual-language rule:
+ * - public portal marks are grounded in things that can exist inside ESCIE's world.
+ * - no borrowed cultural glyph, source artwork, constellation, or science-fiction threshold is required for navigation.
+ * - historical references may exist as content, but navigation symbols remain authored ESCIE marks.
  *
- * Source accuracy rule: historical source first, ESCIE interpretation second.
+ * Source accuracy rule: a cultural or historical reference may inform content, but it is never presented as an ESCIE navigation glyph.
  */
 const ESCIE_SYMBOLS=[
-{id:"symbol-oju",name:"OJÚ",motif:"seeing / perception / looking beneath the surface",placements:["entry","art","visual"],status:"portal",glyph:"oju",channel:"visual",verb:"SEE",destination:"visual",source:"Yorùbá",sourceNote:"ojú òde / ojú inú",fallbackGlyph:"glass-eye",glyphClass:"derived",codepoint:"U+E100",sourceStatus:"verified-concept",sourceRule:"derived-from-source"},
-{id:"symbol-maya-speech",name:"MAYA SPEECH",motif:"voice / sound / transmission",placements:["entry","art","audio"],status:"portal",glyph:"maya-speech",channel:"audio",verb:"HEAR",destination:"audio",source:"Maya / Mesoamerican speech-scroll tradition",fallbackGlyph:"music-note",glyphClass:"derived",codepoint:"U+E101",sourceStatus:"verified-convention",sourceRule:"derived-from-source"},
-{id:"symbol-thoth",name:"THOTH",motif:"writing / recording / knowledge",placements:["entry","art","writing"],status:"portal",glyph:"thoth",channel:"writing",verb:"READ",destination:"writing",source:"Ancient Egyptian",sourceNote:"Thoth / scribal tradition",fallbackGlyph:"feather",glyphClass:"derived",codepoint:"U+E102",sourceStatus:"verified-association",sourceRule:"derived-from-source"},
-{id:"symbol-vitruvian-man",name:"VITRUVIAN MAN",motif:"human presence / proportion / existence",placements:["entry","people"],status:"portal",glyph:"vitruvian-man",channel:"people",verb:"MEET",destination:"people",source:"Leonardo da Vinci",sourceNote:"Use the original artwork; do not redraw",fallbackGlyph:"person",glyphClass:"source-artwork",codepoint:null,sourceStatus:"source-artwork-required",sourceRule:"use-original-artwork"},
-{id:"symbol-stargate",name:"STARGATE",motif:"place / passage / spatial connection",placements:["entry","places"],status:"portal",glyph:"stargate",channel:"places",verb:"GO",destination:"places",source:"ESCIE original interpretation",sourceNote:"celestial threshold / passage",fallbackGlyph:"world",glyphClass:"derived",codepoint:"U+E104",sourceStatus:"escie-original",sourceRule:"original-escie-interpretation"},
-{id:"symbol-orion",name:"ORION",motif:"trace / pattern / connection",placements:["entry","traces","trace","archives","investigation"],status:"portal",glyph:"orion",channel:"traces",verb:"CONNECT",destination:"traces",source:"Orion constellation",sourceNote:"use the actual Orion star pattern",fallbackGlyph:"web",glyphClass:"derived",codepoint:"U+E105",sourceStatus:"verified-geometry",sourceRule:"derive-from-actual-constellation"},
-
+{id:"symbol-see",name:"SEE",motif:"observation / image / looking",placements:["entry","art","visual"],status:"portal",glyph:"camera",channel:"visual",verb:"SEE",destination:"visual",source:"ESCIE original mark",sourceNote:"camera as a physical record of looking",fallbackGlyph:"camera",glyphClass:"original",codepoint:null,sourceStatus:"escie-original",sourceRule:"original-escie-interpretation"},
+{id:"symbol-hear",name:"HEAR",motif:"sound / music / listening",placements:["entry","art","audio"],status:"portal",glyph:"music",channel:"audio",verb:"HEAR",destination:"audio",source:"ESCIE original mark",sourceNote:"music mark as a physical sign of sound",fallbackGlyph:"music",glyphClass:"original",codepoint:null,sourceStatus:"escie-original",sourceRule:"original-escie-interpretation"},
+{id:"symbol-read",name:"READ",motif:"words / writing / language",placements:["entry","art","writing"],status:"portal",glyph:"words",channel:"writing",verb:"READ",destination:"writing",source:"ESCIE original mark",sourceNote:"written marks as the record of language",fallbackGlyph:"words",glyphClass:"original",codepoint:null,sourceStatus:"escie-original",sourceRule:"original-escie-interpretation"},
+{id:"symbol-meet",name:"MEET",motif:"people / human presence / relationship",placements:["entry","people"],status:"portal",glyph:"people",channel:"people",verb:"MEET",destination:"people",source:"ESCIE original mark",sourceNote:"two or more people as the sign of encounter",fallbackGlyph:"people",glyphClass:"original",codepoint:null,sourceStatus:"escie-original",sourceRule:"original-escie-interpretation"},
+{id:"symbol-go",name:"GO",motif:"path / movement / place",placements:["entry","places"],status:"portal",glyph:"path",channel:"places",verb:"GO",destination:"places",source:"ESCIE original mark",sourceNote:"a path between known places",fallbackGlyph:"path",glyphClass:"original",codepoint:null,sourceStatus:"escie-original",sourceRule:"original-escie-interpretation"},
+{id:"symbol-connect",name:"CONNECT",motif:"relationship / link / trace",placements:["entry","traces","trace"],status:"portal",glyph:"connection",channel:"traces",verb:"CONNECT",destination:"traces",source:"ESCIE original mark",sourceNote:"points joined by a relationship",fallbackGlyph:"connection",glyphClass:"original",codepoint:null,sourceStatus:"escie-original",sourceRule:"original-escie-interpretation"},
 {id:"symbol-home",name:"HOME",motif:"origin / center / return",placements:["world","entry"],status:"portal",glyph:"home",role:"structural",destination:"world",verb:"RETURN"},
 {id:"symbol-now",name:"NOW",motif:"the living present",placements:["now","entry"],status:"portal",glyph:"now",role:"structural",destination:"now",verb:"PRESENT"},
 {id:"symbol-path",name:"PATH",motif:"movement through connected things",placements:["world","trace"],status:"portal",glyph:"path",role:"structural",destination:"path",verb:"FOLLOW"},
