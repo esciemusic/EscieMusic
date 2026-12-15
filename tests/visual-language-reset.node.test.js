@@ -35,7 +35,7 @@ for (const retired of ["symbol-oju","symbol-maya-speech","symbol-thoth","symbol-
 
 assert.deepStrictEqual(
   map.portals.map(item => item.id),
-  ["symbol-camera","symbol-music","symbol-words","symbol-people","symbol-path","symbol-connection"],
+  ["symbol-see","symbol-hear","symbol-read","symbol-meet","symbol-go","symbol-connect"],
   "portal glyph registry must use one grounded ESCIE visual language"
 );
 
