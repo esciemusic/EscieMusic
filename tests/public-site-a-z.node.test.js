@@ -1704,5 +1704,5 @@ test("A-Z Pass 20 globe node spacing uses globe-relative coordinates so nodes ca
   assert.match(css,/top:calc\(50% \+ var\(--point-y,0%\)\)/);
   assert.match(css,/transform:translate3d\(-50%,-50%,0\) scale\(var\(--point-scale,1\)\)/);
   assert.doesNotMatch(css,/transform:translate3d\(calc\(-50% \+ var\(--point-x,0%\)\),calc\(-50% \+ var\(--point-y,0%\)/);
-  assert.match(css,/\.entry-globe-point-symbol[\\s\\S]*transform:translate3d\(-50%,-50%,0\)/);
+  assert.match(css,/\.entry-globe-point-symbol[\s\S]*transform:translate3d\(-50%,-50%,0\)/);
 });
