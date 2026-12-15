@@ -1,0 +1,311 @@
+# ESCIE WORLD / THE WEB — GLOBAL CONTRACT REGISTRY
+
+Status: DESIGNED → ACTIVE REGISTRY
+Registry version: 1.0.0
+Last verified: 2026-12-15
+
+This document is the global architectural contract registry for the ESCIE ecosystem. It defines cross-project semantics and boundaries. It does NOT create a shared runtime, shared mutable database, or unified application.
+
+## 1. Ecosystem boundary
+
+ESCIE WORLD is the shared conceptual universe.
+THE WEB is the relationship architecture.
+TRACE is the public relationship/discovery experience.
+Glass Eye is the audience sensory/participation layer.
+ESCIE Central is the private control plane.
+ESCIE Music is the public released experience.
+EMPTYHELL is the independent playable representation.
+EVERYBODY is the independent narrative/fictional representation.
+COD ENCRYPTED is the independent secure communications application.
+
+Each project owns its internal implementation and local truth.
+
+## 2. Global identity contract
+
+Every cross-project entity reference MUST be representable by:
+
+- entity_id — stable ESCIE identifier
+- entity_type — controlled entity type
+- canonical_owner — project/system that owns canonical meaning
+- status — lifecycle state
+- version — contract/entity version
+- created_at — creation timestamp
+- updated_at — latest canonical update timestamp
+
+Optional:
+- aliases
+- external_ids
+
+External platform IDs are never automatically canonical ESCIE IDs.
+
+Global identity is an interoperability envelope, not a shared database.
+
+## 3. Ownership
+
+Canonical ownership:
+- ESCIE Music: public identity and released public experience
+- ESCIE Central: private source/workflow/approval/release state
+- THE WEB: relationship semantics
+- TRACE: public relationship projection
+- Glass Eye: visitor experience/local participation state
+- EMPTYHELL: game/runtime state
+- EVERYBODY: narrative canon
+- COD ENCRYPTED: secure messaging/security state
+
+Central coordinates through explicit interfaces and does not silently own another project's internal truth.
+
+## 4. Relationship contract
+
+Canonical relationship form:
+
+FROM → TYPE → TO
+
+A relationship MUST have explicit semantics. Generic related_to is prohibited.
+
+Recommended fields:
+- relationship_id
+- from_entity_id
+- relationship_type
+- to_entity_id
+- canonical_owner
+- lifecycle
+- canonical_status
+- confidence
+- basis
+- evidence
+- visibility
+- public_disclosure
+- version
+- timestamps
+
+A canonical relationship may be PRIVATE.
+
+Canonical does NOT mean public.
+
+Reverse traversal does not create a second canonical relationship.
+
+A relationship becomes publicly traversable only when:
+1. relationship is public-safe;
+2. required endpoint entities are public-safe;
+3. public disclosure permits traversal.
+
+## 5. Public projection contract
+
+The required conceptual pipeline is:
+
+PRIVATE/SOURCE
+→ CANONICAL RECORD
+→ APPROVAL
+→ RELEASE ELIGIBILITY
+→ PUBLIC-SAFE PROJECTION
+→ PUBLIC EXPERIENCE
+
+Public surfaces MUST NOT require private Central state merely to render released content.
+
+Public surfaces MUST NOT expose:
+- Central credentials
+- private source material
+- unreleased material
+- private evidence
+- internal workflow state
+- private case files
+
+## 6. TRACE contract
+
+TRACE consumes public-safe records and public-safe relationships.
+
+TRACE does not consume:
+- Central private database state
+- private evidence
+- raw visitor theories
+- unreleased media
+- private project state
+
+TRACE is a projection/experience, not canonical ownership of every source entity.
+
+## 7. Glass Eye contract
+
+Glass Eye owns:
+- sensory presentation
+- visitor path
+- local visitor memory
+- participation submission state
+- thread/session experience
+
+Glass Eye does not own:
+- canon
+- relationship truth
+- evidence truth
+- Central workflow
+- game state
+
+Critical invariant:
+
+VISITOR THREAD ≠ CANONICAL RELATIONSHIP
+
+Audience activity may become a proposed input only through an explicit review/approval path.
+
+## 8. EMPTYHELL contract
+
+EMPTYHELL owns:
+- playable world state
+- simulation
+- NPC/gameplay state
+- player state
+- game persistence
+- game mechanics
+
+EMPTYHELL may represent ESCIE WORLD.
+
+Game state MUST NOT silently redefine global canon.
+
+If game-derived information is proposed for canon:
+
+GAME → PROPOSED INPUT → REVIEW → APPROVAL → CANON
+
+## 9. EVERYBODY contract
+
+EVERYBODY owns:
+- narrative canon
+- fictional characters
+- episode continuity
+- scripts
+- production assets
+
+Real-world inspiration is not automatically global canon.
+
+Required transformation:
+
+REAL EXPERIENCE → FICTIONAL ADAPTATION → EVERYBODY CANON
+
+## 10. COD ENCRYPTED contract
+
+COD ENCRYPTED remains security-independent.
+
+Ecosystem integration MUST NOT weaken:
+- cryptographic boundaries
+- identity/key boundaries
+- native security guarantees
+- recovery guarantees
+
+Raw private messaging state is not global canon or public TRACE data.
+
+## 11. Central contract
+
+Central may:
+- capture
+- classify
+- analyze
+- propose
+- approve
+- release
+- distribute
+- audit
+- manage authorized project interfaces
+
+Central MUST NOT:
+- silently rewrite another project's canon
+- bypass project security
+- publish without release gates
+- expose private source material
+- convert audience activity directly into canon
+- convert game state directly into canon
+
+## 12. Versioning
+
+Cross-project contracts use MAJOR.MINOR.PATCH.
+
+- MAJOR: breaking semantic/interface change
+- MINOR: backward-compatible capability
+- PATCH: implementation correction without contract change
+
+Deprecated interfaces remain readable for a migration window.
+
+Consumers MUST reject incompatible major versions rather than silently guessing.
+
+## 13. Revocation
+
+Public lifecycle:
+
+CANONICAL → PUBLIC → REVOKED → NO LONGER PUBLICLY PROJECTED
+
+Revocation does not require destruction of internal historical records.
+
+If a relationship endpoint becomes private, the public relationship projection MUST disappear unless the relationship remains independently public-safe under its contract.
+
+## 14. Failure isolation
+
+- Central unavailable → released public content continues.
+- Public unavailable → Central remains private/operational.
+- TRACE unavailable → core public records remain independently available where applicable.
+- Glass Eye unavailable → World/TRACE remain independent.
+- EMPTYHELL unavailable → public ESCIE remains independent.
+- EVERYBODY unavailable → other projects remain independent.
+- COD unavailable → no other project substitutes for secure communication.
+
+Failure MUST fail closed at security/publication boundaries.
+
+## 15. Classification vocabulary
+
+IMPLEMENTED = verified actual system behavior.
+DESIGNED = architecture/contract exists; implementation not necessarily verified.
+PLANNED = intended future work.
+PROPOSED = not approved.
+UNKNOWN = insufficient evidence.
+PARTIAL = some implementation exists, but contract/completion is incomplete.
+DEPRECATED = previously valid; migration required.
+REJECTED = explicitly not to be implemented.
+
+Discussion is never treated as implementation evidence.
+
+## 16. Current verification matrix
+
+| Contract | Status | Evidence |
+|---|---|---|
+| Project separation | IMPLEMENTED | Separate repositories and boundaries |
+| Public release firewall | IMPLEMENTED | ESCIE Music public-publishing contract |
+| Public relationship engine | IMPLEMENTED | ESCIE Music relationship contract |
+| Central control-plane boundary | IMPLEMENTED FOUNDATION | EscieCentral README and architecture |
+| Global identity envelope | PARTIAL | Contract defined; cross-project implementation not yet verified |
+| Canonical/private relationship distinction | PARTIAL | Global rule established; public implementation requires synchronization |
+| TRACE boundary | IMPLEMENTED / PARTIAL | Public projection exists; cross-project registry still being hardened |
+| Glass Eye contract | PARTIAL | Architecture established; full implementation not verified |
+| EMPTYHELL global integration | PARTIAL | Independent game foundation verified; global bridge not complete |
+| EVERYBODY implementation | UNKNOWN | No authoritative ESCIE implementation evidence verified |
+| COD security boundary | PARTIAL | Security-core repository verified; production messaging incomplete |
+| Version negotiation | DESIGNED | Global semantics defined; implementation tests pending |
+| Revocation | DESIGNED | Contract defined; end-to-end verification pending |
+| Failure isolation | DESIGNED / PARTIAL | Boundaries defined; cross-project tests pending |
+| Cross-project contract tests | MISSING | Not yet verified |
+
+## 17. Non-negotiable rejected architectures
+
+The ecosystem MUST NOT become:
+- one giant ESCIE application
+- one shared mutable repository
+- one shared runtime database
+- public importing Central internals
+- automatic Central→public publishing
+- audience→canon automatic promotion
+- game→canon automatic promotion
+- generic related_to graph semantics
+- public evidence dashboard
+- Glass Eye as a social feed/ARG/game dependency
+- public Reality Filter
+- game embedded as an iframe dependency of the public site
+- unreleased/private BAM case material entering public TRACE
+
+## 18. Next verification gate
+
+The next implementation audit MUST verify the Global Identity Contract against each available project, one project at a time:
+
+1. ESCIE Music
+2. ESCIE Central
+3. EMPTYHELL
+4. EVERYBODY
+5. COD ENCRYPTED
+
+For each project, classify:
+IMPLEMENTED / PARTIAL / MISSING / UNKNOWN / DEPRECATED / REJECTED.
+
+No project architecture should be redesigned unless the global contract exposes a real incompatibility.
