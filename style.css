@@ -713,41 +713,6 @@ body.menu-open .index-navigation.is-open {
 .entry-globe-legend a:focus-visible{
   color:var(--escie-aesthetic-purple);
 }
-.entry-globe-point::after{
-  content:attr(data-node-label);
-  position:absolute;
-  left:50%;
-  top:calc(100% + 8px);
-  transform:translateX(-50%) translateY(3px);
-  padding:4px 7px;
-  white-space:nowrap;
-  pointer-events:none;
-  opacity:0;
-  color:var(--white);
-  background:rgba(5,5,5,.88);
-  border:1px solid rgba(155,89,255,.28);
-  font:500 8px/1 var(--escie-font-signal,monospace);
-  letter-spacing:.12em;
-  z-index:20;
-  transition:opacity .16s ease,transform .16s ease;
-}
-.entry-globe-point:hover::after,
-.entry-globe-point:focus-visible::after{
-  opacity:1;
-  transform:translateX(-50%) translateY(0);
-}
-@media(max-width:700px){
-  .index-map-detail{gap:0}
-  .index-map-links{grid-template-columns:1fr 1fr}
-  .index-map-heading{font-size:11px}
-  .index-map-link{font-size:9px!important}
-  .index-map-link-description{font-size:8px}
-  .entry-globe-point:not(:focus-visible)::after{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  .index-map-link,.index-map-primary .nav-link,.entry-globe-point::after{transition:none!important}
-}
-
 /* =========================================================
    HERO
    ========================================================= */
