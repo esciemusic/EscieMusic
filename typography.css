@@ -1,38 +1,14 @@
 /* =========================================================
-   ESCIE TYPOGRAPHY SYSTEM
-   Three authored local faces: ESCIE / ESCIE SIGNAL / ESCIE SCRIPT.
-   No external font service. Local binaries are the production candidates.
+   ESCIE PUBLIC TYPOGRAPHY
+   Three clear voices: editorial / interface / reading.
+   The public site favors recognition and legibility over novelty.
    ========================================================= */
 
-@font-face{
-  font-family:"ESCIE";
-  src:url("fonts/release/ESCIE.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 900;
-  font-display:swap;
-}
-
-@font-face{
-  font-family:"ESCIE SIGNAL";
-  src:url("fonts/release/ESCIE-SIGNAL.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 900;
-  font-display:swap;
-}
-
-@font-face{
-  font-family:"ESCIE SCRIPT";
-  src:url("fonts/release/ESCIE-SCRIPT.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 900;
-  font-display:swap;
-}
-
 :root{
-  --escie-font-escie:"ESCIE",Arial,Helvetica,sans-serif;
-  --escie-font-signal:"ESCIE SIGNAL","Courier New",Courier,monospace;
-  --escie-font-script:"ESCIE SCRIPT","Segoe Script","Brush Script MT",cursive;
-  --escie-font-body:"ESCIE SIGNAL","Courier New",Courier,monospace;
+  --escie-font-display:"DM Serif Display",Georgia,"Times New Roman",serif;
+  --escie-font-signal:"IBM Plex Mono","Courier New",Courier,monospace;
+  --escie-font-body:"Source Sans 3",Arial,Helvetica,sans-serif;
+  --escie-font-script:var(--escie-font-display);
 }
 
 .site-logo,
@@ -41,8 +17,8 @@ main > .site-section:not(#entry) h2,
 .escie-display,
 .font-escie,
 .hero h1{
-  font-family:var(--escie-font-escie);
-  font-weight:600;
+  font-family:var(--escie-font-display);
+  font-weight:400;
   font-synthesis:none;
 }
 
@@ -61,7 +37,7 @@ main > .site-section:not(#entry) h2,
 .glass-eye-personal,
 .visitor-trace,
 .personal-note{
-  font-family:var(--escie-font-script);
+  font-family:var(--escie-font-display);
   font-weight:400;
   font-synthesis:none;
 }
@@ -98,16 +74,7 @@ main > .site-section:not(#entry) h2,
 .hero h1,
 .escie-display,
 .font-escie{
-  font-family:var(--escie-font-escie);
-  font-weight:600;
-  font-synthesis:none;
-}
-
-.font-script,
-.glass-eye-personal,
-.visitor-trace,
-.personal-note{
-  font-family:var(--escie-font-script);
+  font-family:var(--escie-font-display);
   font-weight:400;
   font-synthesis:none;
 }
@@ -115,7 +82,7 @@ main > .site-section:not(#entry) h2,
 .entry-inner h1,
 main > .site-section:not(#entry) h2,
 .hero h1{
-  letter-spacing:.025em;
+  letter-spacing:.015em;
   text-rendering:geometricPrecision;
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -127,6 +94,6 @@ main > .site-section:not(#entry) h2,
   text-transform:uppercase;
 }
 
-.font-script{letter-spacing:.015em;}
+.font-script{letter-spacing:.01em;}
 
 html,body{font-synthesis:none;}
