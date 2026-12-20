@@ -220,7 +220,7 @@ async function auditTypographyAndTheme(label) {
   await openRoute("#entry");
   await page.evaluate(() => document.fonts.ready);
   const bodyFont = await page.locator("body").evaluate(el => getComputedStyle(el).fontFamily);
-  const displayFont = await page.locator(".hero h1").evaluate(el => getComputedStyle(el).fontFamily);
+  const displayFont = await page.locator(".hero-identity-link").evaluate(el => getComputedStyle(el).fontFamily);
   const signalFont = await page.locator(".index-trigger").evaluate(el => getComputedStyle(el).fontFamily);
   check(/Source Sans 3/i.test(bodyFont), label + " body is not using Source Sans 3: " + bodyFont);
   check(/DM Serif Display/i.test(displayFont), label + " display is not using DM Serif Display: " + displayFont);
