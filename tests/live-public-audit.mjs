@@ -220,9 +220,14 @@ async function auditTypographyAndTheme(label) {
   await openRoute("#entry");
   await page.evaluate(() => document.fonts.ready);
   const bodyFont = await page.locator("body").evaluate(el => getComputedStyle(el).fontFamily);
-  check(/ESCIE SIGNAL/i.test(bodyFont), label + " body is not using authored ESCIE SIGNAL typography: " + bodyFont);
-  check(await page.evaluate(() => document.fonts.check('12px "ESCIE SIGNAL"')), label + " ESCIE SIGNAL font is not loaded");
-  check(await page.evaluate(() => document.fonts.check('12px "ESCIE"')), label + " ESCIE display font is not loaded");
+  const displayFont = await page.locator(".hero h1").evaluate(el => getComputedStyle(el).fontFamily);
+  const signalFont = await page.locator(".index-trigger").evaluate(el => getComputedStyle(el).fontFamily);
+  check(/Source Sans 3/i.test(bodyFont), label + " body is not using Source Sans 3: " + bodyFont);
+  check(/DM Serif Display/i.test(displayFont), label + " display is not using DM Serif Display: " + displayFont);
+  check(/IBM Plex Mono/i.test(signalFont), label + " interface is not using IBM Plex Mono: " + signalFont);
+  check(await page.evaluate(() => document.fonts.check('12px "Source Sans 3"')), label + " Source Sans 3 font is not loaded");
+  check(await page.evaluate(() => document.fonts.check('12px "DM Serif Display"')), label + " DM Serif Display font is not loaded");
+  check(await page.evaluate(() => document.fonts.check('12px "IBM Plex Mono"')), label + " IBM Plex Mono font is not loaded");
 
   const theme = page.locator("#theme-toggle");
   await theme.click();
