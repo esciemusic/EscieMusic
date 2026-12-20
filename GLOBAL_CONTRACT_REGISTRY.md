@@ -2,7 +2,7 @@
 
 Status: DESIGNED → ACTIVE REGISTRY
 Registry version: 1.0.0
-Last verified: 2026-12-15
+Last verified: 2026-12-20
 
 This document is the global architectural contract registry for the ESCIE ecosystem. It defines cross-project semantics and boundaries. It does NOT create a shared runtime, shared mutable database, or unified application.
 
@@ -265,18 +265,18 @@ Discussion is never treated as implementation evidence.
 | Project separation | IMPLEMENTED | Separate repositories and boundaries |
 | Public release firewall | IMPLEMENTED | ESCIE Music public-publishing contract |
 | Public relationship engine | IMPLEMENTED | ESCIE Music relationship contract |
-| Central control-plane boundary | IMPLEMENTED FOUNDATION | EscieCentral README and architecture |
-| Global identity envelope | PARTIAL | Contract defined; cross-project implementation not yet verified |
+| Central control-plane boundary | IMPLEMENTED FOUNDATION | EscieCentral README, architecture, backend and release gates |
+| Global identity envelope | PARTIAL | ESCIE Music and ESCIE Central verified; EMPTYHELL, EVERYBODY and COD still pending |
 | Canonical/private relationship distinction | PARTIAL | Global rule established; public implementation requires synchronization |
 | TRACE boundary | IMPLEMENTED / PARTIAL | Public projection exists; cross-project registry still being hardened |
 | Glass Eye contract | PARTIAL | Architecture established; full implementation not verified |
 | EMPTYHELL global integration | PARTIAL | Independent game foundation verified; global bridge not complete |
 | EVERYBODY implementation | UNKNOWN | No authoritative ESCIE implementation evidence verified |
 | COD security boundary | PARTIAL | Security-core repository verified; production messaging incomplete |
-| Version negotiation | DESIGNED | Global semantics defined; implementation tests pending |
+| Version negotiation | PARTIAL | Central and Music identity/version contracts exist; cross-project negotiation tests pending |
 | Revocation | DESIGNED | Contract defined; end-to-end verification pending |
 | Failure isolation | DESIGNED / PARTIAL | Boundaries defined; cross-project tests pending |
-| Cross-project contract tests | MISSING | Not yet verified |
+| Cross-project contract tests | PARTIAL | Project-local identity contract tests now exist; end-to-end cross-project matrix still pending |
 
 ## 17. Non-negotiable rejected architectures
 
