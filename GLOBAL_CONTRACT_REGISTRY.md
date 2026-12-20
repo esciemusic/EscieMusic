@@ -309,3 +309,11 @@ For each project, classify:
 IMPLEMENTED / PARTIAL / MISSING / UNKNOWN / DEPRECATED / REJECTED.
 
 No project architecture should be redesigned unless the global contract exposes a real incompatibility.
+
+### EMPTYHELL current verification
+
+- Repository verified: `esciemusic/emptyhell`.
+- Foundation verified from repository README and visual direction.
+- Global identity envelope fields (`entity_id`, `entity_type`, `canonical_owner`, `version`, `identity_contract_version`) are not currently discoverable in the repository search evidence used by this pass.
+- Game-state → canon boundary remains an architectural requirement; no evidence was found that game state silently becomes canon.
+- Classification: **PARTIAL — implementation foundation verified; global identity contract implementation not yet verified**.
