@@ -9,6 +9,8 @@
   --escie-font-signal:"IBM Plex Mono","Courier New",Courier,monospace;
   --escie-font-body:"Source Sans 3",Arial,Helvetica,sans-serif;
   --escie-font-script:var(--escie-font-display);
+  --escie-font-escie:var(--escie-font-display);
+  --escie-font-mono:var(--escie-font-signal);
 }
 
 .site-logo,
