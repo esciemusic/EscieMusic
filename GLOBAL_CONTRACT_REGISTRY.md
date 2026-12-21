@@ -266,7 +266,7 @@ Discussion is never treated as implementation evidence.
 | Public release firewall | IMPLEMENTED | ESCIE Music public-publishing contract |
 | Public relationship engine | IMPLEMENTED | ESCIE Music relationship contract |
 | Central control-plane boundary | IMPLEMENTED FOUNDATION | EscieCentral README, architecture, backend and release gates |
-| Global identity envelope | PARTIAL | ESCIE Music and ESCIE Central verified; EMPTYHELL, EVERYBODY and COD still pending |
+| Global identity envelope | PARTIAL | ESCIE Music, ESCIE Central, and EMPTYHELL identity envelopes verified at implementation level; EVERYBODY and COD still pending; end-to-end matrix pending |
 | Canonical/private relationship distinction | PARTIAL | Global rule established; public implementation requires synchronization |
 | TRACE boundary | IMPLEMENTED / PARTIAL | Public projection exists; cross-project registry still being hardened |
 | Glass Eye contract | PARTIAL | Architecture established; full implementation not verified |
@@ -301,7 +301,7 @@ The next implementation audit MUST verify the Global Identity Contract against e
 
 1. ESCIE Music
 2. ESCIE Central
-3. EMPTYHELL
+3. EMPTYHELL (implementation envelope verified; integration audit pending)
 4. EVERYBODY
 5. COD ENCRYPTED
 
