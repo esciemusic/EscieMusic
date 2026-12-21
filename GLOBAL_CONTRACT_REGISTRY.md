@@ -2,7 +2,7 @@
 
 Status: DESIGNED → ACTIVE REGISTRY
 Registry version: 1.0.0
-Last verified: 2026-12-20
+Last verified: 2026-12-21
 
 This document is the global architectural contract registry for the ESCIE ecosystem. It defines cross-project semantics and boundaries. It does NOT create a shared runtime, shared mutable database, or unified application.
 
@@ -314,6 +314,7 @@ No project architecture should be redesigned unless the global contract exposes 
 
 - Repository verified: `esciemusic/emptyhell`.
 - Foundation verified from repository README and visual direction.
-- Global identity envelope fields (`entity_id`, `entity_type`, `canonical_owner`, `version`, `identity_contract_version`) are not currently discoverable in the repository search evidence used by this pass.
-- Game-state → canon boundary remains an architectural requirement; no evidence was found that game state silently becomes canon.
-- Classification: **PARTIAL — implementation foundation verified; global identity contract implementation not yet verified**.
+- EMPTYHELL now exposes a project-owned global identity constructor at `src/contracts/global-identity.js` for explicit cross-project entity references. It emits `entity_id`, `entity_type`, `canonical_owner: EMPTYHELL`, `status`, `version`, `created_at`, `updated_at`, and `identity_contract_version: 1.0.0`.
+- TDD coverage exists at `tests/unit/contracts/global-identity.test.js` for required fields, ownership, and semantic version shape. Runtime execution was independently sanity-checked in this pass; full repository test/build execution remains unverified.
+- The identity helper is an interoperability boundary only; it does not promote game state, audience activity, or fictional material to canon.
+- Classification: **PARTIAL — global identity envelope implemented for explicit cross-project references; full game-state integration and end-to-end contract verification remain pending**.
