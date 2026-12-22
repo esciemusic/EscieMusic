@@ -318,3 +318,18 @@ No project architecture should be redesigned unless the global contract exposes 
 - TDD coverage exists at `tests/unit/contracts/global-identity.test.js` for required fields, ownership, and semantic version shape. Runtime execution was independently sanity-checked in this pass; full repository test/build execution remains unverified.
 - The identity helper is an interoperability boundary only; it does not promote game state, audience activity, or fictional material to canon.
 - Classification: **PARTIAL — global identity envelope implemented for explicit cross-project references; full game-state integration and end-to-end contract verification remain pending**.
+
+
+### Relationship contract semantic synchronization — 2026-12-22
+
+The public THE WEB relationship implementation is now synchronized with the global relationship boundary.
+
+- Canonical relationships may remain private or limited; canon is not synonymous with public disclosure.
+- Public projection remains separately gated by public visibility, lifecycle, explicit disclosure, and released public endpoints.
+- Added TDD coverage for private canonical relationships and the separate public-projection gate.
+- No public projection path was broadened by this change.
+- No audience activity, game state, private evidence, or fictional material is promoted to canon by this contract.
+
+Classification: IMPLEMENTED / SEMANTICALLY SYNCHRONIZED.
+
+Verification note: implementation and tests are committed, but no push-triggered GitHub Actions run is exposed for commit 1075013f589078f293eb3654373fae2d29f3816d; runtime CI remains UNVERIFIED rather than green.
