@@ -474,23 +474,9 @@
         );
       }
 
-      if (
-        relationship.canonical_status === this.CANONICAL_STATUS.CANONICAL &&
-        relationship.visibility !== this.VISIBILITY.PUBLIC
-      ) {
-        errors.push(
-          "Canonical relationships must be publicly visible."
-        );
-      }
-
-      if (
-        relationship.canonical_status === this.CANONICAL_STATUS.CANONICAL &&
-        relationship.public_disclosure !== true
-      ) {
-        errors.push(
-          "Canonical relationships must explicitly allow public disclosure."
-        );
-      }
+      // Canonical status establishes ESCIE's internal relationship truth.
+      // Public visibility/disclosure are separate projection gates and must
+      // never be required merely to establish canon.
 
       return {
         valid: errors.length === 0,
