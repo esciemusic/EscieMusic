@@ -138,3 +138,38 @@ test("THE WEB canonical relationships require explicit disclosure", () => {
   assert.equal(canonical.valid, false);
   assert.match(canonical.errors.join(" "), /explicitly allow public disclosure/);
 });
+
+
+test("THE WEB allows canonical relationships to remain private", () => {
+  const canonicalPrivate = R.create({
+    id: "canonical-private",
+    type: "collaborated_with",
+    from: "person-a",
+    to: "person-b",
+    canonical_status: "canonical",
+    status: "active",
+    visibility: "private"
+  });
+
+  assert.equal(canonicalPrivate.valid, true);
+  assert.equal(R.isCanonical(canonicalPrivate.relationship), true);
+  assert.equal(R.isPublic(canonicalPrivate.relationship), false);
+  assert.equal(R.canDisclose(canonicalPrivate.relationship), false);
+  assert.equal(R.toPublicView(canonicalPrivate.relationship), null);
+});
+
+test("THE WEB treats public disclosure as a separate projection gate", () => {
+  const canonicalLimited = R.create({
+    id: "canonical-limited",
+    type: "collaborated_with",
+    from: "person-a",
+    to: "person-b",
+    canonical_status: "canonical",
+    status: "active",
+    visibility: "limited"
+  });
+
+  assert.equal(canonicalLimited.valid, true);
+  assert.equal(R.isCanonical(canonicalLimited.relationship), true);
+  assert.equal(R.canDisclose(canonicalLimited.relationship), false);
+});
