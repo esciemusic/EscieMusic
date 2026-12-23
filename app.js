@@ -1369,7 +1369,7 @@ function renderClothing(){
     container.innerHTML = social.length
       ? (includeLabel ? '<span class="footer-social-label">EXTERNAL SIGNAL</span>' : '') + social.map(item =>
           '<a class="' + className + '" href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHTML(item.label || item.platform || "SIGNAL") + '" title="' + escapeHTML(item.label || item.platform || "SIGNAL") + '">' +
-          '<span class="social-icon" aria-hidden="true">' + socialIconMarkup(item.platform) + '</span>' +
+          '<span class="social-icon" aria-hidden="true">' + socialIconMarkup(item.platform) + '</span><span class="social-link-label">' + escapeHTML(item.label || item.platform || "SIGNAL") + '</span>' +
         '</a>'
         ).join("")
       : "";
@@ -1400,12 +1400,13 @@ function renderClothing(){
           '<div class="about-social-list">' +
             social.map(item =>
               '<a class="about-social-link" href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHTML(item.label || item.platform || "SOCIAL") + '" title="' + escapeHTML(item.label || item.platform || "SOCIAL") + '">' +
-                '<span class="social-icon" aria-hidden="true">' + socialIconMarkup(item.platform) + '</span>' +
+                '<span class="social-icon" aria-hidden="true">' + socialIconMarkup(item.platform) + '</span><span class="social-link-label">' + escapeHTML(item.label || item.platform || "SOCIAL") + '</span>' +
               '</a>'
             ).join("") +
           '</div>' +
+          '<p class="about-booking"><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a></p>' +
         '</div>'
-      : '';
+      : '<div class="about-social"><p class="about-booking"><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a></p></div>';
 
     const identity = Array.isArray(about.role) && about.role.length
       ? about.role.join(" · ").toUpperCase()
