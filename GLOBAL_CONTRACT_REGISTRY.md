@@ -2,7 +2,7 @@
 
 Status: DESIGNED → ACTIVE REGISTRY
 Registry version: 1.0.0
-Last verified: 2026-12-21
+Last verified: 2026-12-23
 
 This document is the global architectural contract registry for the ESCIE ecosystem. It defines cross-project semantics and boundaries. It does NOT create a shared runtime, shared mutable database, or unified application.
 
@@ -266,13 +266,13 @@ Discussion is never treated as implementation evidence.
 | Public release firewall | IMPLEMENTED | ESCIE Music public-publishing contract |
 | Public relationship engine | IMPLEMENTED | ESCIE Music relationship contract |
 | Central control-plane boundary | IMPLEMENTED FOUNDATION | EscieCentral README, architecture, backend and release gates |
-| Global identity envelope | PARTIAL | ESCIE Music, ESCIE Central, and EMPTYHELL identity envelopes verified at implementation level; EVERYBODY and COD still pending; end-to-end matrix pending |
+| Global identity envelope | PARTIAL | ESCIE Music, ESCIE Central, EMPTYHELL, and COD identity envelopes verified at implementation level; EVERYBODY still pending; end-to-end matrix pending |
 | Canonical/private relationship distinction | PARTIAL | Global rule established; public implementation requires synchronization |
 | TRACE boundary | IMPLEMENTED / PARTIAL | Public projection exists; cross-project registry still being hardened |
 | Glass Eye contract | PARTIAL | Architecture established; full implementation not verified |
 | EMPTYHELL global integration | PARTIAL | Independent game foundation verified; global bridge not complete |
 | EVERYBODY implementation | UNKNOWN | No authoritative ESCIE implementation evidence verified |
-| COD security boundary | PARTIAL | Security-core repository verified; production messaging incomplete |
+| COD security boundary | PARTIAL | Security-core repository and fail-closed native boundary verified; production messaging incomplete; global identity envelope now implemented |
 | Version negotiation | PARTIAL | Central and Music identity/version contracts exist; cross-project negotiation tests pending |
 | Revocation | DESIGNED | Contract defined; end-to-end verification pending |
 | Failure isolation | DESIGNED / PARTIAL | Boundaries defined; cross-project tests pending |
@@ -333,3 +333,19 @@ The public THE WEB relationship implementation is now synchronized with the glob
 Classification: IMPLEMENTED / SEMANTICALLY SYNCHRONIZED.
 
 Verification note: implementation and tests are committed, but no push-triggered GitHub Actions run is exposed for commit 1075013f589078f293eb3654373fae2d29f3816d; runtime CI remains UNVERIFIED rather than green.
+
+
+### COD ENCRYPTED global identity boundary — 2026-12-23
+
+COD ENCRYPTED now exposes a project-owned global identity constructor at `helpers/globalIdentity.tsx` for explicit cross-project references.
+
+- Emits the required global identity fields with `canonical_owner: COD_ENCRYPTED` and `identity_contract_version: 1.0.0`.
+- Restricts entity types to non-content security references (`cod_identity`, `cod_device`, `cod_security_reference`).
+- Rejects non-MAJOR.MINOR.PATCH versions and unsupported major versions instead of guessing.
+- Does not expose private keys, ciphertext, message contents, or raw private messaging state.
+- Added TDD coverage at `helpers/globalIdentity.spec.tsx` for the envelope and incompatible-version rejection.
+- The repository remains a security-core mirror; production messaging cryptography is still blocked behind its existing native/protocol/release gates.
+
+Classification: **PARTIAL — global identity envelope implemented; production messaging protocol and end-to-end cross-project verification remain pending**.
+
+Verification note: files and commits were verified through GitHub; the repository does not expose a package/build manifest in the current tree, so the new spec could not be executed in this run. The test remains authored rather than falsely marked green.
