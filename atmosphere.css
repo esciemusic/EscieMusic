@@ -402,3 +402,24 @@ body::before{
     #030306;
   pointer-events:none;
 }
+
+/* NOW clock — faded blend, consistent with hero. */
+.section-visual-now{height:auto!important;background:none!important;overflow:visible!important}
+.now-clock{position:relative;width:min(88vw,520px);margin:0 auto;text-align:center}
+.now-clock-face{display:block;width:100%;height:auto;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 72%,transparent 98%);
+  mask-image:radial-gradient(circle at 50% 50%,#000 72%,transparent 98%)}
+.now-clock-tint{position:absolute;inset:9%;border-radius:50%;pointer-events:none;transition:background 8s ease-in-out;background:transparent}
+.now-clock[data-phase="day"] .now-clock-tint{background:radial-gradient(circle,rgba(150,190,240,.20),transparent 70%)}
+.now-clock[data-phase="dawn"] .now-clock-tint{background:radial-gradient(circle,rgba(240,160,180,.18),transparent 70%)}
+.now-clock[data-phase="dusk"] .now-clock-tint{background:radial-gradient(circle,rgba(240,140,80,.16),transparent 70%)}
+.now-clock[data-phase="night"] .now-clock-tint{background:radial-gradient(circle,rgba(20,30,90,.18),transparent 70%)}
+.now-clock-hands{position:absolute;inset:9%;width:82%;height:82%;pointer-events:none}
+.now-clock-hands line{stroke-linecap:round;filter:drop-shadow(0 1px 3px rgba(0,0,0,.8))}
+.nc-hour line{stroke:#f2f2ed;stroke-width:5}
+.nc-min line{stroke:#cdd6ff;stroke-width:3.2}
+.nc-sec line{stroke:#4da3ff;stroke-width:1.6}
+.now-clock-hands circle{fill:#7b4dff;stroke:#f2f2ed;stroke-width:1}
+.now-clock-digital{margin-top:-6%;display:flex;flex-direction:column;gap:4px}
+.nc-time{font:600 clamp(26px,6vw,40px)/1 var(--escie-font-signal,monospace);letter-spacing:.14em;color:rgba(242,242,237,.95)}
+.nc-date{font:500 clamp(10px,2.4vw,13px)/1.4 var(--escie-font-signal,monospace);letter-spacing:.22em;color:rgba(226,222,212,.78)}
