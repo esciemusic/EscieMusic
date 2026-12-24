@@ -397,7 +397,7 @@ body::before{
   inset:0;
   z-index:-1;
   background:
-    linear-gradient(180deg,rgba(3,3,6,.72),rgba(3,3,6,.55) 45%,rgba(3,3,6,.82)),
+    linear-gradient(180deg,rgba(3,3,6,.48),rgba(3,3,6,.34) 45%,rgba(3,3,6,.62)),
     var(--escie-bg,none) center bottom/cover no-repeat,
     #030306;
   pointer-events:none;
