@@ -248,3 +248,9 @@
 @media(max-width:700px){
   .entry-section .hero-skyline{height:118px;opacity:1}
 }
+
+/* Skyline blend fix: no hard rectangle edges, ever. */
+.entry-section .hero-skyline{
+  -webkit-mask-image:radial-gradient(ellipse 92% 105% at 50% 88%,#000 52%,transparent 98%);
+  mask-image:radial-gradient(ellipse 92% 105% at 50% 88%,#000 52%,transparent 98%);
+}
