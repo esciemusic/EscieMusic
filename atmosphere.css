@@ -431,3 +431,5 @@ body::before{
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
   mask-composite:intersect}
+
+.section-visual-world{height:auto!important;background:none!important;overflow:visible!important}
