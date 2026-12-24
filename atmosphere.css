@@ -423,3 +423,11 @@ body::before{
 .now-clock-digital{margin-top:-6%;display:flex;flex-direction:column;gap:4px}
 .nc-time{font:600 clamp(26px,6vw,40px)/1 var(--escie-font-signal,monospace);letter-spacing:.14em;color:rgba(242,242,237,.95)}
 .nc-date{font:500 clamp(10px,2.4vw,13px)/1.4 var(--escie-font-signal,monospace);letter-spacing:.22em;color:rgba(226,222,212,.78)}
+
+/* Section photos — faded blend consistent throughout. */
+.section-visual-art{height:auto!important;background:none!important;overflow:visible!important}
+.section-photo{display:block;width:min(100%,1100px);height:auto;margin:0 auto;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 16%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
+  mask-composite:intersect}
