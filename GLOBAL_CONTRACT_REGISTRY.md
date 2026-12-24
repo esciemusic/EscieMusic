@@ -273,7 +273,7 @@ Discussion is never treated as implementation evidence.
 | EMPTYHELL global integration | PARTIAL | Independent game foundation verified; global bridge not complete |
 | EVERYBODY implementation | UNKNOWN | No authoritative ESCIE implementation evidence verified |
 | COD security boundary | PARTIAL | Security-core repository and fail-closed native boundary verified; production messaging incomplete; global identity envelope now implemented |
-| Version negotiation | PARTIAL | Central and Music identity/version contracts exist; cross-project negotiation tests pending |
+| Version negotiation | PARTIAL → IMPLEMENTED FOUNDATION | ESCIE Music now has fail-closed MAJOR compatibility negotiation with TDD coverage; cross-project runtime matrix remains pending |
 | Revocation | DESIGNED | Contract defined; end-to-end verification pending |
 | Failure isolation | DESIGNED / PARTIAL | Boundaries defined; cross-project tests pending |
 | Cross-project contract tests | PARTIAL | Project-local identity contract tests now exist; end-to-end cross-project matrix still pending |
@@ -349,3 +349,17 @@ COD ENCRYPTED now exposes a project-owned global identity constructor at `helper
 Classification: **PARTIAL — global identity envelope implemented; production messaging protocol and end-to-end cross-project verification remain pending**.
 
 Verification note: files and commits were verified through GitHub; the repository does not expose a package/build manifest in the current tree, so the new spec could not be executed in this run. The test remains authored rather than falsely marked green.
+
+
+### Version negotiation foundation — 2026-12-24
+
+ESCIE Music now exposes a project-local contract version negotiation helper at `data/version-contract.js`.
+
+- Valid MAJOR.MINOR.PATCH versions with the same MAJOR are considered readable across the compatibility boundary.
+- Different MAJOR versions are rejected with an explicit `incompatible-major` result.
+- Missing or malformed versions are rejected with `invalid-version`; the consumer does not guess.
+- Added TDD coverage at `tests/version-contract.node.test.js`.
+- The helper is a compatibility gate only; it does not create a shared runtime, shared database, or automatic migration.
+- Local execution of the four new test cases passed in an isolated Node.js run. Repository-wide CI remains unverified because the environment could not resolve `raw.githubusercontent.com`.
+
+Classification: **IMPLEMENTED FOUNDATION — project-local fail-closed negotiation exists; cross-project compatibility matrix and migration-window enforcement remain pending**.
