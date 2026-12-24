@@ -433,3 +433,5 @@ body::before{
   mask-composite:intersect}
 
 .section-visual-world{height:auto!important;background:none!important;overflow:visible!important}
+
+.section-visual-web{height:auto!important;background:none!important;overflow:visible!important}
