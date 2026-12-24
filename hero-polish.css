@@ -5,8 +5,8 @@
 
 .entry-section{
   --hero-ink:rgba(242,242,237,.94);
-  --hero-muted:rgba(216,212,202,.68);
-  --hero-faint:rgba(216,212,202,.42);
+  --hero-muted:rgba(226,222,212,.84);
+  --hero-faint:rgba(226,222,212,.66);
   --hero-signal:var(--escie-atmo-blue-bright,#4da3ff);
   position:relative;
 }
@@ -254,3 +254,15 @@
   -webkit-mask-image:radial-gradient(ellipse 92% 105% at 50% 88%,#000 52%,transparent 98%);
   mask-image:radial-gradient(ellipse 92% 105% at 50% 88%,#000 52%,transparent 98%);
 }
+
+/* Blend fix 2: symmetric, bottom melts into page. */
+.entry-section .hero-skyline{
+  width:min(100vw,1280px);
+  margin-left:50%;
+  transform:translateX(-50%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 62%,transparent 99%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 34%,#000 62%,transparent 99%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  mask-composite:intersect;
+}
+.entry-section .hero-skyline-layer{object-position:center bottom}
