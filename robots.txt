@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://esciemusic.github.io/EscieMusic/sitemap.xml
