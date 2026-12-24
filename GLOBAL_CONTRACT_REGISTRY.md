@@ -267,7 +267,7 @@ Discussion is never treated as implementation evidence.
 | Public relationship engine | IMPLEMENTED | ESCIE Music relationship contract |
 | Central control-plane boundary | IMPLEMENTED FOUNDATION | EscieCentral README, architecture, backend and release gates |
 | Global identity envelope | PARTIAL | ESCIE Music, ESCIE Central, EMPTYHELL, and COD identity envelopes verified at implementation level; EVERYBODY still pending; end-to-end matrix pending |
-| Canonical/private relationship distinction | PARTIAL | Global rule established; public implementation requires synchronization |
+| Canonical/private relationship distinction | IMPLEMENTED / SYNCHRONIZED | Canonical relationships may remain private; public traversal is separately gated |
 | TRACE boundary | IMPLEMENTED / PARTIAL | Public projection exists; cross-project registry still being hardened |
 | Glass Eye contract | PARTIAL | Architecture established; full implementation not verified |
 | EMPTYHELL global integration | PARTIAL | Independent game foundation verified; global bridge not complete |
@@ -297,7 +297,7 @@ The ecosystem MUST NOT become:
 
 ## 18. Next verification gate
 
-The next implementation audit MUST verify the Global Identity Contract against each available project, one project at a time:
+The next implementation audit MUST establish the cross-project version-compatibility matrix against each available project, one project at a time. Global identity implementation remains a secondary verification track.
 
 1. ESCIE Music
 2. ESCIE Central
