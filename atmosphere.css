@@ -389,3 +389,16 @@ html[data-theme="light"] .entry-world-globe .world-globe{
     transition:none!important;
   }
 }
+
+/* Site background: midnight smoke + ghost skyline, text stays dominant. */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(180deg,rgba(3,3,6,.72),rgba(3,3,6,.55) 45%,rgba(3,3,6,.82)),
+    var(--escie-bg,none) center bottom/cover no-repeat,
+    #030306;
+  pointer-events:none;
+}
