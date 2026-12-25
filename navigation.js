@@ -133,15 +133,6 @@ const ESCIE_INDEX=[
       {label:"VIDEO",target:"#archives",symbol:"visual"},
       {label:"PRESERVED RECORDS",target:"#archives",symbol:"archives"}
     ]
-  },
-  {
-    id:"projects",
-    label:"PROJECTS",
-    description:"Work that extends beyond a single record.",
-    entries:[
-      {label:"CLOTHING",target:"#projects",description:"The wearable side of the work.",symbol:"project"},
-      {label:"CURRENT WORK",target:"#projects",description:"Projects become public when they are ready.",symbol:"project"}
-    ]
   }
 ];
 if(typeof window!=="undefined") window.ESCIE_INDEX=ESCIE_INDEX;
