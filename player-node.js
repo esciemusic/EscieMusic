@@ -1,23 +1,23 @@
 /* ESCIE movable player: collapsible, blue bandana background, gold trim,
-   scrolling text, dropdown tracks. Honest SOON state until audio exists.
+   scrolling text, dropdown tracks. Still-in-the-lab state until audio exists.
    Add audio URLs to TRACKS when recorded and play becomes real. */
 (function(){
 "use strict";
 var TRACKS=[
- {title:"Music",src:""}
+ {title:"Still in the lab",src:""}
 ];
 function build(){
  if(document.querySelector(".player-node"))return;
  var audio=new Audio(); var cur=0;
  var el=document.createElement("div"); el.className="player-node closed"; el.setAttribute("role","region"); el.setAttribute("aria-label","ESCIE player");
- var opts=TRACKS.map(function(t,i){return '<option value="'+i+'">0'+(i+1)+' · '+t.title+(t.src?"":" — SOON")+'</option>';}).join("");
+ var opts=TRACKS.map(function(t,i){return '<option value="'+i+'">0'+(i+1)+' · '+t.title+'</option>';}).join("");
  el.innerHTML=
   '<div class="player-band"><b>ESCIE</b><span>MONTRÉAL · MUSIC</span><button class="player-toggle" aria-label="Expand player" aria-expanded="false" aria-controls="player-body">+</button></div>'+
   '<div class="player-body" id="player-body">'+
-  '<div class="player-marquee"><div>ESCIE · MONTRÉAL · MUSIC LOADING ·&nbsp;</div></div>'+
+  '<div class="player-marquee"><div>ESCIE · MONTRÉAL · STILL IN THE LAB ·&nbsp;</div></div>'+
   '<select class="player-select" aria-label="Choose track">'+opts+'</select>'+
   '<div class="player-bar"><i></i></div>'+
-  '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">SOON</span></div>'+
+  '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">STILL IN THE LAB</span></div>'+
   '<div class="player-controls"><button data-a="prev" aria-label="Previous">⏮</button><button data-a="play" class="player-play" aria-label="Play or pause">▶</button><button data-a="next" aria-label="Next">⏭</button></div>'+
   '</div>';
  document.body.appendChild(el);
@@ -25,7 +25,7 @@ function build(){
  function fmt(s){if(!isFinite(s))return "0:00";var m=Math.floor(s/60),x=Math.floor(s%60);return m+":"+(x<10?"0":"")+x;}
  function play(i){
    cur=(i+TRACKS.length)%TRACKS.length; sel.value=String(cur);
-   if(!TRACKS[cur].src){state.textContent=TRACKS[cur].title.toUpperCase()+" — SOON";playBtn.textContent="▶";return;}
+   if(!TRACKS[cur].src){state.textContent=TRACKS[cur].title.toUpperCase();playBtn.textContent="▶";return;}
    if(audio.dataset.i===String(cur)&&!audio.paused){audio.pause();playBtn.textContent="▶";return;}
    audio.dataset.i=String(cur);audio.src=TRACKS[cur].src;audio.play();playBtn.textContent="⏸";state.textContent=TRACKS[cur].title.toUpperCase();
  }
