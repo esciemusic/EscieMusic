@@ -465,3 +465,13 @@ body::before{
 .player-controls{display:flex;justify-content:center;align-items:center;gap:22px;padding-top:10px}
 .player-controls button{background:none;border:none;color:#e8e4d8;font-size:19px;cursor:pointer}
 .player-controls .player-play{width:52px;height:52px;border-radius:50%;border:1px solid rgba(212,175,55,.95);background:radial-gradient(circle at 35% 30%,#24357e,#0a1030);color:#ffd75e;font-size:20px;box-shadow:0 0 22px rgba(123,77,255,.65)}
+
+/* Phone overflow guard: TRACE + WORLD panels (2026-12-24 check) */
+html,body{overflow-x:hidden}
+@media (max-width:700px){
+ .trace-section,.world-section{overflow:hidden}
+ .trace-section *, .world-section *{max-width:100%;box-sizing:border-box}
+ .trace-section [class*="grid"],.world-section [class*="grid"]{grid-template-columns:1fr !important}
+ .world-section [class*="node"]{position:relative !important;left:auto !important;right:auto !important;top:auto !important}
+ .trace-section h2,.trace-section h3,.world-section h2,.world-section h3{overflow-wrap:break-word}
+}
