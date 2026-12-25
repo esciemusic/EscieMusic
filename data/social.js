@@ -14,9 +14,9 @@ const ESCIE_SOCIAL_HOSTS={
 const ESCIE_SOCIAL_PLATFORMS=Object.keys(ESCIE_SOCIAL_HOSTS);
 const ESCIE_SOCIAL=[
   {id:"instagram",label:"INSTAGRAM",platform:"instagram",url:"https://www.instagram.com/officialescie",status:"active"},
-  {id:"youtube",label:"YOUTUBE",platform:"youtube",url:"",status:"unconfigured"},
+  {id:"youtube",label:"YOUTUBE",platform:"youtube",url:"https://www.youtube.com/@esciemusic",status:"active"},
   {id:"spotify",label:"SPOTIFY",platform:"spotify",url:"",status:"unconfigured"},
-  {id:"tiktok",label:"TIKTOK",platform:"tiktok",url:"",status:"unconfigured"},
+  {id:"tiktok",label:"TIKTOK",platform:"tiktok",url:"https://www.tiktok.com/@esciemusic",status:"active"},
   {id:"facebook",label:"FACEBOOK",platform:"facebook",url:"",status:"unconfigured"},
   {id:"x",label:"X",platform:"x",url:"",status:"unconfigured"}
 ];
