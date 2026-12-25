@@ -5,10 +5,10 @@
    ========================================================= */
 
 :root{
-  --escie-font-display:"DM Serif Display",Georgia,"Times New Roman",serif;
-  --escie-font-signal:"IBM Plex Mono","Courier New",Courier,monospace;
+  --escie-font-display:"Pirata One","DM Serif Display",Georgia,serif;
+  --escie-font-signal:"Orbitron","IBM Plex Mono","Courier New",monospace;
   --escie-font-body:"Source Sans 3",Arial,Helvetica,sans-serif;
-  --escie-font-script:var(--escie-font-display);
+  --escie-font-script:"Pinyon Script","Great Vibes",cursive;
   --escie-font-escie:var(--escie-font-display);
   --escie-font-mono:var(--escie-font-signal);
 }
