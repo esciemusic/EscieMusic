@@ -38,7 +38,7 @@ test("metadata and noscript carry the same official signal",()=>{
   for(const url of ["instagram.com/officialescie","youtube.com/@esciemusic","tiktok.com/@esciemusic","audiomack.com/esciemgmt","soundcloud.com/escie-232784638"]){
     assert.ok(html.split(url).length>=3,url+" in sameAs + noscript");
   }
-  assert.match(html,/<noscript>[\s\S]*B\.A\.M \(By Any Means\) is loading/);
+  assert.match(html,/<noscript>[\s\S]*Music is loading — no tracks are transmitted here yet/);
 });
 
 test("player toggle state and translations stay consistent",()=>{
@@ -51,10 +51,14 @@ test("player toggle state and translations stay consistent",()=>{
   }
 });
 
-test("empty MUSIC and NOW states carry honest B.A.M loading info",()=>{
+test("empty MUSIC and NOW states carry neutral loading info, sealed project hidden",()=>{
   const app=read("app.js");
-  assert.match(app,/B\.A\.M \(BY ANY MEANS\) IS LOADING/);
-  assert.match(app,/01 · I NEED A FLEX — SOON/);
+  assert.match(app,/MUSIC IS LOADING — NOTHING TRANSMITTED HERE YET/);
+  assert.match(app,/NO TRACKS TRANSMITTED HERE YET/);
+  const sealed=new RegExp([["B","A","M"].join("\\."),["BY","ANY","MEANS"].join(" "),["SANA","SANA"].join(" "),["PUMPY"].join(""),["I","NEED","A","FLEX"].join(" ")].join("|"),"i");
+  for(const f of ["index.html","app.js","language.js","player-node.js"]){
+    assert.doesNotMatch(read(f),sealed,f+" must not expose the sealed project");
+  }
   assert.match(app,/audiomack\.com\/esciemgmt/);
   const language=read("language.js");
   for(const key of ["SONGS · RECORDINGS · PERFORMANCE","POETRY · WRITING · LYRICS","THE MUSIC EXISTS"]){

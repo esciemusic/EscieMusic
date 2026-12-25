@@ -706,7 +706,7 @@
     if (!entries.length) {
       container.innerHTML =
         '<div class="empty-state" data-empty-state="now-quiet"><span>NOTHING IS BEING PUSHED HERE YET.</span>' +
-        '<p>B.A.M (BY ANY MEANS) IS LOADING — I NEED A FLEX · SANA SANA · PUMPY TO THE CHEST. FIRST DROP SOON.</p>' +
+        '<p>MUSIC IS LOADING — NOTHING TRANSMITTED HERE YET.</p>' +
         '<p><a href="#art/music">ENTER THE WORK</a> · <a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOK / CONTACT</a></p></div>';
       return;
     }
@@ -817,8 +817,8 @@
       if (filteredWork.length) {
         container.innerHTML =
           '<div class="empty-state" data-empty-state="music-quiet"><span>THE MUSIC EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.</span>' +
-          '<p>B.A.M (BY ANY MEANS) — FIRST DROP LOADING</p>' +
-          '<p>01 · I NEED A FLEX — SOON<br>02 · SANA SANA — SOON<br>03 · PUMPY TO THE CHEST — SOON</p>' +
+          '<p>MUSIC — LOADING</p>' +
+          '<p>NO TRACKS TRANSMITTED HERE YET.</p>' +
           '<p><a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a> · <a href="https://audiomack.com/esciemgmt" target="_blank" rel="noopener noreferrer">AUDIOMACK</a> · <a href="https://soundcloud.com/escie-232784638" target="_blank" rel="noopener noreferrer">SOUNDCLOUD</a></p></div>';
       } else {
         renderEmpty(container, "NO PUBLIC WORK MATCHES THIS TRACE.", "filter-quiet");

@@ -4,19 +4,17 @@
 (function(){
 "use strict";
 var TRACKS=[
- {title:"I Need A Flex",src:""},
- {title:"Sana Sana",src:""},
- {title:"Pumpy To The Chest",src:""}
+ {title:"Music",src:""}
 ];
 function build(){
  if(document.querySelector(".player-node"))return;
  var audio=new Audio(); var cur=0;
- var el=document.createElement("div"); el.className="player-node closed"; el.setAttribute("role","region"); el.setAttribute("aria-label","B.A.M player");
+ var el=document.createElement("div"); el.className="player-node closed"; el.setAttribute("role","region"); el.setAttribute("aria-label","ESCIE player");
  var opts=TRACKS.map(function(t,i){return '<option value="'+i+'">0'+(i+1)+' · '+t.title+(t.src?"":" — SOON")+'</option>';}).join("");
  el.innerHTML=
-  '<div class="player-band"><b>B.A.M</b><span>ESCIE · MONTRÉAL</span><button class="player-toggle" aria-label="Expand player" aria-expanded="false" aria-controls="player-body">+</button></div>'+
+  '<div class="player-band"><b>ESCIE</b><span>MONTRÉAL · MUSIC</span><button class="player-toggle" aria-label="Expand player" aria-expanded="false" aria-controls="player-body">+</button></div>'+
   '<div class="player-body" id="player-body">'+
-  '<div class="player-marquee"><div>BY ANY MEANS · I NEED A FLEX · SANA SANA · PUMPY TO THE CHEST · FIRST DROP LOADING ·&nbsp;</div></div>'+
+  '<div class="player-marquee"><div>ESCIE · MONTRÉAL · MUSIC LOADING ·&nbsp;</div></div>'+
   '<select class="player-select" aria-label="Choose track">'+opts+'</select>'+
   '<div class="player-bar"><i></i></div>'+
   '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">SOON</span></div>'+
