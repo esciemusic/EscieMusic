@@ -485,7 +485,7 @@ test("A-Z Pass 3 hero vertical hierarchy keeps identity primary without runtime 
   const index=read("index.html");
   assert.doesNotMatch(index,/id="entry-state"/);
   assert.doesNotMatch(aesthetic,/\.entry-state\{/);
-   assert.match(index,/<h1><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio"[^>]*>ESCIE<\/a><\/h1>\s*<p id="entry-tagline"/);
+   assert.match(index,/<h1 id="entry-heading"><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio"[^>]*>ESCIE<\/a><\/h1>\s*<p id="entry-tagline"/);
   assert.match(index,/class="hero-skyline-link" href="#world-node=world-parc-extension" aria-label="Enter Parc-Extension"/);
   assert.match(index,/hero-identity-link[^>]*data-depth-door="surface"/);
   assert.match(index,/hero-skyline-link[^>]*data-depth-door="deep"/);
@@ -510,7 +510,7 @@ test("A-Z Pass 3 hero identity stays dominant over the Montreal distortion and l
   const index=read("index.html");
    const style=read("style.css");
    assert.ok(index.includes("A GOOD PERSON. I\'M JUST NOT NICE."));
-  assert.ok(index.includes('<h1><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio" data-depth-door="surface">ESCIE</a></h1>'));
+  assert.ok(index.includes('<h1 id="entry-heading"><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio" data-depth-door="surface">ESCIE</a></h1>'));
   assert.match(index,/MONTRÉAL, QUÉBEC, CANADA/);
   assert.match(index,/hero-skyline-art/);
    assert.match(style,/\.entry-inner\{[\s\S]*isolation:isolate/);

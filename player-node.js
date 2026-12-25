@@ -14,12 +14,12 @@ function build(){
  var el=document.createElement("div"); el.className="player-node closed"; el.setAttribute("role","region"); el.setAttribute("aria-label","B.A.M player");
  var opts=TRACKS.map(function(t,i){return '<option value="'+i+'">0'+(i+1)+' · '+t.title+(t.src?"":" — SOON")+'</option>';}).join("");
  el.innerHTML=
-  '<div class="player-band"><b>B.A.M</b><span>ESCIE · MONTRÉAL</span><button class="player-toggle" aria-label="Expand player">+</button></div>'+
-  '<div class="player-body">'+
+  '<div class="player-band"><b>B.A.M</b><span>ESCIE · MONTRÉAL</span><button class="player-toggle" aria-label="Expand player" aria-expanded="false" aria-controls="player-body">+</button></div>'+
+  '<div class="player-body" id="player-body">'+
   '<div class="player-marquee"><div>BY ANY MEANS · I NEED A FLEX · SANA SANA · PUMPY TO THE CHEST · FIRST DROP LOADING ·&nbsp;</div></div>'+
   '<select class="player-select" aria-label="Choose track">'+opts+'</select>'+
   '<div class="player-bar"><i></i></div>'+
-  '<div class="player-times"><span class="player-now">0:00</span><span class="player-state">SOON</span></div>'+
+  '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">SOON</span></div>'+
   '<div class="player-controls"><button data-a="prev" aria-label="Previous">⏮</button><button data-a="play" class="player-play" aria-label="Play or pause">▶</button><button data-a="next" aria-label="Next">⏭</button></div>'+
   '</div>';
  document.body.appendChild(el);
@@ -33,7 +33,7 @@ function build(){
  }
  sel.addEventListener("change",function(){play(+sel.value);});
  el.addEventListener("click",function(e){
-   if(e.target.closest(".player-toggle")){var opening=el.classList.contains("closed");el.classList.toggle("closed");e.target.textContent=el.classList.contains("closed")?"+":"—";if(opening){el.style.left="auto";el.style.top="auto";el.style.right="16px";el.style.bottom="16px";}return;}
+   if(e.target.closest(".player-toggle")){var opening=el.classList.contains("closed");el.classList.toggle("closed");e.target.textContent=el.classList.contains("closed")?"+":"—";e.target.setAttribute("aria-expanded",el.classList.contains("closed")?"false":"true");e.target.setAttribute("aria-label",el.classList.contains("closed")?"Expand player":"Collapse player");if(opening){el.style.left="auto";el.style.top="auto";el.style.right="16px";el.style.bottom="16px";}return;}
    var b=e.target.closest("[data-a]");if(!b)return;
    if(b.dataset.a==="play")play(cur);
    if(b.dataset.a==="next")play(cur+1);

@@ -1,0 +1,52 @@
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.resolve(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+
+test("every section is labelled by its heading and has a lede or threshold",()=>{
+  const html=read("index.html");
+  for(const id of ["entry","now","art","world","trace","archives","investigation","glass-eye","escie"]){
+    assert.match(html,new RegExp(`<section id="${id}" class="[^"]*" aria-labelledby="${id==="investigation"?"investigation":id}-heading"`),id);
+  }
+  assert.match(html,/PEOPLE, PLACES AND MOMENTS — MONTRÉAL FIRST/);
+});
+
+test("hero external signal container exists for the social registry renderer",()=>{
+  const html=read("index.html");
+  const app=read("app.js");
+  assert.match(html,/id="entry-social"[^>]*aria-label="External signal"/);
+  assert.match(app,/renderSocialLinks\("entry-social"/);
+  const css=read("atmosphere.css");
+  assert.match(css,/\.entry-social-link/);
+  assert.match(css,/min-height:44px/);
+});
+
+test("art carousel controls are real buttons",()=>{
+  const html=read("index.html");
+  assert.doesNotMatch(html,/<span[^>]*role="button"[^>]*art-carousel/);
+  assert.doesNotMatch(html,/<div[^>]*class="art-carousel-tab/);
+  assert.match(html,/<button type="button"[^>]*class="art-carousel-tab/);
+  assert.match(html,/<button type="button" class="art-carousel-arrow" data-art-prev/);
+});
+
+test("metadata and noscript carry the same official signal",()=>{
+  const html=read("index.html");
+  assert.match(html,/og:locale:alternate" content="fr_CA"/);
+  assert.match(html,/"contactPoint"/);
+  for(const url of ["instagram.com/officialescie","youtube.com/@esciemusic","tiktok.com/@esciemusic","audiomack.com/esciemgmt","soundcloud.com/escie-232784638"]){
+    assert.ok(html.split(url).length>=3,url+" in sameAs + noscript");
+  }
+  assert.match(html,/<noscript>[\s\S]*B\.A\.M \(By Any Means\) is loading/);
+});
+
+test("player toggle state and translations stay consistent",()=>{
+  const player=read("player-node.js");
+  assert.match(player,/aria-expanded/);
+  assert.match(player,/aria-live="polite"/);
+  const language=read("language.js");
+  for(const key of ["Expand player","Collapse player","Choose track","PEOPLE, PLACES AND MOMENTS"]){
+    assert.ok(language.split(key).length>=4,key+" en/fr/es");
+  }
+});

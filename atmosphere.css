@@ -484,3 +484,11 @@ html,body{overflow-x:hidden}
  [class*="index-overlay"] [class*="grid"],[class*="open-index"] [class*="grid"]{grid-template-columns:1fr !important}
  .glass-eye-panel h3,.glass-eye-panel h4{margin-top:18px;clear:both}
 }
+
+/* Comprehensive/consistent pass: hero external-signal row matches footer/about socials */
+.entry-social{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:14px;position:relative;z-index:3}
+.entry-social:empty{display:none}
+.entry-social-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 2px;color:var(--muted,rgba(240,237,228,.72));font-family:var(--escie-font-signal,monospace);font-size:.68rem;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;transition:color 180ms ease}
+.entry-social-link:hover,.entry-social-link:focus-visible{color:var(--white,#f0ede4)}
+.entry-social-link .social-icon{width:18px;height:18px;flex:0 0 18px}
+@media(max-width:700px){.entry-social{gap:2px 12px;margin-top:10px}.entry-social-link{font-size:.62rem;letter-spacing:.12em}}
