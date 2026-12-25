@@ -727,7 +727,7 @@ test("A-Z public typography uses three deliberate and legible families across pr
   const typography=read("typography.css");
   const index=read("index.html");
   const aesthetic=read("aesthetic.css");
-  assert.match(typography,/--escie-font-display:"DM Serif Display"/);
+  assert.match(typography,/--escie-font-display:"Pirata One"/);
   assert.match(typography,/--escie-font-signal:"IBM Plex Mono"/);
   assert.match(typography,/--escie-font-body:"Source Sans 3"/);
   assert.match(typography,/--escie-font-escie:var\(--escie-font-display\)/);
@@ -1611,7 +1611,7 @@ test("A-Z Pass 4 visual language stays authored and restrained",()=>{
   const style=read("aesthetic.css");
   const typography=read("typography.css");
   assert.match(style,/--escie-font-display:var\(--escie-font-escie/,"display typography must inherit the public display role");
-  assert.match(typography,/--escie-font-display:"DM Serif Display"/);
+  assert.match(typography,/--escie-font-display:"Pirata One"/);
   assert.match(typography,/--escie-font-signal:"IBM Plex Mono"/);
   assert.match(typography,/--escie-font-body:"Source Sans 3"/);
   assert.match(style,/\.site-logo-glyph\{[\s\S]*color:var\(--escie-aesthetic-purple\)/,"header ESCIE glyph must stay in the identity purple");
