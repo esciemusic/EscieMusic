@@ -9,7 +9,9 @@ const ESCIE_SOCIAL_HOSTS={
   spotify:["open.spotify.com"],
   tiktok:["tiktok.com","www.tiktok.com"],
   facebook:["facebook.com","www.facebook.com","m.facebook.com"],
-  x:["x.com","www.x.com","twitter.com","www.twitter.com"]
+  x:["x.com","www.x.com","twitter.com","www.twitter.com"],
+  audiomack:["audiomack.com","www.audiomack.com"],
+  soundcloud:["soundcloud.com","www.soundcloud.com","m.soundcloud.com"]
 };
 const ESCIE_SOCIAL_PLATFORMS=Object.keys(ESCIE_SOCIAL_HOSTS);
 const ESCIE_SOCIAL=[
@@ -18,7 +20,9 @@ const ESCIE_SOCIAL=[
   {id:"spotify",label:"SPOTIFY",platform:"spotify",url:"",status:"unconfigured"},
   {id:"tiktok",label:"TIKTOK",platform:"tiktok",url:"https://www.tiktok.com/@esciemusic",status:"active"},
   {id:"facebook",label:"FACEBOOK",platform:"facebook",url:"",status:"unconfigured"},
-  {id:"x",label:"X",platform:"x",url:"",status:"unconfigured"}
+  {id:"x",label:"X",platform:"x",url:"",status:"unconfigured"},
+  {id:"audiomack",label:"AUDIOMACK",platform:"audiomack",url:"https://audiomack.com/esciemgmt",status:"active"},
+  {id:"soundcloud",label:"SOUNDCLOUD",platform:"soundcloud",url:"https://soundcloud.com/escie-232784638",status:"active"}
 ];
 function normalizeEscieSocial(items){
   if(!Array.isArray(items))return [];
