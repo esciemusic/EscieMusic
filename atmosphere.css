@@ -492,3 +492,9 @@ html,body{overflow-x:hidden}
 .entry-social-link:hover,.entry-social-link:focus-visible{color:var(--white,#f0ede4)}
 .entry-social-link .social-icon{width:18px;height:18px;flex:0 0 18px}
 @media(max-width:700px){.entry-social{gap:2px 12px;margin-top:10px}.entry-social-link{font-size:.62rem;letter-spacing:.12em}}
+
+/* Comprehensive pass 2: readable secondary signal text */
+.footer-social-label,.footer-social-link{color:var(--muted,rgba(240,237,228,.72))}
+.footer-social-link{min-height:44px}
+.empty-state p{margin-top:10px;line-height:1.7}
+.empty-state a{color:inherit;text-underline-offset:3px}

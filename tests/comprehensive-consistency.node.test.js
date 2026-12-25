@@ -50,3 +50,14 @@ test("player toggle state and translations stay consistent",()=>{
     assert.ok(language.split(key).length>=4,key+" en/fr/es");
   }
 });
+
+test("empty MUSIC and NOW states carry honest B.A.M loading info",()=>{
+  const app=read("app.js");
+  assert.match(app,/B\.A\.M \(BY ANY MEANS\) IS LOADING/);
+  assert.match(app,/01 · I NEED A FLEX — SOON/);
+  assert.match(app,/audiomack\.com\/esciemgmt/);
+  const language=read("language.js");
+  for(const key of ["SONGS · RECORDINGS · PERFORMANCE","POETRY · WRITING · LYRICS","THE MUSIC EXISTS"]){
+    assert.ok(language.split(key).length>=4,key+" en/fr/es");
+  }
+});
