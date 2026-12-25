@@ -732,7 +732,7 @@ test("A-Z public typography uses three deliberate and legible families across pr
   assert.match(typography,/--escie-font-body:"Source Sans 3"/);
   assert.match(typography,/--escie-font-escie:var\(--escie-font-display\)/);
   assert.match(typography,/--escie-font-mono:var\(--escie-font-signal\)/);
-  assert.match(index,/fonts\.googleapis\.com\/css2\?family=DM\+Serif\+Display/);
+  assert.match(index,/fonts\.googleapis\.com\/css2\?family=Pirata\+One/);
   assert.match(index,/family=IBM\+Plex\+Mono/);
   assert.match(index,/family=Source\+Sans\+3/);
   assert.doesNotMatch(typography,/ESCIE SIGNAL|ESCIE SCRIPT/);
