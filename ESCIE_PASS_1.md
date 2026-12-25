@@ -15,7 +15,7 @@ ESCIE is the artist and the public endpoint for identity, philosophy, and select
 - Keep Montréal present as context, without unnecessary status/year metadata.
 - Keep social links available as external signal, but do not repeat a large social dashboard.
 - Do not reintroduce a reality-classification system.
-- Do not expose unreleased BAM/Dallas material.
+- Do not expose sealed unreleased material.
 - Do not turn private Central identity metadata into public canon.
 - Keep the section compatible with EN/FR/ES site controls.
 
@@ -44,4 +44,4 @@ Pass 2 keeps the section sparse while making the artist's central identity expli
 - The three facets support the artist identity; they do not replace ESCIE or turn the section into a biography.
 - Identity facets render from canonical ESCIE_ABOUT.role data.
 - The presentation remains responsive and compact.
-- No reality classification, unreleased BAM/Dallas material, or private Central metadata is added.
+- No reality classification, sealed unreleased material, or private Central metadata is added.

@@ -12,7 +12,7 @@ Status: PASS 1 — structural optimization
 - Montréal-first THE WORLD with the physical clothing layer inside it.
 - Glass Eye as the audience-eye layer with approved media, local non-canonical viewer memory and EN/FR/ES support.
 - Controlled public Case Files bridge.
-- Release firewall keeping unreleased BAM/Dallas '63 and private Central material out of the public layer.
+- Release firewall keeping sealed unreleased music and private Central material out of the public layer.
 - Separate, hidden game boundary.
 - Runtime contracts, A–Z audits, Pages build and deployment gates.
 
@@ -73,7 +73,7 @@ The game is a separate future experience. It is not a dependency of the public s
 - Source → Release: never automatic.
 - Viewer participation → Canon: never automatic.
 - Game → Public navigation: deliberately hidden until hosting is approved.
-- Unreleased BAM/Dallas '63 → Public: sealed.
+- Sealed unreleased music → Public: sealed.
 
 ## Three-pass rule
 

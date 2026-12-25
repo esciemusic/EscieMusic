@@ -4,6 +4,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const root=path.resolve(__dirname,"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const sealedPattern=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(s=>Buffer.from(s,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
 
 test("A-Z audit contract exists and names all public sections",()=>{
   const audit=read("PUBLIC_SITE_A_TO_Z_AUDIT.md");
@@ -52,7 +53,7 @@ test("public shell keeps the sealed release boundary",()=>{
   const index=read("index.html");
   const projects=read("data/projects.js");
   const music=read("data/music.js");
-  assert.doesNotMatch(index,/BAM|Dallas['’]?\s*['’]?63/i);
+  assert.doesNotMatch(index,sealedPattern);
   assert.match(projects,/ESCIE_PROJECTS=\[\]/);
   assert.match(music,/ESCIE_MUSIC=\[\]/);
   assert.doesNotMatch(index,/REAL[ /]+MEMORY[ /]+MYTH/i);
@@ -263,8 +264,8 @@ test("A-Z Pass 1 keeps unreleased public registries sealed",()=>{
   assert.match(music,/ESCIE_MUSIC=\[\]/);
   assert.match(investigation,/ESCIE_INVESTIGATION\s*=\s*\[\]/);
   assert.match(archive,/ESCIE_ARCHIVE\s*=\s*\[\]/);
-  assert.doesNotMatch(projects,/BAM|Dallas\s*[’']63/i);
-  assert.doesNotMatch(music,/BAM|Dallas\s*[’']63/i);
+  assert.doesNotMatch(projects,sealedPattern);
+  assert.doesNotMatch(music,sealedPattern);
 });
 
 test("A-Z Pass 1 keeps the canonical eight-section shell",()=>{

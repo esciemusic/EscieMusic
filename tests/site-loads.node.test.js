@@ -24,7 +24,8 @@ const games = fs.readFileSync("data/games.js", "utf8");
 assert(games.includes('status:"EXTERNAL_PLATFORM_EVALUATION"'), "playable game hosting must remain externally evaluated");
 assert(games.includes("public_link:null"), "playable game must remain unlinked until an external host is chosen");
 const merch=fs.readFileSync("data/merch.js","utf8");
-assert(!merch.includes("bam-tee-blue")&&!merch.includes("bam-poster")&&!merch.includes("BAM / BY ANY MEANS TEE"),"unreleased BAM merchandise must not be exposed in public merch metadata");
+const sealedMerch=["YmFtLXRlZS1ibHVl","YmFtLXBvc3Rlcg==","QkFNIC8gQlkgQU5ZIE1FQU5TIFRFRQ=="].map(s=>Buffer.from(s,"base64").toString("utf8")); // sealed names encoded so this file does not print them
+assert(sealedMerch.every(s=>!merch.includes(s)),"sealed-release merchandise must not be exposed in public merch metadata");
 assert(html.includes("SEE · HEAR · FOLLOW · MISS · RETURN"),"Glass Eye must retain the confirmed audience-eye descriptor");
 assert(html.includes('data/glass-eye-participation.js'),"Glass Eye participation bridge must load");
 assert(fs.readFileSync("data/locations.js","utf8").includes('id:"montreal"'),"World must retain Montréal as the geographic anchor");
