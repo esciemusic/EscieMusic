@@ -11,10 +11,10 @@ var TRACKS=[
 function build(){
  if(document.querySelector(".player-node"))return;
  var audio=new Audio(); var cur=0;
- var el=document.createElement("div"); el.className="player-node"; el.setAttribute("role","region"); el.setAttribute("aria-label","B.A.M player");
+ var el=document.createElement("div"); el.className="player-node closed"; el.setAttribute("role","region"); el.setAttribute("aria-label","B.A.M player");
  var opts=TRACKS.map(function(t,i){return '<option value="'+i+'">0'+(i+1)+' · '+t.title+(t.src?"":" — SOON")+'</option>';}).join("");
  el.innerHTML=
-  '<div class="player-band"><b>B.A.M</b><span>ESCIE · MONTRÉAL</span><button class="player-toggle" aria-label="Collapse player">—</button></div>'+
+  '<div class="player-band"><b>B.A.M</b><span>ESCIE · MONTRÉAL</span><button class="player-toggle" aria-label="Expand player">+</button></div>'+
   '<div class="player-body">'+
   '<div class="player-marquee"><div>BY ANY MEANS · I NEED A FLEX · SANA SANA · PUMPY TO THE CHEST · FIRST DROP LOADING ·&nbsp;</div></div>'+
   '<select class="player-select" aria-label="Choose track">'+opts+'</select>'+
@@ -33,7 +33,7 @@ function build(){
  }
  sel.addEventListener("change",function(){play(+sel.value);});
  el.addEventListener("click",function(e){
-   if(e.target.closest(".player-toggle")){el.classList.toggle("closed");e.target.textContent=el.classList.contains("closed")?"+":"—";return;}
+   if(e.target.closest(".player-toggle")){var opening=el.classList.contains("closed");el.classList.toggle("closed");e.target.textContent=el.classList.contains("closed")?"+":"—";if(opening){el.style.left="auto";el.style.top="auto";el.style.right="16px";el.style.bottom="16px";}return;}
    var b=e.target.closest("[data-a]");if(!b)return;
    if(b.dataset.a==="play")play(cur);
    if(b.dataset.a==="next")play(cur+1);
