@@ -650,7 +650,10 @@ test("A-Z Pass 1 canonical visual selectors remain across public styles",()=>{
 
 test("A-Z Pass 1 clothing disclosure fails closed for hidden or locked garments",()=>{
   const app=read("app.js");
-  assert.match(app,/getGlobal\("ESCIE_CLOTHING",\[\]\)\)\.filter\(item=>item&&item\.public_visibility!==\"hidden\"&&item\.release_status!==\"locked\"\)/);
+  assert.match(app,/release_status\|\|""\)\.toLowerCase\(\)==="released"/);
+  const clothing=read("data/clothing.js");
+  assert.strictEqual((clothing.match(/public_visibility:"hidden"/g)||[]).length,2);
+  assert.strictEqual((clothing.match(/release_status:"locked"/g)||[]).length,2);
 });
 
 
