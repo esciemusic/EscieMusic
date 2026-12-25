@@ -600,7 +600,7 @@ test("A-Z Pass 1 public audio playback accepts only safe URLs",()=>{
 test("A-Z Pass 1 Glass Eye YouTube fails closed and uses privacy embed",()=>{
   const app=read("app.js");
   assert.match(app,/youtube-nocookie\.com\/embed/);
-  assert.match(app,/AWAITING APPROVED VIDEO/);
+  assert.doesNotMatch(app,/AWAITING APPROVED VIDEO|HEAR \/ AWAITING APPROVED MEDIA/);
   assert.match(app,/allowfullscreen/);
 });
 
@@ -790,17 +790,16 @@ test("A-Z Pass 2 Glass Eye primary window contract stays approved and responsive
 });
 
 
-test("A-Z Pass 2 World includes the physical clothing layer without exposing locked merchandise",()=>{
+test("A-Z Pass 2 World hides the not-ready physical clothing layer without deleting locked merchandise data",()=>{
   const app=read("app.js");
-  const css=read("aesthetic.css");
   const merch=read("data/merch.js");
-  assert.ok(app.includes('id="merch-filters" class="merch-controls"'));
-  assert.ok(app.includes('id="merch-container" class="merch-container" hidden'));
-  assert.ok(app.includes('THE WORLD, WORN'));
-  assert.ok(css.includes(".world-wear-layer{"));
-  assert.ok(css.includes(".world-wear-layer .merch-container[hidden]{display:none!important}"));
+  const navigation=read("navigation.js");
+  assert.ok(!app.includes('id="merch-filters"'));
+  assert.ok(!app.includes("THE WORLD, WORN"));
+  assert.doesNotMatch(navigation,/CLOTHING|CURRENT WORK|#projects/);
   assert.match(merch,/public_visibility:"hidden"/);
   assert.match(merch,/release_status:"locked"/);
+  assert.match(merch,/storefront_url:""/);
 });
 
 
@@ -1070,7 +1069,7 @@ test("A-Z Pass 3 GLASS EYE media stays approval-gated and safely embedded",()=>{
   const config=read("data/glass-eye-video.js");
   assert.match(app,/glassEyeYouTubeURL\(videoConfig&&videoConfig\.url\)/);
   assert.match(app,/youtube-nocookie\.com\/embed/);
-  assert.match(app,/AWAITING APPROVED VIDEO/);
+  assert.doesNotMatch(app,/AWAITING APPROVED VIDEO|HEAR \/ AWAITING APPROVED MEDIA/);
   assert.match(app,/NO APPROVED AUDIO IS AVAILABLE YET\./);
   assert.match(config,/url:""/);
   assert.match(config,/artist-approved/i);

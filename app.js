@@ -760,7 +760,7 @@
     const container=byId("work-filters"); if(!container)return;
     const work=getWorkRecords(), filtered=getFilteredWorkRecords(), f=ESCIE_RUNTIME.workFilters||{};
     if(!work.length){
-      container.innerHTML='<div class="record-filters-empty"><span>PUBLIC WORK</span><strong>NO PUBLIC WORK RECORDS YET.</strong><p>Released work will appear here with its work filters when it enters the public record.</p></div>';
+      container.innerHTML="";
       return;
     }
     const vals=k=>Array.from(new Set(work.map(r=>r&&r[k]).filter(Boolean))).sort();
@@ -994,11 +994,6 @@
           '<span><strong>'+counts.person+'</strong> PEOPLE</span><span><strong>'+counts.moment+'</strong> MOMENTS</span><span><strong>'+counts.fragment+'</strong> FRAGMENTS</span><span><strong>'+counts.proof+'</strong> PROOF</span>'+
         '</div>'+
       '</div>'+
-      '<div class="world-wear-layer">'+
-        '<div class="world-wear-head"><p class="eyebrow">THE WORLD, WORN</p><span>PHYSICAL LAYER</span></div>'+
-        '<div id="merch-filters" class="merch-controls" aria-label="Clothing filters"></div>'+
-        '<div id="merch-container" class="merch-container" hidden></div>'+
-      '</div>'+
       '</div>';
   }
 
@@ -1146,11 +1141,13 @@
 function renderClothing(){
     const container=byId("clothing-container");
     if(!container)return;
-    const clothing=normalizeCollection(getGlobal("ESCIE_CLOTHING",[])).filter(item=>item&&item.public_visibility!=="hidden"&&item.release_status!=="locked");
+    const clothing=normalizeCollection(getGlobal("ESCIE_CLOTHING",[])).filter(item=>item&&String(item.public_visibility||"").toLowerCase()!=="hidden"&&String(item.release_status||"").toLowerCase()==="released");
     if(!clothing.length){
-      container.innerHTML='<div class="archive-status"><p class="eyebrow">CLOTHING STATE</p><h3>THE GARMENTS ARE READY.</h3><p>The first wardrobe will appear here as garments are approved for public release.</p></div>';
+      container.innerHTML="";
+      container.hidden=true;
       return;
     }
+    container.hidden=false;
     const cards=clothing.map(item=>{
       const category=String(item.category||"CORE");
       const stage=String(item.production_stage||"DESIGN");
@@ -1179,7 +1176,7 @@ function renderClothing(){
       return;
     }
     container.hidden=false;
-    const clothing=normalizeCollection(getGlobal("ESCIE_CLOTHING",[])).filter(item=>item&&item.type==="CLOTHING"&&String(item.public_visibility||"").toLowerCase()!=="hidden"&&String(item.release_status||"released").toLowerCase()==="released");
+    const clothing=normalizeCollection(getGlobal("ESCIE_CLOTHING",[])).filter(item=>item&&item.type==="CLOTHING"&&String(item.public_visibility||"").toLowerCase()!=="hidden"&&String(item.release_status||"").toLowerCase()==="released");
     const filterState=String(container.dataset.filter||"ALL").toUpperCase();
     const visible=clothing.filter(item=>filterState==="ALL"||String(item.category||"CORE").toUpperCase()===filterState);
     const storeUrl=safeExternalURL(config.storefront_url);
@@ -1218,7 +1215,7 @@ function renderClothing(){
         '<div><dt>PRODUCTION</dt><dd>'+escapeHTML(priority+" · "+(packet.quantity_decision||"HUMAN GATE"))+'</dd></div></dl>'+action+
         '</div></article>';
     }).join("");
-    const storeAction=storeUrl?'<a class="merch-store-link" href="'+escapeHTML(storeUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(storeLabel)+' ↗</a>':'<span class="merch-store-link is-disabled">STORE NOT CONNECTED</span>';
+    const storeAction=storeUrl?'<a class="merch-store-link" href="'+escapeHTML(storeUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(storeLabel)+' ↗</a>':'';
     container.innerHTML=intro+
       '<div class="merch-statusbar"><div><span class="eyebrow">DROP 001 / HEART ON MY SLEEVE</span><strong>'+visible.length+' PHYSICAL RECORD'+(visible.length===1?"":"S")+'</strong></div>'+
       '<p>Presentation lives here. Checkout, inventory, shipping and taxes remain outside the universe interface.</p>'+storeAction+'</div>'+
@@ -1227,8 +1224,8 @@ function renderClothing(){
 
   function bindMerchFilters(){
     const host=byId("merch-filters");
-    const clothing=normalizeCollection(getGlobal("ESCIE_CLOTHING",[])).filter(item=>item&&item.type==="CLOTHING");
-    if(host){
+    const clothing=normalizeCollection(getGlobal("ESCIE_CLOTHING",[])).filter(item=>item&&item.type==="CLOTHING"&&String(item.public_visibility||"").toLowerCase()!=="hidden"&&String(item.release_status||"").toLowerCase()==="released");
+    if(host&&clothing.length){
       const categories=Array.from(new Set(clothing.map(item=>String(item.category||"CORE").toUpperCase()))).sort();
       const current=String(byId("merch-container")?.dataset.filter||"ALL").toUpperCase();
       host.innerHTML=["ALL"].concat(categories).map(value=>'<button type="button" class="merch-filter '+(current===value?"is-active":"")+'" data-merch-filter="'+escapeHTML(value)+'">'+escapeHTML(value)+'</button>').join("");
@@ -1467,7 +1464,7 @@ function renderClothing(){
           '<div class="glass-video-label"><span>GLASS EYE / PRIMARY WINDOW</span><span>YOUTUBE</span></div>'+
           '<div class="glass-video-frame"><iframe src="'+esc(videoURL)+'" title="Glass Eye primary YouTube window" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; trace-share" allowfullscreen></iframe></div>'+
         '</div>'
-      : '<div class="glass-video-window glass-video-window-empty" data-glass-video-window aria-label="Glass Eye primary video window"><div class="glass-video-label"><span>GLASS EYE / PRIMARY WINDOW</span><span>YOUTUBE</span></div><div class="glass-video-placeholder"><span>PUBLIC VIDEO WINDOW</span><strong>AWAITING APPROVED VIDEO</strong></div></div>';
+      : "";
     container.innerHTML=
       '<div class="glass-frame glass-eye-interface">'+
         '<div class="glass-readout"><span>THE GLASS EYE</span><span>VIEWER LAYER / LOCAL MEMORY</span></div>'+
@@ -1484,7 +1481,7 @@ function renderClothing(){
         '<p class="glass-eye-body">'+esc(t.body)+'</p>'+
         '<div class="glass-eye-actions" role="group" aria-label="Glass Eye actions">'+
           '<button type="button" data-glass-eye-action="observe" aria-pressed="false">'+esc(t.see)+'</button>'+
-          '<button type="button" data-glass-eye-action="hear" aria-pressed="false"'+(videoURL?'':' disabled')+'>'+esc(videoURL?"PLAY THE SIGNAL":"HEAR / AWAITING APPROVED MEDIA")+'</button>'+
+          (videoURL?'<button type="button" data-glass-eye-action="hear" aria-pressed="false">'+esc("PLAY THE SIGNAL")+'</button>':"")+
           '<button type="button" data-glass-eye-action="follow" aria-pressed="false">'+esc(t.follow)+'</button>'+
           '<button type="button" data-glass-eye-action="return" aria-pressed="false">'+esc(t.return)+'</button>'+
           '<button type="button" class="glass-info-action" data-glass-eye-action="info" aria-pressed="false" aria-label="Glass Eye information">'+esc(t.info)+'</button>'+

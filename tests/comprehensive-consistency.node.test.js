@@ -69,3 +69,13 @@ test("empty MUSIC and NOW states carry still-in-the-lab copy, sealed project hid
     assert.ok(language.split(key).length>=4,key+" en/fr/es");
   }
 });
+
+test("not-ready functions stay hidden from public view",()=>{
+  const app=read("app.js"), navigation=read("navigation.js"), clothing=read("data/clothing.js"), merch=read("data/merch.js");
+  assert.doesNotMatch(navigation,/CLOTHING|CURRENT WORK|#projects/);
+  assert.doesNotMatch(app,/THE WORLD, WORN|AWAITING APPROVED VIDEO|HEAR \/ AWAITING|STORE NOT CONNECTED.*merch-container|THE GARMENTS ARE READY|NO PUBLIC WORK RECORDS YET/);
+  assert.equal((clothing.match(/public_visibility:"hidden"/g)||[]).length,2);
+  assert.equal((clothing.match(/release_status:"locked"/g)||[]).length,2);
+  assert.match(merch,/public_visibility:"hidden"/);
+  assert.match(app,/STILL IN THE LAB/);
+});

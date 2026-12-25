@@ -49,6 +49,8 @@
       category:"CORE",
       garment:"Heavy pullover hoodie",
       status:"DESIGN_READY",
+      release_status:"locked",
+      public_visibility:"hidden",
       production_stage:"SAMPLE",
       color:"WASHED BLACK",
       fabric:"Cotton-faced fleece",
