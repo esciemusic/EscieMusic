@@ -23,7 +23,7 @@ N Navigation — every public route maps to a real section.
 O Open/closed state — closed rows stay tight; open rows create room.
 P Performance — no unnecessary observers or repeated rendering.
 Q Quality — typography, contrast, spacing and states are coherent.
-R Release — BAM/Dallas and unreleased work stay sealed.
+R Release — sealed and unreleased work stays sealed.
 S Symbols — canonical section IDs and responsive interactions.
 T Theme — dark/light preserve hierarchy and accessibility.
 U URLs — external links are safe and valid.
@@ -51,7 +51,7 @@ ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.
 THE FATHER · THE MAN · THE MONSTER
 
 ## Exclusions
-No reality-classification filter. No automatic public publication. No unreleased BAM/Dallas material. No private Central workspace on the public site. No forced ARG/puzzle framing. No manufactured relationships. No game dependency while the game remains intentionally hidden.
+No reality-classification filter. No automatic public publication. No sealed unreleased material. No private Central workspace on the public site. No forced ARG/puzzle framing. No manufactured relationships. No game dependency while the game remains intentionally hidden.
 
 This is the standing audit contract for every subsequent public-site optimization pass.
 
@@ -116,7 +116,7 @@ This is the standing audit contract for every subsequent public-site optimizatio
 
 ### Pass 1 — release/disclosure/shell checkpoint
 - Public project, music, investigation, and archive registries remain sealed/empty until approved transmission.
-- No BAM or Dallas ’63 material is present in the public project/music registries.
+- No sealed unreleased material is present in the public project/music registries.
 - The canonical public shell remains the eight approved sections: NOW, ART, THE WORLD, TRACE, THE ARCHIVES, THE CASE FILES, GLASS EYE, ESCIE.
 - This checkpoint protects the public/private disclosure boundary while preserving the existing section architecture.
 
@@ -260,7 +260,7 @@ This is the standing audit contract for every subsequent public-site optimizatio
 - Symbol signal colors are synchronized between Index and World.
 - Globe nodes remain identifiable without a permanent legend.
 - Symbol consistency regression coverage is present in tests/symbol-consistency.node.test.js and included in the Contracts workflow.
-- The symbol pass does not publish unreleased BAM, lyric, case-file or private Central material.
+- The symbol pass does not publish sealed unreleased, lyric, case-file or private Central material.
 
 ## Current public-site release status
 

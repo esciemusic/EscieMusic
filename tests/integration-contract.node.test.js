@@ -17,7 +17,7 @@ test("public/Central integration boundary remains explicit",()=>{
   assert.match(contract,/no automatic ingestion/);
   assert.match(contract,/BRAIN → CANON/);
   assert.match(contract,/EXTERNAL PLATFORM → CANON/);
-  assert.match(contract,/Unreleased BAM\/Dallas '63/);
+  assert.match(contract,/Sealed unreleased music remains private/);
   assert.match(contract,/game remains a separate full-screen experience/);
 });
 

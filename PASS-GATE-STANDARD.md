@@ -24,7 +24,7 @@ A pass is **100% complete only when all seven gates are green**. Percent estimat
 4. **Deployment does not prove live health.** Gate 7 requires the deployed live audit.
 5. **A transient failure may be retried, not ignored.** Persistent failures remain red.
 6. **Smallest demonstrated fix first.** Do not add architecture unless a gate exposes a real architectural deficiency.
-7. **No automatic release of private or unreleased material.** Agent suggestions, visitor contributions, Central state, and unreleased BAM material remain behind their approval boundaries.
+7. **No automatic release of private or unreleased material.** Agent suggestions, visitor contributions, Central state, and sealed unreleased material remains behind their approval boundaries.
 8. **No automatic modification during audit.** Audit reports the failure and smallest fix; implementation requires an explicit continuation/approval step.
 9. **A pass closes only at 7/7.** If any gate is red or unverified, the pass remains open.
 

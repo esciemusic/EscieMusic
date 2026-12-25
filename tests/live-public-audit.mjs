@@ -18,9 +18,7 @@ const check = (ok, message) => {
 };
 
 const forbiddenRuntime = [
-  "Dallas ’63",
-  "Dallas '63",
-  "Pumpy to the Chest",
+  ...["RGFsbGFzIOKAmTYz","RGFsbGFzICc2Mw==","UHVtcHkgdG8gdGhlIENoZXN0"].map(s=>Buffer.from(s,"base64").toString("utf8")), // sealed names encoded so this file does not print them
   "BACC 2 BASICS",
   "EscieCentral",
   "central-api",

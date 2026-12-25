@@ -99,7 +99,7 @@ Artist approval remains the final authority for canonical public release.
 
 The November 22 discovery sequence is the first controlled manifestation of this architecture.
 
-Its artifacts should appear publicly through ART, THE WORLD and GLASS EYE. The Case File remains the deeper source/bridge. BAM and Dallas '63 remain sealed until their approved reveal.
+Its artifacts should appear publicly through ART, THE WORLD and GLASS EYE. The Case File remains the deeper source/bridge. Unreleased music remains sealed until its approved reveal.
 
 ## Design principle
 

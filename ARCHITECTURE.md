@@ -135,4 +135,4 @@ Public work should feel discovered rather than assigned as a puzzle. Do not manu
 
 ### November 22, 2026
 
-The first discovery sequence is a Case File output. D01–D12 are finished artifacts mapped into ART, THE WORLD and GLASS EYE, with NOW optionally surfacing the current artifact. The campaign remains manually published while Central connections are not operational. The BAM/Dallas '63 release gate remains sealed until explicit artist approval.
+The first discovery sequence is a Case File output. D01–D12 are finished artifacts mapped into ART, THE WORLD and GLASS EYE, with NOW optionally surfacing the current artifact. The campaign remains manually published while Central connections are not operational. The sealed-release gate remains closed until explicit artist approval.

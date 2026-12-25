@@ -293,7 +293,7 @@ The ecosystem MUST NOT become:
 - Glass Eye as a social feed/ARG/game dependency
 - public Reality Filter
 - game embedded as an iframe dependency of the public site
-- unreleased/private BAM case material entering public TRACE
+- unreleased/private sealed case material entering public TRACE
 
 ## 18. Next verification gate
 

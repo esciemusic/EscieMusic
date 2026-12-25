@@ -9,7 +9,7 @@ The public ESCIE site and ESCIE Central are separate platforms but one ESCIE ent
 - Central canonicalization and public release are separate human-approved gates.
 - The public site consumes only the public-safe projection.
 - Public participation is not automatically canonical.
-- Unreleased BAM, private case files, credentials and restricted material never enter the public projection.
+- Sealed unreleased music, private case files, credentials and restricted material never enter the public projection.
 - The public site has no automatic ingestion into Central.
 - Public participation never becomes canonical without Central review and human approval.
 
@@ -22,5 +22,5 @@ SOURCE → ENTITY → CANONICAL → SURFACE APPROVAL → PUBLIC PROJECTION → P
 CENTRAL → PUBLIC: approved, release-eligible, public-safe outputs.
 BRAIN → CANON: Central learning and canonicalization path.
 EXTERNAL PLATFORM → CANON: external inputs enter through controlled ingestion and review.
-Unreleased BAM/Dallas '63 remains private until its release gate is approved.
+Sealed unreleased music remains private until its release gate is approved.
 The game remains a separate full-screen experience.

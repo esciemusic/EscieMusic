@@ -55,7 +55,7 @@ test("empty MUSIC and NOW states carry neutral loading info, sealed project hidd
   const app=read("app.js");
   assert.match(app,/MUSIC IS LOADING — NOTHING TRANSMITTED HERE YET/);
   assert.match(app,/NO TRACKS TRANSMITTED HERE YET/);
-  const sealed=new RegExp([["B","A","M"].join("\\."),["BY","ANY","MEANS"].join(" "),["SANA","SANA"].join(" "),["PUMPY"].join(""),["I","NEED","A","FLEX"].join(" ")].join("|"),"i");
+  const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(s=>Buffer.from(s,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
   for(const f of ["index.html","app.js","language.js","player-node.js"]){
     assert.doesNotMatch(read(f),sealed,f+" must not expose the sealed project");
   }

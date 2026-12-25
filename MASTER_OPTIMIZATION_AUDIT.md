@@ -18,7 +18,7 @@ THE FATHER · THE MAN · THE MONSTER
 
 Protected decisions:
 - No Reality Filter / REAL / MEMORY / DRAMATIZED / FICTIONALIZED / MYTH classification.
-- No unreleased BAM or Dallas '63 material in the public release layer.
+- No sealed unreleased material in the public release layer.
 - No automatic public publication.
 - Central remains private and separate.
 - The game remains hidden from the public doorway until its hosting/platform decision is deliberately reopened.
@@ -47,7 +47,7 @@ N Navigation: eight canonical routes only.
 O Open/closed: closed panels reserve no layout space.
 P Performance: no recurring public interval; visual IntersectionObserver unobserves after activation.
 Q Quality: selector and interaction regressions protected.
-R Release: BAM/Dallas/private material sealed.
+R Release: sealed/private material stays sealed.
 S Symbols: motifs are real actionable controls.
 T Theme: dark/light canonical visual selectors aligned.
 U URLs: external links use protocol allowlisting / safe URL handling.
@@ -99,7 +99,7 @@ ENTRY
 NOW
 - Current signal/current transmission surface.
 - Public music appears only when genuinely public/released.
-- No unreleased BAM/Dallas material is injected.
+- No sealed unreleased material is injected.
 
 ART
 - Broad art category remains capable of music, projects and future poetry/writing/visual work.
@@ -143,7 +143,7 @@ GLASS EYE
 ESCIE
 - Artist statement is canonical.
 - Father/Man/Monster facets remain.
-- No BAM/Dallas identity leakage.
+- No sealed-release identity leakage.
 - Presentation remains intentionally sparse.
 
 ## Security/disclosure audit
@@ -284,7 +284,7 @@ GREEN. The public doorway, release firewall, integration boundary and deployment
 - Public GitHub Pages deployment #2837: SUCCESS.
 - Public Pages build/deployment #2969: SUCCESS.
 - Public Live Audit #19: SUCCESS.
-- Live public audit checked reachability, doorway, navigation, accordion collapse, dead-spacing, symbols/interactions, Glass Eye, language/theme controls, mobile, desktop and the public BAM/private-content boundary.
+- Live public audit checked reachability, doorway, navigation, accordion collapse, dead-spacing, symbols/interactions, Glass Eye, language/theme controls, mobile, desktop and the public sealed/private-content boundary.
 - Unified entity integration contract is passing, including the explicit no-automatic-ingestion boundary.
 - Central HEAD: c865273b3643dc5b12eeea41c7a7d5370143edd1.
 - Central Contracts #670: SUCCESS.

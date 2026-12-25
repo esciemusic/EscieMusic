@@ -169,7 +169,7 @@ Audience participation does not automatically become Central canon.
 
 ## Release firewall
 
-Unreleased BAM/Dallas '63, private case files, credentials, private media, and operational Central state must never enter TRACE public projection.
+Sealed unreleased music, private case files, credentials, private media, and operational Central state must never enter TRACE public projection.
 
 A locked record resolves to no public node.
 
@@ -215,7 +215,7 @@ The visitor's trail is local viewer memory and is not canon.
 - no silent canonization
 - no silent truth claims
 - no private-to-public leakage
-- no unreleased BAM exposure
+- no sealed-release exposure
 - reverse traversal without mutation
 - public projection before public rendering
 - relationship state remains visible when intentionally disclosed

@@ -55,7 +55,7 @@ test("Glass Eye Pass 3 keeps the public integration boundary explicit",()=>{
   assert.match(contract,/CENTRAL → PUBLIC/);
   assert.match(contract,/approved, release-eligible, public-safe outputs/);
   assert.match(contract,/no automatic ingestion/);
-  assert.match(contract,/Unreleased BAM\/Dallas '63/);
+  assert.match(contract,/Sealed unreleased music remains private/);
 });
 
 

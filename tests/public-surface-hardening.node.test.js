@@ -4,6 +4,7 @@ const fs=require("node:fs");
 const path=require("node:path");
 const root=path.resolve(__dirname,"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const sealedPattern=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(s=>Buffer.from(s,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
 
 test("closed public sections collapse to their index row",()=>{
   const css=read("aesthetic.css");
@@ -17,7 +18,7 @@ test("public source keeps unreleased work sealed",()=>{
   const music=read("data/music.js");
   const investigation=read("data/investigation.js");
   const runtime=read("data/release-runtime.js");
-  assert.doesNotMatch(index,/BAM|Dallas['’]?\s*['’]?63/i,"index must not expose unreleased BAM/Dallas content");
+  assert.doesNotMatch(index,sealedPattern,"index must not expose sealed unreleased content");
   assert.match(projects,/ESCIE_PROJECTS=\[\]/,"public project registry must remain empty until release");
   assert.match(music,/ESCIE_MUSIC=\[\]/,"public music registry must remain empty until release");
   assert.match(investigation,/ESCIE_INVESTIGATION = \[\]/,"public investigation registry must remain empty until approved case-file material exists");
