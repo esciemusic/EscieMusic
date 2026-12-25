@@ -108,7 +108,7 @@ test("A-Z Pass 4 locks standalone ESCIE identity metadata",()=>{
   assert.match(index,/name="description" content="ESCIE — rapper and artist from Montréal/);
   assert.match(index,/application\/ld\+json/);
   assert.match(index,/"@type": "Person"/);
-  assert.match(index,/"sameAs": \["https:\/\/www\.instagram\.com\/officialescie"\]/);
+  assert.match(index,/"sameAs": \["https:\/\/www\.instagram\.com\/officialescie","https:\/\/www\.youtube\.com\/@esciemusic","https:\/\/www\.tiktok\.com\/@esciemusic"\]/);
   assert.match(index,/name="theme-color" content="#050505"/);
   assert.match(emblem,/<title id="title">ESCIE<\/title>/);
   assert.match(emblem,/M32 3L54 30 32 61 10 30 32 3Z/);
