@@ -14,4 +14,10 @@ assert(!/:(?:hover|focus-visible)[^{]*\{[^}]*outline\s*:\s*none/i.test(style),"p
 assert(!/:(?:hover|focus-visible)[^{]*\{[^}]*outline\s*:\s*none/i.test(aesthetic),"public aesthetic styles must not remove focus outlines");
 assert(/iframe[^>]*(?:aria-hidden="true"[^>]*tabindex="-1"|tabindex="-1"[^>]*aria-hidden="true")/.test(visuals),"decorative visual iframes must be removed from the accessibility focus order");
 assert(visuals.includes('loading="lazy"'),"visual media must remain lazy loaded");
+assert(!index.includes('aria-hidden="false"'),"focusable links must not carry redundant aria-hidden=false");
+assert(index.includes('data-language="fr" lang="fr"') && index.includes('data-language="es" lang="es"') && index.includes('data-language="en" lang="en"'),"language options must declare their language for assistive tech");
+assert((index.match(/data-skyline-layer="(?:night|dusk|day)" alt="" aria-hidden="true" decoding="async"/g)||[]).length===3,"hero skyline layers must decode asynchronously");
+for(const labelled of ["hero-skyline-map","entry-world-globe","record-filters","art-carousel","footer-social"]){
+  assert(new RegExp('class="[^"]*'+labelled+'[^"]*" role="group" aria-label=').test(index),labelled+" label must sit on a group role, not a generic div");
+}
 console.log("Accessibility/performance contract: PASS");
