@@ -12,6 +12,8 @@
   <meta property="og:site_name" content="ESCIE">
   <meta property="og:url" content="https://esciemusic.github.io/EscieMusic/">
   <meta property="og:locale" content="en_CA">
+  <meta property="og:locale:alternate" content="fr_CA">
+  <meta property="og:locale:alternate" content="es">
   <meta property="og:image" content="https://esciemusic.github.io/EscieMusic/assets/escie-emblem.svg">
   <meta property="og:image:type" content="image/svg+xml">
   <meta property="og:image:alt" content="ESCIE emblem">
@@ -32,6 +34,9 @@
     "url": "https://esciemusic.github.io/EscieMusic/",
     "image": "https://esciemusic.github.io/EscieMusic/assets/escie-emblem.svg",
     "email": "escie.mgmt@gmail.com",
+    "genre": ["Hip hop","Rap"],
+    "knowsLanguage": ["en","fr","es"],
+    "contactPoint": {"@type": "ContactPoint", "contactType": "booking", "email": "escie.mgmt@gmail.com"},
     "homeLocation": {"@type": "Place", "name": "Montréal, Québec, Canada"},
     "sameAs": ["https://www.instagram.com/officialescie","https://www.youtube.com/@esciemusic","https://www.tiktok.com/@esciemusic","https://audiomack.com/esciemgmt","https://soundcloud.com/escie-232784638"]
   }
@@ -92,12 +97,12 @@
   </header>
 
   <main id="main-content" tabindex="-1">
-    <section id="entry" class="site-section entry-section">
+    <section id="entry" class="site-section entry-section" aria-labelledby="entry-heading">
       <div class="section-inner">
         <div id="entry-container" class="content-container">
           <div class="entry-inner">
             <a id="hero-now-node" class="hero-now-node" href="#now" aria-label="Open NOW" data-depth-door="deep"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#now"></use></svg><span class="hero-now-label">NOW</span></a>
-            <h1><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio" data-depth-door="surface">ESCIE</a></h1>
+            <h1 id="entry-heading"><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio" data-depth-door="surface">ESCIE</a></h1>
             <p id="entry-tagline" class="hero-tagline">A GOOD PERSON. I'M JUST NOT NICE.</p>
             <a id="entry-location" class="hero-location hero-location-link" href="#world-node=world-montreal" aria-label="Explore Montréal">MONTRÉAL, QUÉBEC, CANADA</a>
             <p class="hero-identity-line">RAPPER · ARTIST · MONTRÉAL</p>
@@ -106,6 +111,7 @@
               <a class="hero-path" href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOK / CONTACT</a>
               <a class="hero-path" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
             </nav>
+            <div id="entry-social" class="entry-social" role="group" aria-label="External signal"></div>
             <a class="hero-scroll-cue" href="#now" aria-label="Scroll to NOW"><span>SCROLL</span><span aria-hidden="true">↓</span></a>
             <div class="hero-skyline-map" role="group" aria-label="Montréal skyline doorway">
               <a class="hero-skyline-link" href="#world-node=world-parc-extension" aria-label="Enter Parc-Extension" data-depth-door="deep">
@@ -157,29 +163,29 @@
       </div>
     </section>
 
-    <section id="now" class="site-section now-section">
+    <section id="now" class="site-section now-section" aria-labelledby="now-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-now" data-visual-section="now" aria-hidden="true"><span class="visual-nightlight"></span><span class="visual-horizon"></span><span class="visual-flicker"></span></div>
-        <h2>NOW</h2>
+        <h2 id="now-heading">NOW</h2>
         <p class="section-lede">WHAT IS ALIVE RIGHT NOW. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT.</p>
         <div id="now-container" class="content-container"></div>
       </div>
     </section>
 
-    <section id="art" class="site-section art-section">
+    <section id="art" class="site-section art-section" aria-labelledby="art-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-art" data-visual-section="art" aria-hidden="true"><span class="visual-vhs"></span><span class="visual-daisy"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#daisy"></use></svg></span><span class="visual-scanline"></span></div>
-        <h2>ART</h2>
+        <h2 id="art-heading">ART</h2>
         <p class="art-threshold">WHERE LIFE BECOMES THE MEDIUM.</p>
         <p class="section-lede">BROAD STROKES AND FINE LINES — THE THINGS ESCIE MAKES FROM LIFE.</p>
         <div id="art-container" class="content-container">
           <div id="work-filters" class="record-filters" role="group" aria-label="Filter work"></div>
           <div id="art-forms" class="art-carousel" role="group" aria-label="Creative forms">
             <div class="art-carousel-nav" role="tablist" aria-label="Art categories">
-              <div tabindex="0" class="art-carousel-tab is-active" role="tab" aria-selected="true" aria-controls="art-slide-music" id="art-tab-music" data-art-target="music">MUSIC</div>
-              <div tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-words" id="art-tab-words" data-art-target="words">WORDS</div>
-              <div tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-visual" id="art-tab-visual" data-art-target="visual">VISUAL</div>
-              <div tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-projects" id="art-tab-projects" data-art-target="projects">PROJECTS</div>
+              <button type="button" tabindex="0" class="art-carousel-tab is-active" role="tab" aria-selected="true" aria-controls="art-slide-music" id="art-tab-music" data-art-target="music">MUSIC</button>
+              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-words" id="art-tab-words" data-art-target="words">WORDS</button>
+              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-visual" id="art-tab-visual" data-art-target="visual">VISUAL</button>
+              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-projects" id="art-tab-projects" data-art-target="projects">PROJECTS</button>
             </div>
             <div class="art-carousel-viewport" aria-live="polite" tabindex="0">
               <div class="art-carousel-track">
@@ -190,58 +196,58 @@
               </div>
             </div>
             <div class="art-carousel-controls">
-              <span tabindex="0" role="button" class="art-carousel-arrow" data-art-prev aria-label="Previous art category">‹</span>
+              <button type="button" class="art-carousel-arrow" data-art-prev aria-label="Previous art category">‹</button>
               <span class="art-carousel-position" aria-hidden="true">01 / 04</span>
-              <span tabindex="0" role="button" class="art-carousel-arrow" data-art-next aria-label="Next art category">›</span>
+              <button type="button" class="art-carousel-arrow" data-art-next aria-label="Next art category">›</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="world" class="site-section world-section"><div class="section-inner"><div class="section-visual section-visual-world" data-visual-section="world" aria-hidden="true"><span class="visual-map-grid"></span><span class="visual-montreal-mark" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#montreal-mark"></use></svg></span><span class="visual-route-line"></span><span class="visual-location-dot"></span></div><h2>THE WORLD</h2><div id="world-container" class="content-container"></div></div></section>
+    <section id="world" class="site-section world-section" aria-labelledby="world-heading"><div class="section-inner"><div class="section-visual section-visual-world" data-visual-section="world" aria-hidden="true"><span class="visual-map-grid"></span><span class="visual-montreal-mark" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#montreal-mark"></use></svg></span><span class="visual-route-line"></span><span class="visual-location-dot"></span></div><h2 id="world-heading">THE WORLD</h2><p class="section-lede">PEOPLE, PLACES AND MOMENTS — MONTRÉAL FIRST, THEN EVERYWHERE THE SIGNAL REACHES.</p><div id="world-container" class="content-container"></div></div></section>
 
-    <section id="trace" class="site-section trace-section">
+    <section id="trace" class="site-section trace-section" aria-labelledby="trace-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-web" data-visual-section="web" aria-hidden="true"><span class="visual-key"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#key"></use></svg></span><span class="visual-node n1"></span><span class="visual-node n2"></span><span class="visual-node n3"></span><span class="visual-wire w1"></span><span class="visual-wire w2"></span><span class="visual-wire w3"></span></div>
-        <h2>TRACE</h2>
+        <h2 id="trace-heading">TRACE</h2>
         <p class="section-lede">THE CONNECTIONS BETWEEN PEOPLE, PLACES, MOMENTS, RECORDS AND SIGNALS.</p>
         <div id="trace-container" class="content-container"></div>
       </div>
     </section>
 
-    <section id="archives" class="site-section archives-section">
+    <section id="archives" class="site-section archives-section" aria-labelledby="archives-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-archives" data-visual-section="archives" aria-hidden="true"><span class="visual-tape"></span><span class="visual-shoe"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#child-shoe"></use></svg></span><span class="visual-chair"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#empty-chair"></use></svg></span><span class="visual-date"></span></div>
-        <h2>THE ARCHIVES</h2>
+        <h2 id="archives-heading">THE ARCHIVES</h2>
         <p class="section-lede">WHAT WAS LEFT BEHIND. RECORDS, FRAGMENTS, SOURCES, IMAGES AND TRACES.</p>
         <div id="archive-container" class="content-container"></div>
       </div>
     </section>
 
-    <section id="investigation" class="site-section investigation-section">
+    <section id="investigation" class="site-section investigation-section" aria-labelledby="investigation-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-investigation" data-visual-section="investigation" aria-hidden="true"><span class="visual-lens" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#case-files"></use></svg></span><span class="visual-cross"></span><span class="visual-evidence e1"></span><span class="visual-evidence e2"></span></div>
-        <h2>THE CASE FILES</h2>
+        <h2 id="investigation-heading">THE CASE FILES</h2>
         <p class="section-lede">QUESTIONS, EVIDENCE, CONTRADICTIONS AND UNRESOLVED THREADS — FOLLOW WHAT THE RECORD CAN SUPPORT.</p>
         <div id="investigation-container" class="content-container"></div>
       </div>
     </section>
 
-    <section id="glass-eye" class="site-section glass-eye-section">
+    <section id="glass-eye" class="site-section glass-eye-section" aria-labelledby="glass-eye-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-glass-eye" data-visual-section="glass-eye" aria-hidden="true"><span class="visual-eye-ring" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#aperture"></use></svg></span><span class="visual-eye-dot"></span><span class="visual-glass-scan"></span></div>
-        <h2>GLASS EYE</h2>
+        <h2 id="glass-eye-heading">GLASS EYE</h2>
         <p class="section-lede">SEE · HEAR · FOLLOW · MISS · RETURN</p>
         <div id="glass-eye-panel" role="region" aria-label="The Glass Eye"><div id="glass-eye-container" class="content-container"></div></div>
       </div>
     </section>
 
-    <section id="escie" class="site-section escie-section">
+    <section id="escie" class="site-section escie-section" aria-labelledby="escie-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-escie" data-visual-section="escie" aria-hidden="true"><span class="visual-presence"></span><span class="visual-pulse"></span></div>
         <div class="escie-emblem" aria-hidden="true"><svg class="escie-emblem-glyph" viewBox="0 0 64 64" focusable="false"><use href="./assets/escie-symbols.svg#escie-emblem"></use></svg></div>
-        <h2>ESCIE</h2>
+        <h2 id="escie-heading">ESCIE</h2>
         <p class="section-lede">ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.</p>
         <p class="section-lede">ARS LONGA, VITA BREVIS.</p>
         <div id="escie-container" class="content-container">
@@ -249,6 +255,22 @@
         </div>
       </div>
     </section>
+    <noscript>
+      <section class="site-section" aria-label="ESCIE summary">
+        <div class="section-inner">
+          <h2>ESCIE</h2>
+          <p class="section-lede">ESCIE — rapper and artist from Montréal, Québec, Canada. A good person. I'm just not nice. The art speaks for itself. B.A.M (By Any Means) is loading — no tracks are transmitted here yet.</p>
+          <p><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a></p>
+          <p>
+            <a href="https://www.instagram.com/officialescie">INSTAGRAM</a> ·
+            <a href="https://www.youtube.com/@esciemusic">YOUTUBE</a> ·
+            <a href="https://www.tiktok.com/@esciemusic">TIKTOK</a> ·
+            <a href="https://audiomack.com/esciemgmt">AUDIOMACK</a> ·
+            <a href="https://soundcloud.com/escie-232784638">SOUNDCLOUD</a>
+          </p>
+        </div>
+      </section>
+    </noscript>
   </main>
 
   <footer class="site-footer">
