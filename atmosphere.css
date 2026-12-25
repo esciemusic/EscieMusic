@@ -475,3 +475,12 @@ html,body{overflow-x:hidden}
  .world-section [class*="node"]{position:relative !important;left:auto !important;right:auto !important;top:auto !important}
  .trace-section h2,.trace-section h3,.world-section h2,.world-section h3{overflow-wrap:break-word}
 }
+
+/* Phone polish 2026-12-24 check: GLASS EYE spacing, header, index overlay */
+.glass-eye-last{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0}
+.glass-eye-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;clear:both}
+@media (max-width:700px){
+ header,.site-header,.top-bar{backdrop-filter:blur(10px);background:rgba(3,3,8,.72)}
+ [class*="index-overlay"] [class*="grid"],[class*="open-index"] [class*="grid"]{grid-template-columns:1fr !important}
+ .glass-eye-panel h3,.glass-eye-panel h4{margin-top:18px;clear:both}
+}
