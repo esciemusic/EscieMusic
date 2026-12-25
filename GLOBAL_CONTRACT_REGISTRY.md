@@ -273,7 +273,7 @@ Discussion is never treated as implementation evidence.
 | EMPTYHELL global integration | PARTIAL | Independent game foundation verified; global bridge not complete |
 | EVERYBODY implementation | UNKNOWN | No authoritative ESCIE implementation evidence verified |
 | COD security boundary | PARTIAL | Security-core repository and fail-closed native boundary verified; production messaging incomplete; global identity envelope now implemented |
-| Version negotiation | PARTIAL → IMPLEMENTED FOUNDATION | ESCIE Music now has fail-closed MAJOR compatibility negotiation with TDD coverage; cross-project runtime matrix remains pending |
+| Version negotiation | IMPLEMENTED FOUNDATION | ESCIE Music has fail-closed MAJOR compatibility negotiation; a verified cross-project identity-contract compatibility matrix now covers ESCIE Music, ESCIE Central, EMPTYHELL, and COD ENCRYPTED; migration-window enforcement remains pending |
 | Revocation | DESIGNED | Contract defined; end-to-end verification pending |
 | Failure isolation | DESIGNED / PARTIAL | Boundaries defined; cross-project tests pending |
 | Cross-project contract tests | PARTIAL | Project-local identity contract tests now exist; end-to-end cross-project matrix still pending |
@@ -363,3 +363,18 @@ ESCIE Music now exposes a project-local contract version negotiation helper at `
 - Local execution of the four new test cases passed in an isolated Node.js run. Repository-wide CI remains unverified because the environment could not resolve `raw.githubusercontent.com`.
 
 Classification: **IMPLEMENTED FOUNDATION — project-local fail-closed negotiation exists; cross-project compatibility matrix and migration-window enforcement remain pending**.
+
+
+### Cross-project version compatibility matrix — 2026-12-25
+
+The first explicit compatibility matrix has been added without creating a shared runtime or database.
+
+- Matrix implementation: `data/global-compatibility-matrix.js`.
+- TDD coverage: `tests/global-compatibility-matrix.node.test.js`.
+- Verified identity-contract version: `1.0.0` for ESCIE Music, ESCIE Central, EMPTYHELL, and COD ENCRYPTED.
+- Evidence is tied to each project's current identity implementation path; EVERYBODY remains excluded because its implementation status is UNKNOWN.
+- Same-MAJOR compatibility is accepted; incompatible MAJOR versions and malformed/missing versions fail closed.
+- The four matrix tests passed in an isolated Node.js execution on 2026-12-25.
+- This matrix is an evidence snapshot, not a shared runtime registry and must be refreshed when a project's identity-contract version changes.
+
+Classification: **IMPLEMENTED FOUNDATION — current verified projects are compatibility-mapped; migration-window enforcement, revocation, and end-to-end cross-project runtime tests remain pending**.
