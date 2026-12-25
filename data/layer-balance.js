@@ -15,7 +15,7 @@
       },
       public:{
         role:"DOORWAY / CANONICAL EXPERIENCE",
-        owns:["identity","music","BAM","art","archive","investigation-presentation","Glass Eye","The World entry","public-navigation","read-only-canonical-projections"],
+        owns:["identity","music","unreleased-music","art","archive","investigation-presentation","Glass Eye","The World entry","public-navigation","read-only-canonical-projections"],
         doesNotOwn:["private-operator-control","heavy-analysis","game-simulation","player-progression"],
         weight:"HIGH-VISUAL / LOW-BACKEND"
       },
