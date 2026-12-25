@@ -67,9 +67,9 @@
 
     <div class="site-preferences" role="group" aria-label="Site preferences">
       <div class="language-toggle" role="group" aria-label="Language">
-        <button type="button" class="preference-button language-option" data-language="en" aria-label="English">EN</button>
-        <button type="button" class="preference-button language-option" data-language="fr" aria-label="Français">FR</button>
-        <button type="button" class="preference-button language-option" data-language="es" aria-label="Español">ES</button>
+        <button type="button" class="preference-button language-option" data-language="en" lang="en" aria-label="English">EN</button>
+        <button type="button" class="preference-button language-option" data-language="fr" lang="fr" aria-label="Français">FR</button>
+        <button type="button" class="preference-button language-option" data-language="es" lang="es" aria-label="Español">ES</button>
       </div>
       <button type="button" id="theme-toggle" class="preference-button theme-toggle" aria-label="Switch to light mode">
         <span class="theme-toggle-icon" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#theme"></use></svg></span>
@@ -96,7 +96,7 @@
       <div class="section-inner">
         <div id="entry-container" class="content-container">
           <div class="entry-inner">
-            <a id="hero-now-node" class="hero-now-node" href="#now" aria-hidden="false" aria-label="Open NOW" data-depth-door="deep"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#now"></use></svg><span class="hero-now-label">NOW</span></a>
+            <a id="hero-now-node" class="hero-now-node" href="#now" aria-label="Open NOW" data-depth-door="deep"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#now"></use></svg><span class="hero-now-label">NOW</span></a>
             <h1><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio" data-depth-door="surface">ESCIE</a></h1>
             <p id="entry-tagline" class="hero-tagline">A GOOD PERSON. I'M JUST NOT NICE.</p>
             <a id="entry-location" class="hero-location hero-location-link" href="#world-node=world-montreal" aria-label="Explore Montréal">MONTRÉAL, QUÉBEC, CANADA</a>
@@ -107,19 +107,19 @@
               <a class="hero-path" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
             </nav>
             <a class="hero-scroll-cue" href="#now" aria-label="Scroll to NOW"><span>SCROLL</span><span aria-hidden="true">↓</span></a>
-            <div class="hero-skyline-map" aria-label="Montréal skyline doorway">
+            <div class="hero-skyline-map" role="group" aria-label="Montréal skyline doorway">
               <a class="hero-skyline-link" href="#world-node=world-parc-extension" aria-label="Enter Parc-Extension" data-depth-door="deep">
                 <span class="hero-skyline" aria-hidden="true">
-  <img class="hero-skyline-layer hero-skyline-art" data-skyline-layer="night" alt="" aria-hidden="true">
-  <img class="hero-skyline-layer" data-skyline-layer="dusk" alt="" aria-hidden="true">
-  <img class="hero-skyline-layer" data-skyline-layer="day" alt="" aria-hidden="true">
+  <img class="hero-skyline-layer hero-skyline-art" data-skyline-layer="night" alt="" aria-hidden="true" decoding="async">
+  <img class="hero-skyline-layer" data-skyline-layer="dusk" alt="" aria-hidden="true" decoding="async">
+  <img class="hero-skyline-layer" data-skyline-layer="day" alt="" aria-hidden="true" decoding="async">
   <span class="hero-skyline-tint"></span>
   <canvas class="hero-skyline-weather" aria-hidden="true"></canvas>
   <span class="hero-skyline-distortion"></span>
                 </span>
               </a>
             </div>
-            <div class="entry-world-globe" aria-label="The World">
+            <div class="entry-world-globe" role="group" aria-label="The World">
               <div class="world-globe" tabindex="0" role="group" aria-label="Three-dimensional globe representing THE WORLD">
                 <span class="entry-globe-sphere" aria-hidden="true"></span>
                 <span class="entry-globe-meridian" aria-hidden="true"></span>
@@ -173,8 +173,8 @@
         <p class="art-threshold">WHERE LIFE BECOMES THE MEDIUM.</p>
         <p class="section-lede">BROAD STROKES AND FINE LINES — THE THINGS ESCIE MAKES FROM LIFE.</p>
         <div id="art-container" class="content-container">
-          <div id="work-filters" class="record-filters" aria-label="Filter work"></div>
-          <div id="art-forms" class="art-carousel" aria-label="Creative forms">
+          <div id="work-filters" class="record-filters" role="group" aria-label="Filter work"></div>
+          <div id="art-forms" class="art-carousel" role="group" aria-label="Creative forms">
             <div class="art-carousel-nav" role="tablist" aria-label="Art categories">
               <div tabindex="0" class="art-carousel-tab is-active" role="tab" aria-selected="true" aria-controls="art-slide-music" id="art-tab-music" data-art-target="music">MUSIC</div>
               <div tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-words" id="art-tab-words" data-art-target="words">WORDS</div>
@@ -254,7 +254,7 @@
   <footer class="site-footer">
     <p>ESCIE</p>
     <p>THE SIGNAL REMAINS DISTORTED.</p>
-    <div id="footer-social" class="footer-social" aria-label="External signal"></div>
+    <div id="footer-social" class="footer-social" role="group" aria-label="External signal"></div>
     <p class="footer-booking"><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a></p>
   </footer>
 
