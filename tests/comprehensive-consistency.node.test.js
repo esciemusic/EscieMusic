@@ -38,7 +38,7 @@ test("metadata and noscript carry the same official signal",()=>{
   for(const url of ["instagram.com/officialescie","youtube.com/@esciemusic","tiktok.com/@esciemusic","audiomack.com/esciemgmt","soundcloud.com/escie-232784638"]){
     assert.ok(html.split(url).length>=3,url+" in sameAs + noscript");
   }
-  assert.match(html,/<noscript>[\s\S]*Music is loading — no tracks are transmitted here yet/);
+  assert.match(html,/<noscript>[\s\S]*Still in the lab/);
 });
 
 test("player toggle state and translations stay consistent",()=>{
@@ -51,17 +51,21 @@ test("player toggle state and translations stay consistent",()=>{
   }
 });
 
-test("empty MUSIC and NOW states carry neutral loading info, sealed project hidden",()=>{
+test("empty MUSIC and NOW states carry still-in-the-lab copy, sealed project hidden",()=>{
   const app=read("app.js");
-  assert.match(app,/MUSIC IS LOADING — NOTHING TRANSMITTED HERE YET/);
-  assert.match(app,/NO TRACKS TRANSMITTED HERE YET/);
+  assert.match(app,/STILL IN THE LAB/);
+  assert.doesNotMatch(app,/MUSIC IS LOADING|NO TRACKS TRANSMITTED|MUSIC — LOADING/);
+  const player=read("player-node.js");
+  assert.match(player,/ESCIE · MONTRÉAL · STILL IN THE LAB/);
+  assert.match(player,/01|Still in the lab/);
+  assert.doesNotMatch(player,/SOON|MUSIC LOADING/);
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(s=>Buffer.from(s,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
   for(const f of ["index.html","app.js","language.js","player-node.js"]){
     assert.doesNotMatch(read(f),sealed,f+" must not expose the sealed project");
   }
   assert.match(app,/audiomack\.com\/esciemgmt/);
   const language=read("language.js");
-  for(const key of ["SONGS · RECORDINGS · PERFORMANCE","POETRY · WRITING · LYRICS","THE MUSIC EXISTS"]){
+  for(const key of ["SONGS · RECORDINGS · PERFORMANCE","POETRY · WRITING · LYRICS","STILL IN THE LAB."]){
     assert.ok(language.split(key).length>=4,key+" en/fr/es");
   }
 });
