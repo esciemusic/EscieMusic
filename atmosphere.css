@@ -441,3 +441,8 @@ body::before{
 .section-visual-glass-eye{height:auto!important;background:none!important;overflow:visible!important}
 
 .section-visual-escie{height:auto!important;background:none!important;overflow:visible!important}
+
+.world-globe .entry-globe-sphere,.world-globe .entry-globe-meridian,.world-globe .entry-globe-latitude{display:none!important}
+.world-globe .globe-photo{position:absolute;inset:2%;width:96%;height:96%;object-fit:cover;border-radius:50%;box-shadow:0 0 70px rgba(90,60,255,.5),0 0 26px rgba(212,175,55,.35);animation:globe-spin 110s linear infinite}
+@keyframes globe-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.world-globe .globe-photo{animation:none}}
