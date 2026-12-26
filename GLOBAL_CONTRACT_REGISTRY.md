@@ -273,7 +273,7 @@ Discussion is never treated as implementation evidence.
 | EMPTYHELL global integration | PARTIAL | Independent game foundation verified; global bridge not complete |
 | EVERYBODY implementation | UNKNOWN | No authoritative ESCIE implementation evidence verified |
 | COD security boundary | PARTIAL | Security-core repository and fail-closed native boundary verified; production messaging incomplete; global identity envelope now implemented |
-| Version negotiation | IMPLEMENTED FOUNDATION | ESCIE Music has fail-closed MAJOR compatibility negotiation; a verified cross-project identity-contract compatibility matrix now covers ESCIE Music, ESCIE Central, EMPTYHELL, and COD ENCRYPTED; migration-window enforcement remains pending |
+| Version negotiation | IMPLEMENTED | ESCIE Music has fail-closed MAJOR compatibility negotiation; a verified cross-project identity-contract compatibility matrix covers ESCIE Music, ESCIE Central, EMPTYHELL, and COD ENCRYPTED; bounded same-MAJOR migration-window readability is now explicitly enforced and tested |
 | Revocation | DESIGNED | Contract defined; end-to-end verification pending |
 | Failure isolation | DESIGNED / PARTIAL | Boundaries defined; cross-project tests pending |
 | Cross-project contract tests | PARTIAL | Project-local identity contract tests now exist; end-to-end cross-project matrix still pending |
@@ -297,7 +297,7 @@ The ecosystem MUST NOT become:
 
 ## 18. Next verification gate
 
-The next implementation audit MUST establish the cross-project version-compatibility matrix against each available project, one project at a time. Global identity implementation remains a secondary verification track.
+The cross-project version-compatibility matrix is established for currently verified projects. The next implementation audit should harden revocation and failure-isolation behavior one boundary at a time. Global identity implementation remains a secondary verification track.
 
 1. ESCIE Music
 2. ESCIE Central
@@ -377,4 +377,19 @@ The first explicit compatibility matrix has been added without creating a shared
 - The four matrix tests passed in an isolated Node.js execution on 2026-12-25.
 - This matrix is an evidence snapshot, not a shared runtime registry and must be refreshed when a project's identity-contract version changes.
 
-Classification: **IMPLEMENTED FOUNDATION — current verified projects are compatibility-mapped; migration-window enforcement, revocation, and end-to-end cross-project runtime tests remain pending**.
+Classification: **IMPLEMENTED — current verified projects are compatibility-mapped; bounded same-MAJOR migration-window readability is implemented and tested. Revocation and end-to-end cross-project runtime tests remain pending**.
+
+
+### Migration-window enforcement — 2026-12-26
+
+ESCIE Music now exposes an explicit bounded migration-window readability gate in `data/version-contract.js`.
+
+- Deprecated interfaces may remain readable only when producer and consumer versions share the same MAJOR.
+- A migration window requires explicit `starts_at` and `expires_at` timestamps and uses an exclusive expiry boundary.
+- Outside the window, the deprecated version is rejected with `migration-window-closed`.
+- Invalid windows fail closed.
+- A migration window cannot override an incompatible MAJOR version.
+- The helper authorizes readability only; it performs no automatic data migration or canon/publication change.
+- Added TDD coverage for open-window readability, expiry, major-version rejection, and invalid-window rejection.
+
+Classification: **IMPLEMENTED — bounded migration-window enforcement exists at the contract layer; project-wide adoption and cross-project runtime verification remain pending**.
