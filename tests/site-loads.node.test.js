@@ -96,3 +96,14 @@ assert(fs.readFileSync("world-engine.js","utf8").includes("world-node="),"THE WO
 console.log("ESCIE site script-load contracts OK");
 
 assert(!html.includes('<a href="#world">ENTER THE WORLD</a>'),"public entry must not expose the deferred game CTA");
+
+// Canonical / robots / sitemap must agree on the one public URL, so search
+// and share surfaces never point at a stale or split address.
+const canonicalUrl = "https://esciemusic.github.io/EscieMusic/";
+assert(html.includes('<link rel="canonical" href="' + canonicalUrl + '">'), "canonical must point at the live public URL");
+assert(html.includes('<meta property="og:url" content="' + canonicalUrl + '">'), "og:url must match the canonical URL");
+const robots = fs.readFileSync("robots.txt", "utf8");
+assert(robots.includes("Sitemap: " + canonicalUrl + "sitemap.xml"), "robots.txt must advertise the live sitemap");
+const sitemap = fs.readFileSync("sitemap.xml", "utf8");
+assert(sitemap.includes("<loc>" + canonicalUrl + "</loc>"), "sitemap must list the canonical URL");
+assert((sitemap.match(/<loc>/g) || []).length === 1, "sitemap must list only the public doorway, no hidden or not-ready surfaces");
