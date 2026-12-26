@@ -104,7 +104,10 @@ test("A-Z Pass 4 locks standalone ESCIE identity metadata",()=>{
   const emblem=read("assets/escie-emblem.svg");
   assert.match(index,/rel="icon" href="\.\/assets\/escie-emblem\.svg"/);
   assert.match(index,/rel="apple-touch-icon" href="\.\/assets\/escie-emblem\.svg"/);
-  assert.match(index,/property="og:image" content="https:\/\/esciemusic\.github\.io\/EscieMusic\/assets\/escie-emblem\.svg"/);
+  assert.match(index,/property="og:image" content="https:\/\/esciemusic\.github\.io\/EscieMusic\/assets\/escie-share-card\.png"/);
+  assert.match(index,/property="og:image:type" content="image\/png"/);
+  assert.match(index,/property="og:image:width" content="1200"/);
+  assert.match(index,/property="og:image:height" content="630"/);
   assert.match(index,/property="og:image:alt" content="ESCIE emblem"/);
   assert.match(index,/name="description" content="ESCIE — rapper and artist from Montréal/);
   assert.match(index,/application\/ld\+json/);
@@ -1293,8 +1296,8 @@ test("A-Z Pass 4 share identity metadata and theme chrome stay aligned",()=>{
   assert.match(index,/property="og:site_name" content="ESCIE"/);
   assert.match(index,/rel="canonical" href="https:\/\/esciemusic\.github\.io\/EscieMusic\//);
   assert.match(index,/property="og:url" content="https:\/\/esciemusic\.github\.io\/EscieMusic\//);
-  assert.match(index,/name="twitter:card" content="summary"/);
-  assert.match(index,/name="twitter:image" content="https:\/\/esciemusic\.github\.io\/EscieMusic\/assets\/escie-emblem\.svg"/);
+  assert.match(index,/name="twitter:card" content="summary_large_image"/);
+  assert.match(index,/name="twitter:image" content="https:\/\/esciemusic\.github\.io\/EscieMusic\/assets\/escie-share-card\.png"/);
   assert.match(index,/name="twitter:image:alt" content="ESCIE emblem"/);
   assert.match(read("sitemap.xml"),/<loc>https:\/\/esciemusic\.github\.io\/EscieMusic\/<\/loc>/);
   assert.match(read("robots.txt"),/Sitemap: https:\/\/esciemusic\.github\.io\/EscieMusic\/sitemap\.xml/);
