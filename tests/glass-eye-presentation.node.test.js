@@ -16,6 +16,6 @@ assert(css.includes("border-radius:0"), "Glass Eye sequence must not use pill/ca
 assert(!css.includes("backdrop-filter"), "Glass Eye polish must not introduce generic glassmorphism");
 assert(css.includes("min-height:44px"), "Glass Eye actions must preserve reachable touch targets");
 assert(css.includes("prefers-reduced-motion"), "Glass Eye polish must respect reduced motion");
-assert(css.includes("var(--escie-font-signal)"), "Glass Eye interface text must use authored signal typography");
+assert(css.includes("var(--escie-font-tiny)"), "Glass Eye micro interface text sits below the Pirata signal floor and must use the tiny face");
 
 console.log("Glass Eye presentation contract: PASS");

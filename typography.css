@@ -1,16 +1,22 @@
 /* =========================================================
    ESCIE PUBLIC TYPOGRAPHY
-   Three clear voices: editorial / interface / reading. Pass 22 — contracts aligned.
-   The public site favors recognition and legibility over novelty.
+   Locked 2026-12-27: Pirata One carries BOTH identity/display
+   and signal text — one gothic voice by decision. Orbitron is
+   demoted to tiny numerals / UI micro-labels only, where
+   Pirata is illegible. Legibility floors: Pirata identity
+   >=18px, Pirata signal >=14px (it dies around 12px), script
+   accent >=28px. Below the signal floor, text uses the tiny
+   face; body copy stays Source Sans 3, data stays mono.
    ========================================================= */
 
 :root{
   --escie-font-display:"Pirata One","DM Serif Display",Georgia,serif;
-  --escie-font-signal:"Orbitron","IBM Plex Mono","Courier New",monospace;
+  --escie-font-signal:"Pirata One","DM Serif Display",Georgia,serif;
+  --escie-font-tiny:"Orbitron","IBM Plex Mono","Courier New",monospace;
   --escie-font-body:"Source Sans 3",Arial,Helvetica,sans-serif;
   --escie-font-script:"Pinyon Script","Great Vibes",cursive;
   --escie-font-escie:var(--escie-font-display);
-  --escie-font-mono:var(--escie-font-signal);
+  --escie-font-mono:"IBM Plex Mono","Courier New",Courier,monospace;
 }
 
 .site-logo,
@@ -24,13 +30,21 @@ main > .site-section:not(#entry) h2,
   font-synthesis:none;
 }
 
+/* Signal text at or above the 14px Pirata floor. */
 .index-navigation,
-.index-trigger,
-.site-preferences,
 .hero-location,
-.section-drop-trigger,
 .font-signal{
   font-family:var(--escie-font-signal);
+  font-weight:400;
+  font-synthesis:none;
+}
+
+/* Tiny numerals / UI micro-labels below the Pirata floor. */
+.index-trigger,
+.site-preferences,
+.section-drop-trigger,
+.font-tiny{
+  font-family:var(--escie-font-tiny);
   font-weight:500;
   font-synthesis:none;
 }
@@ -48,7 +62,6 @@ body,
 .section-lede,
 .content-container,
 .font-body,
-.hero-tagline,
 .now-section,
 .art-section,
 .world-section,
@@ -59,13 +72,19 @@ body,
   font-synthesis:none;
 }
 
-.hero-tagline,
+.hero-tagline{
+  font-family:var(--escie-font-signal);
+  font-weight:400;
+  font-synthesis:none;
+  letter-spacing:.07em;
+}
+
 .hero-now-label,
 .eyebrow,
 .field-label,
 .signal-label,
 .ui-label{
-  font-family:var(--escie-font-signal);
+  font-family:var(--escie-font-tiny);
   font-weight:500;
   font-synthesis:none;
   letter-spacing:.12em;
@@ -90,7 +109,11 @@ main > .site-section:not(#entry) h2,
   -moz-osx-font-smoothing:grayscale;
 }
 
-.hero-location,
+.hero-location{
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
 .section-drop-trigger{
   letter-spacing:.12em;
   text-transform:uppercase;

@@ -49,8 +49,8 @@
   max-width:34ch;
   margin:clamp(18px,2.4vw,28px) auto 0;
   color:var(--hero-muted);
-  font:500 clamp(9px,1.05vw,12px)/1.65 var(--escie-font-signal);
-  letter-spacing:.18em;
+  font:400 clamp(15px,1.8vw,20px)/1.4 var(--escie-font-signal);
+  letter-spacing:.07em;
   text-wrap:balance;
 }
 
@@ -62,8 +62,8 @@
   margin:10px auto 0;
   padding:6px 10px;
   color:var(--hero-faint);
-  font:500 8px/1.2 var(--escie-font-signal);
-  letter-spacing:.20em;
+  font:400 15px/1.2 var(--escie-font-signal);
+  letter-spacing:.1em;
   text-decoration:none;
   transition:color var(--escie-motion-fast),border-color var(--escie-motion-fast);
 }
@@ -87,7 +87,7 @@
 
 .entry-section .entry-globe-label{
   color:var(--hero-muted);
-  font-family:var(--escie-font-signal);
+  font-family:var(--escie-font-tiny);
   letter-spacing:.20em;
 }
 
@@ -112,7 +112,7 @@
   position:relative;
   min-height:48px;
   color:var(--hero-faint);
-  font:500 7px/1 var(--escie-font-signal);
+  font:500 7px/1 var(--escie-font-tiny);
   letter-spacing:.18em;
   text-decoration:none;
   transition:color var(--escie-motion-fast),opacity var(--escie-motion-fast),transform var(--escie-motion-fast);
