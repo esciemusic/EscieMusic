@@ -41,3 +41,41 @@ test('display, signal, and body roles are explicitly mapped', () => {
 test('typography disables synthetic font construction', () => {
   assert.match(typography, /font-synthesis:none/);
 });
+
+test('locked 2026-12-27: Pirata is identity and signal, Orbitron is tiny only', () => {
+  assert.match(typography, /--escie-font-display:"Pirata One"/);
+  assert.match(typography, /--escie-font-signal:"Pirata One"/);
+  assert.match(typography, /--escie-font-tiny:"Orbitron"/);
+  assert.match(typography, /--escie-font-mono:"IBM Plex Mono"/);
+  assert.doesNotMatch(typography, /--escie-font-signal:"Orbitron"/);
+  assert.doesNotMatch(typography, /--escie-font-mono:var\(--escie-font-signal\)/);
+});
+
+test('no Pirata signal text is declared below the 14px legibility floor', () => {
+  const cssFiles = fs.readdirSync('.').filter((name) => name.endsWith('.css'));
+  const offenders = [];
+  for (const file of cssFiles) {
+    const css = fs.readFileSync(file, 'utf8');
+    for (const match of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      const [, selector, body] = match;
+      if (!body.includes('var(--escie-font-signal')) continue;
+      const size = body.match(/font(?:-size)?:([^;]+)/);
+      if (!size) continue;
+      const clamp = size[1].match(/clamp\(([\d.]+)(px|rem),/);
+      const plain = size[1].match(/([\d.]+)(px|rem)\b/);
+      const found = clamp || plain;
+      if (!found) continue;
+      const px = parseFloat(found[1]) * (found[2] === 'rem' ? 16 : 1);
+      if (px < 14) offenders.push(`${file}: ${selector.trim().slice(-80)} at ${px}px`);
+    }
+  }
+  assert.deepEqual(offenders, []);
+});
+
+test('tiny face carries the micro labels and the 404 keeps the locked voices', () => {
+  assert.match(typography, /\.eyebrow,[\s\S]*?font-family:var\(--escie-font-tiny\)/);
+  const notFound = fs.readFileSync('404.html', 'utf8');
+  assert.match(notFound, /family=Pirata\+One/);
+  assert.match(notFound, /h1\{[^}]*"Pirata One"/);
+  assert.match(notFound, /\.code\{[^}]*"Orbitron"/);
+});

@@ -26,7 +26,7 @@ test("page consistency pass establishes one shared spatial rhythm",()=>{
 
 test("page consistency pass preserves the authored ESCIE type system",()=>{
   const css=read("page-rhythm.css");
-  assert.match(css,/var\(--escie-font-signal\)/);
+  assert.match(css,/var\(--escie-font-tiny\)/);
   assert.match(css,/var\(--escie-font-escie\)/);
   assert.doesNotMatch(css,/font-family:\s*Arial\b/);
   assert.doesNotMatch(css,/font-family:\s*Helvetica\b/);
