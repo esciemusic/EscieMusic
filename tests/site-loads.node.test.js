@@ -107,3 +107,5 @@ assert(robots.includes("Sitemap: " + canonicalUrl + "sitemap.xml"), "robots.txt 
 const sitemap = fs.readFileSync("sitemap.xml", "utf8");
 assert(sitemap.includes("<loc>" + canonicalUrl + "</loc>"), "sitemap must list the canonical URL");
 assert((sitemap.match(/<loc>/g) || []).length === 1, "sitemap must list only the public doorway, no hidden or not-ready surfaces");
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=CHECK site-loads::ok");});

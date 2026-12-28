@@ -20,5 +20,3 @@ assert.match(css,/TRACE \/ identity pass 3/);
 assert.match(css,/traceSignalDrift/);
 assert.match(css,/prefers-reduced-motion/);
 console.log("TRACE identity pass 3: PASS");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=CHECK web-experience-pass-2::ok");});
