@@ -51,3 +51,5 @@ assert.match(atmosphere, /body\{padding-bottom:168px\}/, "player occlusion paddi
 const playerNode = fs.readFileSync("player-node.js", "utf8");
 assert.match(playerNode, /innerHeight-SKULL_H-104/, "player default sits above bottom content");
 console.log("mobile break fix A guards: PASS");
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS visual-atmosphere::ok");});

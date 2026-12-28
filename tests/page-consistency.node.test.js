@@ -31,3 +31,5 @@ test("page consistency pass preserves the authored ESCIE type system",()=>{
   assert.doesNotMatch(css,/font-family:\s*Arial\b/);
   assert.doesNotMatch(css,/font-family:\s*Helvetica\b/);
 });
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS page-consistency::ok");});

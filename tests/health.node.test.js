@@ -27,3 +27,5 @@ assert.strictEqual(missing.failed.length, 1);
 assert.strictEqual(missing.failed[0].name, "ESCIE_MISSING");
 
 console.log("ESCIE health contracts OK");
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS health::ok");});

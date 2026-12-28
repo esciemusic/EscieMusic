@@ -6,3 +6,4 @@ for(const needle of ["ESCIE_UNIFIED_ENTITIES","escie-public","public projection"
 if(!index.includes('data/unified-entities.js')) throw new Error("unified entity bridge not loaded");
 for(const needle of ["one ESCIE entity","Central is the private control plane","public-safe projection"]) if(!contract.toLowerCase().includes(needle.toLowerCase())) throw new Error("contract missing "+needle);
 console.log("public unified entity contract: PASS");
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS unified-entity-contract::ok");});

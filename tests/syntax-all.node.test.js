@@ -20,3 +20,5 @@ for(const file of files){
 }
 if(failures.length)throw new Error("JavaScript syntax failures:\n"+failures.map(x=>x.file+"\n"+x.error).join("\n"));
 console.log("ESCIE JavaScript syntax sweep OK:",files.length,"files");
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS syntax-all::ok");});

@@ -25,3 +25,5 @@ assert.ok(world.includes('<link rel="stylesheet" href="../ui-primitives.css">'),
 assert.ok(index.indexOf('ui-primitives.css')>index.indexOf('atmosphere.css'),"primitives must load after atmosphere");
 
 console.log("ESCIE UI primitives contract: PASS");
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS ui-primitives::ok");});

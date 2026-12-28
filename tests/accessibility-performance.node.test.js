@@ -73,3 +73,5 @@ assert(style.includes("--faint:rgba(240,237,228,.54)"),"faint text token must cl
 assert(reset.includes("--escie-purple:#a78fae"),"purple text token must clear AA contrast on the dark ground");
 assert(!globeCss.includes("opacity:.35}"),"globe selected state must not dim the medallion flat");
 console.log("Accessibility/performance contract: PASS");
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS accessibility-performance::ok");});

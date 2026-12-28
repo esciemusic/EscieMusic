@@ -43,3 +43,5 @@ test("Experience Pass 3 keeps viewer memory local and non-canonical",()=>{
   assert.match(lang,/LOCAL \/ PRIVATE \/ NON-CANONICAL/);
   assert.match(app,/not canon/i);
 });
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS web-experience-pass-3::ok");});

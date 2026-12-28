@@ -54,3 +54,5 @@ test("World runtime is no longer expressed as tab navigation",()=>{
   assert.doesNotMatch(navigation,/#world-tab=/);
   assert.match(navigation,/#world-layer=people/);
 });
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS live-public-audit::ok");});

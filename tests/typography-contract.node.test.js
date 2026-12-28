@@ -79,3 +79,5 @@ test('tiny face carries the micro labels and the 404 keeps the locked voices', (
   assert.match(notFound, /h1\{[^}]*"Pirata One"/);
   assert.match(notFound, /\.code\{[^}]*"Orbitron"/);
 });
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS typography-contract::ok");});

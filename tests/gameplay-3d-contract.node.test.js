@@ -30,3 +30,5 @@ assert(!world.includes("dream-play-layer"),"world runtime must not render a 2D d
 assert(!dream.includes("dream-touch-controls"),"dream system must not recreate a 2D controller");
 assert(!dream.includes("dream-map-grid"),"dream system must not recreate a 2D gameplay map");
 console.log("ESCIE 3D-only gameplay contract OK");
+
+process.on("exit",code=>{if(code===0)console.log("::notice title=PASS gameplay-3d-contract::ok");});
