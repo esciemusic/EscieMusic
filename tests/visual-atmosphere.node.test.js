@@ -49,5 +49,5 @@ assert.match(aestheticFix, /\.world-atlas-field\{display:grid;grid-template-colu
 assert.match(aestheticFix, /\.world-atlas-home\{position:relative;left:auto;top:auto;transform:none;grid-column:1\/-1/, "atlas home in flow on mobile");
 assert.match(atmosphere, /body\{padding-bottom:168px\}/, "player occlusion padding");
 const playerNode = fs.readFileSync("player-node.js", "utf8");
-assert.match(playerNode, /innerHeight-SKULL-104/, "player default sits above bottom content");
+assert.match(playerNode, /innerHeight-SKULL_H-104/, "player default sits above bottom content");
 console.log("mobile break fix A guards: PASS");
