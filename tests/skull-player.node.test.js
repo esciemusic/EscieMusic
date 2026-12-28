@@ -19,11 +19,11 @@ for (const dead of ["player-plinth", "player-slab", "player-reopen", "player-mar
   assert(!css.includes("." + dead), dead + " frame styles removed");
 }
 assert(css.includes(".player-node{width:64px;background:none;border:none"), "collapsed is a 64px frameless skull");
-assert(css.includes("opacity:.72;mix-blend-mode:screen"), "collapsed ghost blend");
-assert(css.includes("mask-image:radial-gradient(58% 60%"), "collapsed edges melt into page");
+assert(css.includes("opacity:.94;mix-blend-mode:normal"), "collapsed bone skull reads on dark page");
+assert(css.includes(".player-skull-art{position:absolute;inset:0"), "collapsed skull art layer");
 assert(css.includes(".player-node:not(.closed){width:min(300px"), "expanded larger skull only");
 assert(player.includes('sessionStorage.getItem(KEY)'), "dragged position remembered for session");
-assert(player.includes('"escie-skull-pos"'), "session position key");
+assert(player.includes('"escie-audio-skull-pos"'), "audio session position key");
 
 // Floating controls at the jaw, eyes purely visual.
 for (const label of ["Minimize player", "Previous track", "Next track", "Expand player"]) {
@@ -53,6 +53,29 @@ assert(css.includes("width:100%;min-height:44px;padding:11px 4px"), "track rows 
 // Sealed material stays unnamed in player surfaces.
 const sealed = new RegExp(["QlwuQVwuTQ==", "XGJCQU1cYg==", "QlkgQU5ZIE1FQU5T", "U0FOQSBTQU5B", "UFVNUFk="].map(s => Buffer.from(s, "base64").toString("utf8")).join("|"), "i");
 for (const [name, src] of [["player-node.js", player], ["player-skull.js", skull], ["atmosphere.css", css]]) {
+  assert(!sealed.test(src), name + " must not expose the sealed project");
+}
+// Both skulls (cuhz switch + v9, 2026-12-28): audio inverted bone/blue
+// bottom-right, video dark/gold bottom-left, jaw opens into mouth screen.
+const video = fs.readFileSync(path.join(root, "video-node.js"), "utf8");
+const videoSkull = fs.readFileSync(path.join(root, "video-skull.js"), "utf8");
+assert(index.includes('<script src="video-node.js" defer></script>'), "video node loads");
+assert(!index.includes("video-skull.js"), "video skull images must not load in first paint");
+assert(video.includes('s.src="video-skull.js"'), "video node lazy-loads skull images");
+assert(videoSkull.includes("ESCIE_SKULL_VIDEO_CLOSED") && videoSkull.includes("ESCIE_SKULL_VIDEO_OPEN"), "closed and open-jaw art embedded");
+assert(videoSkull.length < 460000, "video skull images stay under the lazy size cap");
+assert(css.includes(".video-node{position:fixed;z-index:90;width:76px;left:16px;bottom:104px"), "video icon bottom-left");
+assert(player.includes("window.innerWidth-SKULL-14"), "audio icon defaults bottom-right");
+assert(player.includes('fill="#5ea8ff"') && !player.includes("#e0aa3e"), "audio controls blue, no gold");
+assert(video.includes("Still in the lab"), "video empty state stays honest");
+assert(video.includes('<video class="video-screen" playsinline'), "real video element in the mouth");
+assert(video.includes("window.ESCIE_VIDEO_PLAYER"), "video API exposed");
+assert(video.includes("requestFullscreen"), "fullscreen route present");
+assert(video.includes('"escie-video-skull-pos"'), "video session position key");
+assert(css.includes(".video-node.expanded{width:min(100vw,600px"), "mouth screen full-width on phone");
+assert(css.includes(".video-jaw-controls button{width:44px;height:44px;min-width:44px;min-height:44px"), "video control tap targets at least 44px");
+assert(css.includes("body:has(.video-node.expanded) .player-node{display:none}"), "audio hides while video expanded");
+for (const [name, src] of [["video-node.js", video], ["video-skull.js", videoSkull]]) {
   assert(!sealed.test(src), name + " must not expose the sealed project");
 }
 console.log("skull-player guards pass");

@@ -1,8 +1,9 @@
-/* ESCIE frameless ghost skull player (v5, cuhz approved 2026-12-28):
-   collapsed is just a 64px ghost skull blended into the page, movable,
-   tap to expand; expanded is a larger skull only — no frame, plinth,
-   slab or panel — floating gold controls at the jaw, floating track
-   text, teeth progress. Eye sockets are visual only (moving sky).
+/* ESCIE frameless ghost skull audio player (cuhz switch 2026-12-28):
+   inverted bone-ash and blue skull, icon bottom-right, movable, tap to
+   expand; expanded is a larger skull only — no frame, plinth, slab or
+   panel — floating blue controls at the jaw, floating track text,
+   teeth progress. Eye sockets are visual only (moving sky). Video is
+   the dark and gold skull bottom-left (video-node.js).
    Still-in-the-lab state until audio exists; add audio URLs to TRACKS
    when recorded and play becomes real. */
 (function(){
@@ -11,12 +12,12 @@ var TRACKS=[
  {title:"Still in the lab",src:""}
 ];
 var ICON={
- prev:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h3v18H7zM26 7L14 16l12 9z" fill="#e0aa3e"/></svg>',
- next:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 7h3v18h-3zM6 7l12 9L6 25z" fill="#e0aa3e"/></svg>',
- play:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6l16 10-16 10z" fill="#e0aa3e"/></svg>',
- pause:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6h5v20H9zM18 6h5v20h-5z" fill="#e0aa3e"/></svg>',
- collapse:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 6v5H9v3H6V6zM18 6h8v8h-3v-5h-5zM6 18h3v5h5v3H6zM23 18h3v8h-8v-3h5z" fill="#7fb0ff"/></svg>',
- close:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6l8 8 8-8 2 2-8 8 8 8-2 2-8-8-8 8-2-2 8-8-8-8z" fill="#7fb0ff"/></svg>'
+ prev:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h3v18H7zM26 7L14 16l12 9z" fill="#5ea8ff"/></svg>',
+ next:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 7h3v18h-3zM6 7l12 9L6 25z" fill="#5ea8ff"/></svg>',
+ play:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6l16 10-16 10z" fill="#5ea8ff"/></svg>',
+ pause:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6h5v20H9zM18 6h5v20h-5z" fill="#5ea8ff"/></svg>',
+ collapse:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 6v5H9v3H6V6zM18 6h8v8h-3v-5h-5zM6 18h3v5h5v3H6zM23 18h3v8h-8v-3h5z" fill="#5ea8ff"/></svg>',
+ close:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6l8 8 8-8 2 2-8 8 8 8-2 2-8-8-8 8-2-2 8-8-8-8z" fill="#5ea8ff"/></svg>'
 };
 /* One player: the skull player provides the player API app.js uses
    (load / setQueue / attach). The legacy dock no longer loads. */
@@ -33,7 +34,7 @@ function build(){
  var rows=TRACKS.map(function(t,i){return '<button type="button" class="player-track'+(i===0?" current":"")+'" data-track="'+i+'" aria-current="'+(i===0?"true":"false")+'"><span>0'+(i+1)+'</span>'+t.title+'</button>';}).join("");
  el.innerHTML=
   '<button type="button" class="player-skull-btn" aria-label="Expand player — drag to move" aria-expanded="false" aria-controls="player-body">'+
-   '<span class="player-wisp" aria-hidden="true"></span>'+
+   '<span class="player-wisp" aria-hidden="true"></span>'+'<span class="player-label" aria-hidden="true">AUDIO</span>'+
    '<span class="player-skull-art">'+
     '<img class="player-skull" alt="" draggable="false" width="880" height="726">'+
     '<span class="player-eye left" aria-hidden="true"><span class="player-eye-layer smoke"></span><span class="player-eye-layer stars"></span><span class="player-eye-layer citylights"></span></span>'+
@@ -64,7 +65,7 @@ function build(){
  document.addEventListener("visibilitychange",function(){el.classList.toggle("eyes-paused",document.hidden);});
  var state=el.querySelector(".player-state"),now=el.querySelector(".player-now"),playBtn=el.querySelector(".player-play"),skullBtn=el.querySelector(".player-skull-btn");
  /* Position: session-remembered dragged spot, clamped on screen. */
- var SKULL=64,KEY="escie-skull-pos",pos=null;
+ var SKULL=64,KEY="escie-audio-skull-pos",pos=null;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")pos={x:window.innerWidth-SKULL-14,y:window.innerHeight-SKULL-104};
  function clamp(x,y,w,h){return{
@@ -78,7 +79,7 @@ function build(){
    if(open){
      var w=Math.min(300,window.innerWidth-24);
      el.style.width=w+"px";
-     var c=clamp(pos.x,pos.y,w,328);
+     var c=clamp(pos.x,pos.y,w,384);
      el.style.left=c.x+"px";el.style.top=c.y+"px";
    }else{el.style.width="";place();}
  }
