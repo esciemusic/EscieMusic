@@ -486,7 +486,8 @@ html,body{overflow-x:hidden}
    is just a 64px ghost skull blended into the page; expanded is a larger
    skull only — no frame, plinth, slab or panel. Floating gold controls
    at the jaw, floating track text, teeth progress. */
-body{padding-bottom:96px}
+body{padding-bottom:168px}
+main{padding-bottom:88px}
 .player-node{width:64px;background:none;border:none;border-radius:0;box-shadow:none;overflow:visible;transition:width .35s ease,left .35s ease,top .35s ease}
 .player-node.dragging{transition:none}
 .player-node:not(.closed){width:min(300px,calc(100vw - 24px))}

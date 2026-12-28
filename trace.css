@@ -608,3 +608,14 @@
 .world-card-head h3{margin:2px 0 0;font-family:var(--escie-font-display,"Pirata One",serif);font-weight:400;letter-spacing:.02em}
 .world-home-place .world-room,.world-node-door{min-height:44px}
 @media(max-width:760px){.world-home{display:block}.world-home>*{min-width:0}}
+
+/* Mobile break fix A (2026-12-28): .escie-trace is also a flex breadcrumb
+   primitive (ui-primitives.css); inside TRACE it must be a plain block
+   column or the head/tools slide off a 390px phone. */
+.trace-section .escie-trace{display:block;overflow:visible;min-width:0;max-width:100%;box-sizing:border-box}
+.trace-section .escie-trace>*{min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:700px){
+  .trace-section .trace-experience-head h3{max-width:100%;font-size:clamp(30px,10vw,42px);overflow-wrap:break-word}
+  .trace-section .trace-discovery-tools{width:calc(100% - 28px)}
+  .trace-section .trace-discovery-tools input,.trace-section .trace-discovery-tools select{min-height:44px}
+}

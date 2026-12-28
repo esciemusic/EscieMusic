@@ -5456,3 +5456,25 @@ html[data-theme="light"] .world-home-presence span{border-color:rgba(23,23,26,.0
 .escie-realistic-icon{border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 0 6px rgba(224,170,62,.35)}
 svg.has-realistic-icon{display:none!important}
 @media(prefers-reduced-motion:reduce){.escie-realistic-icon{transition:none}}
+
+/* Mobile break fix A (2026-12-28): medallions are icons, not photos.
+   Section-visual glyphs were width/height:100%, so the realistic image
+   filled the whole visual in ART/ARCHIVES/TRACE. Cap at 72px, centred. */
+.section-visual .visual-daisy,.section-visual .visual-key,.section-visual .visual-shoe,.section-visual .visual-chair{display:grid;place-items:center}
+.section-visual .escie-realistic-icon{width:72px;height:72px;max-width:72px;max-height:72px;object-fit:cover;margin-inline:auto}
+.glass-eye-section .glass-aperture .escie-realistic-icon{width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:1;object-fit:cover}
+.glass-eye-section .glass-core-line{display:none}
+.glass-eye-section .glass-path-line{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:8px}
+.glass-participation-form input[type="file"]{min-height:44px;color:var(--escie-ui-muted,rgba(216,212,202,.72))}
+.glass-participation-form input[type="file"]::file-selector-button{min-height:44px;margin-right:12px;padding:10px 14px;border:1px solid rgba(224,170,62,.55);background:rgba(224,170,62,.12);color:#e0aa3e;font:inherit;cursor:pointer}
+@media(max-width:700px){
+  /* WORLD atlas: absolute nodes overlapped/truncated at 390px.
+     Plain two-column grid, HOME first full width, labels wrap. */
+  .world-atlas-field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-height:0;padding:12px 0;overflow:visible}
+  .world-atlas-rings{display:none}
+  .world-atlas-home{position:relative;left:auto;top:auto;transform:none;grid-column:1/-1;width:100%;min-height:72px}
+  .world-atlas-node{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;min-height:56px}
+  .world-atlas-node strong{white-space:normal;overflow-wrap:anywhere}
+  .world-atlas-node small{overflow-wrap:anywhere}
+}
+main > .site-section:not(#entry) .section-visual-web{height:auto!important;overflow:visible!important}

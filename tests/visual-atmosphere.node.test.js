@@ -37,3 +37,16 @@ for (const [name, src] of [["index.html", index], ["atmosphere.css", atmosphere]
 }
 
 console.log("visual atmosphere contract: PASS");
+
+// Mobile break fix A (2026-12-28): medallion cap, Glass, WORLD atlas, player.
+const aestheticFix = fs.readFileSync("aesthetic.css", "utf8");
+assert.match(aestheticFix, /\.section-visual \.escie-realistic-icon\{width:72px;height:72px;max-width:72px/, "section medallions capped at 72px");
+assert.match(aestheticFix, /\.glass-eye-section \.glass-aperture \.escie-realistic-icon\{width:auto;height:100%/, "glass aperture medallion cannot overlap headline");
+assert.match(aestheticFix, /\.glass-eye-section \.glass-core-line\{display:none\}/, "duplicate Glass lede hidden");
+assert.match(aestheticFix, /input\[type="file"\]::file-selector-button\{min-height:44px/, "file button styled, 44px");
+assert.match(aestheticFix, /\.world-atlas-field\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, "world atlas mobile grid, no overlap");
+assert.match(aestheticFix, /\.world-atlas-home\{position:relative;left:auto;top:auto;transform:none;grid-column:1\/-1/, "atlas home in flow on mobile");
+assert.match(atmosphere, /body\{padding-bottom:168px\}/, "player occlusion padding");
+const playerNode = fs.readFileSync("player-node.js", "utf8");
+assert.match(playerNode, /innerHeight-SKULL-104/, "player default sits above bottom content");
+console.log("mobile break fix A guards: PASS");

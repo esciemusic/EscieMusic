@@ -25,3 +25,9 @@ test("Trace uses one readable content column rather than competing floating laye
   assert.match(css,/\.trace-section \.trace-signal-grid/);
   assert.match(css,/\.trace-section \.trace-montreal-trace/);
 });
+
+test("Mobile break fix A: TRACE is a block column, not the flex breadcrumb",()=>{
+  const css=read("trace.css");
+  assert.match(css,/\.trace-section \.escie-trace\{display:block;overflow:visible/);
+  assert.match(css,/@media\(max-width:700px\)\{[^}]*\.trace-section \.trace-experience-head h3\{max-width:100%/s);
+});
