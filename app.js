@@ -570,7 +570,7 @@
           (entry.symbol ? '<span class="index-map-link-symbol">' + customSymbolMarkup(entry.symbol, entry.label) + '</span>' : '') +
           '<span class="index-map-link-copy"><span class="index-map-link-label">' + escapeHTML(entry.label) + '</span>' +
           (entry.description ? '<span class="index-map-link-description">' + escapeHTML(entry.description) + '</span>' : '') +
-          '</span><span class="index-map-arrow" aria-hidden="true">↳</span>' +
+          '</span><span class="index-map-arrow" aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-nested"></use></svg></span>' +
           '</a>'
         ).join("") +
         '</div></section>';
@@ -1187,7 +1187,7 @@ function renderClothing(){
       '<h3>TAKE A TRACE WITH YOU.</h3>'+
       '<p>The work can leave the screen and enter ordinary life. Montréal, the signal, the archive and the eye become things you can carry.</p></div>'+
       '<div class="merch-universe-links"><span class="eyebrow">CONNECTED RECORDS</span>'+
-      universeLinks.map(label=>{const id=String(label).toLowerCase().replace(/[^a-z0-9]+/g,"-");return '<a href="#'+escapeHTML(id)+'" class="merch-universe-link">'+escapeHTML(label)+' ↗</a>';}).join("")+
+      universeLinks.map(label=>{const id=String(label).toLowerCase().replace(/[^a-z0-9]+/g,"-");return '<a href="#'+escapeHTML(id)+'" class="merch-universe-link">'+escapeHTML(label)+' <svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></a>';}).join("")+
       '</div></div>';
     if(!visible.length){
       container.innerHTML=intro+'<div class="merch-empty"><p class="eyebrow">WARDROBE / '+escapeHTML(filterState)+'</p><h3>NOTHING IS PUBLIC HERE YET.</h3><p>The physical layer only shows garments that have a defined production path.</p></div>';
@@ -1215,7 +1215,7 @@ function renderClothing(){
         '<div><dt>PRODUCTION</dt><dd>'+escapeHTML(priority+" · "+(packet.quantity_decision||"HUMAN GATE"))+'</dd></div></dl>'+action+
         '</div></article>';
     }).join("");
-    const storeAction=storeUrl?'<a class="merch-store-link" href="'+escapeHTML(storeUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(storeLabel)+' ↗</a>':'';
+    const storeAction=storeUrl?'<a class="merch-store-link" href="'+escapeHTML(storeUrl)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(storeLabel)+' <svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></a>':'';
     container.innerHTML=intro+
       '<div class="merch-statusbar"><div><span class="eyebrow">DROP 001 / HEART ON MY SLEEVE</span><strong>'+visible.length+' PHYSICAL RECORD'+(visible.length===1?"":"S")+'</strong></div>'+
       '<p>Presentation lives here. Checkout, inventory, shipping and taxes remain outside the universe interface.</p>'+storeAction+'</div>'+
@@ -1289,7 +1289,7 @@ function renderClothing(){
               '</div>' +
             '</article>';
           }).join("") +
-        '</div></div><div class="record-carousel-controls"><span tabindex="0" role="button" class="record-carousel-arrow" data-record-prev aria-label="Previous archive record">‹</span><span class="record-carousel-position" aria-hidden="true">01 / ' + String(ordered.length).padStart(2,"0") + '</span><span tabindex="0" role="button" class="record-carousel-arrow" data-record-next aria-label="Next archive record">›</span></div></div>' +
+        '</div></div><div class="record-carousel-controls"><span tabindex="0" role="button" class="record-carousel-arrow" data-record-prev aria-label="Previous archive record"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-left"></use></svg></span><span class="record-carousel-position" aria-hidden="true">01 / ' + String(ordered.length).padStart(2,"0") + '</span><span tabindex="0" role="button" class="record-carousel-arrow" data-record-next aria-label="Next archive record"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-right"></use></svg></span></div></div>' +
       '</div>';
   }
 
@@ -1345,7 +1345,7 @@ function renderClothing(){
               '</div>' +
             '</article>';
           }).join("") +
-        '</div></div><div class="record-carousel-controls"><span tabindex="0" role="button" class="record-carousel-arrow" data-record-prev aria-label="Previous case file">‹</span><span class="record-carousel-position" aria-hidden="true">01 / ' + String(ordered.length).padStart(2,"0") + '</span><span tabindex="0" role="button" class="record-carousel-arrow" data-record-next aria-label="Next case file">›</span></div></div>' +
+        '</div></div><div class="record-carousel-controls"><span tabindex="0" role="button" class="record-carousel-arrow" data-record-prev aria-label="Previous case file"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-left"></use></svg></span><span class="record-carousel-position" aria-hidden="true">01 / ' + String(ordered.length).padStart(2,"0") + '</span><span tabindex="0" role="button" class="record-carousel-arrow" data-record-next aria-label="Next case file"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-right"></use></svg></span></div></div>' +
       '</div>';
   }
 
@@ -1358,7 +1358,7 @@ function renderClothing(){
       facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.7 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.3V13h2.5v7Z"></path></svg>',
       x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.2h3.5l3.2 4.3 3.7-4.3h3.1l-5.4 6.1 6 7.5h-3.5l-3.8-4.9-4.2 4.9H4.5l5.9-6.7Z"></path></svg>'
     };
-    return icons[String(platform || "").toLowerCase()] || '<span aria-hidden="true">↗</span>';
+    return icons[String(platform || "").toLowerCase()] || '<span aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></span>';
   }
 
   function renderSocialLinks(containerId, className, includeLabel) {
@@ -1479,7 +1479,7 @@ function renderClothing(){
           ["SEE","HEAR","FOLLOW","MISS","RETURN"].map((label,index)=>'<span class="'+(index===stageIndex?"is-active":"")+'">'+String(index+1).padStart(2,"0")+' / '+label+'</span>').join("")+
         '</div>'+
         '<p class="glass-eye-body">'+esc(t.body)+'</p>'+
-        '<p class="glass-lens-intro">Start with a place. See what it is connected to.</p><a class="glass-lens-door" href="#world-node=parc-extension"><strong>Start in Parc-Extension</strong><span aria-hidden="true">→</span></a>'+
+        '<p class="glass-lens-intro">Start with a place. See what it is connected to.</p><a class="glass-lens-door" href="#world-node=parc-extension"><strong>Start in Parc-Extension</strong><span aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-right"></use></svg></span></a>'+
         '<div class="glass-eye-actions" role="group" aria-label="Glass Eye actions">'+
           '<button type="button" data-glass-eye-action="observe" aria-pressed="false">'+esc(t.see)+'</button>'+
           (videoURL?'<button type="button" data-glass-eye-action="hear" aria-pressed="false">'+esc("PLAY THE SIGNAL")+'</button>':"")+
@@ -1499,7 +1499,7 @@ function renderClothing(){
       '<p class="glass-boundary-note">VIEWER STATE IS LOCAL. PUBLIC RECORD IS APPROVED SEPARATELY.</p>'+
       '</div>';
     const participationCopy={
-      open:"PARTICIPATION / THE RECORD IS OPEN",title:"LEAVE SOMETHING BEHIND.",intro:"Post a comment, fan theory, finding, mention or media. Submissions are reviewed before anything enters the public record.",notice:"YOU NOTICE",send:"YOU SEND",review:"WE REVIEW",observe:"OBSERVE",contribute:"CONTRIBUTE",record:"RECORD",noticeText:"Something catches your eye, ear or memory.",sendText:"Leave a theory, finding, mention, comment or media.",reviewText:"Approved material can enter the public record and create new connections.",submission:"SUBMISSION TYPE",name:"NAME / ALIAS",location:"LOCATION / CONTEXT",contribution:"YOUR CONTRIBUTION",upload:"UPLOAD PHOTO / VIDEO / AUDIO",placeholderName:"ANONYMOUS",placeholderOptional:"OPTIONAL",placeholderBody:"What did you see, hear, find or think?",submit:"SUBMIT TO THE GLASS EYE",approved:"APPROVED PUBLIC CONTRIBUTIONS",loading:"LOADING…",received:"RECEIVED. HELD FOR REVIEW — NOT CANON.",failed:"SUBMISSION FAILED.",none:"NO APPROVED CONTRIBUTIONS YET.",openMedia:"OPEN APPROVED MEDIA ↗"
+      open:"PARTICIPATION / THE RECORD IS OPEN",title:"LEAVE SOMETHING BEHIND.",intro:"Post a comment, fan theory, finding, mention or media. Submissions are reviewed before anything enters the public record.",notice:"YOU NOTICE",send:"YOU SEND",review:"WE REVIEW",observe:"OBSERVE",contribute:"CONTRIBUTE",record:"RECORD",noticeText:"Something catches your eye, ear or memory.",sendText:"Leave a theory, finding, mention, comment or media.",reviewText:"Approved material can enter the public record and create new connections.",submission:"SUBMISSION TYPE",name:"NAME / ALIAS",location:"LOCATION / CONTEXT",contribution:"YOUR CONTRIBUTION",upload:"UPLOAD PHOTO / VIDEO / AUDIO",placeholderName:"ANONYMOUS",placeholderOptional:"OPTIONAL",placeholderBody:"What did you see, hear, find or think?",submit:"SUBMIT TO THE GLASS EYE",approved:"APPROVED PUBLIC CONTRIBUTIONS",loading:"LOADING…",received:"RECEIVED. HELD FOR REVIEW — NOT CANON.",failed:"SUBMISSION FAILED.",none:"NO APPROVED CONTRIBUTIONS YET.",openMedia:"OPEN APPROVED MEDIA"
     };
     const p=participationCopy||{};
     container.insertAdjacentHTML("beforeend",
@@ -1567,7 +1567,7 @@ function renderClothing(){
         if(safeMedia&&/\.(png|jpe?g|gif|webp|avif)(?:$|\?)/i.test(path))mediaMarkup='<img class="glass-approved-media" src="'+safeMedia+'" alt="Approved Glass Eye contribution" loading="lazy" decoding="async">';
         else if(safeMedia&&/\.(mp4|webm|mov|m4v)(?:$|\?)/i.test(path))mediaMarkup='<video class="glass-approved-media" controls preload="metadata" src="'+safeMedia+'"></video>';
         else if(safeMedia&&/\.(mp3|wav|m4a|ogg|aac)(?:$|\?)/i.test(path))mediaMarkup='<audio class="glass-approved-media" controls preload="metadata" src="'+safeMedia+'"></audio>';
-        else if(safeMedia)mediaMarkup='<a class="glass-approved-media-link" href="'+safeMedia+'" target="_blank" rel="noopener noreferrer">'+esc(p.openMedia)+'</a>';
+        else if(safeMedia)mediaMarkup='<a class="glass-approved-media-link" href="'+safeMedia+'" target="_blank" rel="noopener noreferrer">'+esc(p.openMedia)+' <svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></a>';
         return '<article class="glass-approved-item"><div><strong>'+esc(row.display_name||p.placeholderName)+'</strong><span>'+esc(row.kind||"COMMENT")+(row.location_label?" / "+esc(row.location_label):"")+'</span></div>'+(row.body?'<p>'+esc(row.body)+'</p>':"")+mediaMarkup+'</article>';
       }).join("") :'<span class="inspector-note">'+esc(p.none)+'</span>';
     }

@@ -2776,3 +2776,13 @@ body.inspector-open{overflow:hidden}
 .world-deeper-nav .symbol-fragment,.world-deeper-nav .symbol-proof{color:var(--escie-ultraviolet)}
 .world-deeper-nav .symbol-body{color:var(--escie-blue)}
 .world-deeper-nav .symbol-connection,.world-deeper-nav .symbol-trace{color:var(--escie-blue-bright)}
+
+/* Arrows v2: one bone-claw sprite system, gold/blue */
+.escie-arrow{width:18px;height:18px;display:inline-block;vertical-align:-4px;flex:0 0 auto;pointer-events:none}
+.world-arrow .escie-arrow,.world-trace-arrow .escie-arrow{width:20px;height:20px}
+.art-carousel-arrow .escie-arrow,.record-carousel-arrow .escie-arrow,.world-carousel-controls .escie-arrow{width:22px;height:22px;vertical-align:middle}
+.record-carousel-arrow{width:44px;height:44px;min-width:44px;min-height:44px}
+.hero-scroll-cue .escie-arrow{width:16px;height:16px}
+.nested-drop-index .escie-arrow,.index-map-arrow .escie-arrow{width:16px;height:16px}
+.world-go-back .escie-arrow,.world-home-return .escie-arrow,.world-object-return .escie-arrow{width:18px;height:18px;margin-right:.35rem}
+@media(prefers-reduced-motion:reduce){.escie-arrow{transition:none}}
