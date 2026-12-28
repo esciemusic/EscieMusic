@@ -3,18 +3,16 @@
    Locked 2026-12-27: Pirata One carries BOTH identity/display
    and signal text — one gothic voice by decision. Orbitron is
    demoted to tiny numerals / UI micro-labels only, where
-   Pirata is illegible. Legibility floors: Pirata identity
-   >=18px, Pirata signal >=14px (it dies around 12px), script
-   accent >=28px. Below the signal floor, text uses the tiny
+   Pirata is illegible. Legibility floor: Pirata >=18px everywhere it carries
+   words (it dies around 12px). Below that floor, text uses the tiny
    face; body copy stays Source Sans 3, data stays mono.
    ========================================================= */
 
 :root{
-  --escie-font-display:"Pirata One","DM Serif Display",Georgia,serif;
-  --escie-font-signal:"Pirata One","DM Serif Display",Georgia,serif;
+  --escie-font-display:"Pirata One",Georgia,serif;
+  --escie-font-signal:"Pirata One",Georgia,serif;
   --escie-font-tiny:"Orbitron","IBM Plex Mono","Courier New",monospace;
   --escie-font-body:"Source Sans 3",Arial,Helvetica,sans-serif;
-  --escie-font-script:"Pinyon Script","Great Vibes",cursive;
   --escie-font-escie:var(--escie-font-display);
   --escie-font-mono:"IBM Plex Mono","Courier New",Courier,monospace;
 }
@@ -30,7 +28,7 @@ main > .site-section:not(#entry) h2,
   font-synthesis:none;
 }
 
-/* Signal text at or above the 14px Pirata floor. */
+/* Signal text at or above the 18px Pirata floor. */
 .index-navigation,
 .hero-location,
 .font-signal{
@@ -88,16 +86,6 @@ body,
   font-weight:500;
   font-synthesis:none;
   letter-spacing:.12em;
-}
-
-.entry-inner h1,
-main > .site-section:not(#entry) h2,
-.hero h1,
-.escie-display,
-.font-escie{
-  font-family:var(--escie-font-display);
-  font-weight:400;
-  font-synthesis:none;
 }
 
 .entry-inner h1,

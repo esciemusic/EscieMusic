@@ -44,4 +44,32 @@ const readme=fs.readFileSync(path.join(root,"README.md"),"utf8");
 assert(readme.includes("https://esciemusic.github.io/EscieMusic/"),"README must link the live public site");
 assert(readme.includes("AGENTS.md"),"README must point contributors at the standing rules");
 assert(readme.includes("Still in the lab."),"README must keep the approved empty-state wording");
+
+// D polish guards (2026-12-28): header bars, background, tap/type/medallion floors.
+const reset=fs.readFileSync(path.join(root,"visual-language-reset.css"),"utf8");
+const atmosphere=fs.readFileSync(path.join(root,"atmosphere.css"),"utf8");
+const header=fs.readFileSync(path.join(root,"header.css"),"utf8");
+const globeCss=fs.readFileSync(path.join(root,"entry-globe.css"),"utf8");
+const globeJs=fs.readFileSync(path.join(root,"entry-globe.js"),"utf8");
+const typography=fs.readFileSync(path.join(root,"typography.css"),"utf8");
+assert(!/--section-accent:#(?:4da3ff|9b59ff|9a9da3|6f3faf)/.test(aesthetic),"section header bars must not use flat saturated accent fills");
+assert(reset.includes("border-radius:999px")&&reset.includes(".section-drop-symbol")&&reset.includes("width:34px;height:34px"),"header bar symbol must be a round 34px medallion, not a square tile");
+assert(atmosphere.includes("rgba(3,3,6,.26)")&&atmosphere.includes("rgba(3,3,6,.38)")&&!atmosphere.includes("rgba(3,3,6,.62)"),"background overlay must stay under the D-polish ceiling so the skull moon shows");
+for(const sel of [".glass-submit",".world-trace-back",".merch-filter",".section-motif-item",".world-index-toggle",".world-tabs button",".footer-social-link",".record-filter-grid select"]){
+  assert(reset.includes(sel),sel+" must be covered by the 44px tap-target floor");
+}
+assert(/min-height:44px/.test(reset),"tap-target floor must be 44px");
+assert(globeJs.includes("el.tabIndex=visible?0:-1")&&globeJs.includes('el.style.pointerEvents=visible?"auto":"none"'),"globe back-side points must leave the tab order and tap path");
+assert(globeCss.includes(".entry-globe-enter{")&&globeCss.includes("pointer-events:none"),"invisible globe centre link must not steal taps");
+assert(!/\.hero-path\{[^}]*font-size:10px/.test(reset),"hero paths must not render Pirata at 10px");
+assert(reset.includes(".hero-path")&&/font-size:18px/.test(reset),"Pirata floor is 18px");
+for(const css of [style,aesthetic,reset,atmosphere,header,globeCss,typography]){
+  assert(!/font:(?:500|600|700|800)\s+[^;]*var\(--escie-font-(?:display|signal|escie)\)/.test(css),"Pirata only exists at weight 400; no 500-800 Pirata rules");
+}
+assert(!index.includes("Pinyon")&&!typography.includes("DM Serif"),"unused Pinyon load and unloaded DM Serif fallback stay removed");
+assert(header.includes("width:34px;height:34px"),"header emblem must render at 34px, not a 24px smudge");
+assert(reset.includes("width:28px;height:28px"),"small medallions/glyphs must render at 28px or larger");
+assert(style.includes("--faint:rgba(240,237,228,.54)"),"faint text token must clear AA contrast on the dark ground");
+assert(reset.includes("--escie-purple:#a78fae"),"purple text token must clear AA contrast on the dark ground");
+assert(!globeCss.includes("opacity:.35}"),"globe selected state must not dim the medallion flat");
 console.log("Accessibility/performance contract: PASS");

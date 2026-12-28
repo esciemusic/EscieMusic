@@ -83,7 +83,7 @@
 
 .glass-eye-section .glass-center strong{
   max-width:28ch;
-  font:500 clamp(18px,3vw,28px)/1.1 var(--escie-font-escie);
+  font:400 clamp(18px,3vw,28px)/1.1 var(--escie-font-escie);
   letter-spacing:.035em;
 }
 

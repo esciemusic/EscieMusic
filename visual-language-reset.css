@@ -8,7 +8,7 @@
   --escie-signal-blue:#91a4ae;
   --escie-signal-blue-soft:rgba(145,164,174,.10);
   --escie-signal-blue-line:rgba(145,164,174,.28);
-  --escie-signal-purple:#756879;
+  --escie-signal-purple:#a78fae;
   --escie-signal-purple-soft:rgba(117,104,121,.08);
   --escie-signal-purple-line:rgba(117,104,121,.22);
   --escie-atmo-blue:#91a4ae;
@@ -16,8 +16,8 @@
   --escie-atmo-blue-soft:rgba(145,164,174,.08);
   --escie-atmo-blue-line:rgba(145,164,174,.25);
   --escie-atmo-blue-glow:rgba(145,164,174,.08);
-  --escie-atmo-purple:#756879;
-  --escie-atmo-purple-bright:#8b7b8e;
+  --escie-atmo-purple:#a78fae;
+  --escie-atmo-purple-bright:#b49ec0;
   --escie-atmo-purple-soft:rgba(117,104,121,.07);
   --escie-atmo-purple-line:rgba(117,104,121,.20);
   --escie-atmo-purple-glow:rgba(117,104,121,.06);
@@ -25,10 +25,10 @@
   --escie-blue-bright:#b8c3c8;
   --escie-blue-soft:rgba(145,164,174,.08);
   --escie-blue-line:rgba(145,164,174,.25);
-  --escie-purple:#756879;
-  --escie-ultraviolet:#8b7b8e;
+  --escie-purple:#a78fae;
+  --escie-ultraviolet:#b49ec0;
   --escie-purple-soft:rgba(117,104,121,.07);
-  --escie-aesthetic-purple:#756879;
+  --escie-aesthetic-purple:#a78fae;
   --escie-aesthetic-purple-soft:rgba(117,104,121,.08);
   --escie-aesthetic-purple-line:rgba(117,104,121,.22);
   --escie-ui-signal:var(--escie-signal-blue);
@@ -250,15 +250,15 @@ main > .site-section:not(#entry) .section-drop-state{
 html[data-theme="light"] .index-navigation{background:#f0ede4!important}
 .site-header{background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,.82))!important}
 html[data-theme="light"] .site-header{background:linear-gradient(180deg,rgba(240,237,228,.95),rgba(240,237,228,.88))!important}
-.hero-identity-line{margin:14px auto 0;text-align:center;font-family:var(--escie-font-signal);font-size:16px;letter-spacing:.12em;color:var(--escie-ui-text,#f0ede4)}
+.hero-identity-line{margin:14px auto 0;text-align:center;font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.12em;color:var(--escie-ui-text,#f0ede4)}
 .hero-paths{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 0;padding-inline:16px;max-width:640px}
-.hero-path{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid rgba(184,135,58,.65);color:var(--escie-ui-text,#f0ede4);font-family:var(--escie-font-signal);font-size:16px;letter-spacing:.09em;text-decoration:none}
+.hero-path{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid rgba(184,135,58,.65);color:var(--escie-ui-text,#f0ede4);font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.05em;text-decoration:none}
 .hero-path-listen{background:rgba(184,135,58,.16)}
 .hero-path:hover,.hero-path:focus-visible{border-color:#b8873a;background:rgba(184,135,58,.24)}
 .hero-scroll-cue{display:flex;flex-direction:column;align-items:center;gap:2px;margin:16px auto 0;width:max-content;color:var(--escie-ui-faint,#9a958a);font-family:var(--escie-font-tiny);font-size:9px;letter-spacing:.3em;text-decoration:none}
 .footer-booking,.about-booking{text-align:center;margin-top:14px}
-.footer-booking a,.about-booking a{color:inherit;font-family:var(--escie-font-signal);font-size:16px;letter-spacing:.08em}
-.social-link-label{margin-left:8px;font-family:var(--escie-font-signal);font-size:15px;letter-spacing:.07em}
+.footer-booking a,.about-booking a{color:inherit;font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.08em}
+.social-link-label{margin-left:8px;font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.07em}
 .footer-social-link,.about-social-link{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:700px){
   html,body{overflow-x:hidden}
@@ -270,6 +270,173 @@ html[data-theme="light"] .site-header{background:linear-gradient(180deg,rgba(240
   .art-carousel-viewport,.art-carousel-track,.art-carousel-slide{max-width:100%;box-sizing:border-box}
   .world-node-label,.world-card h3,.world-detail h3{white-space:normal;overflow-wrap:anywhere}
   .hero-paths{gap:8px;padding-inline:10px}
-  .hero-path{padding:0 12px;font-size:10px;letter-spacing:.16em}
+  .hero-path{padding:0 12px;font-size:18px;letter-spacing:.04em}
   main>.site-section{scroll-margin-top:70px}
+}
+
+/* =========================================================
+   D POLISH (2026-12-28) — header bars, background, glyphs,
+   tap targets, Pirata floors, medallion floors, contrast.
+   Dark navy/black with a gold edge, matching the round
+   medallions; no flat saturated fills, no square tiles.
+   ========================================================= */
+:root{
+  --escie-d-gold:#c9a24b;
+  --escie-d-gold-bright:#e0aa3e;
+  --escie-d-navy:rgba(10,14,28,.72);
+  --escie-d-black:rgba(4,5,9,.82);
+  --faint:rgba(240,237,228,.54);
+}
+html[data-theme="light"]{--faint:rgba(24,25,27,.62)}
+
+/* 1. Section header bars */
+main > .site-section:not(#entry) .section-drop-trigger{
+  min-height:56px!important;
+  grid-template-columns:30px minmax(0,1fr) 34px auto 28px;
+  gap:10px;
+  padding:10px 12px!important;
+  border:1px solid rgba(201,162,75,.38)!important;
+  border-radius:999px;
+  background:linear-gradient(100deg,var(--escie-d-black),var(--escie-d-navy) 62%,rgba(24,16,40,.66))!important;
+  color:var(--escie-atmo-text,#d8d4ca);
+  box-shadow:inset 0 1px 0 rgba(224,170,62,.16),0 6px 22px rgba(0,0,0,.42);
+}
+main > .site-section:not(#entry).section-open .section-drop-trigger{
+  border-color:rgba(224,170,62,.62)!important;
+  background:linear-gradient(100deg,rgba(6,7,12,.88),rgba(14,20,42,.78) 62%,rgba(30,20,52,.72))!important;
+}
+main > .site-section:not(#entry) .section-drop-trigger::before,
+main > .site-section:not(#entry) .section-drop-trigger::after{
+  background:radial-gradient(circle at 94% 50%,rgba(201,162,75,.14),transparent 38%)!important;
+  opacity:1;
+}
+main > .site-section:not(#entry) .section-drop-symbol{
+  width:34px;height:34px;flex:0 0 34px;
+  border:1px solid rgba(224,170,62,.72);
+  border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.92),rgba(5,7,14,.96) 72%);
+  color:var(--escie-d-gold-bright);
+  box-shadow:0 0 0 1px rgba(0,0,0,.65),0 0 14px rgba(201,162,75,.28);
+  overflow:hidden;
+}
+main > .site-section:not(#entry) .section-drop-symbol .escie-symbol-glyph,
+main > .site-section:not(#entry) .section-drop-symbol .escie-realistic-icon{
+  width:34px;height:34px;border-radius:50%;object-fit:cover;
+}
+main > .site-section:not(#entry) .section-drop-title{
+  font:400 18px/1.15 var(--escie-font-display);
+  letter-spacing:.05em;color:var(--escie-atmo-paper,#f0ede4);
+}
+main > .site-section:not(#entry) .section-drop-index{color:var(--escie-d-gold)}
+main > .site-section:not(#entry) .section-drop-state{
+  width:28px;height:28px;border:1px solid rgba(201,162,75,.55);border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.85),rgba(5,7,14,.95) 74%);
+  color:var(--escie-d-gold-bright);display:grid;place-items:center;
+}
+@media(max-width:700px){
+  main > .site-section:not(#entry) .section-drop-trigger{
+    grid-template-columns:26px minmax(0,1fr) 34px 28px;
+    min-height:54px!important;padding:9px 10px!important;gap:8px;
+  }
+  main > .site-section:not(#entry) .section-drop-meaning{display:none}
+}
+
+/* 2. Background shows through: panels stay translucent over the
+   skull-moon layer (overlay ceiling lives in atmosphere.css). */
+main > .site-section:not(#entry) .section-drop-panel,
+.world-card,.world-detail,.record-card,.archive-record,.investigation-case,
+.nested-drop-panel,.glass-eye-interface,.trace-record-result,.trace-node-button,
+.art-category,.music-card,.project-card,.art-record-card{
+  background-color:rgba(6,8,14,.38);
+}
+
+/* 3. Flat glyph leftovers: one gold-engraved round treatment. */
+.social-icon{
+  width:28px;height:28px;flex:0 0 28px;border-radius:50%;
+  display:inline-grid;place-items:center;
+  border:1px solid rgba(201,162,75,.62);
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.92),rgba(5,7,14,.96) 74%);
+  color:var(--escie-d-gold-bright);
+  box-shadow:0 0 10px rgba(201,162,75,.22);
+}
+.social-icon svg{width:16px;height:16px}
+.entry-social-link .social-icon{width:28px;height:28px;flex-basis:28px}
+.player-controls button,.video-jaw-controls button{
+  border-radius:50%;color:var(--escie-d-gold-bright);
+}
+.player-controls button:hover,.player-controls button:focus-visible,
+.video-jaw-controls button:hover,.video-jaw-controls button:focus-visible{
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.85),rgba(5,7,14,.92) 74%);
+  box-shadow:0 0 0 1px rgba(201,162,75,.55),0 0 14px rgba(201,162,75,.35);
+}
+.world-room-mark{
+  width:28px;height:28px;border:1px solid rgba(201,162,75,.68);border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.92),rgba(5,7,14,.96) 74%);
+  color:var(--escie-d-gold-bright);opacity:1;
+  box-shadow:0 0 12px rgba(201,162,75,.26);
+}
+.nested-drop-state,.index-map-plus{
+  width:28px;height:28px;border:1px solid rgba(201,162,75,.55);border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.85),rgba(5,7,14,.95) 74%);
+  color:var(--escie-d-gold-bright);display:inline-grid;place-items:center;
+}
+.section-motif-glyph{
+  width:32px;height:32px;border:1px solid rgba(201,162,75,.55);border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.88),rgba(5,7,14,.95) 74%);
+  color:var(--escie-d-gold-bright);overflow:hidden;
+}
+.section-motif-glyph .escie-symbol-glyph{width:32px;height:32px;border-radius:50%;object-fit:cover}
+
+/* 4. Tap targets: every named control reaches 44px. */
+.glass-submit,.glass-participation-types button,.glass-eye-actions button,
+.world-trace-back,.world-trace-clear,.trace-filter-clear,.record-filter-clear,
+.merch-filter,.world-tabs button,.world-index-toggle,.world-enter-index,
+.section-motif-item,.art-carousel-tab,
+.footer-social-link,.about-social-link,.entry-social-link,
+.record-filter-grid select,.trace-discovery-selects select,
+[data-trace-filter],[data-work-filter]{
+  min-height:44px;
+}
+.glass-submit,.glass-participation-types button,.merch-filter,
+.trace-filter-clear,.record-filter-clear,.world-tabs button{
+  min-width:44px;padding-inline:14px;
+}
+.world-trace-back,.world-trace-clear,.section-motif-item{
+  min-width:44px;padding:10px 8px;display:inline-flex;align-items:center;justify-content:center;
+}
+.footer-social-link,.about-social-link,.entry-social-link{min-width:44px}
+.record-filter-grid select,.trace-discovery-selects select{padding-block:10px}
+.entry-globe-enter{pointer-events:none}
+
+/* 5. Pirata floors: nothing in Pirata below 18px. */
+.hero-path,.entry-social-link,.social-link-label,
+.entry-section #entry-container #entry-location{
+  font-size:18px;
+}
+.entry-section #entry-container #entry-tagline{font-size:clamp(18px,2.5vw,30px)}
+.entry-section #entry-container #entry-location{letter-spacing:.06em}
+.entry-section #entry-container #entry-tagline{letter-spacing:.05em}
+@media(max-width:700px){
+  .hero-path{font-size:18px;padding-inline:10px}
+  .entry-social-link{font-size:18px}
+}
+
+/* 6. Medallion floors: glyphs render at 28px or larger. */
+.hero-symbol-door .escie-symbol-glyph,.hero-art-door .escie-symbol-glyph,
+.world-entry-glyph,.world-node-door .world-entry-glyph,
+.world-detail-signal .world-entry-glyph,.world-tab-glyph,
+.index-trigger-glyph,.node-link-symbol{
+  width:28px;height:28px;flex:0 0 28px;
+}
+.world-tab-glyph .world-entry-glyph{width:28px;height:28px}
+.site-logo .site-logo-glyph{width:34px;height:34px}
+.escie-arrow{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){
+  main > .site-section:not(#entry) .section-drop-trigger,
+  .social-icon,.section-motif-glyph{transition:none!important}
+}
+.world-room-item strong,.world-trace-network strong,.world-trace-copy strong,
+.art-category .nested-drop-title,.index-navigation a,
+.index-map-primary .nav-link,.world-node-card .record-identity{
+  font-size:18px;letter-spacing:.03em;
 }

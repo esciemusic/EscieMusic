@@ -68,6 +68,12 @@
       el.style.opacity=visible?(pz>.2?".95":".48"):".12";
       el.style.setProperty("--point-scale",(visible?(0.88+Math.max(0,pz)*.32):".72"));
       el.style.setProperty("--point-glow",(visible?(12+Math.max(0,pz)*30):0).toFixed(1)+"%");
+      if(el.classList.contains("entry-globe-point")){
+        el.tabIndex=visible?0:-1;
+        if(visible)el.removeAttribute("aria-hidden");else el.setAttribute("aria-hidden","true");
+        el.style.pointerEvents=visible?"auto":"none";
+        if(!visible&&document.activeElement===el)el.blur();
+      }
       return {x:px,y:py,z:pz};
     }
 

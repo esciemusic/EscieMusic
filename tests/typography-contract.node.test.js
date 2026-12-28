@@ -9,7 +9,7 @@ const index = fs.readFileSync('index.html', 'utf8');
 test('public typography uses three deliberate, legible font families', () => {
   assert.match(typography, /"Pirata One"/);
   assert.match(typography, /"Orbitron"/);
-  assert.match(typography, /"Pinyon Script"/);
+  assert.doesNotMatch(typography, /Pinyon Script|DM Serif Display/);
   assert.match(typography, /"IBM Plex Mono"/);
   assert.match(typography, /"Source Sans 3"/);
   assert.doesNotMatch(typography, /ESCIE SIGNAL|ESCIE SCRIPT/);
@@ -19,7 +19,7 @@ test('public typography uses three deliberate, legible font families', () => {
 test('public shell loads the three selected web fonts before the typography layer', () => {
   assert.match(index, /fonts\.googleapis\.com\/css2\?family=Pirata\+One/);
   assert.match(index, /family=Orbitron/);
-  assert.match(index, /family=Pinyon\+Script/);
+  assert.doesNotMatch(index, /family=Pinyon\+Script/);
   assert.match(index, /family=IBM\+Plex\+Mono/);
   assert.match(index, /family=Source\+Sans\+3/);
   assert.match(index, /href="typography\.css"/);
