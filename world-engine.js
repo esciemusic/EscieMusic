@@ -545,6 +545,9 @@ const CARD_IMAGES={
  "proof":{key:"card-proof",file:"card-proof.js",alt:"Sealed envelope and face-down photograph under a gold lamp at night"},
  "bodies":{key:"card-bodies",file:"card-bodies.js",alt:"Empty winter coats and boots by an apartment door at night"}
 };
+const IDENTITY_IMAGES={
+ "escie":{key:"identity-escie",file:"identity-escie.js",alt:"Hooded silhouette on a fanged skull throne before the Montréal skyline at night"}
+};
 const placeImageLoads={};
 function lazyImageFigure(spec,attr,extraClass){
  return '<figure class="world-place-image '+extraClass+'" '+attr+'="'+esc(spec.key)+'" data-lazy-image-file="'+esc(spec.file)+'"><img alt="'+esc(spec.alt)+'" width="1280" height="853" loading="lazy" decoding="async"></figure>';
@@ -565,9 +568,14 @@ function cardImageMarkup(layer){
  if(!spec)return "";
  return lazyImageFigure(spec,"data-card-image","world-card-image");
 }
+function identityImageMarkup(r){
+ const spec=IDENTITY_IMAGES[String(r&&r.id||"")];
+ if(!spec)return "";
+ return lazyImageFigure(spec,"data-identity-image","world-identity-image");
+}
 function hydratePlaceImages(container){
  if(!container||!container.querySelectorAll)return;
- const registries=[["data-place-image","ESCIE_PLACE_IMAGES"],["data-street-image","ESCIE_STREET_IMAGES"],["data-card-image","ESCIE_CARD_IMAGES"]];
+ const registries=[["data-place-image","ESCIE_PLACE_IMAGES"],["data-street-image","ESCIE_STREET_IMAGES"],["data-card-image","ESCIE_CARD_IMAGES"],["data-identity-image","ESCIE_IDENTITY_IMAGES"]];
  registries.forEach(function(pair){
   container.querySelectorAll("["+pair[0]+"]").forEach(function(fig){
    const key=fig.getAttribute(pair[0]);
@@ -944,7 +952,7 @@ function detail(r){
  const symbol={PEOPLE:"people",PERSON:"people",PLACE:"place",LOCATION:"place",MOMENT:"moment",OBJECT:"object",FRAGMENT:"fragment",BODY:"body",BODIES:"body",PROOF:"proof",ART:"art",MUSIC:"music",WORDS:"words",VISUAL:"visual",PROJECT:"project",ARCHIVE:"archives",ARCHIVES:"archives"}[kind]||"world";
  const connections=links.length?links.map(function(x){return connectionMarkup(x,r);}).join(""):'<span class="world-empty">No public connection recorded yet.</span>';
  const returning=returnMarkup(r);
- return '<aside class="world-detail world-encounter-'+esc(kind.toLowerCase())+'" data-world-kind="'+esc(kind)+'" aria-live="polite">'+placeImageMarkup(r)+
+ return '<aside class="world-detail world-encounter-'+esc(kind.toLowerCase())+'" data-world-kind="'+esc(kind)+'" aria-live="polite">'+placeImageMarkup(r)+identityImageMarkup(r)+
    '<div class="world-detail-head"><div class="world-detail-identity"><div class="world-detail-signal" aria-hidden="true">'+glyph(symbol,kind)+'</div><div><span class="world-kicker">ENCOUNTER // '+esc(kind)+'</span><h3 data-no-translate class="record-identity">'+esc(title(r))+'</h3></div></div><button type="button" class="world-close" data-close-node aria-label="Close">×</button></div>'+
    mediaPreview(r)+'<p class="world-encounter-description">'+esc(r.description||r.summary||r.story||"No public description yet.")+'</p>'+returning+
    lensMarkup(r)+pathStripMarkup()+

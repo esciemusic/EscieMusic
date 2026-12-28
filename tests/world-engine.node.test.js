@@ -252,9 +252,19 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   }
   assert(/\.escie-arrow\{width:18px;height:18px/.test(styleCss),"arrow glyphs must render at 18px");
   assert(/\.record-carousel-arrow\{width:44px;height:44px;min-width:44px;min-height:44px\}/.test(styleCss),"record carousel tap target must stay at least 44px");
+  // Identity header image: approved v3, one lazy embedded-WebP file, no face.
+  assert(src.includes('"escie":{key:"identity-escie",file:"identity-escie.js"'),"identity image mapping missing");
+  const identityFile=fs.readFileSync("identity-escie.js","utf8");
+  assert(identityFile.includes('window.ESCIE_IDENTITY_IMAGES["identity-escie"]="data:image/webp;base64,'),"identity file must register embedded WebP");
+  assert(identityFile.length<280000,"identity image file too heavy: "+identityFile.length);
+  assert(/identityImageMarkup\(r\)/.test(src)&&/data-identity-image/.test(src)&&/ESCIE_IDENTITY_IMAGES/.test(src),"identity header must render and lazy-load through the shared hydrator");
+  assert(!/identity-escie\.js/.test(indexHtml),"identity image must not block first paint from index.html");
+  for(const alt of ["Hooded silhouette on a fanged skull throne","Silhouette encapuchonnée sur un trône de crânes","Silueta encapuchada en un trono de calaveras"]){
+    assert(language.includes(alt),"identity alt needs EN/FR/ES coverage: "+alt);
+  }
   assert(/Still in the lab/.test(indexHtml),"Still in the lab honesty must stay intact");
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
-  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js","assets/escie-symbols.svg","aesthetic.css"]){
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js","assets/escie-symbols.svg","aesthetic.css","identity-escie.js"]){
     assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
   }
 }
