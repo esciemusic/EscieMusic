@@ -498,3 +498,41 @@ html,body{overflow-x:hidden}
 .footer-social-link{min-height:44px}
 .empty-state p{margin-top:10px;line-height:1.7}
 .empty-state a{color:inherit;text-underline-offset:3px}
+
+/* Skull player (2026-12-28): realistic gold/blue skull, moving eye sky,
+   plinth controls, track slab beneath. Overrides the bandana player above. */
+.player-node{width:min(72vw,240px);background:#05060c;border-color:rgba(224,170,62,.75)}
+.player-node.hidden-player .player-skull-wrap,.player-node.hidden-player .player-plinth,.player-node.hidden-player .player-body{display:none}
+.player-node.hidden-player{width:auto;border-radius:999px}
+.player-reopen{min-width:44px;min-height:44px;padding:0 16px;background:none;border:none;color:#e0aa3e;letter-spacing:.3em;font:inherit;cursor:pointer}
+.player-skull-wrap{position:relative;aspect-ratio:880/726;background:#05060c;overflow:hidden}
+.player-skull{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.player-eye{position:absolute;overflow:hidden;border-radius:48% 52% 50% 50%/55% 55% 45% 45%;mix-blend-mode:screen;pointer-events:none;will-change:transform}
+.player-eye.left{left:16.8%;top:42.7%;width:26.6%;height:27.7%;transform:rotate(-4deg)}
+.player-eye.right{left:57.7%;top:42.7%;width:26.6%;height:27.7%;transform:rotate(4deg)}
+.player-eye-layer{position:absolute;inset:-35% -60%;will-change:transform,opacity}
+.player-eye-layer.smoke{background:radial-gradient(38% 30% at 30% 42%,rgba(150,80,255,.42),transparent 70%),radial-gradient(34% 28% at 68% 30%,rgba(90,40,190,.45),transparent 72%),radial-gradient(42% 34% at 55% 72%,rgba(190,110,255,.38),transparent 70%);filter:blur(6px);opacity:.7;animation:player-eye-drift 12s ease-in-out infinite alternate}
+.player-eye.left .smoke{background:radial-gradient(30% 26% at 26% 34%,rgba(10,4,30,.85),transparent 70%),radial-gradient(36% 30% at 70% 52%,rgba(170,95,255,.5),transparent 72%),radial-gradient(28% 24% at 48% 82%,rgba(20,8,50,.8),transparent 70%)}
+.player-eye.right .smoke{animation-duration:19s;animation-direction:alternate-reverse}
+.player-eye-layer.stars{background-image:radial-gradient(1.2px 1.2px at 18% 26%,rgba(255,240,210,.9),transparent 60%),radial-gradient(1px 1px at 42% 16%,rgba(220,210,255,.8),transparent 60%),radial-gradient(1.4px 1.4px at 66% 34%,rgba(255,240,210,.85),transparent 60%),radial-gradient(1px 1px at 82% 20%,rgba(220,210,255,.75),transparent 60%),radial-gradient(1.1px 1.1px at 30% 58%,rgba(255,240,210,.7),transparent 60%);background-size:70px 54px;opacity:.75;animation:player-eye-stars 26s linear infinite alternate}
+.player-eye-layer.moonglow{background:radial-gradient(16% 14% at 56% 44%,rgba(255,205,110,.95),rgba(224,170,62,.35) 45%,transparent 72%);animation:player-eye-breathe 7s ease-in-out infinite alternate}
+.player-eye-layer.citylights{inset:auto -20% 4% -20%;height:26%;background-image:radial-gradient(2px 2px at 22% 62%,rgba(255,196,96,.95),transparent 65%),radial-gradient(1.6px 1.6px at 36% 48%,rgba(255,214,140,.9),transparent 65%),radial-gradient(2px 2px at 50% 66%,rgba(255,196,96,.95),transparent 65%),radial-gradient(1.6px 1.6px at 64% 44%,rgba(255,214,140,.9),transparent 65%),radial-gradient(2px 2px at 78% 60%,rgba(255,196,96,.9),transparent 65%);animation:player-eye-city 9s ease-in-out infinite alternate}
+@keyframes player-eye-drift{from{transform:translate3d(-10%,-3%,0)}to{transform:translate3d(10%,4%,0) scale(1.08)}}
+@keyframes player-eye-stars{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,-3%,0)}}
+@keyframes player-eye-breathe{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.1)}}
+@keyframes player-eye-city{from{opacity:.55}to{opacity:1}}
+.player-node.eyes-paused .player-eye-layer{animation-play-state:paused}
+.player-teeth{position:absolute;left:31%;right:31%;bottom:3.5%;height:3px;background:rgba(127,176,255,.25);border-radius:2px;overflow:hidden}
+.player-teeth i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e63d8,#e0aa3e)}
+.player-plinth{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:4px 6px;background:linear-gradient(180deg,#101736,#05060c);border-top:1px solid rgba(224,170,62,.55)}
+.player-plinth button{min-width:44px;min-height:44px;display:grid;place-items:center;background:none;border:none;cursor:pointer;padding:6px}
+.player-plinth button svg{width:24px;height:24px;display:block}
+.player-plinth .player-play{border:1px solid rgba(224,170,62,.8);border-radius:50%;background:radial-gradient(circle at 35% 30%,#24357e,#0a1030)}
+.player-node .player-body{padding-bottom:12px;background:#05060c}
+.player-slab{margin:4px 12px 2px;border:1px solid rgba(224,170,62,.45);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0b1130,#05060c)}
+.player-track{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:10px 12px;background:none;border:none;border-bottom:1px solid rgba(224,170,62,.18);color:#e8e4d8;font:inherit;font-size:12px;letter-spacing:.08em;text-align:left;cursor:pointer}
+.player-track:last-child{border-bottom:none}
+.player-track span{color:#7fb0ff}
+.player-track.current{color:#e0aa3e;background:rgba(224,170,62,.1)}
+.player-node .player-bar i{width:0}
+@media (prefers-reduced-motion:reduce){.player-eye-layer{animation:none!important}}
