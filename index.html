@@ -189,10 +189,10 @@
             </div>
             <div class="art-carousel-viewport" aria-live="polite" tabindex="0">
               <div class="art-carousel-track">
-                <article id="art-slide-music" class="art-category art-carousel-slide is-active" data-art-category="music" role="tabpanel" aria-labelledby="art-tab-music"><h3>MUSIC</h3><p class="art-category-note">SONGS · RECORDINGS · PERFORMANCE</p><div id="music-container" class="content-container"></div></article>
-                <article id="art-slide-words" class="art-category art-carousel-slide" data-art-category="words" role="tabpanel" aria-labelledby="art-tab-words" hidden><h3>WORDS</h3><p class="art-category-note">POETRY · WRITING · LYRICS</p><div id="words-container" class="content-container"></div></article>
-                <article id="art-slide-visual" class="art-category art-carousel-slide" data-art-category="visual" role="tabpanel" aria-labelledby="art-tab-visual" hidden><h3>VISUAL</h3><p class="art-category-note">DRAWING · PAINTING · PHOTOGRAPHY · FILM · IMAGE</p><div id="visual-container" class="content-container"></div></article>
-                <article id="art-slide-projects" class="art-category art-carousel-slide" data-art-category="projects" role="tabpanel" aria-labelledby="art-tab-projects" hidden><h3>PROJECTS</h3><p class="art-category-note">BODIES OF WORK · COLLABORATIONS · CROSS-MEDIUM WORK</p><div id="projects-container" class="content-container"></div></article>
+                <article id="art-slide-music" class="art-category art-carousel-slide is-active" data-art-category="music" role="tabpanel" aria-labelledby="art-tab-music"><figure class="art-tab-image" data-art-image="music" data-art-image-file="art-music.js"><img alt="Empty recording corner at night, microphone waiting" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>MUSIC</h3><p class="art-category-note">SONGS · RECORDINGS · PERFORMANCE</p><div id="music-container" class="content-container"></div></article>
+                <article id="art-slide-words" class="art-category art-carousel-slide" data-art-category="words" role="tabpanel" aria-labelledby="art-tab-words" hidden><figure class="art-tab-image" data-art-image="words" data-art-image-file="art-words.js"><img alt="Notebook on a gold chess table in a snowy alley at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>WORDS</h3><p class="art-category-note">POETRY · WRITING · LYRICS</p><div id="words-container" class="content-container"></div></article>
+                <article id="art-slide-visual" class="art-category art-carousel-slide" data-art-category="visual" role="tabpanel" aria-labelledby="art-tab-visual" hidden><figure class="art-tab-image" data-art-image="visual" data-art-image-file="art-visual.js"><img alt="Graffiti piece on a concrete alley wall at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>VISUAL</h3><p class="art-category-note">DRAWING · PAINTING · PHOTOGRAPHY · FILM · IMAGE</p><div id="visual-container" class="content-container"></div></article>
+                <article id="art-slide-projects" class="art-category art-carousel-slide" data-art-category="projects" role="tabpanel" aria-labelledby="art-tab-projects" hidden><figure class="art-tab-image" data-art-image="projects" data-art-image-file="art-projects.js"><img alt="Apartment hallway planning board at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>PROJECTS</h3><p class="art-category-note">BODIES OF WORK · COLLABORATIONS · CROSS-MEDIUM WORK</p><div id="projects-container" class="content-container"></div></article>
               </div>
             </div>
             <div class="art-carousel-controls">
@@ -589,6 +589,37 @@
 
       var index=0,startX=0,startY=0,tracking=false;
       var categories=slides.map(function(slide){return slide.dataset.artCategory;});
+      var artOpened=false;
+      var artImageLoads={};
+      function hydrateArtImage(slide){
+        if(!slide)return;
+        var fig=slide.querySelector("[data-art-image]");
+        if(!fig)return;
+        var key=fig.getAttribute("data-art-image");
+        var file=fig.getAttribute("data-art-image-file");
+        var img=fig.querySelector("img");
+        if(!key||!file||!img)return;
+        var apply=function(){
+          var src=window.ESCIE_ART_IMAGES&&window.ESCIE_ART_IMAGES[key];
+          if(src&&img.getAttribute("src")!==src){img.src=src;fig.classList.add("is-loaded");}
+        };
+        if(window.ESCIE_ART_IMAGES&&window.ESCIE_ART_IMAGES[key]){apply();return;}
+        if(!artImageLoads[key]){
+          artImageLoads[key]=new Promise(function(resolve){
+            var script=document.createElement("script");
+            script.src=file;script.async=true;
+            script.onload=function(){resolve(true);};
+            script.onerror=function(){fig.classList.add("is-missing");resolve(false);};
+            document.head.appendChild(script);
+          });
+        }
+        artImageLoads[key].then(apply);
+      }
+      function openArtImages(){
+        if(artOpened)return;
+        artOpened=true;
+        hydrateArtImage(slides[index]);
+      }
 
       function readCategory(){
         var match=(window.location.hash||"").match(new RegExp("^#art/(music|words|visual|projects)$","i"));
@@ -621,6 +652,7 @@
         if(position)position.textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
         if(focusTab&&tabs[index])tabs[index].focus();
         carousel.dataset.active=slides[index].dataset.artCategory;
+        if(artOpened)hydrateArtImage(slides[index]);
         if(writeURL)writeCategory(categories[index]);
       }
       tabs.forEach(function(tab,i){
@@ -662,6 +694,15 @@
         var targetIndex=categories.indexOf(category);
         if(targetIndex>=0&&targetIndex!==index)show(targetIndex,false,false);
       });
+      var artSection=document.getElementById("art");
+      if(artSection&&"IntersectionObserver" in window){
+        var artObserver=new IntersectionObserver(function(entries){
+          if(entries.some(function(entry){return entry.isIntersecting;})){openArtImages();artObserver.disconnect();}
+        },{rootMargin:"200px 0px"});
+        artObserver.observe(artSection);
+      }else if(/^[#]art[/]/i.test(window.location.hash||"")){
+        openArtImages();
+      }
       carousel.dataset.ready="1";
     }
     function initESCIECarousels(){initArtCarousel();initRecordCarousels();}
