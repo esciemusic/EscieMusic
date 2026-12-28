@@ -217,7 +217,7 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
     assert(imgFile.includes('window.ESCIE_STREET_IMAGES["'+key+'"]="data:image/webp;base64,'),"street image file must register embedded WebP for "+key);
     assert(imgFile.length<280000,"street image file too heavy for "+key+": "+imgFile.length);
   }
-  for(const id of ["places","people","moments","objects","fragments","proof","bodies","connections"]){
+  for(const id of ["places","people","moments","objects","fragments","proof","bodies","connections","archives"]){
     assert(src.includes('"'+id+'":{key:"card-'+id+'",file:"card-'+id+'.js"'),"card image mapping missing for "+id);
     const imgFile=fs.readFileSync("card-"+id+".js","utf8");
     assert(imgFile.includes('window.ESCIE_CARD_IMAGES["card-'+id+'"]="data:image/webp;base64,'),"card image file must register embedded WebP for "+id);
@@ -225,7 +225,7 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   }
   assert(/streetImageMarkup\(district,street\)/.test(src)&&/cardImageMarkup\(state\.layer\)/.test(src),"street and category headers must render their images");
   assert(/data-street-image/.test(src)&&/data-card-image/.test(src)&&/ESCIE_STREET_IMAGES/.test(src)&&/ESCIE_CARD_IMAGES/.test(src),"street/card images must lazy-load through the shared hydrator");
-  assert(!/(street-(hutchison|saint-laurent|saint-viateur|beaubien|sainte-catherine|ogilvy|jean-talon-parcex|durocher|beaumont|parc-metro|acadie|home|saint-urbain|laurier|mont-royal|rosemont-edge|iberville|rosemont-metro|jean-talon-metro)|card-(places|people|moments|objects|fragments|proof|bodies|connections))\.js/.test(indexHtml),"street/card images must not block first paint from index.html");
+  assert(!/(street-(hutchison|saint-laurent|saint-viateur|beaubien|sainte-catherine|ogilvy|jean-talon-parcex|durocher|beaumont|parc-metro|acadie|home|saint-urbain|laurier|mont-royal|rosemont-edge|iberville|rosemont-metro|jean-talon-metro)|card-(places|people|moments|objects|fragments|proof|bodies|connections|archives))\.js/.test(indexHtml),"street/card images must not block first paint from index.html");
   // Places header: approved rooftop still + moving smoke canvas, lazy, reduced-motion still.
   assert(/"places":\{key:"card-places",file:"card-places\.js",alt:"Hooded silhouette smoking on a skyscraper rooftop over Montréal at night",smoke:true\}/.test(src),"Places header mapping with smoke flag missing");
   assert(/world-places-smoke/.test(src)&&/initPlacesSmoke\(fig\)/.test(src)&&/IntersectionObserver/.test(src)&&/visibilitychange/.test(src),"Places smoke must init on load and pause offscreen/hidden");
@@ -259,6 +259,14 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   for(const alt of ["Burning Montréal rooftops under a blood moon","Toits de Montréal en flammes sous une lune de sang","Tejados de Montréal en llamas bajo una luna de sangre"]){
     assert(language.includes(alt),"Connections header alt needs EN/FR/ES coverage: "+alt);
   }
+  // Archives header: approved vault still, lazy deeper layer view.
+  assert(/"archives":\{key:"card-archives",file:"card-archives\.js",alt:"Montréal archive vault with tapes, boxes and a gold keystone medallion at night"\}/.test(src),"Archives header mapping missing");
+  assert(/archives:'data-world-layer="archives"'/.test(src)&&/\["archives","ARCHIVES","archives"\]/.test(src),"Archives door must open its deeper layer view");
+  assert(/archives:"ESCIE_ARCHIVE"/.test(src),"Archives layer rows must come from the archive registry");
+  assert(!/href="#archives" aria-label="ARCHIVES"/.test(src),"Archives WORLD door must not bypass its header view");
+  for(const alt of ["Montréal archive vault with tapes","Voûte d'archives de Montréal avec bandes","Bóveda de archivos de Montréal con cintas"]){
+    assert(language.includes(alt),"Archives header alt needs EN/FR/ES coverage: "+alt);
+  }
   // Arrows v2: one bone-claw sprite system replaces text arrow glyphs in UI.
   for(const id of ["arrow-right","arrow-left","arrow-up","arrow-down","arrow-external","arrow-back","arrow-expand","arrow-nested"]){
     assert(new RegExp('<symbol id="'+id+'" viewBox="0 0 32 32"').test(sprite),"arrow symbol missing: "+id);
@@ -280,7 +288,7 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   }
   assert(/Still in the lab/.test(indexHtml),"Still in the lab honesty must stay intact");
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
-  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-places.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","card-connections.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js","assets/escie-symbols.svg","aesthetic.css","identity-escie.js"]){
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-places.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","card-connections.js","card-archives.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js","assets/escie-symbols.svg","aesthetic.css","identity-escie.js"]){
     assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
   }
 }
