@@ -528,7 +528,7 @@ const STREET_IMAGES={
  "PARC-EXTENSION:BEAUMONT":{key:"street-beaumont",file:"street-beaumont.js",alt:"Beaumont Avenue corner building in Parc-Extension at night"},
  "PARC-EXTENSION:PARC":{key:"street-parc-metro",file:"street-parc-metro.js",alt:"Parc métro escalators under the glass pyramid at night"},
  "PARC-EXTENSION:ACADIE":{key:"street-acadie",file:"street-acadie.js",alt:"Acadie métro entrance pavilion in Parc-Extension at night"},
- "PARC-EXTENSION:HOME":{key:"street-home",file:"street-home.js",alt:"Symbolic trap house table with liquor, weed, handguns and cash at night"},
+ "PARC-EXTENSION:HOME":{key:"street-home",file:"street-home.js",alt:"Chess rook walk-up with bandana awnings and spiral staircase under a skull moon at night"},
  "MILE END:SAINT_URBAIN":{key:"street-saint-urbain",file:"street-saint-urbain.js",alt:"Saint-Urbain Street brick corner in Mile End at night"},
  "MILE END:LAURIER":{key:"street-laurier",file:"street-laurier.js",alt:"Laurier métro canopy in Mile End at night"},
  "MILE END:MONT_ROYAL":{key:"street-mont-royal",file:"street-mont-royal.js",alt:"Kondiaronk Lookout on Mount Royal over Montréal at night"},
