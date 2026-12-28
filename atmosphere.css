@@ -447,24 +447,7 @@ body::before{
 @keyframes globe-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.world-globe .globe-photo{animation:none}}
 
-.player-node{position:fixed;right:16px;bottom:16px;z-index:90;width:min(84vw,292px);border:1px solid rgba(212,175,55,.7);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.75),0 0 36px rgba(123,77,255,.4);overflow:hidden;cursor:grab;color:#e8e4d8;font-family:var(--escie-font-tiny);touch-action:none;background:radial-gradient(circle at 18% 22%,rgba(220,228,255,.28) 0 3px,transparent 4px),radial-gradient(circle at 78% 68%,rgba(220,228,255,.22) 0 4px,transparent 5px),radial-gradient(circle at 62% 18%,rgba(220,228,255,.18) 0 2px,transparent 3px),radial-gradient(circle at 30% 82%,rgba(220,228,255,.2) 0 3px,transparent 4px),repeating-linear-gradient(45deg,rgba(220,228,255,.05) 0 2px,transparent 2px 26px),linear-gradient(165deg,#16266e,#0a1030 55%,#05060c)}
-.player-band{padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(5,6,18,.45);border-bottom:1px solid rgba(212,175,55,.4)}
-.player-band b{color:#ffd75e;letter-spacing:.3em}
-.player-band span{color:#9aa3c7;font-size:9px;letter-spacing:.2em}
-.player-toggle{background:none;border:1px solid rgba(212,175,55,.7);color:#ffd75e;border-radius:8px;padding:3px 10px;font:inherit;cursor:pointer}
-.player-node.closed .player-body{display:none}
-.player-body{padding-bottom:14px}
-.player-marquee{overflow:hidden;white-space:nowrap;margin:10px 15px 6px;border-top:1px solid rgba(212,175,55,.35);border-bottom:1px solid rgba(212,175,55,.35);padding:6px 0}
-.player-marquee div{display:inline-block;animation:player-scroll 14s linear infinite;font-size:12px;letter-spacing:.14em}
-@keyframes player-scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.player-marquee div{animation:none}}
-.player-select{width:calc(100% - 30px);margin:6px 15px;background:rgba(5,6,18,.85);color:#ffd75e;border:1px solid rgba(212,175,55,.6);border-radius:8px;padding:9px;font:inherit;font-size:12px}
-.player-bar{height:5px;background:rgba(255,255,255,.14);border-radius:3px;margin:12px 15px 4px;overflow:hidden}
-.player-bar i{display:block;height:100%;width:12%;background:linear-gradient(90deg,#2f80ff,#ffd75e)}
-.player-times{display:flex;justify-content:space-between;margin:0 15px;color:#c7cdf0;font-size:10px;letter-spacing:.1em}
-.player-controls{display:flex;justify-content:center;align-items:center;gap:22px;padding-top:10px}
-.player-controls button{background:none;border:none;color:#e8e4d8;font-size:19px;cursor:pointer}
-.player-controls .player-play{width:52px;height:52px;border-radius:50%;border:1px solid rgba(212,175,55,.95);background:radial-gradient(circle at 35% 30%,#24357e,#0a1030);color:#ffd75e;font-size:20px;box-shadow:0 0 22px rgba(123,77,255,.65)}
+.player-node{position:fixed;right:14px;bottom:16px;z-index:90;color:#e8e4d8;font-family:var(--escie-font-tiny)}
 
 /* Phone overflow guard: TRACE + WORLD panels (2026-12-24 check) */
 html,body{overflow-x:hidden}
@@ -499,40 +482,60 @@ html,body{overflow-x:hidden}
 .empty-state p{margin-top:10px;line-height:1.7}
 .empty-state a{color:inherit;text-underline-offset:3px}
 
-/* Skull player (2026-12-28): realistic gold/blue skull, moving eye sky,
-   plinth controls, track slab beneath. Overrides the bandana player above. */
-.player-node{width:min(72vw,240px);background:#05060c;border-color:rgba(224,170,62,.75)}
-.player-node.hidden-player .player-skull-wrap,.player-node.hidden-player .player-plinth,.player-node.hidden-player .player-body{display:none}
-.player-node.hidden-player{width:auto;border-radius:999px}
-.player-reopen{min-width:44px;min-height:44px;padding:0 16px;background:none;border:none;color:#e0aa3e;letter-spacing:.3em;font:inherit;cursor:pointer}
-.player-skull-wrap{position:relative;aspect-ratio:880/726;background:#05060c;overflow:hidden}
-.player-skull{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* Frameless ghost skull player v5 (2026-12-28, cuhz approved): collapsed
+   is just a 64px ghost skull blended into the page; expanded is a larger
+   skull only — no frame, plinth, slab or panel. Floating gold controls
+   at the jaw, floating track text, teeth progress. */
+body{padding-bottom:96px}
+.player-node{width:64px;background:none;border:none;border-radius:0;box-shadow:none;overflow:visible;transition:width .35s ease,left .35s ease,top .35s ease}
+.player-node.dragging{transition:none}
+.player-node:not(.closed){width:min(300px,calc(100vw - 24px))}
+.player-skull-btn{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:100%;height:64px;padding:0;cursor:grab;border:none;background:none;touch-action:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(123,77,255,.35))}
+.player-node:not(.closed) .player-skull-btn{height:240px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(123,77,255,.4))}
+.player-skull-art{position:absolute;inset:0;display:block;touch-action:none;-webkit-mask-image:radial-gradient(58% 60% at 50% 52%,#000 30%,rgba(0,0,0,.5) 62%,transparent 88%);mask-image:radial-gradient(58% 60% at 50% 52%,#000 30%,rgba(0,0,0,.5) 62%,transparent 88%);opacity:.72;mix-blend-mode:screen;transition:opacity .35s ease}
+.player-node:not(.closed) .player-skull-art{opacity:.96;-webkit-mask-image:radial-gradient(62% 64% at 50% 50%,#000 42%,rgba(0,0,0,.55) 72%,transparent 92%);mask-image:radial-gradient(62% 64% at 50% 50%,#000 42%,rgba(0,0,0,.55) 72%,transparent 92%)}
+.player-node.closed:hover .player-skull-art,.player-node.touched .player-skull-art,.player-node.dragging .player-skull-art,.player-skull-btn:focus-visible .player-skull-art{opacity:1;mix-blend-mode:normal}
+.player-node.closed:hover .player-skull-btn,.player-node.touched .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(224,170,62,.45))}
+.player-node.playing .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 18px rgba(224,170,62,.55))}
+.player-wisp{position:absolute;inset:-22%;pointer-events:none;filter:blur(9px);opacity:.55;background:radial-gradient(30% 18% at 18% 78%,rgba(140,80,255,.5),transparent 70%),radial-gradient(26% 16% at 84% 70%,rgba(90,50,200,.45),transparent 70%),radial-gradient(22% 14% at 55% 96%,rgba(224,170,62,.22),transparent 70%);animation:player-wisp 9s ease-in-out infinite alternate}
+@keyframes player-wisp{from{transform:translate3d(-4%,2%,0) scale(1);opacity:.4}to{transform:translate3d(5%,-3%,0) scale(1.1);opacity:.65}}
+.player-skull{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:brightness(.82) contrast(1.18)}
+.player-node.touched .player-skull,.player-node.dragging .player-skull,.player-node.closed:hover .player-skull{filter:none}
+.player-node:not(.closed) .player-skull{object-fit:cover;object-position:50% 38%;filter:brightness(.94) contrast(1.1)}
 .player-eye{position:absolute;overflow:hidden;border-radius:48% 52% 50% 50%/55% 55% 45% 45%;mix-blend-mode:screen;pointer-events:none;will-change:transform}
-.player-eye.left{left:16.8%;top:42.7%;width:26.6%;height:27.7%;transform:rotate(-4deg)}
-.player-eye.right{left:57.7%;top:42.7%;width:26.6%;height:27.7%;transform:rotate(4deg)}
-.player-eye-layer{position:absolute;inset:-35% -60%;will-change:transform,opacity}
+.player-eye.left{left:16.8%;top:34%;width:26.6%;height:16%;transform:rotate(-4deg)}
+.player-eye.right{left:57.7%;top:34%;width:26.6%;height:16%;transform:rotate(4deg)}
+.player-node:not(.closed) .player-eye{top:42.7%;height:27.7%}
+.player-eye-layer{position:absolute;inset:-35% -60%;display:block;will-change:transform,opacity}
 .player-eye-layer.smoke{background:radial-gradient(38% 30% at 30% 42%,rgba(150,80,255,.42),transparent 70%),radial-gradient(34% 28% at 68% 30%,rgba(90,40,190,.45),transparent 72%),radial-gradient(42% 34% at 55% 72%,rgba(190,110,255,.38),transparent 70%);filter:blur(6px);opacity:.7;animation:player-eye-drift 12s ease-in-out infinite alternate}
 .player-eye.left .smoke{background:radial-gradient(30% 26% at 26% 34%,rgba(10,4,30,.85),transparent 70%),radial-gradient(36% 30% at 70% 52%,rgba(170,95,255,.5),transparent 72%),radial-gradient(28% 24% at 48% 82%,rgba(20,8,50,.8),transparent 70%)}
 .player-eye.right .smoke{animation-duration:19s;animation-direction:alternate-reverse}
 .player-eye-layer.stars{background-image:radial-gradient(1.2px 1.2px at 18% 26%,rgba(255,240,210,.9),transparent 60%),radial-gradient(1px 1px at 42% 16%,rgba(220,210,255,.8),transparent 60%),radial-gradient(1.4px 1.4px at 66% 34%,rgba(255,240,210,.85),transparent 60%),radial-gradient(1px 1px at 82% 20%,rgba(220,210,255,.75),transparent 60%),radial-gradient(1.1px 1.1px at 30% 58%,rgba(255,240,210,.7),transparent 60%);background-size:70px 54px;opacity:.75;animation:player-eye-stars 26s linear infinite alternate}
 .player-eye-layer.moonglow{background:radial-gradient(16% 14% at 56% 44%,rgba(255,205,110,.95),rgba(224,170,62,.35) 45%,transparent 72%);animation:player-eye-breathe 7s ease-in-out infinite alternate}
+.player-node.playing .player-eye-layer.moonglow{animation-duration:2.6s}
 .player-eye-layer.citylights{inset:auto -20% 4% -20%;height:26%;background-image:radial-gradient(2px 2px at 22% 62%,rgba(255,196,96,.95),transparent 65%),radial-gradient(1.6px 1.6px at 36% 48%,rgba(255,214,140,.9),transparent 65%),radial-gradient(2px 2px at 50% 66%,rgba(255,196,96,.95),transparent 65%),radial-gradient(1.6px 1.6px at 64% 44%,rgba(255,214,140,.9),transparent 65%),radial-gradient(2px 2px at 78% 60%,rgba(255,196,96,.9),transparent 65%);animation:player-eye-city 9s ease-in-out infinite alternate}
 @keyframes player-eye-drift{from{transform:translate3d(-10%,-3%,0)}to{transform:translate3d(10%,4%,0) scale(1.08)}}
 @keyframes player-eye-stars{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(4%,-3%,0)}}
 @keyframes player-eye-breathe{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.1)}}
 @keyframes player-eye-city{from{opacity:.55}to{opacity:1}}
-.player-node.eyes-paused .player-eye-layer{animation-play-state:paused}
-.player-teeth{position:absolute;left:31%;right:31%;bottom:3.5%;height:3px;background:rgba(127,176,255,.25);border-radius:2px;overflow:hidden}
+.player-node.eyes-paused .player-eye-layer,.player-node.eyes-paused .player-wisp{animation-play-state:paused}
+.player-node .player-body{position:relative;padding:0;background:none}
+.player-node.closed .player-body{display:none}
+.player-teeth{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:118px;height:3px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.9)}
 .player-teeth i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e63d8,#e0aa3e)}
-.player-plinth{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:4px 6px;background:linear-gradient(180deg,#101736,#05060c);border-top:1px solid rgba(224,170,62,.55)}
-.player-plinth button{min-width:44px;min-height:44px;display:grid;place-items:center;background:none;border:none;cursor:pointer;padding:6px}
-.player-plinth button svg{width:24px;height:24px;display:block}
-.player-plinth .player-play{border:1px solid rgba(224,170,62,.8);border-radius:50%;background:radial-gradient(circle at 35% 30%,#24357e,#0a1030)}
-.player-node .player-body{padding-bottom:12px;background:#05060c}
-.player-slab{margin:4px 12px 2px;border:1px solid rgba(224,170,62,.45);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0b1130,#05060c)}
-.player-track{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;padding:10px 12px;background:none;border:none;border-bottom:1px solid rgba(224,170,62,.18);color:#e8e4d8;font:inherit;font-size:12px;letter-spacing:.08em;text-align:left;cursor:pointer}
-.player-track:last-child{border-bottom:none}
+.player-controls{position:relative;height:52px;margin-top:-26px}
+.player-controls button{position:absolute;min-width:44px;min-height:44px;width:44px;height:44px;display:grid;place-items:center;background:none;border:none;cursor:pointer;padding:6px;filter:drop-shadow(0 0 8px rgba(224,170,62,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.95))}
+.player-controls button svg{width:24px;height:24px;display:block}
+.player-controls .player-close{left:0;top:0}
+.player-controls .player-close svg,.player-controls .player-toggle svg{width:18px;height:18px}
+.player-controls button[data-a="prev"]{left:52px;top:4px}
+.player-controls .player-play{left:50%;top:2px;transform:translateX(-50%)}
+.player-controls .player-play svg{width:30px;height:30px}
+.player-controls button[data-a="next"]{right:52px;top:4px}
+.player-controls .player-toggle{right:0;top:0}
+.player-tracks{padding:2px 6px 0;text-align:center}
+.player-track{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;min-height:44px;padding:11px 4px;background:none;border:none;color:#e0aa3e;font:inherit;font-size:14px;letter-spacing:.1em;cursor:pointer;text-shadow:0 0 12px rgba(224,170,62,.45),0 2px 7px rgba(0,0,0,.98)}
 .player-track span{color:#7fb0ff}
-.player-track.current{color:#e0aa3e;background:rgba(224,170,62,.1)}
-.player-node .player-bar i{width:0}
-@media (prefers-reduced-motion:reduce){.player-eye-layer{animation:none!important}}
+.player-track.current{color:#e0aa3e}
+.player-node .player-times{display:flex;justify-content:space-between;margin:0;padding:0 8px;color:#c7cdf0;font-size:10px;letter-spacing:.15em;text-shadow:0 1px 5px rgba(0,0,0,.98)}
+@media (prefers-reduced-motion:reduce){.player-eye-layer,.player-wisp{animation:none!important}.player-node,.player-skull-art{transition:none}}
