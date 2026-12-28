@@ -544,7 +544,8 @@ const CARD_IMAGES={
  "objects":{key:"card-objects",file:"card-objects.js",alt:"Keys, blank cassette, chess pawn and bottle on a dark table at night"},
  "fragments":{key:"card-fragments",file:"card-fragments.js",alt:"Mirror shards reflecting the Montréal skyline at night"},
  "proof":{key:"card-proof",file:"card-proof.js",alt:"Sealed envelope and face-down photograph under a gold lamp at night"},
- "bodies":{key:"card-bodies",file:"card-bodies.js",alt:"Empty winter coats and boots by an apartment door at night"}
+ "bodies":{key:"card-bodies",file:"card-bodies.js",alt:"Empty winter coats and boots by an apartment door at night"},
+ "connections":{key:"card-connections",file:"card-connections.js",alt:"Burning Montréal rooftops under a blood moon and gold constellation lines at night"}
 };
 const IDENTITY_IMAGES={
  "escie":{key:"identity-escie",file:"identity-escie.js",alt:"Hooded silhouette on a fanged skull throne before the Montréal skyline at night"}
@@ -1252,7 +1253,7 @@ function homeRooms(){
 // Canonical World entry contracts: discovery-field node doors for people, places, moments, objects and art; deeper nodes for fragments, proof, bodies, archives and connections.
 // Entry tone: Come in. Look around.
 function worldLensMarkup(){
- const lensAttrs={objects:'data-world-layer="objects"',people:'data-world-layer="people"',places:'data-world-layer="places"',moments:'data-world-layer="moments"',fragments:'data-world-layer="fragments"',bodies:'data-world-layer="bodies"',proof:'data-world-layer="proof"'};
+ const lensAttrs={objects:'data-world-layer="objects"',people:'data-world-layer="people"',places:'data-world-layer="places"',moments:'data-world-layer="moments"',fragments:'data-world-layer="fragments"',bodies:'data-world-layer="bodies"',proof:'data-world-layer="proof"',connections:'data-world-layer="connections"'};
  const primary=[
   ["people","PEOPLE","people"],
   ["places","PLACES","place"],
@@ -1262,7 +1263,8 @@ function worldLensMarkup(){
  const deeper=[
   ["fragments","FRAGMENTS","fragment"],
   ["proof","PROOF","proof"],
-  ["bodies","BODIES","body"]
+  ["bodies","BODIES","body"],
+  ["connections","CONNECTIONS","connection"]
  ];
  const advanced=state.exploreOpen;
  const door=(t,deep)=>'<button type="button" class="world-node-door '+(deep?"world-node-door-deeper":"")+'" '+lensAttrs[t[0]]+' aria-label="'+esc(t[1])+'">'+glyph(t[2],t[1])+'<span>'+esc(t[1])+'</span></button>';
@@ -1278,13 +1280,12 @@ function worldLensMarkup(){
     '<span class="world-deeper-label">DEEPER</span>'+
     '<div class="world-discovery-nodes">'+deeper.map(function(t){return door(t,true);}).join("")+
       '<a class="world-node-door world-node-door-deeper" href="#archives" aria-label="ARCHIVES">'+glyph("archives","ARCHIVES")+'<span>ARCHIVES</span></a>'+
-      '<a class="world-node-door world-node-door-deeper" href="#trace" aria-label="CONNECTIONS">'+glyph("connection","CONNECTIONS")+'<span>CONNECTIONS</span></a>'+
     '</div>'+
    '</div>'+
   '</div>';
 }
 function lensRows(){
- const map={people:"ESCIE_PEOPLE",places:"ESCIE_LOCATIONS",moments:"ESCIE_MOMENTS",objects:"ESCIE_OBJECTS",fragments:"ESCIE_FRAGMENTS",bodies:"ESCIE_BODIES",proof:"ESCIE_PROOF",path:"ESCIE_PATHS",timeline:"ESCIE_MOMENTS",symbols:"ESCIE_SYMBOLS",trails:"ESCIE_PATHS",trace:"ESCIE_PATHS"};
+ const map={people:"ESCIE_PEOPLE",places:"ESCIE_LOCATIONS",moments:"ESCIE_MOMENTS",objects:"ESCIE_OBJECTS",fragments:"ESCIE_FRAGMENTS",bodies:"ESCIE_BODIES",proof:"ESCIE_PROOF",connections:"ESCIE_PATHS",path:"ESCIE_PATHS",timeline:"ESCIE_MOMENTS",symbols:"ESCIE_SYMBOLS",trails:"ESCIE_PATHS",trace:"ESCIE_PATHS"};
  const rows=state.layer==="atlas"?records():coll(map[state.layer],[]);
  return rows.filter(function(r){return r&&String(r.visibility||"").toLowerCase()!=="withheld"&&r.public_disclosure!==false;}).slice(0,60);
 }
