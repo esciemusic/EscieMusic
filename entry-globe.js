@@ -13,6 +13,19 @@
     var latitudes=[].slice.call(globe.querySelectorAll(".entry-globe-latitude"));
     var points=[].slice.call(globe.querySelectorAll(".entry-globe-point"));
     var home=globe.querySelector(".entry-globe-home");
+    var visitedKey="escie-globe-visited";
+    var visited=[];
+    try{visited=JSON.parse(window.localStorage.getItem(visitedKey)||"[]");if(!Array.isArray(visited))visited=[];}catch(_){visited=[];}
+    points.forEach(function(el){
+      var door=el.getAttribute("data-globe-door")||el.getAttribute("data-node-symbol")||"";
+      var use=el.querySelector(".entry-globe-point-symbol:not(.entry-globe-point-selected) use");
+      if(visited.indexOf(door)>-1&&use){el.classList.add("is-visited");use.setAttribute("href","./assets/escie-symbols.svg#globe-visited");}
+      el.addEventListener("click",function(){
+        if(visited.indexOf(door)===-1){visited.push(door);try{window.localStorage.setItem(visitedKey,JSON.stringify(visited));}catch(_){}}
+        el.classList.add("is-visited");
+        if(use)use.setAttribute("href","./assets/escie-symbols.svg#globe-visited");
+      });
+    });
     var pointData={
       home:[0.08,0.48],
       music:[-0.62,0.26],
