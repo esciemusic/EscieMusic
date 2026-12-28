@@ -17,7 +17,7 @@ const nowSource=fs.readFileSync("data/now.js","utf8");
 assert(nowSource.includes("ESCIE_NOW"), "NOW editorial registry must exist");
 assert(nowSource.includes("entries: []"), "NOW must allow an intentionally empty foreground");
 assert(fs.readFileSync("app.js","utf8").includes("getNowConfig"), "NOW must use the curated present-tense registry");
-assert(fs.readFileSync("app.js","utf8").includes("NOTHING IS BEING PUSHED HERE YET."), "NOW must fail quietly without inventing activity");
+assert(fs.readFileSync("app.js","utf8").includes("STILL IN THE LAB."), "NOW must fail quietly without inventing activity");
 assert(!fs.readFileSync("app.js","utf8").includes("ACTIVE SIGNAL"), "NOW must not be framed as a signal dashboard");
 assert(!fs.readFileSync("app.js","utf8").includes("CURRENT TRANSMISSION"), "NOW must not be framed as a transmission dashboard");
 const games = fs.readFileSync("data/games.js", "utf8");

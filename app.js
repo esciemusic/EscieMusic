@@ -705,14 +705,14 @@
 
     if (!entries.length) {
       container.innerHTML =
-        '<div class="empty-state" data-empty-state="now-quiet"><span>NOTHING IS BEING PUSHED HERE YET.</span>' +
-        '<p>STILL IN THE LAB.</p>' +
+        '<div class="empty-state" data-empty-state="now-quiet"><span>STILL IN THE LAB.</span>' +
+        '<p>Nothing is here yet.</p>' +
         '<p><a href="#art/music">ENTER THE WORK</a> · <a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOK / CONTACT</a></p></div>';
       return;
     }
 
     container.innerHTML =
-      '<div class="now-foreground" aria-label="What is being pushed right now">' +
+      '<div class="now-foreground" aria-label="What is here right now">' +
         entries.map(entry => {
           const record = entry.record;
           const media = Array.isArray(record.media) ? record.media : [];
@@ -819,7 +819,7 @@
           '<div class="empty-state" data-empty-state="music-quiet"><span>STILL IN THE LAB.</span>' +
           '<p><a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a> · <a href="https://audiomack.com/esciemgmt" target="_blank" rel="noopener noreferrer">AUDIOMACK</a> · <a href="https://soundcloud.com/escie-232784638" target="_blank" rel="noopener noreferrer">SOUNDCLOUD</a></p></div>';
       } else {
-        renderEmpty(container, "NO PUBLIC WORK MATCHES THIS TRACE.", "filter-quiet");
+        renderEmpty(container, "STILL IN THE LAB.", "filter-quiet");
       }
       return;
     }
@@ -835,7 +835,7 @@
       const number = track.number ? String(track.number).padStart(3, "0") : "—";
       const listen = audio
         ? '<button class="record-action record-card" type="button" data-record-id="' + escapeHTML(recordId(track)) + '">LISTEN</button>'
-        : '<span class="record-action is-muted">AUDIO PENDING</span>';
+        : '<span class="record-action is-muted">STILL IN THE LAB</span>';
       return '<article class="music-card" data-record-id="' + escapeHTML(recordId(track)) + '"' + narrationAttributes(track) + '>' +
         '<div class="music-card-top"><span class="eyebrow">' + escapeHTML(number) + ' / ' + escapeHTML(projectLabel) + '</span><span class="merch-status">' + escapeHTML(stage) + '</span></div>' +
         '<div class="music-card-body"><h3>' + escapeHTML(recordTitle(track)) + '</h3>' +
@@ -1124,7 +1124,7 @@
   const items=api&&typeof api.items==="function"?api.items():[];
   const esc=v=>typeof escapeHTML==="function"?escapeHTML(String(v??"")):String(v??"");
   if(!items.length){
-    root.innerHTML='<div class="game-shop-empty">NO ITEMS AVAILABLE.</div>';
+    root.innerHTML='<div class="game-shop-empty">STILL IN THE LAB.</div>';
     return;
   }
   root.innerHTML=items.map(item=>{
@@ -1190,7 +1190,7 @@ function renderClothing(){
       universeLinks.map(label=>{const id=String(label).toLowerCase().replace(/[^a-z0-9]+/g,"-");return '<a href="#'+escapeHTML(id)+'" class="merch-universe-link">'+escapeHTML(label)+' <svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></a>';}).join("")+
       '</div></div>';
     if(!visible.length){
-      container.innerHTML=intro+'<div class="merch-empty"><p class="eyebrow">WARDROBE / '+escapeHTML(filterState)+'</p><h3>NOTHING IS PUBLIC HERE YET.</h3><p>The physical layer only shows garments that have a defined production path.</p></div>';
+      container.innerHTML=intro+'<div class="merch-empty"><p class="eyebrow">WARDROBE / '+escapeHTML(filterState)+'</p><h3>STILL IN THE LAB.</h3><p>Nothing is public here yet.</p></div>';
       return;
     }
     const cards=visible.map(item=>{
