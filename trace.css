@@ -597,6 +597,10 @@
 .world-place-image img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .world-place-image.is-loaded img{opacity:1}
 .world-place-image.is-missing{display:none}
+.world-places-header{position:relative}
+.world-places-smoke{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .6s ease}
+.world-places-header.is-loaded .world-places-smoke{opacity:1}
+@media(prefers-reduced-motion:reduce){.world-places-smoke{transition:none}}
 .world-detail .world-place-image{margin:18px 0 6px}
 @media(prefers-reduced-motion:reduce){.world-place-image img{transition:none}}
 .world-detail:has(.world-place-image) .world-encounter-artifact{display:none}

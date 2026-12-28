@@ -538,6 +538,7 @@ const STREET_IMAGES={
  "ROSEMONT:JEAN_TALON":{key:"street-jean-talon-metro",file:"street-jean-talon-metro.js",alt:"Saint-Hubert plaza canopy and storefronts at Jean-Talon at night"}
 };
 const CARD_IMAGES={
+ "places":{key:"card-places",file:"card-places.js",alt:"Hooded silhouette smoking on a skyscraper rooftop over Montréal at night",smoke:true},
  "people":{key:"card-people",file:"card-people.js",alt:"Empty alley chess table with two chairs at night"},
  "moments":{key:"card-moments",file:"card-moments.js",alt:"Snow falling through gold street light over an empty bench at night"},
  "objects":{key:"card-objects",file:"card-objects.js",alt:"Keys, blank cassette, chess pawn and bottle on a dark table at night"},
@@ -550,7 +551,100 @@ const IDENTITY_IMAGES={
 };
 const placeImageLoads={};
 function lazyImageFigure(spec,attr,extraClass){
- return '<figure class="world-place-image '+extraClass+'" '+attr+'="'+esc(spec.key)+'" data-lazy-image-file="'+esc(spec.file)+'"><img alt="'+esc(spec.alt)+'" width="1280" height="853" loading="lazy" decoding="async"></figure>';
+ const smoke=spec.smoke?'<canvas class="world-places-smoke" aria-hidden="true"></canvas>':"";
+ return '<figure class="world-place-image '+extraClass+(spec.smoke?" world-places-header":"")+'" '+attr+'="'+esc(spec.key)+'" data-lazy-image-file="'+esc(spec.file)+'"><img alt="'+esc(spec.alt)+'" width="1280" height="853" loading="lazy" decoding="async">'+smoke+'</figure>';
+}
+/* Places header smoke: canvas curl + ember breathe + city haze over the
+   approved rooftop still. Pauses offscreen / hidden tab, one still frame
+   under prefers-reduced-motion, stops when the figure leaves the DOM. */
+function initPlacesSmoke(fig){
+ const cv=fig&&fig.querySelector?fig.querySelector(".world-places-smoke"):null;
+ if(!cv||cv.dataset.smokeInit)return;
+ cv.dataset.smokeInit="1";
+ const ctx=cv.getContext("2d");
+ if(!ctx)return;
+ const EMBER={x:0.299,y:0.400};
+ let W=0,H=0,dpr=1,running=false,frameId=0,start=0,elapsed=0,visible=true;
+ function resize(){
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  W=fig.clientWidth;H=fig.clientHeight;
+  cv.width=Math.max(1,Math.round(W*dpr));cv.height=Math.max(1,Math.round(H*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ function puff(x,y,r,c0,c1){
+  const g=ctx.createRadialGradient(x,y,0,x,y,Math.max(r,0.1));
+  g.addColorStop(0,c0);g.addColorStop(0.55,c1);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,Math.max(r,0.1),0,Math.PI*2);ctx.fill();
+ }
+ function draw(t){
+  if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  /* object-fit:cover crop math so the ember stays on the cigarette. */
+  const scale=Math.max(W/1280,H/853),dw=1280*scale,dh=853*scale;
+  const ox=(W-dw)/2,oy=(H-dh)/2,ex=ox+EMBER.x*dw,ey=oy+EMBER.y*dh;
+  const banks=[
+   {y:0.40,r:0.34,per:63,ph:0.0,amp:0.07,al:0.16},
+   {y:0.55,r:0.42,per:81,ph:2.1,amp:0.085,al:0.145},
+   {y:0.68,r:0.38,per:47,ph:4.4,amp:0.06,al:0.13},
+   {y:0.34,r:0.26,per:71,ph:1.2,amp:0.055,al:0.11}
+  ];
+  for(const b of banks){
+   const bx=ox+(0.5+b.amp*Math.sin((t/b.per)*Math.PI*2+b.ph))*dw;
+   const by=oy+b.y*dh+0.008*dh*Math.sin((t/(b.per*0.7))*Math.PI*2+b.ph*2);
+   puff(bx,by,b.r*dw,"rgba(122,72,220,"+b.al+")","rgba(80,40,170,"+(b.al*0.45)+")");
+   puff(bx-0.34*dw,by+0.03*dh,b.r*0.7*dw,"rgba(100,58,200,"+(b.al*0.8)+")","rgba(64,32,150,"+(b.al*0.36)+")");
+   puff(bx+0.36*dw,by-0.02*dh,b.r*0.75*dw,"rgba(110,64,210,"+(b.al*0.85)+")","rgba(70,36,160,"+(b.al*0.38)+")");
+  }
+  const N=46,LIFE=9;
+  for(let i=0;i<N;i++){
+   const age=((t/LIFE)+(i/N))%1;
+   const sway=Math.sin(age*7.5-t*0.55+i*0.35)*(0.004+age*0.030)*dw;
+   const x=ex+sway+age*age*0.045*dw;
+   const y=ey-age*0.235*dh;
+   const r=(0.0035+age*0.026)*dw;
+   const a=0.34*Math.sin(Math.PI*Math.min(age*1.15,1))*(1-age*0.55);
+   puff(x,y,r,"rgba(205,200,235,"+a.toFixed(3)+")","rgba(150,140,205,"+(a*0.4).toFixed(3)+")");
+  }
+  const glow=0.55+0.45*Math.sin((t/4.6)*Math.PI*2-1.2);
+  puff(ex,ey,0.016*dw,"rgba(255,150,60,"+(0.5*glow).toFixed(3)+")","rgba(220,80,30,"+(0.22*glow).toFixed(3)+")");
+  puff(ex,ey,0.0045*dw,"rgba(255,205,140,"+(0.85*glow).toFixed(3)+")","rgba(255,140,60,"+(0.4*glow).toFixed(3)+")");
+ }
+ function frame(now){
+  if(!running)return;
+  if(!cv.isConnected){running=false;return;}
+  draw((now-start)/1000);
+  frameId=raf(frame);
+ }
+ function play(){
+  if(reduceMotion()||running||!visible||document.hidden||!cv.isConnected)return;
+  running=true;start=performance.now()-elapsed*1000;
+  frameId=raf(frame);
+ }
+ function pause(){
+  if(!running)return;
+  elapsed=(performance.now()-start)/1000;
+  running=false;caf(frameId);
+ }
+ resize();
+ if(reduceMotion()){draw(3.2);}
+ else{
+  draw(0);play();
+  if("IntersectionObserver" in window){
+   new IntersectionObserver(function(es){
+    visible=es[0].isIntersecting;
+    if(visible)play();else pause();
+   },{threshold:0.05}).observe(fig);
+  }
+  document.addEventListener("visibilitychange",function(){
+   if(!cv.isConnected)return;
+   if(document.hidden)pause();else play();
+  });
+ }
+ window.addEventListener("resize",function(){
+  if(!cv.isConnected)return;
+  resize();
+  if(reduceMotion())draw(3.2);
+ });
 }
 function placeImageMarkup(r){
  const id=String(r&&r.id||"");
@@ -584,7 +678,7 @@ function hydratePlaceImages(container){
    if(!key||!file||!img)return;
    const apply=function(){
     const src=window[pair[1]]&&window[pair[1]][key];
-    if(src&&img.getAttribute("src")!==src){img.src=src;fig.classList.add("is-loaded");}
+    if(src&&img.getAttribute("src")!==src){img.src=src;fig.classList.add("is-loaded");initPlacesSmoke(fig);}
    };
    if(window[pair[1]]&&window[pair[1]][key]){apply();return;}
    if(!placeImageLoads[key]){
