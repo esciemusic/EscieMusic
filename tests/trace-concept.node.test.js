@@ -16,5 +16,3 @@ assert.doesNotMatch(app,/PUBLIC GRAPH/,"TRACE should not present itself as a das
 assert.match(app,/EVERYTHING CAN CONNECT\. NOTHING CONNECTS WITHOUT A REASON\./);
 
 console.log("ESCIE TRACE CONCEPT CONTRACT: PASS");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS trace-concept::ok");});

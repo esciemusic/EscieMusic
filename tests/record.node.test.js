@@ -44,5 +44,3 @@ const contradictory = record.create({
 assert.strictEqual(record.validate(contradictory).valid, false);
 
 console.log("ESCIE record contracts OK");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS record::ok");});

@@ -107,5 +107,3 @@ const releaseStateCases=[
 ];
 assert(build.buildPublicRecords(releaseStateCases).length===1,"Public build must expose only Central RELEASED records when release_state is present.");
 assert(build.buildPublicRecords(releaseStateCases)[0].id==="central-released","Only the Central RELEASED record may cross the public build gate.");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS publishing::ok");});

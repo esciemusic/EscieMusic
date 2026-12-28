@@ -31,5 +31,3 @@ test("Mobile break fix A: TRACE is a block column, not the flex breadcrumb",()=>
   assert.match(css,/\.trace-section \.escie-trace\{display:block;overflow:visible/);
   assert.match(css,/@media\(max-width:700px\)\{[^}]*\.trace-section \.trace-experience-head h3\{max-width:100%/s);
 });
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS trace-composition::ok");});

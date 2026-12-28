@@ -98,5 +98,3 @@ test("Synthetic World integrates all core and deeper record perspectives through
   assert.equal(registry.relationshipsFor("art-a").some(r=>r.to==="locked-a"),false);
   assert.equal(registry.relationshipsFor("person-a").some(r=>r.from==="private-a"),false);
 });
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS world-synthetic::ok");});

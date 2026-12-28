@@ -19,5 +19,3 @@ assert.ok(css.includes("font-family:var(--escie-font-signal)"), "header utility 
 assert.ok(!css.includes("hamburger"), "header must not introduce a generic hamburger navigation pattern");
 
 console.log("ESCIE HEADER CONTRACT: PASS");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS header-contract::ok");});

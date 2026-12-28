@@ -16,5 +16,3 @@ assert(contract.worldClasses.length===4,"world must expose four RPG classes");
 assert(contract.publicSections.includes("THE WORLD"),"public site must retain THE WORLD");
 assert(contract.publicSections.includes("GLASS EYE"),"public site must retain GLASS EYE");
 console.log("ESCIE universe contract OK");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS universe-contract::ok");});

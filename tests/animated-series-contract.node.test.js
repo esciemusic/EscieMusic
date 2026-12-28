@@ -53,5 +53,3 @@ test("series disclosure gate prevents accidental unreleased source publication",
   assert.match(registry, /No unreleased lyric text/i);
   assert.match(bible, /Unreleased music, lyrics, private case files and Central material stay private/i);
 });
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS animated-series-contract::ok");});

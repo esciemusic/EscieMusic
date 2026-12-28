@@ -13,5 +13,3 @@ assert(/<script\s+src="\.\.\/data\/universe-contract\.js"[^>]*><\/script>/.test(
 assert(!index.includes("Reality Filter"),"public site must not reintroduce Reality Filter");
 assert(!world.includes("Reality Filter"),"world must not reintroduce Reality Filter");
 console.log("ESCIE surface architecture contract OK");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS surface-architecture::ok");});

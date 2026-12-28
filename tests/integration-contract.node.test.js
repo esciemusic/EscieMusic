@@ -58,5 +58,3 @@ test("public boundary is projection-only and never grants canonical write",()=>{
   assert.equal(audit.ok,true);
   assert.deepEqual(gate.boundaryAudit({id:"x",canonical_write:true}).ok,false);
 });
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS integration-contract::ok");});

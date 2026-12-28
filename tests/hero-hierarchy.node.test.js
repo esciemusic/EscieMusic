@@ -18,5 +18,3 @@ assert(css.includes("var(--escie-font-escie)"), "hero display must use authored 
 assert(css.includes("var(--escie-font-signal)"), "hero signal text must use authored ESCIE typography");
 
 console.log("Hero hierarchy contract: PASS");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS hero-hierarchy::ok");});

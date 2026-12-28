@@ -21,4 +21,3 @@ test("Content lifecycle CREATE → RELEASE → DISCOVER → TRACE → RETURN sta
   const blocked=[record("blocked-private","object",{visibility:"private",release_status:"released",approved:true}),record("blocked-withheld","object",{visibility:"withheld",release_status:"released",approved:true}),record("blocked-locked","object",{visibility:"public",release_status:"locked",approved:true})];
   window.ESCIE_OBJECTS.push(...blocked); for(const item of blocked){assert.equal(window.ESCIE_RECORD_REGISTRY.publicRecord(item.id),null,item.id); assert.equal(publish.approved(item),false,item.id);}
 });
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS content-lifecycle::ok");});

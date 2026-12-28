@@ -121,5 +121,3 @@ assert(index.includes("player-node.js"), "skull player intact");
 assert(index.includes("data-globe-medallion"), "globe medallions intact");
 
 console.log("ESCIE symbol consistency: PASS");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS symbol-consistency::ok");});

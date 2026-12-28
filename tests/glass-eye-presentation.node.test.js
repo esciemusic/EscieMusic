@@ -19,5 +19,3 @@ assert(css.includes("prefers-reduced-motion"), "Glass Eye polish must respect re
 assert(css.includes("var(--escie-font-tiny)"), "Glass Eye micro interface text sits below the Pirata signal floor and must use the tiny face");
 
 console.log("Glass Eye presentation contract: PASS");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS glass-eye-presentation::ok");});

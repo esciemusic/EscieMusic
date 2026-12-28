@@ -45,5 +45,3 @@ assert.strictEqual(received.status, "received");
 assert.ok(ingestion.pending().some((item) => item.id === "ingest-1"));
 
 console.log("ESCIE ingestion contracts OK");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS ingestion::ok");});

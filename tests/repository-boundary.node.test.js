@@ -13,5 +13,3 @@ test("public/Central boundary",()=>{
 });
 test("public has no server credentials",()=>{const bad=/(SUPABASE_(SERVICE_ROLE_KEY|SECRET_KEY)|service_role|BEGIN (RSA|OPENSSH) PRIVATE KEY)/i;assert.doesNotMatch(read("index.html"),bad);});
 console.log("PUBLIC BOUNDARY PASS");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS repository-boundary::ok");});

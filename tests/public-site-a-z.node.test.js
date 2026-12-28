@@ -1736,5 +1736,3 @@ test("A-Z Pass 20 globe node spacing uses globe-relative coordinates so nodes ca
   assert(nf.includes("escie-language") && nf.includes("RETOURNER") && nf.includes("VOLVER A ESCIE"), "404 trilingual");
   assert(!idx.includes("BEING PUSHED INTO THE PRESENT"), "plain lede");
 }
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS public-site-a-z::ok");});

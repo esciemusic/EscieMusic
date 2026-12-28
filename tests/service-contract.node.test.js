@@ -6,5 +6,3 @@ assert(manifest.contracts.includes("service-contract"),"service contract must be
 for(const key of ["STORAGE","RESEARCH","IMAGE","DISTRIBUTION","GAME","AUTOMATION"]){assert(contract.services[key].authority==="CENTRAL",key+" must remain Central-controlled");}
 assert(contract.rules.some(x=>x.includes("External output enters Central")),"external output must return through Central");
 console.log("ESCIE service contract OK");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS service-contract::ok");});

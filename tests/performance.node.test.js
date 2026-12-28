@@ -34,5 +34,3 @@ for (const set of ["icons-category-hero.js","icons-structural.js","icons-arrows.
 assert(indexPerf.includes("Still in the lab"), "Still in the lab intact");
 assert(indexPerf.includes("Pirata+One"), "Pirata intact");
 console.log("performance C guards: PASS eagerBytes=" + eagerBytes);
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS performance::ok");});

@@ -70,5 +70,3 @@ assert(missing.length === 0, "app.js references globals with no loaded provider:
 assert(late.length === 0, "app.js references globals loaded after app.js: " + late.join(", "));
 
 console.log("ESCIE app module-reference contracts OK");
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS module-references::ok");});

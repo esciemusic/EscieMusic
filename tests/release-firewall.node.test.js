@@ -25,5 +25,3 @@ function run(){
 
 if(require.main===module) console.log(JSON.stringify(run()));
 module.exports={run};
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS release-firewall::ok");});

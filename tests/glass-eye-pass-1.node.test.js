@@ -82,5 +82,3 @@ test("Glass Eye Pass 3A keeps sensory progression honest and personal",()=>{
   assert.match(app,/YOU LISTENED/);
   assert.doesNotMatch(app,/path\.length\?"YOU ARE BACK\. YOUR PATH IS STILL HERE\./);
 });
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS glass-eye-pass-1::ok");});
