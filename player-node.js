@@ -58,7 +58,7 @@ function build(){
  /* Position: session-remembered dragged spot, clamped on screen. */
  var SKULL=64,KEY="escie-skull-pos",pos=null;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
- if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")pos={x:window.innerWidth-SKULL-14,y:window.innerHeight-SKULL-16};
+ if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")pos={x:window.innerWidth-SKULL-14,y:window.innerHeight-SKULL-104};
  function clamp(x,y,w,h){return{
    x:Math.min(Math.max(4,x),Math.max(4,window.innerWidth-w-4)),
    y:Math.min(Math.max(4,y),Math.max(4,window.innerHeight-h-4))};}
