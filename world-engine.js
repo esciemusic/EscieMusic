@@ -488,57 +488,54 @@ function openWorldNode(id,options){
  if(typeof window.__ESCIE_WORLD_DRAW==="function")window.__ESCIE_WORLD_DRAW();
  focusDetail();
 }
-function relationshipLabel(r){
- const plain={part_of:"PART OF",contains:"CONTAINS",anchored_in:"ANCHORED IN",anchors:"ANCHORS",related:"CONNECTED",located_at:"IN",location_of:"HOLDS"};
- const raw=String(r&&r.type||"related").trim();
- return plain[raw]||raw.replace(/_/g," ").toUpperCase()||"CONNECTED";
+function prettyName(r){
+ const raw=String(title(r)||"").trim();
+ if(raw==="ESCIE")return raw;
+ return raw.toLowerCase().replace(/(^|[\s\-])(\S)/g,function(m,sep,ch){return sep+ch.toUpperCase();});
+}
+function connectionSentence(from,x){
+ const here=prettyName(from),there=prettyName(x.node);
+ const type=String(x.r&&x.r.type||"related").trim();
+ if(type==="part_of")return '<span data-no-translate>'+esc(here)+'</span> is part of it';
+ if(type==="contains")return 'a neighbourhood in <span data-no-translate>'+esc(here)+'</span>';
+ if(type==="anchored_in")return '<span data-no-translate>'+esc(here)+'</span> is anchored here';
+ if(type==="anchors")return 'anchored in <span data-no-translate>'+esc(here)+'</span>';
+ if(type==="located_at")return '<span data-no-translate>'+esc(here)+'</span> is in this place';
+ if(type==="location_of")return 'inside <span data-no-translate>'+esc(here)+'</span>';
+ return 'connected to <span data-no-translate>'+esc(here)+'</span>';
+}
+function relationshipContext(r){return String(r&&((r.context||r.reason||r.description)||"")).trim();}
+function connectionMarkup(x,from){
+ return '<button type="button" data-node="'+esc(x.node.id)+'"><strong data-no-translate>'+esc(prettyName(x.node))+'</strong><small>'+connectionSentence(from||x.node,x)+'</small><span aria-hidden="true">→</span></button>';
 }
 function lensMarkup(r){
  const links=related(r.id);
  if(!links.length)return "";
  const open=!!state.eyeOpen&&String(state.revealedFor||"")===String(r.id);
- const connections=links.map(connectionMarkup).join("");
- return '<section class="world-lens" aria-label="Glass Eye">'+
-  '<button type="button" class="world-lens-toggle" data-lens-toggle="'+esc(r.id)+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="world-lens-region"><span class="world-kicker">GLASS EYE</span><strong>'+(open?"LOOK AWAY":"LOOK CLOSER")+'</strong><small>'+(open?"What connects here is showing.":"See what this connects to.")+'</small><span aria-hidden="true">'+(open?"−":"+")+'</span></button>'+
-  '<div id="world-lens-region" class="world-lens-region"'+(open?"":" hidden")+'>'+
-  '<div class="world-kicker world-encounter-section-label">WHAT CONNECTS HERE · '+links.length+'</div><div class="world-connections">'+connections+'</div>'+
-  discoveryRail(r)+
+ const connections=links.map(function(x){return connectionMarkup(x,r);}).join("");
+ const many=links.length>1;
+ const body=many?
+  '<div class="world-connections world-connections-carousel" data-carousel-track tabindex="0" aria-label="Connected places, swipe sideways">'+connections+'</div>'+
+  '<div class="world-carousel-controls"><button type="button" data-carousel-dir="-1" aria-label="Previous place">←</button><span class="world-carousel-dots" aria-hidden="true">'+links.map(function(_,i){return '<i'+(i===0?' class="is-active"':"")+'></i>';}).join("")+'</span><button type="button" data-carousel-dir="1" aria-label="Next place">→</button></div>'
+  :'<div class="world-connections">'+connections+'</div>';
+ return '<section class="world-lens" aria-label="Connected places">'+
+  '<button type="button" class="world-lens-toggle" data-lens-toggle="'+esc(r.id)+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="world-lens-region"><strong>'+(open?"Hide these":"See what\'s connected")+'</strong><span aria-hidden="true">'+(open?"−":"→")+'</span></button>'+
+  '<div id="world-lens-region" class="world-lens-region"'+(open?"":" hidden")+'>'+body+
   '</div></section>';
 }
 function pathStripMarkup(){
  const map=new Map(records().map(function(r){return [String(r.id),r];}));
  const steps=state.trail.map(function(id){return map.get(String(id));}).filter(Boolean);
- if(!steps.length)return "";
- const items=steps.map(function(step,i){
-   let between="";
-   if(i>0){
-     const link=related(steps[i-1].id).find(function(x){return String(x.node.id)===String(step.id);});
-     between='<span class="world-path-link"><span aria-hidden="true">→</span><small>'+esc(link?relationshipLabel(link.r).toLowerCase():"wandered")+'</small></span>';
-   }
-   const current=i===steps.length-1;
-   return between+'<button type="button" class="world-path-step'+(current?" is-current":"")+'" data-trace-node="'+esc(step.id)+'"'+(current?' aria-current="true"':"")+'>'+esc(title(step))+'</button>';
- }).join("");
- const previous=steps.length>1?steps[steps.length-2]:null;
- return '<nav class="world-path-strip" aria-label="Your path"><span class="world-kicker">YOUR PATH</span><div class="world-path-steps">'+items+'</div>'+
-  (previous?'<button type="button" class="world-path-return" data-trace-back>← RETURN · '+esc(title(previous))+'</button>':"")+
-  '</nav>';
-}
-function relationshipContext(r){
- const context=String(r&&((r.context||r.reason||r.description)||"")).trim();
- return context;
-}
-function connectionMarkup(x){
- const label=relationshipLabel(x.r);
- const context=relationshipContext(x.r);
- const direction=String(x.r&&x.r.direction||"").toLowerCase();
- const directionLabel=direction==="incoming"?"LEADS HERE":direction==="outgoing"?"LEADS TO":"CONNECTED THROUGH";
- return '<button type="button" data-node="'+esc(x.node.id)+'"><span class="world-kicker">'+esc(directionLabel)+' · '+esc(label)+'</span><strong>'+esc(title(x.node))+'</strong><small>'+esc(context||"An established public connection in the World.")+'</small></button>';
+ if(steps.length<2)return "";
+ const previous=steps[steps.length-2];
+ return '<nav class="world-came-from" aria-label="Go back"><span>You came from <span data-no-translate>'+esc(prettyName(previous))+'</span></span>'+
+  '<button type="button" class="world-go-back" data-trace-back>← Go back</button></nav>';
 }
 function discoveryRail(node){
  const live=liveDiscoveries(node);
  const neighbors=(live.length?live:related(node.id)).slice(0,4);
- if(!neighbors.length)return '<div class="world-discovery-rail"><span class="world-kicker">NO OPEN THREADS YET</span><p>Stay here, or return to the World.</p></div>';
- return '<div class="world-discovery-rail"><div class="world-discovery-head"><span class="world-kicker">FOLLOW THE THREAD</span><p>Follow an established connection. The relationship tells you what kind of thread it is.</p></div><div class="world-discovery-links">'+neighbors.map(connectionMarkup).join('')+'</div></div>';
+ if(!neighbors.length)return "";
+ return '<div class="world-discovery-rail"><div class="world-discovery-links">'+neighbors.map(function(x){return connectionMarkup(x,node);}).join('')+'</div></div>';
 }
 function roomContents(room){
  const live=liveContents();
@@ -626,7 +623,7 @@ function objectDetail(r){
  const originNeighborhood=contextualOrigin?roomNeighborhood[String(origin.id)]:"";
  const originPath=contextualOrigin?"MONTRÉAL / "+(originNeighborhood?String(originNeighborhood).toUpperCase()+" / ":"")+String(originLabel).toUpperCase():"MONTRÉAL / "+String(originLabel).toUpperCase();
  const links=related(r.id);
- const connections=links.length?links.map(connectionMarkup).join(""):'<span class="world-empty">Nothing is explicitly connected to this object yet.</span>';
+ const connections=links.length?links.map(function(x){return connectionMarkup(x,r);}).join(""):'<span class="world-empty">Nothing is explicitly connected to this object yet.</span>';
  const connectionHint=links.length?'<p class="world-object-connection-hint">Connections are invitations, not instructions. You decide whether this thread matters.</p>':'';
  const notice=object.notice||String(r.description||"").trim();
  const presence=object.presence||"PRESENT";
@@ -667,10 +664,10 @@ function homePlaceDetail(place){
  const places=publicRecords.filter(function(r){return /PLACE|LOCATION|ROOM|BUILDING|STREET/i.test(String(type(r)))}).length;
  const moments=publicRecords.filter(function(r){return /MOMENT|TIME/i.test(String(type(r)))}).length;
  return '<div class="world-home-place world-home-montréal">'+
-   '<div class="world-home-place-threshold world-home-threshold-core"><button type="button" class="world-home-return" data-close-node>← WORLD</button><div class="world-home-core-line"><div class="world-home-core-mark" aria-hidden="true">'+glyph("montreal-mark","PLACE")+'</div><div><span class="world-kicker">HOME // MONTRÉAL // CORE</span><h3 data-no-translate class="record-identity">'+esc(live.name||title(place)||"MONTRÉAL")+'</h3></div></div><p>'+esc(place.description||"The place where ESCIE's world and the wider world meet.")+'</p></div>'+
+   '<div class="world-home-place-threshold world-home-threshold-core"><button type="button" class="world-home-return" data-close-node>← All places</button><div class="world-home-core-line"><div class="world-home-core-mark" aria-hidden="true">'+glyph("montreal-mark","PLACE")+'</div><div><h3 data-no-translate class="record-identity">'+esc(live.name||title(place)||"MONTRÉAL")+'</h3></div></div><p>'+esc(place.description||"The place where ESCIE's world and the wider world meet.")+'</p></div>'+
    '<div class="world-home-place-atmosphere world-home-live-surface" data-atmosphere-character="'+esc(atmosphere.character)+'" data-atmosphere-layer="'+esc(atmosphere.layer)+'" data-world-celestial-surface><span class="world-kicker">THE WORLD, RIGHT NOW</span><strong>'+esc(atmosphere.weather)+'</strong><span>'+esc(atmosphere.light)+' · '+esc(atmosphere.surface)+' · '+esc(atmosphere.sound)+'</span></div>'+
-   '<div class="world-home-place-copy"><span class="world-kicker">THIS IS HOME</span><p>Montréal is not a backdrop and not a border. It is the center from which the World opens: streets, rooms, people, memories, art and everything beyond them.</p></div>'+
-   pathStripMarkup()+lensMarkup(place)+
+   lensMarkup(place)+pathStripMarkup()+
+   '<div class="world-home-place-copy"><p>Montréal is not a backdrop and not a border. It is the center from which the World opens: streets, rooms, people, memories, art and everything beyond them.</p></div>'+
    '<div class="world-home-presence" aria-label="Public World presence"><span><b>'+esc(String(neighborhoods.length))+'</b><small>NEIGHBORHOODS</small></span><span><b>'+esc(String(people))+'</b><small>PEOPLE</small></span><span><b>'+esc(String(places))+'</b><small>PLACES</small></span><span><b>'+esc(String(moments))+'</b><small>MOMENTS</small></span></div>'+
    '<div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">ENTER THE CITY</span><p>Start close. A neighborhood becomes a street, a place, a room, a person, a moment.</p></div>'+roomCards+'</div>'+
    '<div class="world-home-place-outside"><span class="world-kicker">BEYOND HOME</span><button type="button" data-outside-world><strong>THE WORLD CONTINUES</strong><small>Leave Montréal without leaving the World.</small></button></div>'+
@@ -778,11 +775,10 @@ function neighborhoodDetail(place){
    return '<button type="button" class="world-room world-neighborhood-street" data-street-id="'+esc(street.id)+'" data-street-district="'+esc(String(place.id||title(place)).toUpperCase())+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">'+esc(street.type||"STREET")+'</span><strong>'+esc(street.label)+'</strong><p>'+esc(street.station?"Transit / "+street.station:"A street in "+title(place)+".")+'</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
  }).join(""):'<div class="world-empty">The street layer has not been opened for this neighborhood yet.</div>';
  return '<div class="world-home-place world-neighborhood-place">'+
-   '<div class="world-home-place-threshold"><button type="button" class="world-home-return" data-node="world-montreal">← MONTRÉAL</button><span class="world-kicker">NEIGHBORHOOD // MONTRÉAL</span><h3 data-no-translate class="record-identity">'+esc(live.name||title(place))+'</h3><p>'+esc(place.description||"A neighborhood in the Montréal home.")+'</p></div>'+
-   pathStripMarkup()+
+   '<div class="world-home-place-threshold"><button type="button" class="world-home-return" data-node="world-montreal">← Montréal</button><h3 data-no-translate class="record-identity">'+esc(live.name||title(place))+'</h3><p>'+esc(place.description||"A neighborhood in the Montréal home.")+'</p></div>'+
+   lensMarkup(place)+pathStripMarkup()+
    '<div class="world-home-place-atmosphere" data-atmosphere-character="'+esc(atmosphere.character)+'" data-atmosphere-layer="'+esc(atmosphere.layer)+'" data-world-celestial-surface><span class="world-kicker">RIGHT NOW</span><strong>'+esc(atmosphere.weather)+'</strong><span>'+esc(atmosphere.light)+' · '+esc(atmosphere.surface)+' · '+esc(atmosphere.sound)+'</span></div>'+
-   lensMarkup(place)+
-   '<div class="world-home-place-copy"><span class="world-kicker">STREET LEVEL</span><p>Neighborhoods are the rooms of Montréal. From here, the World can narrow to a street, a building, or somewhere lived inside.</p></div>'+
+   '<div class="world-home-place-copy"><p>Neighborhoods are the rooms of Montréal. From here, the World can narrow to a street, a building, or somewhere lived inside.</p></div>'+
    '<div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">STREETS</span><p>Walk into a real street node from the Montréal city graph.</p></div>'+streetCards+'</div>'+
    '<div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">PLACES WITHIN</span><p>Follow a place inward. Nothing here has to be a clue.</p></div>'+childCards+'</div>'+
  '</div>';
@@ -857,22 +853,18 @@ function detail(r){
  const symbolRecord=r&&String(r.id||"").indexOf("symbol-")===0?coll("ESCIE_SYMBOLS").find(x=>x&&String(x.id)===String(r.id)):null;
  if(symbolRecord){
    const trail=coll("ESCIE_LIVE_RECORDS").concat(coll("ESCIE_MUSIC"),coll("ESCIE_ARCHIVE"),coll("ESCIE_INVESTIGATION")).filter(x=>x&&Array.isArray(x.symbols)&&x.symbols.includes(symbolRecord.id));
-   return '<aside class="world-detail" aria-live="polite"><div class="world-detail-head"><div><span class="world-kicker">MOTIF // RECURRING</span><h3 data-no-translate class="record-identity">'+esc(symbolRecord.name||"SYMBOL")+'</h3></div><button type="button" class="world-close" data-close-node aria-label="Close symbol">×</button></div><div class="world-detail-meta"><span>'+esc(symbolRecord.status||"RECURRING")+'</span><span>'+esc((symbolRecord.placements||[]).join(" / ")||"UNPLACED")+'</span></div><p>'+esc(symbolRecord.motif||"Meaning intentionally left open.")+'</p><div class="world-kicker">PUBLIC RECORD LINKS · '+trail.length+'</div><div class="world-connections">'+(trail.length?trail.map(x=>'<button type="button" data-node="'+esc(x.id)+'"><strong>'+esc(title(x))+'</strong><small>carries motif</small></button>').join(""):'<span class="world-empty">No public record is explicitly carrying this motif yet.</span>')+'</div><div class="world-detail-actions"><button type="button" data-copy-node>COPY LINK</button></div></aside>';
+   return '<aside class="world-detail" aria-live="polite"><div class="world-detail-head"><div><span class="world-kicker">MOTIF // RECURRING</span><h3 data-no-translate class="record-identity">'+esc(symbolRecord.name||"SYMBOL")+'</h3></div><button type="button" class="world-close" data-close-node aria-label="Close symbol">×</button></div><div class="world-detail-meta"><span>'+esc(symbolRecord.status||"RECURRING")+'</span><span>'+esc((symbolRecord.placements||[]).join(" / ")||"UNPLACED")+'</span></div><p>'+esc(symbolRecord.motif||"Meaning intentionally left open.")+'</p><div class="world-kicker">PUBLIC RECORD LINKS · '+trail.length+'</div><div class="world-connections">'+(trail.length?trail.map(x=>'<button type="button" data-node="'+esc(x.id)+'"><strong>'+esc(title(x))+'</strong><small>carries motif</small></button>').join(""):'<span class="world-empty">No public record is explicitly carrying this motif yet.</span>')+'</div><div class="world-detail-actions world-detail-actions-quiet"><button type="button" data-copy-node>Copy link</button></div></aside>';
  }
  const links=related(r.id);
  const kind=type(r);
  const symbol={PEOPLE:"people",PERSON:"people",PLACE:"place",LOCATION:"place",MOMENT:"moment",OBJECT:"object",FRAGMENT:"fragment",BODY:"body",BODIES:"body",PROOF:"proof",ART:"art",MUSIC:"music",WORDS:"words",VISUAL:"visual",PROJECT:"project",ARCHIVE:"archives",ARCHIVES:"archives"}[kind]||"world";
- const connections=links.length?links.map(connectionMarkup).join(""):'<span class="world-empty">No public connection recorded yet.</span>';
+ const connections=links.length?links.map(function(x){return connectionMarkup(x,r);}).join(""):'<span class="world-empty">No public connection recorded yet.</span>';
  const returning=returnMarkup(r);
  return '<aside class="world-detail world-encounter-'+esc(kind.toLowerCase())+'" data-world-kind="'+esc(kind)+'" aria-live="polite">'+
    '<div class="world-detail-head"><div class="world-detail-identity"><div class="world-detail-signal" aria-hidden="true">'+glyph(symbol,kind)+'</div><div><span class="world-kicker">ENCOUNTER // '+esc(kind)+'</span><h3 data-no-translate class="record-identity">'+esc(title(r))+'</h3></div></div><button type="button" class="world-close" data-close-node aria-label="Close">×</button></div>'+
-   '<div class="world-detail-meta"><span>'+esc(String(r.certainty||"UNKNOWN").toUpperCase())+'</span><span>'+esc(String(r.status||"UNKNOWN").toUpperCase())+'</span></div>'+
-   '<div class="world-encounter-threshold"><span class="world-kicker">THIS IS A '+esc(kind)+'</span><span class="world-encounter-line" aria-hidden="true"></span></div>'+
-   pathStripMarkup()+
-   mediaPreview(r)+encounterContext(r)+'<p class="world-encounter-description">'+esc(r.description||r.summary||r.story||"No public description yet.")+'</p>'+encounterMeta(r)+returning+
-   lensMarkup(r)+
-   meaningMarkup(r)+curiosityMarkup(r)+discoveryDepthMarkup(r)+
-   '<div class="world-detail-actions"><button type="button" data-focus-search>SEARCH HERE</button><button type="button" data-copy-node>COPY LINK</button></div></aside>';
+   mediaPreview(r)+'<p class="world-encounter-description">'+esc(r.description||r.summary||r.story||"No public description yet.")+'</p>'+returning+
+   lensMarkup(r)+pathStripMarkup()+
+   '<div class="world-detail-actions world-detail-actions-quiet"><button type="button" data-focus-search>Search places</button><button type="button" data-copy-node>Copy link</button></div></aside>';
 }
 function graphView(rows){
  const map=new Map(rows.map(r=>[String(r.id),r]));
@@ -972,7 +964,7 @@ function discovery(rows){
   if(current&&type(r)===type(current))score+=2;
   if(Array.isArray(r.tags)&&current&&Array.isArray(current.tags))score+=r.tags.filter(t=>current.tags.includes(t)).length;
   const reason=connected?discoveryReason(current,r,base):discovered?"DISCOVERED BEFORE":remembered?"RETURNING THREAD":discoveryReason(current,r,base);
-  const relationLabel=relation?relationshipLabel(relation.r):"";
+  const relationLabel=relation?"connected here":"";
   const relationContext=relation?relationshipContext(relation.r):"";
   return {r,score,connected,remembered,discovered,reason,relationLabel,relationContext};
  }).sort((a,b)=>b.score-a.score);
@@ -982,7 +974,7 @@ function discovery(rows){
  return out;
 }
 function discoveryAssociationMarkup(x){
- if(x.connected)return '<span class="world-kicker">'+esc(x.relationLabel||"CONNECTED")+"</span><small>"+esc(x.relationContext||"An established public connection in the World.")+"</small>";
+ if(x.connected)return "<small>connected here</small>";
  if(x.remembered)return '<span class="world-kicker">RETURNING THREAD</span><small>A thread connected to something you noticed before.</small>';
  return '<span class="world-kicker">'+esc(x.reason||"UNEXPLORED")+"</span><small>Not an established connection yet. Follow only if it interests you.</small>";
 }
@@ -1052,7 +1044,7 @@ function eyePanel(){
  const connected=next.filter(x=>x.connected);
  const wander=next.filter(x=>!x.connected);
  const button=x=>"<button type=\"button\" data-node=\""+esc(x.r.id)+"\"><strong>"+esc(title(x.r))+"</strong>"+discoveryAssociationMarkup(x)+"</button>";
- const follow=connected.length?"<div class=\"glass-eye-discovery-group\"><span class=\"world-kicker\">FOLLOW THE THREAD</span><p>Established relationships only.</p><div class=\"glass-eye-discovery\">"+connected.map(button).join("")+"</div></div>":"";
+ const follow=connected.length?"<div class=\"glass-eye-discovery-group\"><p>Places connected to where you are.</p><div class=\"glass-eye-discovery\">"+connected.map(button).join("")+"</div></div>":"";
  const roam=wander.length?"<div class=\"glass-eye-discovery-group\"><span class=\"world-kicker\">WANDER</span><p>These are nearby discoveries, not established connections.</p><div class=\"glass-eye-discovery\">"+wander.map(button).join("")+"</div></div>":"";
  return "<div id=\"glass-eye-panel\" role=\"region\" aria-label=\"The Glass Eye\" class=\"glass-eye-panel\"><div><span class=\"world-kicker\">GLASS EYE</span><h3>SEE · HEAR · FOLLOW · MISS · RETURN</h3><p>The audience eye. This is your side of the screen. Your path is remembered on this device, but it never becomes canon.</p></div>"+(last?"<div class=\"glass-eye-last\"><span class=\"world-kicker\">LAST SIGNAL</span><button type=\"button\" data-node=\""+esc(last.id)+"\">"+esc(title(last))+"</button></div>":"")+follow+roam+"<div class=\"glass-eye-actions\"><button type=\"button\" data-eye-clear>CLEAR MY PATH</button><button type=\"button\" data-eye-close>CLOSE EYE</button></div></div>";
 }
@@ -1390,6 +1382,23 @@ function draw(){
      const placeId=roomReturn.getAttribute("data-room-place-return")||"";
      const origin=state.roomOrigin;
      if(origin&&String(origin.placeId)===String(placeId)){state.selected=String(placeId);state.placeStreet=origin;state.roomOrigin=null;const streetHash=origin.street&&origin.street.id?"&world-place-street="+encodeURIComponent(String(origin.street.id)):"";writeWorldHash("#world-place="+encodeURIComponent(String(placeId))+streetHash,"replace");draw();focusDetail();}
+     return;
+   }
+   const carouselArrow=event.target.closest("[data-carousel-dir]");
+   if(carouselArrow){
+     const region=carouselArrow.closest(".world-lens-region");
+     const track=region?region.querySelector("[data-carousel-track]"):null;
+     if(track){
+       const slide=track.querySelector("button");
+       const step=slide?slide.getBoundingClientRect().width+18:track.clientWidth*0.85;
+       const reduce=typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+       track.scrollBy({left:step*Number(carouselArrow.getAttribute("data-carousel-dir")||1),behavior:reduce?"auto":"smooth"});
+       window.setTimeout(function(){
+         const dots=region.querySelectorAll(".world-carousel-dots i");
+         const index=Math.max(0,Math.min(dots.length-1,Math.round(track.scrollLeft/step)));
+         dots.forEach(function(dot,i){dot.classList.toggle("is-active",i===index);});
+       },reduce?0:350);
+     }
      return;
    }
    const lensToggle=event.target.closest("[data-lens-toggle]");
