@@ -112,7 +112,7 @@
               <a class="hero-path" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
             </nav>
             <div id="entry-social" class="entry-social" role="group" aria-label="External signal"></div>
-            <a class="hero-scroll-cue" href="#now" aria-label="Scroll to NOW"><span>SCROLL</span><span aria-hidden="true">↓</span></a>
+            <a class="hero-scroll-cue" href="#now" aria-label="Scroll to NOW"><span>SCROLL</span><span aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-down"></use></svg></span></a>
             <div class="hero-skyline-map" role="group" aria-label="Montréal skyline doorway">
               <a class="hero-skyline-link" href="#world-node=world-parc-extension" aria-label="Enter Parc-Extension" data-depth-door="deep">
                 <span class="hero-skyline" aria-hidden="true">
@@ -196,9 +196,9 @@
               </div>
             </div>
             <div class="art-carousel-controls">
-              <button type="button" class="art-carousel-arrow" data-art-prev aria-label="Previous art category">‹</button>
+              <button type="button" class="art-carousel-arrow" data-art-prev aria-label="Previous art category"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-left"></use></svg></button>
               <span class="art-carousel-position" aria-hidden="true">01 / 04</span>
-              <button type="button" class="art-carousel-arrow" data-art-next aria-label="Next art category">›</button>
+              <button type="button" class="art-carousel-arrow" data-art-next aria-label="Next art category"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-right"></use></svg></button>
             </div>
           </div>
         </div>
@@ -469,7 +469,7 @@
           trigger.setAttribute("aria-expanded","false");
           var panelId=(item.id||"nested-item")+"-panel";if(document.getElementById(panelId)){var suffix=1;while(document.getElementById(panelId+"-"+suffix))suffix++;panelId=panelId+"-"+suffix;}trigger.setAttribute("aria-controls",panelId);
           trigger.dataset.symbol=recordSymbol;trigger.dataset.symbolMeaning=recordMeaning;
-          trigger.innerHTML='<span class="nested-drop-index" aria-hidden="true">▸</span><span class="nested-drop-symbol"><svg class="escie-symbol-glyph symbol-'+recordSymbol+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+recordSymbol+'"></use></svg></span><span class="nested-drop-title"></span><span class="nested-drop-meta"></span><span class="nested-drop-state" aria-hidden="true">+</span>';
+          trigger.innerHTML='<span class="nested-drop-index" aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-nested"></use></svg></span><span class="nested-drop-symbol"><svg class="escie-symbol-glyph symbol-'+recordSymbol+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+recordSymbol+'"></use></svg></span><span class="nested-drop-title"></span><span class="nested-drop-meta"></span><span class="nested-drop-state" aria-hidden="true">+</span>';
           trigger.querySelector(".nested-drop-title").textContent=title;
           trigger.querySelector(".nested-drop-meta").textContent=(eyebrow?eyebrow.textContent.trim():"")+(status?" · "+status.textContent.trim():"");
           var panel=document.createElement("div");

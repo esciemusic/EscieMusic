@@ -34,7 +34,7 @@ const nestedSource = html.slice(html.indexOf("function initNestedDropdowns"), ht
 assert(nestedSource.includes('root.matches(selector)'), "nested dropdown enhancer must handle dynamically inserted root nodes");
 assert(nestedSource.includes('querySelector(":scope > h3")'), "nested dropdown titles must only use direct card headings");
 assert(nestedSource.includes('Array.from(group.children).filter'), "nested dropdown sibling closing must stay scoped to direct siblings");
-assert(nestedSource.includes('nested-drop-index" aria-hidden="true">▸'), "nested dropdowns must use one directional node marker plus one open-state control");
+assert(nestedSource.includes('nested-drop-index" aria-hidden="true"><svg class="escie-arrow"'), "nested dropdowns must use one directional node marker plus one open-state control");
 
 
 
