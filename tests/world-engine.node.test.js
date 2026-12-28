@@ -250,7 +250,7 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   assert(/#e0aa3e/.test(sprite)&&/#b07fff/.test(sprite),"category icons must keep gold and ultraviolet accents");
   assert(/\.world-node-door \.world-entry-glyph\{width:22px;height:22px/.test(aestheticCss),"category door icons must render at 22px");
   assert(/\.world-node-door\{[^}]*min-height:44px/.test(aestheticCss),"category door tap target must stay at least 44px");
-  assert(/glyph\("connection","CONNECTIONS"\)/.test(src),"Connections door must use the approved connection icon");
+  assert(/\["connections","CONNECTIONS","connection"\]/.test(src),"Connections door must use the approved connection icon");
   // Connections header: approved burning-Montréal constellation still, lazy layer view.
   assert(/"connections":\{key:"card-connections",file:"card-connections\.js",alt:"Burning Montréal rooftops under a blood moon and gold constellation lines at night"\}/.test(src),"Connections header mapping missing");
   assert(/connections:'data-world-layer="connections"'/.test(src)&&/\["connections","CONNECTIONS","connection"\]/.test(src),"Connections door must open its deeper layer view");
