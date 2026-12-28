@@ -193,8 +193,24 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   }
   assert(/\[alt\]/.test(language),"language engine must translate alt text");
   assert(/\.world-place-image\{/.test(traceCss)&&/mask-image:linear-gradient/.test(traceCss),"place image must fade into the page");
+  // ART tab header images: four approved tabs, one lazy embedded-WebP file each.
+  const indexHtml=fs.readFileSync("index.html","utf8");
+  const styleCss=fs.readFileSync("style.css","utf8");
+  for(const id of ["music","words","visual","projects"]){
+    assert(indexHtml.includes('data-art-image="'+id+'" data-art-image-file="art-'+id+'.js"'),"ART header mapping missing for "+id);
+    const imgFile=fs.readFileSync("art-"+id+".js","utf8");
+    assert(imgFile.includes('window.ESCIE_ART_IMAGES["'+id+'"]="data:image/webp;base64,'),"ART header file must register embedded WebP for "+id);
+    assert(imgFile.length<280000,"ART header file too heavy for "+id+": "+imgFile.length);
+  }
+  assert(/function hydrateArtImage/.test(indexHtml)&&/IntersectionObserver/.test(indexHtml)&&/if\(artOpened\)hydrateArtImage/.test(indexHtml),"ART headers must lazy-load only when ART opens or a tab switches");
+  assert(!/<script[^>]+src="art-(music|words|visual|projects)\.js"/.test(indexHtml),"ART headers must not block first paint from index.html");
+  for(const alt of ["Coin d'enregistrement vide la nuit","table d'échecs dorée","Graffiti sur un mur de béton","corridor d'immeuble","Rincón de grabación vacío","mesa de ajedrez dorada","pared de concreto de un callejón","pasillo de edificio"]){
+    assert(language.includes(alt),"ART header alt needs EN/FR/ES coverage: "+alt);
+  }
+  assert(/\.art-tab-image\{/.test(styleCss)&&/mask-image:linear-gradient/.test(styleCss),"ART header must fade into the page");
+  assert(/\.art-carousel-tab\{[^}]*min-height:44px/.test(styleCss)&&/\.art-carousel-arrow\{[^}]*min-height:44px/.test(styleCss),"ART tab tap targets must stay at least 44px");
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
-  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js"]){
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js"]){
     assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
   }
 }
