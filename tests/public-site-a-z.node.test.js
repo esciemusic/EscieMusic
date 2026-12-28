@@ -112,8 +112,10 @@ test("A-Z Pass 4 locks standalone ESCIE identity metadata",()=>{
   assert.match(index,/"sameAs": \["https:\/\/www\.instagram\.com\/officialescie","https:\/\/www\.youtube\.com\/@esciemusic","https:\/\/www\.tiktok\.com\/@esciemusic","https:\/\/audiomack\.com\/esciemgmt","https:\/\/soundcloud\.com\/escie-232784638"\]/);
   assert.match(index,/name="theme-color" content="#050505"/);
   assert.match(emblem,/<title id="title">ESCIE<\/title>/);
-  assert.match(emblem,/M32 3L54 30 32 61 10 30 32 3Z/);
-  assert.match(emblem,/M32 10v54/);
+  assert.match(emblem,/ESCIE claw E emblem/);
+  assert.match(emblem,/data:image\/webp;base64,/);
+  assert.doesNotMatch(emblem,/M32 3L54|#9b59ff/);
+  assert.doesNotMatch(emblem,/M32 10v54/);
 });
 
 test("A-Z Pass 3 public index follows visitor priority and restrained palette",()=>{
@@ -1307,10 +1309,12 @@ test("A-Z Pass 4 ESCIE emblem is a standalone identity mark and the Index uses t
   const index=read("index.html");
   const svg=read("assets/escie-symbols.svg");
   const aesthetic=read("aesthetic.css");
-  assert.match(svg,/<symbol id="escie-emblem" viewBox="0 0 64 64">[\s\S]*<\/symbol>/);
+  assert.doesNotMatch(svg,/id="escie-emblem"|M32 3L54/);
   assert.match(svg,/<symbol id="index" viewBox="0 0 32 32">[\s\S]*<\/symbol>/);
   assert.match(index,/class="escie-emblem"[^>]*aria-hidden="true"/);
-  assert.match(index,/assets\/escie-symbols\.svg#escie-emblem/);
+  assert.match(index,/class="escie-emblem-glyph" src="\.\/assets\/escie-emblem\.svg"/);
+  assert.match(index,/class="site-logo-glyph" src="\.\/assets\/escie-emblem\.svg"/);
+  assert.match(read("404.html"),/src="\/EscieMusic\/assets\/escie-emblem\.svg"/);
   assert.match(index,/assets\/escie-symbols\.svg#index/);
   assert.match(aesthetic,/\.escie-emblem\{/);
   assert.match(aesthetic,/\.escie-emblem-glyph\{/);
