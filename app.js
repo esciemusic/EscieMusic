@@ -1479,7 +1479,7 @@ function renderClothing(){
           ["SEE","HEAR","FOLLOW","MISS","RETURN"].map((label,index)=>'<span class="'+(index===stageIndex?"is-active":"")+'">'+String(index+1).padStart(2,"0")+' / '+label+'</span>').join("")+
         '</div>'+
         '<p class="glass-eye-body">'+esc(t.body)+'</p>'+
-        '<a class="glass-lens-door" href="#world-node=parc-extension"><span class="eyebrow">GLASS EYE</span><strong>OPEN THE WORLD AND LOOK CLOSER</strong><small>Glass Eye works inside the World. Open a place, then look closer to see what it connects to.</small><span aria-hidden="true">↗</span></a>'+
+        '<p class="glass-lens-intro">Start with a place. See what it is connected to.</p><a class="glass-lens-door" href="#world-node=parc-extension"><strong>Start in Parc-Extension</strong><span aria-hidden="true">→</span></a>'+
         '<div class="glass-eye-actions" role="group" aria-label="Glass Eye actions">'+
           '<button type="button" data-glass-eye-action="observe" aria-pressed="false">'+esc(t.see)+'</button>'+
           (videoURL?'<button type="button" data-glass-eye-action="hear" aria-pressed="false">'+esc("PLAY THE SIGNAL")+'</button>':"")+

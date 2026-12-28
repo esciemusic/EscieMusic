@@ -9,7 +9,7 @@ assert(!/\\nfunction/.test(src),"world-engine contains an escaped newline regres
 assert(/function pathContext\(\)/.test(src),"world-engine missing pathContext");
 assert(/function investigationSummary\(\)/.test(src),"world-engine missing investigationSummary");
 assert(/SEE · HEAR · FOLLOW · MISS · RETURN/.test(src),"Glass Eye audience-eye descriptor missing");
-assert(/FOLLOW THE THREAD/.test(src),"Glass Eye discovery surface missing");
+assert(/Places connected to where you are\./.test(src),"Glass Eye discovery surface must use plain wording");
 assert(/WANDER/.test(src),"Glass Eye wandering surface missing");
 assert(!/\beval\s*\(|new Function\s*\(/.test(src),"dynamic code execution is forbidden");
 assert(/const raf=typeof requestAnimationFrame==="function"\?requestAnimationFrame:fn=>setTimeout\(fn,0\)/.test(src),"world-engine needs a requestAnimationFrame fallback");
@@ -70,7 +70,7 @@ assert(/WHERE/.test(src)&&/WHEN/.test(src)&&/SOURCE/.test(src)&&/SIGNALS/.test(s
 assert(/data-depth-toggle/.test(src)&&/state\.depthOpenFor/.test(src),"World discovery depth must be an explicit visitor choice");
 assert(/aria-expanded=/.test(src)&&/Follow the evidence beneath the first impression/.test(src),"World discovery depth must be accessible and explain its purpose");
 
-assert(/LOOK CLOSER/.test(src),"World curiosity should invite closer attention without a puzzle");
+assert(/See what\\'s connected/.test(src),"World detail should invite seeing connections in plain words");
 assert(/recurring motif appears here/.test(src),"World curiosity should use recurring motifs as real evidence");
 assert(/opens more than one thread/.test(src),"World curiosity should use multiple public connections as real evidence");
 assert(/There is another thread attached to this record/.test(src),"World curiosity should surface an actual connection rather than inventing mystery");
@@ -89,15 +89,13 @@ assert(/You are back at something you noticed before/.test(src),"World return mu
 assert(/YOUR MEMORY/.test(src)&&/You have been here before/.test(src),"World return must use visitor memory as its evidence");
 assert(/MEANING GATHERS/.test(src)&&/Nothing here is assigned a final meaning/.test(src),"World meaning must remain open rather than assign interpretation");
 assert(/public connection/.test(src)&&/recurring motif/.test(src)&&/shared signal/.test(src),"World meaning must surface accumulated evidence rather than invented conclusions");
-assert(/function relationshipLabel\(r\)/.test(src),"World associations need a shared relationship label renderer");
-assert(/function relationshipContext\(r\)/.test(src),"World associations need contextual relationship evidence");
-assert(/function connectionMarkup\(x\)/.test(src),"World associations need a shared connection renderer");
+assert(/function connectionSentence\(from,x\)/.test(src),"World associations need a shared plain-sentence renderer");
+assert(/function connectionMarkup\(x,from\)/.test(src),"World associations need a shared connection renderer");
 assert(/function discoveryAssociationMarkup\(x\)/.test(src),"World discovery needs to explain why a surfaced thread belongs");
-assert(/relationLabel=relation\?relationshipLabel\(relation\.r\):""/.test(src),"World discovery should reuse established relationship labels");
-assert(/relationContext=relation\?relationshipContext\(relation\.r\):""/.test(src),"World discovery should reuse established relationship context");
+assert(/relationLabel=relation\?"connected here":""/.test(src),"World discovery should use plain connected wording");
 assert(/A thread connected to something you noticed before/.test(src),"Returning discovery should explain its continuity without claiming the World remembers");
-assert(/CONNECTED THROUGH/.test(src)&&/LEADS TO/.test(src)&&/LEADS HERE/.test(src),"World associations must communicate relationship direction");
-assert(/established public connection in the World/.test(src),"World associations need a truthful fallback when no context is recorded");
+assert(!/CONNECTED THROUGH|LEADS TO|LEADS HERE/.test(src),"World associations must not use direction jargon");
+assert(/connected to/.test(src),"World associations need a truthful plain fallback sentence");
 assert(/function recordGlassEyeEvent\(type,target\)/.test(src),"World navigation must bridge into local Glass Eye memory");
 assert(/memory\.record\(\{type:type,target_id:String\(target\|\|""\)/.test(src),"World navigation memory bridge must record a local event");
 assert(/recordGlassEyeEvent\("ENTERED",target\)/.test(src),"World node navigation must record an ENTERED event locally");
@@ -153,15 +151,27 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   assert(/function lensMarkup\(r\)/.test(src),"Glass Eye reveal gate renderer missing");
   assert(/data-lens-toggle/.test(src)&&/aria-expanded/.test(src)&&/world-lens-region/.test(src),"reveal gate needs an aria-expanded toggle controlling the region");
   assert(/\(open\?"":" hidden"\)/.test(src),"connections region must stay hidden until look closer");
-  assert(/LOOK CLOSER/.test(src)&&/WHAT CONNECTS HERE/.test(src),"lens must use plain look/connect language");
-  assert(/function pathStripMarkup\(\)/.test(src)&&/world-path-strip/.test(src)&&/data-trace-back/.test(src),"visible path strip with RETURN missing");
-  assert(/PART OF/.test(src)&&/ANCHORED IN/.test(src)&&/CONTAINS/.test(src),"relationship labels must be plain words");
+  assert(/See what\\'s connected/.test(src)&&/Hide these/.test(src),"lens button must use plain human wording");
+  assert(/is part of it/.test(src)&&/a neighbourhood in/.test(src)&&/anchored in/.test(src),"connected rows must read as plain sentences");
+  assert(/function pathStripMarkup\(\)/.test(src)&&/You came from/.test(src)&&/Go back/.test(src)&&/data-trace-back/.test(src),"came-from line with plain Go back missing");
+  const lensSrc=src.slice(src.indexOf("function connectionSentence"),src.indexOf("function roomContents"));
+  for(const jargon of ["PART OF","CONTAINS","ANCHORED IN","ANCHORS","WHAT CONNECTS HERE","YOUR PATH","LOOK CLOSER","FOLLOW THE THREAD","SEARCH HERE","COPY LINK"]){
+    assert(!lensSrc.includes(jargon),"lens UI must not show jargon label: "+jargon);
+  }
+  assert(!/SEARCH HERE|COPY LINK/.test(src),"detail actions must be plain Search places / Copy link");
+  assert(/Search places/.test(src)&&/Copy link/.test(src),"quiet plain detail actions missing");
+  assert(/links\.length>1/.test(src)&&/world-connections-carousel/.test(src)&&/data-carousel-track/.test(src),"multiple connected places must use the carousel, single stays simple flow");
+  assert(/data-carousel-dir/.test(src)&&/world-carousel-dots/.test(src),"carousel needs quiet arrows and dots");
+  const traceCss=fs.readFileSync("trace.css","utf8");
+  assert(/scroll-snap-type:x mandatory/.test(traceCss)&&/flex:0 0 82%/.test(traceCss),"carousel must snap with next place peeking");
+  assert(/prefers-reduced-motion:reduce/.test(traceCss),"carousel must respect reduced motion");
   assert(!/SEARCH THIS NODE|COPY NODE LINK/.test(src),"detail actions must not use database jargon");
   const app=fs.readFileSync("app.js","utf8");
-  assert(/OPEN THE WORLD AND LOOK CLOSER/.test(app)&&/#world-node=parc-extension/.test(app),"Glass Eye panel must point into the World lens");
+  assert(/Start in Parc-Extension/.test(app)&&/Start with a place\. See what it is connected to\./.test(app)&&/#world-node=parc-extension/.test(app),"Glass Eye panel entry must be one plain sentence and one button");
+  assert(!/OPEN THE WORLD AND LOOK CLOSER/.test(app),"old Glass Eye door jargon must be gone");
   assert(/LEAVE SOMETHING BEHIND/.test(app),"participation form stays until cuhz decides otherwise");
   const language=fs.readFileSync("language.js","utf8");
-  for(const phrase of ["REGARDER DE PLUS PRÈS","MIRAR DE CERCA","VOTRE PARCOURS","TU RUTA"]){
+  for(const phrase of ["Voir ce qui est relié","Ver qué está conectado","Vous venez de","Venías de","Commencer à Parc-Extension","Empezar en Parc-Extension","un quartier de","un barrio de"]){
     assert(language.includes(phrase),"lens strings need EN/FR/ES coverage: "+phrase);
   }
   const typography=fs.readFileSync("typography.css","utf8");

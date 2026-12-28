@@ -1436,8 +1436,8 @@ test("A-Z Pass 14 keeps optional Trace layers quiet when empty",()=>{
 test("A-Z Pass 13 separates relationship threads from wandering discovery",()=>{
   const engine=read("world-engine.js");
   assert.match(engine,/const connected=next\.filter\(x=>x\.connected\)/);
-  assert.match(engine,/FOLLOW THE THREAD/);
-  assert.match(engine,/Established relationships only\./);
+  assert.match(engine,/Places connected to where you are\./);
+  assert.doesNotMatch(engine,/FOLLOW THE THREAD/);
   assert.match(engine,/WANDER/);
   assert.match(engine,/not established connections/);
   assert.match(engine,/const baseLinks=current\?related\(current\.id\):\[\]/);
