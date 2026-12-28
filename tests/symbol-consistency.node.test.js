@@ -53,4 +53,31 @@ assert.match(aesthetic,/\.symbol-music/);
 assert.match(aesthetic,/\.symbol-case-files/);
 assert.match(aesthetic,/\.symbol-aperture/);
 
+
+// Dead-icon cleanup (2026-12-28): five unused symbols removed, decisions kept.
+for (const dead of ["music-note","feather","photo-negative","film-reel","moon"]) {
+  assert(!svg.includes('id="' + dead + '"'), "dead symbol removed: " + dead);
+}
+// Arrow set completeness and live marks stay.
+for (const kept of ["arrow-up","arrow-expand","person","montreal-mark","people","connection"]) {
+  assert(svg.includes('id="' + kept + '"'), "kept symbol: " + kept);
+}
+// Every registry glyph still resolves in the sprite.
+for (const match of registry.matchAll(/glyph:"([^"]+)"/g)) {
+  assert(svg.includes('id="' + match[1] + '"'), "registry glyph resolves: " + match[1]);
+}
+// Room mark consolidated to one base definition plus rotate variant.
+assert.strictEqual((aesthetic.match(/^\.world-room-mark\{/gm) || []).length, 1, "single .world-room-mark definition");
+assert(aesthetic.includes(".world-place-object .world-room-mark{transform:rotate(45deg)}"), "room-mark rotate variant kept");
+assert(aesthetic.includes(".world-room-mark:after{"), "room-mark centre dot kept");
+// Player, emblem, Pirata, honest empty state preserved.
+assert(index.includes("Still in the lab"), "Still in the lab intact");
+assert(index.includes("Pirata+One"), "Pirata intact");
+assert(index.includes("assets/escie-emblem.svg"), "claw E emblem intact");
+// Sealed material stays unnamed in icon surfaces.
+const sealedCleanup = new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk="].map(x => Buffer.from(x, "base64").toString("utf8")).join("|"), "i");
+for (const [name, src] of [["index.html", index], ["aesthetic.css", aesthetic], ["escie-symbols.svg", svg], ["data/symbols.js", registry]]) {
+  assert(!sealedCleanup.test(src), name + " must not expose the sealed project");
+}
+
 console.log("ESCIE symbol consistency: PASS");
