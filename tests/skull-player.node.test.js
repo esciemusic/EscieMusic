@@ -19,7 +19,7 @@ for (const dead of ["player-plinth", "player-slab", "player-reopen", "player-mar
   assert(!css.includes("." + dead), dead + " frame styles removed");
 }
 assert(css.includes(".player-node{width:68px;background:none;border:none"), "collapsed is a 68px frameless skull");
-assert(css.includes("opacity:.94;mix-blend-mode:normal"), "collapsed bone skull reads on dark page");
+assert(css.includes("opacity:.94;mix-blend-mode:normal"), "collapsed dark skull reads on dark page");
 assert(css.includes(".player-skull-art{position:absolute;inset:0"), "collapsed skull art layer");
 assert(css.includes(".player-node:not(.closed){width:min(260px"), "expanded larger skull only");
 assert(player.includes('sessionStorage.getItem(KEY)'), "dragged position remembered for session");
@@ -55,8 +55,9 @@ const sealed = new RegExp(["QlwuQVwuTQ==", "XGJCQU1cYg==", "QlkgQU5ZIE1FQU5T", "
 for (const [name, src] of [["player-node.js", player], ["player-skull.js", skull], ["atmosphere.css", css]]) {
   assert(!sealed.test(src), name + " must not expose the sealed project");
 }
-// Both skulls (cuhz switch + v9, 2026-12-28): audio inverted bone/blue
-// bottom-right, video dark/gold bottom-left, jaw opens into mouth screen.
+// Both skulls (cuhz 2026-12-28): original dark/gold colours on both,
+// AUDIO label bottom-right, VIDEO label bottom-left, jaw opens into
+// mouth screen, fullscreen is the video itself with no skull.
 const video = fs.readFileSync(path.join(root, "video-node.js"), "utf8");
 const videoSkull = fs.readFileSync(path.join(root, "video-skull.js"), "utf8");
 assert(index.includes('<script src="video-node.js" defer></script>'), "video node loads");
@@ -66,11 +67,15 @@ assert(videoSkull.includes("ESCIE_SKULL_VIDEO_CLOSED") && videoSkull.includes("E
 assert(videoSkull.length < 460000, "video skull images stay under the lazy size cap");
 assert(css.includes(".video-node{position:fixed;z-index:90;width:76px;left:16px;bottom:104px"), "video icon bottom-left");
 assert(player.includes("window.innerWidth-SKULL-14"), "audio icon defaults bottom-right");
-assert(player.includes('fill="#5ea8ff"') && !player.includes("#e0aa3e"), "audio controls blue, no gold");
+assert(player.includes('fill="#e0aa3e"') && !player.includes("#5ea8ff"), "audio controls original gold, no blue switch");
 assert(video.includes("Still in the lab"), "video empty state stays honest");
 assert(video.includes('<video class="video-screen" playsinline'), "real video element in the mouth");
 assert(video.includes("window.ESCIE_VIDEO_PLAYER"), "video API exposed");
-assert(video.includes("requestFullscreen"), "fullscreen route present");
+assert(video.includes("video.requestFullscreen"), "fullscreen targets the video itself");
+assert(!video.includes("el.requestFullscreen"), "fullscreen never targets the skull node");
+assert(video.includes("video.webkitEnterFullscreen"), "iOS fullscreen targets the video itself");
+assert(css.includes(".video-screen:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}"), "fullscreen video fills screen, no skull");
+assert(!css.includes(".video-node:fullscreen"), "no skull fullscreen styling remains");
 assert(video.includes('"escie-video-skull-pos"'), "video session position key");
 assert(css.includes(".video-node.expanded{width:min(100vw,600px"), "mouth screen full-width on phone");
 assert(css.includes(".video-jaw-controls button{width:44px;height:44px;min-width:44px;min-height:44px"), "video control tap targets at least 44px");
@@ -80,6 +85,7 @@ for (const [name, src] of [["video-node.js", video], ["video-skull.js", videoSku
 }
 
 // Audio skull fix 2026-12-28: full jaw, true aspect, no cover crop/washout.
+// Original colours restored same day: dark/gold art, gold label/controls.
 assert(css.includes(".player-node{width:68px"), "audio icon width");
 assert(css.includes("height:74px"), "audio icon true aspect height");
 assert(css.includes(".player-node:not(.closed) .player-skull-btn{height:284px"), "expanded true aspect");
@@ -87,4 +93,8 @@ assert(!css.includes(".player-node:not(.closed) .player-skull{object-fit:cover")
 assert(!css.includes("brightness(.6)"), "expanded skull not washed/darkened by legacy grade");
 assert(player.includes('width="520" height="567"'), "audio asset dimensions");
 assert(player.includes("SKULL_H=74"), "drag clamp uses skull height");
+assert(player.includes('class="player-label" aria-hidden="true">AUDIO<'), "AUDIO label present");
+assert(video.includes('class="video-label" aria-hidden="true">VIDEO<'), "VIDEO label present");
+assert(css.includes(".player-label{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);color:#f0c35c"), "AUDIO label gold");
+assert(!css.includes("bone-ash and blue"), "no inverted-colour copy remains");
 console.log("skull-player guards pass");

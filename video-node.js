@@ -1,8 +1,9 @@
 /* ESCIE video skull node (v9, cuhz approved 2026-12-28): dark navy and
    gold sinister skull, icon bottom-left, frameless. Tap and the hinged
    jaw opens into a full-width mouth screen; the real <video> plays in
-   the mouth, fullscreen for the big screen. Audio is the inverted
-   bone/blue skull bottom-right (player-node.js). Still-in-the-lab state
+   the mouth; fullscreen is the video itself filling the screen, no
+   skull. Audio keeps the same original dark/gold colours bottom-right
+   (player-node.js); AUDIO / VIDEO labels tell them apart. Still-in-the-lab state
    until video exists; add video URLs to VIDEOS when shot and play
    becomes real. */
 (function(){
@@ -136,8 +137,10 @@ function build(){
    if(b.dataset.v==="close"){setExpanded(false);stage.focus();}
    if(b.dataset.v==="play")toggle();
    if(b.dataset.v==="full"){
+     /* Fullscreen is the video itself, no skull around it. */
      if(document.fullscreenElement)document.exitFullscreen();
-     else if(el.requestFullscreen)el.requestFullscreen();
+     else if(video.requestFullscreen)video.requestFullscreen();
+     else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
    }
  });
  stage.addEventListener("keydown",function(e){
