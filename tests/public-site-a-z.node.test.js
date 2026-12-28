@@ -322,7 +322,7 @@ test("A-Z NOW is the present-tense work and event foreground",()=>{
   const aesthetic=read("aesthetic.css");
   const now=read("data/now.js");
   assert.match(html,/data\/now\.js/);
-  assert.match(html,/WHAT IS ALIVE RIGHT NOW\. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT\./);
+  assert.match(html,/WHAT IS HERE RIGHT NOW\./);
   assert.match(now,/const ESCIE_NOW =/);
   assert.match(now,/entries: \[\]/);
   assert.match(app,/function getNowConfig\(\)/);
@@ -341,7 +341,7 @@ test("A-Z NOW can stay active without a fixed expiration timer",()=>{
 test("A-Z NOW is allowed to be intentionally empty",()=>{
   const app=read("app.js");
   const aesthetic=read("aesthetic.css");
-  assert.match(app,/NOTHING IS BEING PUSHED HERE YET\./);
+  assert.match(app,/STILL IN THE LAB\./);
   assert.match(app,/now-quiet/);
   assert.match(aesthetic,/data-empty-state="now-quiet"/);
 });
@@ -404,7 +404,7 @@ test("A-Z Pass 3 ART filters produce a distinct zero-match state without crossin
   const app=read("app.js");
   const aesthetic=read("aesthetic.css");
   const language=read("language.js");
-  assert.match(app,/NO PUBLIC WORK MATCHES THIS TRACE/);
+  assert.match(app,/STILL IN THE LAB\./);
   assert.match(app,/data-empty-state/);
   assert.match(app,/filter-quiet/);
   assert.match(app,/filteredWork\.length/);
@@ -1720,3 +1720,19 @@ test("A-Z Pass 20 globe node spacing uses globe-relative coordinates so nodes ca
   assert.doesNotMatch(css,/transform:translate3d\(calc\(-50% \+ var\(--point-x,0%\)\),calc\(-50% \+ var\(--point-y,0%\)/);
   assert.match(css,/\.entry-globe-point-symbol[\s\S]*transform:translate3d\(-50%,-50%,0\)/);
 });
+
+// Language + voice consistency guards (2026-12-28)
+{
+  const lang=read("language.js"); const idx=read("index.html"); const app2=read("app.js"); const nf=read("404.html");
+  assert(!idx.includes('src="ui/player.js"'), "legacy player dock must not load; skull player is the one player");
+  assert(idx.includes('src="player-node.js"'), "skull player loads");
+  assert(lang.includes("escieI18nSource_"), "attribute sources stored per attribute");
+  assert(!lang.includes("element.dataset.escieI18nSource"), "shared attribute source bug gone");
+  assert((lang.match(/^\s{2}es: \{/gm)||[]).length>=2, "voice es table present");
+  assert(lang.includes('"NO PUBLIC WORK MATCHES THIS TRACE.":"NINGUNA OBRA'), "es runtime merged, not wiped by duplicate key");
+  for(const key of ["Enter Glass Eye","Expand player — drag to move","Minimize player","Track list","Still in the lab","Open THE WORLD"]) assert(lang.includes('"'+key+'"'), "voice key "+key);
+  assert(lang.includes("OUVRIR MON MONDE") && lang.includes("ABRIR MI MUNDO"), "MY WORLD aligned FR/ES");
+  assert(!app2.includes("AUDIO PENDING") && !app2.includes("NO ITEMS AVAILABLE") && !app2.includes("NOTHING IS BEING PUSHED"), "empty voice unified");
+  assert(nf.includes("escie-language") && nf.includes("RETOURNER") && nf.includes("VOLVER A ESCIE"), "404 trilingual");
+  assert(!idx.includes("BEING PUSHED INTO THE PRESENT"), "plain lede");
+}

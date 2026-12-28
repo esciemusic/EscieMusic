@@ -18,6 +18,14 @@ var ICON={
  collapse:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 6v5H9v3H6V6zM18 6h8v8h-3v-5h-5zM6 18h3v5h5v3H6zM23 18h3v8h-8v-3h5z" fill="#7fb0ff"/></svg>',
  close:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6l8 8 8-8 2 2-8 8 8 8-2 2-8-8-8 8-2-2 8-8-8-8z" fill="#7fb0ff"/></svg>'
 };
+/* One player: the skull player provides the player API app.js uses
+   (load / setQueue / attach). The legacy dock no longer loads. */
+var pendingQueue=null,pendingLoad=null,buildApi=null;
+window.ESCIE_UI_PLAYER={
+ load:function(track){if(buildApi)buildApi.load(track);else pendingLoad=track;},
+ setQueue:function(queue){if(buildApi)buildApi.setQueue(queue);else pendingQueue=queue;},
+ attach:function(){/* skull player owns its audio element */}
+};
 function build(){
  if(document.querySelector(".player-node"))return;
  var audio=new Audio(); var cur=0;
@@ -137,6 +145,25 @@ function build(){
    if(moved){moved=false;return;}
    if(el.classList.contains("closed"))setExpanded(true);
  });
+ buildApi={
+  setQueue:function(queue){
+   if(!Array.isArray(queue)||!queue.length)return;
+   TRACKS.length=0;
+   queue.forEach(function(t){TRACKS.push({title:String(t&&t.title||"Still in the lab"),src:String(t&&(t.src||t.url)||"")});});
+   var list=el.querySelector(".player-tracks");
+   list.innerHTML=TRACKS.map(function(t,i){return '<button type="button" class="player-track'+(i===0?" current":"")+'" data-track="'+i+'" aria-current="'+(i===0?"true":"false")+'"><span>0'+(i+1)+'</span>'+t.title.replace(/</g,"&lt;")+'</button>';}).join("");
+   cur=0;
+  },
+  load:function(track){
+   if(!track)return;
+   var src=String(track.src||track.url||"");
+   var i=TRACKS.findIndex(function(t){return t.src&&t.src===src;});
+   if(i<0){TRACKS.push({title:String(track.title||"Still in the lab"),src:src});i=TRACKS.length-1;}
+   setExpanded(true);play(i);
+  }
+ };
+ if(pendingQueue)buildApi.setQueue(pendingQueue);
+ if(pendingLoad)buildApi.load(pendingLoad);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();

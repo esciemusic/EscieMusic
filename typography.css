@@ -122,3 +122,6 @@ main > .site-section:not(#entry) h2,
 .font-script{letter-spacing:.01em;}
 
 html,body{font-synthesis:none;}
+
+/* Language + voice: plain ledes read at body size, never microtype. */
+.section-lede{font-size:max(13px,0.85rem);line-height:1.55;letter-spacing:.04em}
