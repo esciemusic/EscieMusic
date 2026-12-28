@@ -1176,7 +1176,7 @@ function worldLensMarkup(){
     '<span class="world-deeper-label">DEEPER</span>'+
     '<div class="world-discovery-nodes">'+deeper.map(function(t){return door(t,true);}).join("")+
       '<a class="world-node-door world-node-door-deeper" href="#archives" aria-label="ARCHIVES">'+glyph("archives","ARCHIVES")+'<span>ARCHIVES</span></a>'+
-      '<a class="world-node-door world-node-door-deeper" href="#trace" aria-label="CONNECTIONS">'+glyph("web","CONNECTIONS")+'<span>CONNECTIONS</span></a>'+
+      '<a class="world-node-door world-node-door-deeper" href="#trace" aria-label="CONNECTIONS">'+glyph("connection","CONNECTIONS")+'<span>CONNECTIONS</span></a>'+
     '</div>'+
    '</div>'+
   '</div>';
