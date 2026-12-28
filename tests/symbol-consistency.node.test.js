@@ -41,10 +41,11 @@ assert.match(app,/proof:\s*"symbol-proof"/);
 assert.match(app,/archive:\s*"symbol-archives"/);
 assert.match(app,/investigation:\s*"symbol-case-files"/);
 
-["montreal-mark","now","case-files","aperture","escie","globe-montreal","globe-place","globe-selected"].forEach(glyph => assert.match(index,new RegExp("escie-symbols\\.svg#"+glyph)));
+["montreal-mark","now","case-files","aperture","globe-montreal","globe-place","globe-selected"].forEach(glyph => assert.match(index,new RegExp("escie-symbols\\.svg#"+glyph)));
 assert.match(app,/glyph:"web"|symbol-trace|symbol-web/);
 assert.match(index,/class="entry-globe-point home"[^>]*data-node-symbol="globe-montreal"/);
 assert.doesNotMatch(index,/escie-symbols\.svg#world/);
+assert.match(index,/class="site-logo-glyph" src="\.\/assets\/escie-emblem\.svg"/);
 
 assert.match(aesthetic,/\.section-drop-meaning/);
 assert.match(aesthetic,/\.symbol-montreal-mark/);
