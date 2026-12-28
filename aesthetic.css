@@ -5451,7 +5451,7 @@ html[data-theme="light"] .world-home-presence span{border-color:rgba(23,23,26,.0
   
   transform:translateY(-1px);
 }
-.world-node-door .world-entry-glyph{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.1}
+.world-node-door .world-entry-glyph{width:22px;height:22px;flex:0 0 22px;stroke-linecap:square;stroke-linejoin:miter}
 .world-node-door-art{color:rgba(155,89,255,.68);border-color:rgba(155,89,255,.13)}
 .world-discovery-field-deeper{margin-top:2px}
 .world-discovery-field-deeper[hidden]{display:none}

@@ -233,8 +233,18 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
     assert(language.includes(alt),"street/card alt needs EN/FR/ES coverage: "+alt);
   }
   assert(/Nothing has been opened here yet\./.test(src),"empty category honesty must stay intact");
+  // Category door icons v3: sinister glyph set approved by cuhz, ids/viewBox preserved.
+  const sprite=fs.readFileSync("assets/escie-symbols.svg","utf8");
+  const aestheticCss=fs.readFileSync("aesthetic.css","utf8");
+  for(const id of ["people","place","moment","object","art","fragment","proof","body","archives","connection"]){
+    assert(new RegExp('<symbol id="'+id+'" viewBox="0 0 32 32"').test(sprite),"category icon symbol missing or viewBox changed: "+id);
+  }
+  assert(/#e0aa3e/.test(sprite)&&/#b07fff/.test(sprite),"category icons must keep gold and ultraviolet accents");
+  assert(/\.world-node-door \.world-entry-glyph\{width:22px;height:22px/.test(aestheticCss),"category door icons must render at 22px");
+  assert(/\.world-node-door\{[^}]*min-height:44px/.test(aestheticCss),"category door tap target must stay at least 44px");
+  assert(/glyph\("connection","CONNECTIONS"\)/.test(src),"Connections door must use the approved connection icon");
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
-  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js"]){
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js","assets/escie-symbols.svg","aesthetic.css"]){
     assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
   }
 }
