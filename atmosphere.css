@@ -482,28 +482,28 @@ html,body{overflow-x:hidden}
 .empty-state p{margin-top:10px;line-height:1.7}
 .empty-state a{color:inherit;text-underline-offset:3px}
 
-/* Frameless ghost skull player v5 (2026-12-28, cuhz approved): collapsed
-   is just a 64px ghost skull blended into the page; expanded is a larger
-   skull only — no frame, plinth, slab or panel. Floating gold controls
-   at the jaw, floating track text, teeth progress. */
+/* Frameless ghost skull AUDIO player (cuhz switch 2026-12-28): inverted
+   bone-ash and blue skull, icon bottom-right; collapsed is just a 64px
+   ghost skull blended into the page; expanded is a larger skull only —
+   no frame, plinth, slab or panel. Floating blue controls at the jaw,
+   floating track text, teeth progress. Video is dark/gold bottom-left. */
 body{padding-bottom:168px}
 main{padding-bottom:88px}
 .player-node{width:64px;background:none;border:none;border-radius:0;box-shadow:none;overflow:visible;transition:width .35s ease,left .35s ease,top .35s ease}
 .player-node.dragging{transition:none}
 .player-node:not(.closed){width:min(300px,calc(100vw - 24px))}
-.player-skull-btn{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:100%;height:64px;padding:0;cursor:grab;border:none;background:none;touch-action:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(123,77,255,.35))}
-.player-node:not(.closed) .player-skull-btn{height:240px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(123,77,255,.4))}
-.player-skull-art{position:absolute;inset:0;display:block;touch-action:none;-webkit-mask-image:radial-gradient(58% 60% at 50% 52%,#000 30%,rgba(0,0,0,.5) 62%,transparent 88%);mask-image:radial-gradient(58% 60% at 50% 52%,#000 30%,rgba(0,0,0,.5) 62%,transparent 88%);opacity:.72;mix-blend-mode:screen;transition:opacity .35s ease}
-.player-node:not(.closed) .player-skull-art{opacity:.96;-webkit-mask-image:radial-gradient(62% 64% at 50% 50%,#000 42%,rgba(0,0,0,.55) 72%,transparent 92%);mask-image:radial-gradient(62% 64% at 50% 50%,#000 42%,rgba(0,0,0,.55) 72%,transparent 92%)}
-.player-node.closed:hover .player-skull-art,.player-node.touched .player-skull-art,.player-node.dragging .player-skull-art,.player-skull-btn:focus-visible .player-skull-art{opacity:1;mix-blend-mode:normal}
-.player-node.closed:hover .player-skull-btn,.player-node.touched .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(224,170,62,.45))}
-.player-node.playing .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 18px rgba(224,170,62,.55))}
-.player-wisp{position:absolute;inset:-22%;pointer-events:none;filter:blur(9px);opacity:.55;background:radial-gradient(30% 18% at 18% 78%,rgba(140,80,255,.5),transparent 70%),radial-gradient(26% 16% at 84% 70%,rgba(90,50,200,.45),transparent 70%),radial-gradient(22% 14% at 55% 96%,rgba(224,170,62,.22),transparent 70%);animation:player-wisp 9s ease-in-out infinite alternate}
+.player-skull-btn{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:100%;height:64px;padding:0;cursor:grab;border:none;background:none;touch-action:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(64,120,255,.35))}
+.player-node:not(.closed) .player-skull-btn{height:240px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(64,120,255,.4))}
+.player-skull-art{position:absolute;inset:0;display:block;touch-action:none;-webkit-mask-image:none;mask-image:none;opacity:.94;mix-blend-mode:normal;transition:opacity .35s ease}
+.player-node:not(.closed) .player-skull-art{opacity:.92;-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal}
+.player-node.closed:hover .player-skull-btn,.player-node.touched .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(94,168,255,.45))}
+.player-node.playing .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 18px rgba(94,168,255,.55))}
+.player-wisp{position:absolute;inset:-22%;pointer-events:none;filter:blur(9px);opacity:.55;background:radial-gradient(30% 18% at 18% 78%,rgba(80,150,255,.5),transparent 70%),radial-gradient(26% 16% at 84% 70%,rgba(40,90,220,.45),transparent 70%),radial-gradient(22% 14% at 55% 96%,rgba(94,168,255,.22),transparent 70%);animation:player-wisp 9s ease-in-out infinite alternate}
 @keyframes player-wisp{from{transform:translate3d(-4%,2%,0) scale(1);opacity:.4}to{transform:translate3d(5%,-3%,0) scale(1.1);opacity:.65}}
-.player-skull{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:brightness(.82) contrast(1.18)}
+.player-skull{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:brightness(.68) contrast(1.25) saturate(1.25)}
 .player-node.touched .player-skull,.player-node.dragging .player-skull,.player-node.closed:hover .player-skull{filter:none}
-.player-node:not(.closed) .player-skull{object-fit:cover;object-position:50% 38%;filter:brightness(.94) contrast(1.1)}
-.player-eye{position:absolute;overflow:hidden;border-radius:48% 52% 50% 50%/55% 55% 45% 45%;mix-blend-mode:screen;pointer-events:none;will-change:transform}
+.player-node:not(.closed) .player-skull{object-fit:cover;object-position:50% 38%;filter:brightness(.6) contrast(1.25) saturate(1.3)}
+.player-eye{opacity:.35;position:absolute;overflow:hidden;border-radius:48% 52% 50% 50%/55% 55% 45% 45%;mix-blend-mode:screen;pointer-events:none;will-change:transform}
 .player-eye.left{left:16.8%;top:34%;width:26.6%;height:16%;transform:rotate(-4deg)}
 .player-eye.right{left:57.7%;top:34%;width:26.6%;height:16%;transform:rotate(4deg)}
 .player-node:not(.closed) .player-eye{top:42.7%;height:27.7%}
@@ -512,7 +512,7 @@ main{padding-bottom:88px}
 .player-eye.left .smoke{background:radial-gradient(30% 26% at 26% 34%,rgba(10,4,30,.85),transparent 70%),radial-gradient(36% 30% at 70% 52%,rgba(170,95,255,.5),transparent 72%),radial-gradient(28% 24% at 48% 82%,rgba(20,8,50,.8),transparent 70%)}
 .player-eye.right .smoke{animation-duration:19s;animation-direction:alternate-reverse}
 .player-eye-layer.stars{background-image:radial-gradient(1.2px 1.2px at 18% 26%,rgba(255,240,210,.9),transparent 60%),radial-gradient(1px 1px at 42% 16%,rgba(220,210,255,.8),transparent 60%),radial-gradient(1.4px 1.4px at 66% 34%,rgba(255,240,210,.85),transparent 60%),radial-gradient(1px 1px at 82% 20%,rgba(220,210,255,.75),transparent 60%),radial-gradient(1.1px 1.1px at 30% 58%,rgba(255,240,210,.7),transparent 60%);background-size:70px 54px;opacity:.75;animation:player-eye-stars 26s linear infinite alternate}
-.player-eye-layer.moonglow{background:radial-gradient(16% 14% at 56% 44%,rgba(255,205,110,.95),rgba(224,170,62,.35) 45%,transparent 72%);animation:player-eye-breathe 7s ease-in-out infinite alternate}
+.player-eye-layer.moonglow{background:radial-gradient(16% 14% at 56% 44%,rgba(170,215,255,.95),rgba(94,168,255,.35) 45%,transparent 72%);animation:player-eye-breathe 7s ease-in-out infinite alternate}
 .player-node.playing .player-eye-layer.moonglow{animation-duration:2.6s}
 .player-eye-layer.citylights{inset:auto -20% 4% -20%;height:26%;background-image:radial-gradient(2px 2px at 22% 62%,rgba(255,196,96,.95),transparent 65%),radial-gradient(1.6px 1.6px at 36% 48%,rgba(255,214,140,.9),transparent 65%),radial-gradient(2px 2px at 50% 66%,rgba(255,196,96,.95),transparent 65%),radial-gradient(1.6px 1.6px at 64% 44%,rgba(255,214,140,.9),transparent 65%),radial-gradient(2px 2px at 78% 60%,rgba(255,196,96,.9),transparent 65%);animation:player-eye-city 9s ease-in-out infinite alternate}
 @keyframes player-eye-drift{from{transform:translate3d(-10%,-3%,0)}to{transform:translate3d(10%,4%,0) scale(1.08)}}
@@ -523,9 +523,9 @@ main{padding-bottom:88px}
 .player-node .player-body{position:relative;padding:0;background:none}
 .player-node.closed .player-body{display:none}
 .player-teeth{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:118px;height:3px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.9)}
-.player-teeth i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e63d8,#e0aa3e)}
+.player-teeth i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e63d8,#7fc2ff)}
 .player-controls{position:relative;height:52px;margin-top:-26px}
-.player-controls button{position:absolute;min-width:44px;min-height:44px;width:44px;height:44px;display:grid;place-items:center;background:none;border:none;cursor:pointer;padding:6px;filter:drop-shadow(0 0 8px rgba(224,170,62,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.95))}
+.player-controls button{position:absolute;min-width:44px;min-height:44px;width:44px;height:44px;display:grid;place-items:center;background:none;border:none;cursor:pointer;padding:6px;filter:drop-shadow(0 0 8px rgba(94,168,255,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.95))}
 .player-controls button svg{width:24px;height:24px;display:block}
 .player-controls .player-close{left:0;top:0}
 .player-controls .player-close svg,.player-controls .player-toggle svg{width:18px;height:18px}
@@ -535,8 +535,70 @@ main{padding-bottom:88px}
 .player-controls button[data-a="next"]{right:52px;top:4px}
 .player-controls .player-toggle{right:0;top:0}
 .player-tracks{padding:2px 6px 0;text-align:center}
-.player-track{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;min-height:44px;padding:11px 4px;background:none;border:none;color:#e0aa3e;font:inherit;font-size:14px;letter-spacing:.1em;cursor:pointer;text-shadow:0 0 12px rgba(224,170,62,.45),0 2px 7px rgba(0,0,0,.98)}
+.player-track{display:flex;gap:10px;align-items:center;justify-content:center;width:100%;min-height:44px;padding:11px 4px;background:none;border:none;color:#7fc2ff;font:inherit;font-size:14px;letter-spacing:.1em;cursor:pointer;text-shadow:0 0 12px rgba(94,168,255,.45),0 2px 7px rgba(0,0,0,.98)}
 .player-track span{color:#7fb0ff}
-.player-track.current{color:#e0aa3e}
+.player-track.current{color:#7fc2ff}
 .player-node .player-times{display:flex;justify-content:space-between;margin:0;padding:0 8px;color:#c7cdf0;font-size:10px;letter-spacing:.15em;text-shadow:0 1px 5px rgba(0,0,0,.98)}
 @media (prefers-reduced-motion:reduce){.player-eye-layer,.player-wisp{animation:none!important}.player-node,.player-skull-art{transition:none}}
+
+.player-label{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);color:#7fc2ff;font-size:9px;letter-spacing:.22em;text-shadow:0 0 8px rgba(90,170,255,.8),0 2px 6px #000;pointer-events:none}
+.player-node:not(.closed) .player-label{display:none}
+body:has(.video-node.expanded) .player-node{display:none}
+
+/* Video skull node v9 (cuhz approved 2026-12-28): dark navy and gold
+   sinister skull, icon bottom-left, frameless. Tap drops the hinged jaw
+   into a full-width mouth screen; real video plays in the mouth,
+   fullscreen for the big screen. Audio stays bone/blue bottom-right. */
+.video-node{position:fixed;z-index:90;width:76px;left:16px;bottom:104px;color:#e8e4d8;font-family:var(--escie-font-tiny);transition:width .45s ease,left .45s ease,bottom .45s ease,transform .45s ease}
+.video-node.dragging{transition:none}
+.video-node.expanded{width:min(100vw,600px,calc((100vh - 230px)*.786));left:50%;transform:translateX(-50%);bottom:214px}
+.video-node:fullscreen{background:#05060c;display:grid;place-items:center;width:100%}
+.video-node:fullscreen .video-stage{width:min(94vw,calc(76vh*.786),760px)}
+.video-stage{position:relative;width:100%;aspect-ratio:807/880;cursor:grab;touch-action:none;transition:aspect-ratio .45s ease;filter:drop-shadow(0 8px 18px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(224,170,62,.45))}
+.video-node.expanded .video-stage{aspect-ratio:900/1145;cursor:default}
+.video-stage:focus-visible{outline:2px solid #f0c35c;outline-offset:3px}
+.video-smoke{position:absolute;inset:-14% -12%;width:124%;height:128%;pointer-events:none;opacity:.8}
+.video-skullart{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill;opacity:.96;pointer-events:none;transition:height .45s ease,transform .55s cubic-bezier(.34,1.3,.5,1),opacity .35s ease}
+.video-node.expanded .video-skullart{height:65.5%;opacity:0}
+.video-openjaw{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2;opacity:0;pointer-events:none;transform:scale(.97);transform-origin:50% 56%;transition:opacity .4s ease,transform .55s cubic-bezier(.34,1.2,.5,1)}
+.video-node.expanded .video-openjaw{opacity:1;transform:scaleX(1.09) scaleY(1)}
+.video-openjaw.video-lowerjaw{z-index:3;clip-path:inset(58% 0 0 0);transform-origin:50% 62%}
+.video-node.expanded .video-openjaw.video-lowerjaw{opacity:1;transform:scaleX(1.38) translateY(13%) rotate(-1.6deg)}
+.video-skullart.video-upper{clip-path:inset(0 0 17% 0);z-index:3}
+.video-skullart.video-jawart{clip-path:inset(83% 0 0 0);z-index:3}
+.video-node.expanded .video-skullart.video-jawart{transform:translateY(49.5%)}
+.video-mouth{position:absolute;left:50%;top:62%;width:100%;aspect-ratio:16/10;z-index:4;filter:drop-shadow(0 0 18px rgba(240,190,80,.45));transform:translate(-50%,-6%) scaleY(.04);transform-origin:50% 0;opacity:0;transition:transform .55s cubic-bezier(.34,1.2,.5,1),opacity .3s ease;border-radius:0;overflow:hidden;background:#02030a;box-shadow:0 0 0 1px rgba(224,170,62,.55),0 0 18px 2px rgba(240,190,80,.28),inset 0 0 34px rgba(0,0,0,.85)}
+.video-node.expanded .video-mouth{transform:translate(-50%,0) scaleY(1);opacity:1}
+.video-screen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#02030a}
+.video-mouth::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,220,150,.06) 0 1px,transparent 1px 3px),radial-gradient(80% 90% at 50% 45%,transparent 58%,rgba(2,6,20,.5) 100%)}
+.video-bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;color:#f7ead0;font-size:34px;text-shadow:0 0 18px rgba(240,190,80,.95),0 2px 10px #000;pointer-events:none}
+.video-node.playing .video-bigplay{display:none}
+.video-mouthslit{position:absolute;left:30%;right:30%;top:79.5%;height:2px;z-index:4;border-radius:2px;background:linear-gradient(90deg,transparent,#f0c35c,transparent);box-shadow:0 0 10px 2px rgba(240,190,80,.8);pointer-events:none;animation:video-slit-breathe 4.6s ease-in-out infinite}
+@keyframes video-slit-breathe{0%,100%{opacity:.55}50%{opacity:1}}
+.video-node.expanded .video-mouthslit{display:none}
+.video-label{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);z-index:4;color:#f0c35c;font-size:9px;letter-spacing:.22em;text-shadow:0 0 8px rgba(240,190,80,.8),0 2px 6px #000;pointer-events:none}
+.video-node.expanded .video-label{display:none}
+.video-jawplay{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:4;color:#f0c35c;font-size:15px;text-shadow:0 0 10px rgba(240,190,80,.95),0 2px 6px #000;pointer-events:none}
+.video-node.expanded .video-jawplay{display:none}
+.video-timeline{position:absolute;left:0;right:0;padding:0 10px;top:calc(111.1% - 44px);z-index:6;display:none;align-items:center}
+.video-node.expanded .video-timeline{display:flex}
+.video-timeline input{flex:1;-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer}
+.video-timeline input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#f0c35c var(--fill,0%),rgba(224,170,62,.3) var(--fill,0%))}
+.video-timeline input::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#fff6e0;border:2px solid #e0aa3e;box-shadow:0 0 12px rgba(240,190,80,.95);margin-top:-5.5px}
+.video-timeline input::-moz-range-track{height:2px;background:rgba(224,170,62,.3)}
+.video-timeline input::-moz-range-progress{height:2px;background:#f0c35c}
+.video-timeline input::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff6e0;border:2px solid #e0aa3e}
+.video-jaw-controls{position:absolute;left:0;right:0;top:calc(111.1% + 4px);z-index:6;display:none;justify-content:space-between;align-items:center;padding:0 4%}
+.video-node.expanded .video-jaw-controls{display:flex}
+.video-jaw-controls button{width:44px;height:44px;min-width:44px;min-height:44px;border:none;background:none;color:#f0c35c;font-size:21px;cursor:pointer;text-shadow:0 0 12px rgba(240,190,80,.9),0 2px 8px #000}
+.video-jaw-controls button:focus-visible,.video-timeline input:focus-visible{outline:2px solid #f0c35c;outline-offset:2px}
+.video-jaw-controls .video-play{font-size:27px}
+.video-title{position:absolute;left:0;right:0;top:calc(111.1% + 50px);z-index:6;display:none;text-align:center;pointer-events:none}
+.video-node.expanded .video-title{display:block}
+.video-title b{display:block;color:#f7ead0;font-size:15px;letter-spacing:.14em;text-shadow:0 0 12px rgba(240,190,80,.7),0 2px 8px #000}
+.video-title span{color:#d8b978;font-size:11px;letter-spacing:.28em}
+.video-time{position:absolute;top:calc(111.1% + 50px);z-index:6;display:none;color:#d8b978;font-size:11px;letter-spacing:.15em}
+.video-node.expanded .video-time{display:block}
+.video-time-cur{left:2%}
+.video-time-dur{right:2%}
+@media (prefers-reduced-motion:reduce){.video-mouthslit{animation:none}.video-node,.video-stage,.video-skullart,.video-openjaw,.video-mouth{transition:none}}
