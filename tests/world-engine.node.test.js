@@ -295,4 +295,4 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
 
 console.log("ESCIE world-engine contracts OK");
 
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS world-engine::ok");});
+process.on("exit",code=>{if(code===0)console.log("::notice title=CHECK world-engine::ok");});

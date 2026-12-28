@@ -49,4 +49,4 @@ assert.match(css, /prefers-reduced-motion/);
 
 console.log("ESCIE VISUAL LANGUAGE RESET CONTRACT: PASS");
 
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS visual-language-reset::ok");});
+process.on("exit",code=>{if(code===0)console.log("::notice title=CHECK visual-language-reset::ok");});

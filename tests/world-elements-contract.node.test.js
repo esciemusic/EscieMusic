@@ -29,4 +29,4 @@ test("World layers remain distinct",()=>{
   assert.match(engine,/function discovery\(rows\)/);
 });
 
-process.on("exit",code=>{if(code===0)console.log("::notice title=PASS world-elements-contract::ok");});
+process.on("exit",code=>{if(code===0)console.log("::notice title=CHECK world-elements-contract::ok");});
