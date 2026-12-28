@@ -508,6 +508,46 @@ function relationshipContext(r){return String(r&&((r.context||r.reason||r.descri
 function connectionMarkup(x,from){
  return '<button type="button" data-node="'+esc(x.node.id)+'"><strong data-no-translate>'+esc(prettyName(x.node))+'</strong><small>'+connectionSentence(from||x.node,x)+'</small><span aria-hidden="true">→</span></button>';
 }
+const PLACE_IMAGES={
+ "montreal":{file:"place-montreal.js",alt:"Montréal skyline from Mount Royal at night"},
+ "world-montreal":{file:"place-montreal.js",key:"montreal",alt:"Montréal skyline from Mount Royal at night"},
+ "little-italy":{file:"place-little-italy.js",alt:"Little Italy arch and church at night, memorial portrait faded in the sky"},
+ "parc-extension":{file:"place-parc-extension.js",alt:"Parc métro platform at night"},
+ "mile-end":{file:"place-mile-end.js",alt:"Mile End bagel shop corner at night"},
+ "rosemont":{file:"place-rosemont.js",alt:"197 Rosemont bus under the overpass at night"}
+};
+const placeImageLoads={};
+function placeImageMarkup(r){
+ const id=String(r&&r.id||"");
+ const spec=PLACE_IMAGES[id];
+ if(!spec)return "";
+ const key=spec.key||id;
+ return '<figure class="world-place-image" data-place-image="'+esc(key)+'" data-place-image-file="'+esc(spec.file)+'"><img alt="'+esc(spec.alt)+'" width="1280" height="853" loading="lazy" decoding="async"></figure>';
+}
+function hydratePlaceImages(container){
+ if(!container||!container.querySelectorAll)return;
+ container.querySelectorAll("[data-place-image]").forEach(function(fig){
+  const key=fig.getAttribute("data-place-image");
+  const file=fig.getAttribute("data-place-image-file");
+  const img=fig.querySelector("img");
+  if(!key||!file||!img)return;
+  const apply=function(){
+   const src=window.ESCIE_PLACE_IMAGES&&window.ESCIE_PLACE_IMAGES[key];
+   if(src&&img.getAttribute("src")!==src){img.src=src;fig.classList.add("is-loaded");}
+  };
+  if(window.ESCIE_PLACE_IMAGES&&window.ESCIE_PLACE_IMAGES[key]){apply();return;}
+  if(!placeImageLoads[key]){
+   placeImageLoads[key]=new Promise(function(resolve){
+    const script=document.createElement("script");
+    script.src=file;script.async=true;
+    script.onload=function(){resolve(true);};
+    script.onerror=function(){fig.classList.add("is-missing");resolve(false);};
+    document.head.appendChild(script);
+   });
+  }
+  placeImageLoads[key].then(apply);
+ });
+}
 function lensMarkup(r){
  const links=related(r.id);
  if(!links.length)return "";
@@ -664,7 +704,7 @@ function homePlaceDetail(place){
  const places=publicRecords.filter(function(r){return /PLACE|LOCATION|ROOM|BUILDING|STREET/i.test(String(type(r)))}).length;
  const moments=publicRecords.filter(function(r){return /MOMENT|TIME/i.test(String(type(r)))}).length;
  return '<div class="world-home-place world-home-montréal">'+
-   '<div class="world-home-place-threshold world-home-threshold-core"><button type="button" class="world-home-return" data-close-node>← All places</button><div class="world-home-core-line"><div class="world-home-core-mark" aria-hidden="true">'+glyph("montreal-mark","PLACE")+'</div><div><h3 data-no-translate class="record-identity">'+esc(live.name||title(place)||"MONTRÉAL")+'</h3></div></div><p>'+esc(place.description||"The place where ESCIE's world and the wider world meet.")+'</p></div>'+
+   '<div class="world-home-place-threshold world-home-threshold-core">'+placeImageMarkup(place)+'<button type="button" class="world-home-return" data-close-node>← All places</button><div class="world-home-core-line"><div class="world-home-core-mark" aria-hidden="true">'+glyph("montreal-mark","PLACE")+'</div><div><h3 data-no-translate class="record-identity">'+esc(live.name||title(place)||"MONTRÉAL")+'</h3></div></div><p>'+esc(place.description||"The place where ESCIE's world and the wider world meet.")+'</p></div>'+
    '<div class="world-home-place-atmosphere world-home-live-surface" data-atmosphere-character="'+esc(atmosphere.character)+'" data-atmosphere-layer="'+esc(atmosphere.layer)+'" data-world-celestial-surface><span class="world-kicker">THE WORLD, RIGHT NOW</span><strong>'+esc(atmosphere.weather)+'</strong><span>'+esc(atmosphere.light)+' · '+esc(atmosphere.surface)+' · '+esc(atmosphere.sound)+'</span></div>'+
    lensMarkup(place)+pathStripMarkup()+
    '<div class="world-home-place-copy"><p>Montréal is not a backdrop and not a border. It is the center from which the World opens: streets, rooms, people, memories, art and everything beyond them.</p></div>'+
@@ -775,7 +815,7 @@ function neighborhoodDetail(place){
    return '<button type="button" class="world-room world-neighborhood-street" data-street-id="'+esc(street.id)+'" data-street-district="'+esc(String(place.id||title(place)).toUpperCase())+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">'+esc(street.type||"STREET")+'</span><strong>'+esc(street.label)+'</strong><p>'+esc(street.station?"Transit / "+street.station:"A street in "+title(place)+".")+'</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
  }).join(""):'<div class="world-empty">The street layer has not been opened for this neighborhood yet.</div>';
  return '<div class="world-home-place world-neighborhood-place">'+
-   '<div class="world-home-place-threshold"><button type="button" class="world-home-return" data-node="world-montreal">← Montréal</button><h3 data-no-translate class="record-identity">'+esc(live.name||title(place))+'</h3><p>'+esc(place.description||"A neighborhood in the Montréal home.")+'</p></div>'+
+   '<div class="world-home-place-threshold">'+placeImageMarkup(place)+'<button type="button" class="world-home-return" data-node="world-montreal">← Montréal</button><h3 data-no-translate class="record-identity">'+esc(live.name||title(place))+'</h3><p>'+esc(place.description||"A neighborhood in the Montréal home.")+'</p></div>'+
    lensMarkup(place)+pathStripMarkup()+
    '<div class="world-home-place-atmosphere" data-atmosphere-character="'+esc(atmosphere.character)+'" data-atmosphere-layer="'+esc(atmosphere.layer)+'" data-world-celestial-surface><span class="world-kicker">RIGHT NOW</span><strong>'+esc(atmosphere.weather)+'</strong><span>'+esc(atmosphere.light)+' · '+esc(atmosphere.surface)+' · '+esc(atmosphere.sound)+'</span></div>'+
    '<div class="world-home-place-copy"><p>Neighborhoods are the rooms of Montréal. From here, the World can narrow to a street, a building, or somewhere lived inside.</p></div>'+
@@ -860,7 +900,7 @@ function detail(r){
  const symbol={PEOPLE:"people",PERSON:"people",PLACE:"place",LOCATION:"place",MOMENT:"moment",OBJECT:"object",FRAGMENT:"fragment",BODY:"body",BODIES:"body",PROOF:"proof",ART:"art",MUSIC:"music",WORDS:"words",VISUAL:"visual",PROJECT:"project",ARCHIVE:"archives",ARCHIVES:"archives"}[kind]||"world";
  const connections=links.length?links.map(function(x){return connectionMarkup(x,r);}).join(""):'<span class="world-empty">No public connection recorded yet.</span>';
  const returning=returnMarkup(r);
- return '<aside class="world-detail world-encounter-'+esc(kind.toLowerCase())+'" data-world-kind="'+esc(kind)+'" aria-live="polite">'+
+ return '<aside class="world-detail world-encounter-'+esc(kind.toLowerCase())+'" data-world-kind="'+esc(kind)+'" aria-live="polite">'+placeImageMarkup(r)+
    '<div class="world-detail-head"><div class="world-detail-identity"><div class="world-detail-signal" aria-hidden="true">'+glyph(symbol,kind)+'</div><div><span class="world-kicker">ENCOUNTER // '+esc(kind)+'</span><h3 data-no-translate class="record-identity">'+esc(title(r))+'</h3></div></div><button type="button" class="world-close" data-close-node aria-label="Close">×</button></div>'+
    mediaPreview(r)+'<p class="world-encounter-description">'+esc(r.description||r.summary||r.story||"No public description yet.")+'</p>'+returning+
    lensMarkup(r)+pathStripMarkup()+
@@ -1256,7 +1296,7 @@ function draw(){
      const node=records().find(r=>String(r.id)===String(state.selected))||liveWorldNode(state.selected)||(
        String(state.selected)==="world-montreal"?{id:"world-montreal",type:"PLACE",title:"Montréal",description:"Home. The place where the World begins, without being the boundary of it."}:null
      );
-     if(node){container.innerHTML=detail(node);focusDetail();restoreWorldFocus();syncAttention(container);return;}
+     if(node){container.innerHTML=detail(node);hydratePlaceImages(container);focusDetail();restoreWorldFocus();syncAttention(container);return;}
      state.selected=null;
    }
    container.innerHTML=worldHome();

@@ -591,3 +591,14 @@
   .world-lens-toggle,.world-lens .world-connections button,.world-go-back,.glass-lens-door,.world-home-place .world-room{transition:none}
   .world-connections-carousel{scroll-behavior:auto}
 }
+
+/* Place header image — the place first, faded into the page, name below it. */
+.world-place-image{margin:0 0 6px;aspect-ratio:1280/853;max-height:52vh;overflow:hidden;background:rgba(10,12,28,.55);-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+.world-place-image img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.world-place-image.is-loaded img{opacity:1}
+.world-place-image.is-missing{display:none}
+.world-detail .world-place-image{margin:18px 0 6px}
+@media(prefers-reduced-motion:reduce){.world-place-image img{transition:none}}
+.world-detail:has(.world-place-image) .world-encounter-artifact{display:none}
+.world-detail:has(.world-place-image) .world-detail-identity .world-kicker{display:none}
+.world-detail:has(.world-place-image) .world-close{min-width:48px;min-height:48px;background:transparent;border:0;color:var(--escie-ui-muted,rgba(216,212,202,.7));font-size:1.2rem;cursor:pointer}
