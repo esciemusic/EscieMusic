@@ -26,7 +26,8 @@ assert.match(siteBackground, /skull moon over ghost Montreal skyline/, "skull-mo
 assert.match(siteBackground, /data:image\/webp;base64,/, "background embedded as WebP");
 assert.match(siteBackground, /--escie-bg/, "background sets the shared variable");
 assert.ok(Buffer.byteLength(siteBackground, "utf8") < 90000, "background script stays under size cap");
-assert.ok(index.includes('<script src="site-background.js" defer></script>'), "background script loads on home");
+assert.ok(index.includes('<script src="performance-loader.js" defer></script>'), "background loads lazily via performance loader");
+assert.ok(!index.includes('<script src="site-background.js"'), "background image script must not block first paint");
 assert.match(atmosphere, /linear-gradient\(180deg,rgba\(3,3,6,\.48\),rgba\(3,3,6,\.34\) 45%,rgba\(3,3,6,\.62\)\)/, "readability overlay kept");
 assert.match(atmosphere, /var\(--escie-bg,none\) center top\/cover no-repeat/, "moon anchored top, cover");
 assert.ok(index.includes("Still in the lab"), "Still in the lab intact");
