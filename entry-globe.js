@@ -19,13 +19,33 @@
     points.forEach(function(el){
       var door=el.getAttribute("data-globe-door")||el.getAttribute("data-node-symbol")||"";
       var use=el.querySelector(".entry-globe-point-symbol:not(.entry-globe-point-selected) use");
-      if(visited.indexOf(door)>-1&&use){el.classList.add("is-visited");use.setAttribute("href","./assets/escie-symbols.svg#globe-visited");}
+      if(visited.indexOf(door)>-1){el.classList.add("is-visited");if(use)use.setAttribute("href","./assets/escie-symbols.svg#globe-visited");}
       el.addEventListener("click",function(){
         if(visited.indexOf(door)===-1){visited.push(door);try{window.localStorage.setItem(visitedKey,JSON.stringify(visited));}catch(_){}}
         el.classList.add("is-visited");
         if(use)use.setAttribute("href","./assets/escie-symbols.svg#globe-visited");
       });
     });
+    var medallionsLoaded=false;
+    function loadMedallions(){
+      if(medallionsLoaded)return;medallionsLoaded=true;
+      var s=document.createElement("script");s.src="globe-medallions.js";s.async=true;
+      s.onload=function(){
+        var map=window.ESCIE_GLOBE_MEDALLIONS||{};
+        points.forEach(function(el){
+          var img=el.querySelector(".entry-globe-point-medallion");
+          var key=img&&img.getAttribute("data-globe-medallion");
+          if(img&&key&&map[key]){img.onload=function(){el.classList.add("has-medallion");};img.src=map[key];}
+        });
+      };
+      document.head.appendChild(s);
+    }
+    if("IntersectionObserver" in window){
+      var medallionObserver=new IntersectionObserver(function(entries){
+        if(entries[0]&&entries[0].isIntersecting){loadMedallions();medallionObserver.disconnect();}
+      },{rootMargin:"200px"});
+      medallionObserver.observe(globe);
+    }else{loadMedallions();}
     var pointData={
       home:[0.08,0.48],
       music:[-0.62,0.26],
