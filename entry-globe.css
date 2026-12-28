@@ -40,3 +40,11 @@
 .entry-globe-point:hover .entry-globe-point-selected,.entry-globe-point:focus-visible .entry-globe-point-selected{opacity:1!important}
 .entry-globe-point.is-visited .entry-globe-point-symbol:not(.entry-globe-point-selected){opacity:.95}
 @media(prefers-reduced-motion:reduce){.entry-globe-point-symbol{transition:none}}
+
+/* Realistic masonic medallions per destination: lazy image over the SVG fallback, 28px glyph in the 44px tap. */
+.entry-globe-point-medallion{position:absolute;left:50%;top:50%;width:calc(28px / var(--point-scale,1));height:calc(28px / var(--point-scale,1));transform:translate3d(-50%,-50%,0);border-radius:50%;object-fit:cover;opacity:0;pointer-events:none;box-shadow:0 0 6px rgba(224,170,62,.45)}
+.entry-globe-point.has-medallion .entry-globe-point-medallion{opacity:1}
+.entry-globe-point.has-medallion .entry-globe-point-symbol:not(.entry-globe-point-selected){opacity:0}
+.entry-globe-point.is-visited.has-medallion .entry-globe-point-medallion{box-shadow:0 0 0 2px #e0aa3e,0 0 10px rgba(224,170,62,.8)}
+@media(prefers-reduced-motion:reduce){.entry-globe-point-medallion{transition:none}}
+.entry-globe-point:hover.has-medallion .entry-globe-point-medallion,.entry-globe-point:focus-visible.has-medallion .entry-globe-point-medallion{opacity:.35}

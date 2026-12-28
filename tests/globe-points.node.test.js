@@ -7,6 +7,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "entry-globe.css"), "utf8");
 const js = fs.readFileSync(path.join(root, "entry-globe.js"), "utf8");
 const aesthetic = fs.readFileSync(path.join(root, "aesthetic.css"), "utf8");
+const medallions = fs.readFileSync(path.join(root, "globe-medallions.js"), "utf8");
 
 // Masonic globe point symbols present, gold and blue.
 for (const id of ["globe-montreal", "globe-place", "globe-selected", "globe-visited"]) {
@@ -45,6 +46,25 @@ assert(index.includes("Still in the lab"), "Still in the lab intact");
 // Sealed material stays unnamed in globe surfaces.
 const sealed = new RegExp(["QlwuQVwuTQ==", "XGJCQU1cYg==", "QlkgQU5ZIE1FQU5T", "U0FOQSBTQU5B", "UFVNUFk="].map(s => Buffer.from(s, "base64").toString("utf8")).join("|"), "i");
 for (const [name, src] of [["index.html", index], ["entry-globe.css", css], ["entry-globe.js", js], ["escie-symbols.svg", svg]]) {
+  assert(!sealed.test(src), name + " must not expose the sealed project");
+}
+// Realistic masonic medallions: one distinct lazy image per destination.
+const medallionKeys = ["montreal", "music", "archives", "case", "glass"];
+for (const key of medallionKeys) {
+  assert(index.includes('data-globe-medallion="' + key + '"'), "medallion point " + key);
+  assert(medallions.includes(key + ':"data:image/webp;base64,"'), "embedded medallion " + key);
+}
+assert.strictEqual((index.match(/entry-globe-point-medallion/g) || []).length, 5, "five medallion images");
+const payloads = medallionKeys.map(k => medallions.split(k + ':"data:image/webp;base64,')[1].slice(0, 200));
+assert.strictEqual(new Set(payloads).size, 5, "medallions distinct per destination");
+assert(!index.includes("globe-medallions.js"), "medallions not on first paint");
+assert(js.includes('s.src="globe-medallions.js"'), "medallions lazy-loaded");
+assert(js.includes("has-medallion"), "medallion swap state");
+assert(css.includes(".entry-globe-point-medallion{position:absolute"), "medallion styled");
+assert(css.includes("width:calc(28px / var(--point-scale,1));height:calc(28px / var(--point-scale,1));transform:translate3d(-50%,-50%,0);border-radius:50%"), "medallion 28px glyph");
+assert(css.includes(".entry-globe-point.is-visited.has-medallion"), "visited ring preserved");
+assert(index.includes("Pirata") || aesthetic.includes("Pirata") || index.includes("pirata"), "Pirata intact");
+for (const [name, src] of [["globe-medallions.js", medallions]]) {
   assert(!sealed.test(src), name + " must not expose the sealed project");
 }
 console.log("globe-points guards pass");
