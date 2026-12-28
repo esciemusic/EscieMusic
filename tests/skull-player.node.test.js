@@ -18,10 +18,10 @@ for (const dead of ["player-plinth", "player-slab", "player-reopen", "player-mar
   assert(!player.includes(dead), dead + " frame markup removed");
   assert(!css.includes("." + dead), dead + " frame styles removed");
 }
-assert(css.includes(".player-node{width:64px;background:none;border:none"), "collapsed is a 64px frameless skull");
+assert(css.includes(".player-node{width:68px;background:none;border:none"), "collapsed is a 68px frameless skull");
 assert(css.includes("opacity:.94;mix-blend-mode:normal"), "collapsed bone skull reads on dark page");
 assert(css.includes(".player-skull-art{position:absolute;inset:0"), "collapsed skull art layer");
-assert(css.includes(".player-node:not(.closed){width:min(300px"), "expanded larger skull only");
+assert(css.includes(".player-node:not(.closed){width:min(260px"), "expanded larger skull only");
 assert(player.includes('sessionStorage.getItem(KEY)'), "dragged position remembered for session");
 assert(player.includes('"escie-audio-skull-pos"'), "audio session position key");
 
@@ -78,4 +78,13 @@ assert(css.includes("body:has(.video-node.expanded) .player-node{display:none}")
 for (const [name, src] of [["video-node.js", video], ["video-skull.js", videoSkull]]) {
   assert(!sealed.test(src), name + " must not expose the sealed project");
 }
+
+// Audio skull fix 2026-12-28: full jaw, true aspect, no cover crop/washout.
+assert(css.includes(".player-node{width:68px"), "audio icon width");
+assert(css.includes("height:74px"), "audio icon true aspect height");
+assert(css.includes(".player-node:not(.closed) .player-skull-btn{height:284px"), "expanded true aspect");
+assert(!css.includes(".player-node:not(.closed) .player-skull{object-fit:cover"), "expanded skull not cropped");
+assert(!css.includes("brightness(.6)"), "expanded skull not washed/darkened by legacy grade");
+assert(player.includes('width="520" height="567"'), "audio asset dimensions");
+assert(player.includes("SKULL_H=74"), "drag clamp uses skull height");
 console.log("skull-player guards pass");
