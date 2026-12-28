@@ -9,54 +9,12 @@
 (function(root){
   "use strict";
 
-  const ESCIE_MEDIA=[
-    {
-      id:"photo-parc-extension-example-001",
-      type:"photo",
-      status:"draft",
-      asset:"assets/media/photo-parc-extension-example-001.jpg",
-      title:"Graffiti Wall / Benches / Autumn",
-      alt:"Blue graffiti mural behind benches with fallen autumn leaves",
-      caption:"",
-      tags:["montreal","graffiti","street","autumn","architecture","benches"],
-      location:{
-        locationId:"DANTE_PARK",
-        label:"DANTE PARK · LITTLE ITALY",
-        placeType:"park",
-        landmarkId:"DANTE_PARK",
-        coordinates:{lat:null,lng:null,accuracyM:null},
-        coordinateSource:"user_provided",
-        district:"Little Italy",
-        address:"",
-        notes:"User identified this photograph as Dante Park in Little Italy. Exact coordinates can be added when available."
-      },
-      capture:{
-        date:null,
-        photographer:"ESCIE",
-        source:"original",
-        notes:""
-      },
-      rights:{
-        usage:"site_and_world",
-        credit:"",
-        license:""
-      },
-      placement:{
-        publicSections:["ART","THE WORLD","THE ARCHIVES","THE CASE FILES"],
-        worldDistricts:["LITTLE_ITALY"],
-        worldBuildings:[],
-        visualRoles:["environment","reference","archive"],
-        priority:50
-      },
-      game:{
-        enabled:true,
-        useAsReference:true,
-        useAsTexture:false,
-        useAsBillboard:false,
-        useAsEvidence:false
-      }
-    }
-  ];
+  /* No records yet: a record may only land together with its real file
+   * under assets/media/. The earlier Dante Park draft pointed at a JPG
+   * that was never added, so it was removed rather than left broken.
+   * Re-add that record in the same change that adds the photograph.
+   * Until then the catalog is honestly empty: Still in the lab. */
+  const ESCIE_MEDIA=[];
 
   function clean(value){ return String(value==null?"":value).trim(); }
 

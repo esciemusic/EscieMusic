@@ -1,4 +1,5 @@
 const fs = require("fs");
+const path = require("path");
 const state = require("../core/state.js");
 const permissions = require("../core/permissions.js");
 const events = require("../core/events.js");
@@ -47,8 +48,11 @@ assert(sanitize.sanitizeAttribute('a"b') === "a&quot;b", "attribute text must be
 
 const mediaAudit = media.validate();
 assert(mediaAudit.ok === true, "media library metadata must validate");
-assert(media.get("photo-parc-extension-example-001").location.locationId === "DANTE_PARK", "media records must retain canonical location metadata");
-assert(media.get("photo-parc-extension-example-001").game.useAsReference === true, "media records must expose world reference usage");
+assert(media.get("photo-parc-extension-example-001") === null, "draft media record without its file must not ship");
+for (const item of media.all()) {
+  assert(!/^(https?:)?\/\//i.test(item.asset), "media record " + item.id + " asset must be a repo path, not a remote URL");
+  assert(fs.existsSync(path.join(__dirname, "..", item.asset)), "media record " + item.id + " points at missing file " + item.asset);
+}
 assert(visuals.normalizeEscieVisualAsset({mediaId:"photo-parc-extension-example-001"}) === null, "visual registry should fail safely without a browser media catalog");
 console.log("ESCIE media library contracts OK");
 
