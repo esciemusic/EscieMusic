@@ -516,36 +516,66 @@ const PLACE_IMAGES={
  "mile-end":{file:"place-mile-end.js",alt:"Mile End bagel shop corner at night"},
  "rosemont":{file:"place-rosemont.js",alt:"197 Rosemont bus under the overpass at night"}
 };
+const STREET_IMAGES={
+ "PARC-EXTENSION:HUTCHISON":{key:"street-hutchison",file:"street-hutchison.js",alt:"Hutchison Street walk-ups and spiral staircases at night"},
+ "LITTLE ITALY:SAINT_LAURENT":{key:"street-saint-laurent",file:"street-saint-laurent.js",alt:"Saint-Laurent Boulevard arch and church in Little Italy at night"},
+ "MILE END:SAINT_VIATEUR":{key:"street-saint-viateur",file:"street-saint-viateur.js",alt:"Saint-Viateur Street snow sidewalk and storefronts at night"},
+ "ROSEMONT:BEAUBIEN":{key:"street-beaubien",file:"street-beaubien.js",alt:"Beaubien métro entrance pavilion at night"},
+ "DOWNTOWN:SAINTE_CATHERINE":{key:"street-sainte-catherine",file:"street-sainte-catherine.js",alt:"Sainte-Catherine Street downtown Montréal at night"}
+};
+const CARD_IMAGES={
+ "people":{key:"card-people",file:"card-people.js",alt:"Empty alley chess table with two chairs at night"},
+ "moments":{key:"card-moments",file:"card-moments.js",alt:"Snow falling through gold street light over an empty bench at night"},
+ "objects":{key:"card-objects",file:"card-objects.js",alt:"Keys, blank cassette, chess pawn and bottle on a dark table at night"},
+ "fragments":{key:"card-fragments",file:"card-fragments.js",alt:"Mirror shards reflecting the Montréal skyline at night"},
+ "proof":{key:"card-proof",file:"card-proof.js",alt:"Sealed envelope and face-down photograph under a gold lamp at night"},
+ "bodies":{key:"card-bodies",file:"card-bodies.js",alt:"Empty winter coats and boots by an apartment door at night"}
+};
 const placeImageLoads={};
+function lazyImageFigure(spec,attr,extraClass){
+ return '<figure class="world-place-image '+extraClass+'" '+attr+'="'+esc(spec.key)+'" data-lazy-image-file="'+esc(spec.file)+'"><img alt="'+esc(spec.alt)+'" width="1280" height="853" loading="lazy" decoding="async"></figure>';
+}
 function placeImageMarkup(r){
  const id=String(r&&r.id||"");
  const spec=PLACE_IMAGES[id];
  if(!spec)return "";
- const key=spec.key||id;
- return '<figure class="world-place-image" data-place-image="'+esc(key)+'" data-place-image-file="'+esc(spec.file)+'"><img alt="'+esc(spec.alt)+'" width="1280" height="853" loading="lazy" decoding="async"></figure>';
+ return lazyImageFigure({key:spec.key||id,file:spec.file,alt:spec.alt},"data-place-image","");
+}
+function streetImageMarkup(district,street){
+ const spec=STREET_IMAGES[String(district||"").toUpperCase()+":"+String(street&&street.id||"")];
+ if(!spec)return "";
+ return lazyImageFigure(spec,"data-street-image","world-street-image");
+}
+function cardImageMarkup(layer){
+ const spec=CARD_IMAGES[String(layer||"")];
+ if(!spec)return "";
+ return lazyImageFigure(spec,"data-card-image","world-card-image");
 }
 function hydratePlaceImages(container){
  if(!container||!container.querySelectorAll)return;
- container.querySelectorAll("[data-place-image]").forEach(function(fig){
-  const key=fig.getAttribute("data-place-image");
-  const file=fig.getAttribute("data-place-image-file");
-  const img=fig.querySelector("img");
-  if(!key||!file||!img)return;
-  const apply=function(){
-   const src=window.ESCIE_PLACE_IMAGES&&window.ESCIE_PLACE_IMAGES[key];
-   if(src&&img.getAttribute("src")!==src){img.src=src;fig.classList.add("is-loaded");}
-  };
-  if(window.ESCIE_PLACE_IMAGES&&window.ESCIE_PLACE_IMAGES[key]){apply();return;}
-  if(!placeImageLoads[key]){
-   placeImageLoads[key]=new Promise(function(resolve){
-    const script=document.createElement("script");
-    script.src=file;script.async=true;
-    script.onload=function(){resolve(true);};
-    script.onerror=function(){fig.classList.add("is-missing");resolve(false);};
-    document.head.appendChild(script);
-   });
-  }
-  placeImageLoads[key].then(apply);
+ const registries=[["data-place-image","ESCIE_PLACE_IMAGES"],["data-street-image","ESCIE_STREET_IMAGES"],["data-card-image","ESCIE_CARD_IMAGES"]];
+ registries.forEach(function(pair){
+  container.querySelectorAll("["+pair[0]+"]").forEach(function(fig){
+   const key=fig.getAttribute(pair[0]);
+   const file=fig.getAttribute("data-lazy-image-file")||fig.getAttribute("data-place-image-file");
+   const img=fig.querySelector("img");
+   if(!key||!file||!img)return;
+   const apply=function(){
+    const src=window[pair[1]]&&window[pair[1]][key];
+    if(src&&img.getAttribute("src")!==src){img.src=src;fig.classList.add("is-loaded");}
+   };
+   if(window[pair[1]]&&window[pair[1]][key]){apply();return;}
+   if(!placeImageLoads[key]){
+    placeImageLoads[key]=new Promise(function(resolve){
+     const script=document.createElement("script");
+     script.src=file;script.async=true;
+     script.onload=function(){resolve(true);};
+     script.onerror=function(){fig.classList.add("is-missing");resolve(false);};
+     document.head.appendChild(script);
+    });
+   }
+   placeImageLoads[key].then(apply);
+  });
  });
 }
 function lensMarkup(r){
@@ -698,7 +728,7 @@ function homePlaceDetail(place){
  const live=placeIdentity(place);
  const roomCards=neighborhoods.map(function(place){
    return '<button type="button" class="world-room world-neighborhood-entry" data-node="'+esc(place.id)+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">NEIGHBORHOOD</span><strong>'+esc(title(place))+'</strong><p>'+esc(place.description||"A Montréal neighborhood in the World.")+'</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
- }).join("");
+ }).join("")+'<button type="button" class="world-room world-neighborhood-street" data-street-id="SAINTE_CATHERINE" data-street-district="DOWNTOWN"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">STREET</span><strong>SAINTE-CATHERINE</strong><p>A downtown street in Montréal.</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
  const publicRecords=records().filter(function(r){return r&&isPublicWorldRecord(r);});
  const people=publicRecords.filter(function(r){return /PERSON|PEOPLE/i.test(String(type(r)))}).length;
  const places=publicRecords.filter(function(r){return /PLACE|LOCATION|ROOM|BUILDING|STREET/i.test(String(type(r)))}).length;
@@ -774,8 +804,8 @@ const temporal=temporalMarkup(place);
 }
 function streetDetail(place,street){
  const atmosphere=placeAtmosphere(place,"place");
- const context=cityStreetContext(title(place),street.id)||street;
- const district=String(place.id||title(place)).toUpperCase();
+ const district=String(state.street&&state.street.district||title(place)).toUpperCase();
+ const context=cityStreetContext(district,street.id)||street;
  const city=window.ESCIE_WORLD_CITY||{};
  const edges=(city.streetEdges&&city.streetEdges[district])||[];
  const neighbors=[];
@@ -794,7 +824,7 @@ function streetDetail(place,street){
    return '<button type="button" class="world-street-neighbor" data-street-id="'+esc(n.id)+'" data-street-district="'+esc(district)+'"><span class="world-kicker">'+esc(n.type||"STREET")+'</span><strong>'+esc(n.label)+'</strong><span aria-hidden="true">↗</span></button>';
  }).join(""):'<span class="world-empty">This street has no adjacent public street recorded yet.</span>';
  return '<div class="world-home-place world-street-detail">'+
-   '<div class="world-home-place-threshold"><button type="button" class="world-home-return" data-neighborhood-id="'+esc(place.id)+'">← '+esc(title(place))+'</button><span class="world-kicker">MONTRÉAL / '+esc(title(place))+'</span><span class="world-kicker">STREET</span><h3 data-no-translate class="record-identity">'+esc(street.label)+'</h3><p>A street-level threshold inside '+esc(title(place))+'.</p></div>'+
+   '<div class="world-home-place-threshold">'+streetImageMarkup(district,street)+'<button type="button" class="world-home-return" data-neighborhood-id="'+esc(place.id)+'">← '+esc(title(place))+'</button><span class="world-kicker">MONTRÉAL / '+esc(title(place))+'</span><span class="world-kicker">STREET</span><h3 data-no-translate class="record-identity">'+esc(street.label)+'</h3><p>A street-level threshold inside '+esc(title(place))+'.</p></div>'+
    '<div class="world-home-place-atmosphere" data-atmosphere-character="'+esc(atmosphere.character)+'" data-atmosphere-layer="'+esc(atmosphere.layer)+'" data-world-celestial-surface><span class="world-kicker">RIGHT NOW</span><strong>'+esc(atmosphere.weather)+'</strong><span>'+esc(atmosphere.light)+' · '+esc(atmosphere.surface)+' · '+esc(atmosphere.sound)+'</span></div>'+
    '<div class="world-home-place-copy"><span class="world-kicker">STREET CONTEXT</span><p>'+esc((context.classification||context.type||street.type||"STREET"))+(context.station?" · METRO / "+String(context.station):"")+(context.speed?" · "+String(context.speed)+" KM/H":"")+'</p></div>'+
    '<div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">PLACES ON THIS STREET</span><p>Only public records actually attached to this street appear here.</p></div>'+placeCards+'</div>'+
@@ -812,7 +842,7 @@ function neighborhoodDetail(place){
    return '<button type="button" class="world-room world-neighborhood-child" data-node="'+esc(room.id)+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">PLACE INSIDE</span><strong>'+esc(title(room))+'</strong><p>'+esc(room.description||"A place inside "+title(place)+".")+'</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
  }).join(""):'<div class="world-empty">Nothing inside this neighborhood has been opened publicly yet.</div>';
  const streetCards=streets.length?streets.map(function(street){
-   return '<button type="button" class="world-room world-neighborhood-street" data-street-id="'+esc(street.id)+'" data-street-district="'+esc(String(place.id||title(place)).toUpperCase())+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">'+esc(street.type||"STREET")+'</span><strong>'+esc(street.label)+'</strong><p>'+esc(street.station?"Transit / "+street.station:"A street in "+title(place)+".")+'</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
+   return '<button type="button" class="world-room world-neighborhood-street" data-street-id="'+esc(street.id)+'" data-street-district="'+esc(String(title(place)).toUpperCase())+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">'+esc(street.type||"STREET")+'</span><strong>'+esc(street.label)+'</strong><p>'+esc(street.station?"Transit / "+street.station:"A street in "+title(place)+".")+'</p></div><span class="world-arrow" aria-hidden="true">↗</span></button>';
  }).join(""):'<div class="world-empty">The street layer has not been opened for this neighborhood yet.</div>';
  return '<div class="world-home-place world-neighborhood-place">'+
    '<div class="world-home-place-threshold">'+placeImageMarkup(place)+'<button type="button" class="world-home-return" data-node="world-montreal">← Montréal</button><h3 data-no-translate class="record-identity">'+esc(live.name||title(place))+'</h3><p>'+esc(place.description||"A neighborhood in the Montréal home.")+'</p></div>'+
@@ -886,7 +916,7 @@ function detail(r){
  if(r&&state.street&&String(state.street.placeId)===String(r.id)&&state.street.node&&String(r.id)===String(state.street.placeId))return streetDetail(r,state.street.node);
  if(r&&state.placeStreet&&String(state.placeStreet.placeId)===String(r.id))return placeRecordDetail(r,state.placeStreet.place,state.placeStreet.street);
  if(r&&String(r.id)==="world-montreal")return homePlaceDetail(r);
- if(r&&(String(r.id)==="little-italy"||String(r.id)==="parc-extension"))return neighborhoodDetail(r);
+ if(r&&["little-italy","parc-extension","mile-end","rosemont"].includes(String(r.id)))return neighborhoodDetail(r);
  if(r&&String(type(r)).toUpperCase()==="OBJECT")return objectDetail(r);
  const roomIds=["world-apartment","world-street-corner","world-parc-extension"];
  if(r&&roomIds.includes(String(r.id)))return roomDetail(r);
@@ -1166,7 +1196,9 @@ function worldLensContent(){
  if(state.layer==="atlas")return atlasMarkup();
  if(state.layer==="trace")return traceView();
  const rows=lensRows();
- return '<div class="world-list">'+(rows.length?rows.map(card).join(""):'<div class="world-empty">Nothing has been opened here yet.</div>')+'</div>';
+ const header=cardImageMarkup(state.layer);
+ const heading=header?'<div class="world-card-head">'+header+'<h3 data-no-translate class="record-identity">'+esc(String(state.layer).toUpperCase())+'</h3></div>':"";
+ return '<div class="world-lens-content">'+heading+'<div class="world-list">'+(rows.length?rows.map(card).join(""):'<div class="world-empty">Nothing has been opened here yet.</div>')+'</div></div>';
 }
 function outsideWorldMarkup(){
  if(!state.outsideOpen)return "";
@@ -1245,9 +1277,11 @@ container.dataset.worldOntologyCoverage=record?worldLayerCoverage(record).join("
    const parts=safeDecode(streetMatch[1]).split(":");
    const placeId=parts.shift()||"";
    const streetId=parts.join(":");
-   const place=records().find(function(r){return String(r.id)===String(placeId);});
-   const street=place?cityStreetNodes(title(place)).find(function(x){return String(x.id)===String(streetId);}):null;
-   if(place&&street){state.selected=String(place.id);state.street={placeId:String(place.id),node:street};}
+   const place=records().find(function(r){return String(r.id)===String(placeId);})||(placeId==="montreal"?{id:"world-montreal",type:"PLACE",title:"Montréal",description:"Home."}:null);
+   let district=place?String(title(place)).toUpperCase():"";
+   let street=place?cityStreetNodes(district).find(function(x){return String(x.id)===String(streetId);}):null;
+   if(place&&!street){district="DOWNTOWN";street=cityStreetNodes(district).find(function(x){return String(x.id)===String(streetId);});}
+   if(place&&street){state.selected=String(place.id);state.street={placeId:String(place.id),node:street,district:district};}
  }
  if(placeMatch){
    const placeId=safeDecode(placeMatch[1]);
@@ -1300,6 +1334,7 @@ function draw(){
      state.selected=null;
    }
    container.innerHTML=worldHome();
+   hydratePlaceImages(container);
    const exploreButton=container.querySelector("[data-world-explore]");
    if(exploreButton){
      exploreButton.addEventListener("click",function(event){
@@ -1352,10 +1387,10 @@ function draw(){
      const district=streetNode.getAttribute("data-street-district")||"";
      const placeId=state.selected&&records().find(function(r){return String(r.id)===String(state.selected);})?state.selected:null;
      const place=placeId?records().find(function(r){return String(r.id)===String(placeId);}):null;
-     const targetPlace=place||records().find(function(r){return String(r.id)===String(district).toLowerCase();})||records().find(function(r){return String(r.id)===String(district);});
+     const targetPlace=place||records().find(function(r){return String(r.id)===String(district).toLowerCase();})||records().find(function(r){return String(r.id)===String(district);})||(String(district).toUpperCase()==="DOWNTOWN"?(records().find(function(r){return String(r.id)==="world-montreal";})||montrealRecord()):null);
      const street=cityStreetNodes(district).find(function(x){return String(x.id)===String(streetId);});
      if(targetPlace&&street){
-       state.street={placeId:String(targetPlace.id),node:street};
+       state.street={placeId:String(targetPlace.id),node:street,district:String(district).toUpperCase()};
        state.selected=String(targetPlace.id);
        remember("street:"+String(targetPlace.id)+":"+String(street.id));
        writeWorldHash("#world-street="+encodeURIComponent(String(targetPlace.id)+":"+String(street.id)),"push");
@@ -1532,9 +1567,11 @@ function draw(){
      const parts=safeDecode(sm[1]).split(":");
      const placeId=parts.shift()||"";
      const streetId=parts.join(":");
-     const place=records().find(function(r){return String(r.id)===String(placeId);});
-     const street=place?cityStreetNodes(title(place)).find(function(x){return String(x.id)===String(streetId);}):null;
-     if(place&&street){state.selected=String(place.id);state.street={placeId:String(place.id),node:street};}
+     const place=records().find(function(r){return String(r.id)===String(placeId);})||(placeId==="montreal"?{id:"world-montreal",type:"PLACE",title:"Montréal",description:"Home."}:null);
+     let district=place?String(title(place)).toUpperCase():"";
+     let street=place?cityStreetNodes(district).find(function(x){return String(x.id)===String(streetId);}):null;
+     if(place&&!street){district="DOWNTOWN";street=cityStreetNodes(district).find(function(x){return String(x.id)===String(streetId);});}
+     if(place&&street){state.selected=String(place.id);state.street={placeId:String(place.id),node:street,district:district};}
    }
    if(state.selected&&records().some(function(r){return String(r.id)===String(state.selected);}))remember(state.selected);
    draw();

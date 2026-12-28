@@ -13,6 +13,10 @@ const streetNodes={
     {id:"ACADIE",label:"ACADIE METRO",x:6,y:4,type:"METRO",station:"Acadie"},
     {id:"OGILVY",label:"OGILVY",x:7,y:5,type:"STREET"}
   ],
+  "LITTLE ITALY":[
+    {id:"SAINT_LAURENT",label:"SAINT-LAURENT",x:5,y:5,type:"STREET"},
+    {id:"JEAN_TALON",label:"JEAN-TALON",x:7,y:4,type:"METRO",station:"Jean-Talon"}
+  ],
   "MILE END":[
     {id:"LAURIER",label:"LAURIER",x:4,y:5,type:"METRO",station:"Laurier"},
     {id:"SAINT_VIATEUR",label:"SAINT-VIATEUR",x:6,y:5,type:"STREET"},
@@ -34,6 +38,7 @@ const streetNodes={
     {id:"IBERVILLE",label:"IBERVILLE",x:10,y:6,type:"STREET"}
   ],
   "DOWNTOWN":[
+    {id:"SAINTE_CATHERINE",label:"SAINTE-CATHERINE",x:6,y:6,type:"STREET"},
     {id:"BERRI_UQAM",label:"BERRI-UQAM",x:4,y:7,type:"METRO",station:"Berri-UQAM"},
     {id:"SAINT_DENIS",label:"SAINT-DENIS",x:5,y:6,type:"STREET"},
     {id:"MCGILL",label:"MCGILL",x:7,y:5,type:"METRO",station:"McGill"},
@@ -86,7 +91,7 @@ const districtActivityProfile=(district)=>{
  return t?{density:t.density,buildings:t.building,streets:t.street,activity:t.activity,night:t.night}:null;
 };
 const corridorContext=(district,nodeId)=>{
- const d=String(district||"").toUpperCase(),n=(WORLD_STREETS[d]||[]).find(x=>x.id===nodeId),ref=districtReference(d);
+ const d=String(district||"").toUpperCase(),n=(streetNodes[d]||[]).find(x=>x.id===nodeId),ref=districtReference(d);
  if(!n)return null;
  const label=String(n.label||"").toUpperCase();
  const corridor=(ref?.corridors||[]).find(c=>label.includes(String(c).toUpperCase().replace(/É/g,"E")));
@@ -94,7 +99,7 @@ const corridorContext=(district,nodeId)=>{
  return {district:d,node:n.id,label:n.label,corridor:corridor||null,transit:transit||null,texture:districtActivityProfile(d),season:seasonalSurface()};
 };
 const streetContext=(district,nodeId)=>{
- const n=(WORLD_STREETS[String(district||"").toUpperCase()]||[]).find(x=>x.id===nodeId);
+ const n=(streetNodes[String(district||"").toUpperCase()]||[]).find(x=>x.id===nodeId);
  if(!n)return null;
  const label=String(n.label||"").toUpperCase();
  const type=n.type==="METRO"?"TRANSIT":label.includes("SIGNAL")?"LANEWAY":["JEAN-TALON","SAINT-DENIS","SAINT-LAURENT","SHERBROOKE","NOTRE-DAME","WELLINGTON"].some(x=>label.includes(x))?"ARTERIAL":"LOCAL";
@@ -102,7 +107,7 @@ const streetContext=(district,nodeId)=>{
 };
 
 const nearestStreetNode=(neighbourhood,position)=>{
-  const nodes=WORLD_STREETS[String(neighbourhood||"").toUpperCase()]||[];
+  const nodes=streetNodes[String(neighbourhood||"").toUpperCase()]||[];
   if(!nodes.length)return null;
   const p=position||{x:2,y:7};
   return nodes.reduce((best,n)=>{
@@ -113,10 +118,11 @@ const nearestStreetNode=(neighbourhood,position)=>{
 ;
 const streetEdges={
   "PARC-EXTENSION":[["HOME","DUROCHER"],["DUROCHER","HUTCHISON"],["HUTCHISON","PARC"],["PARC","JEAN_TALON"],["JEAN_TALON","BEAUMONT"],["BEAUMONT","ACADIE"],["ACADIE","OGILVY"]],
+  "LITTLE ITALY":[["SAINT_LAURENT","JEAN_TALON"]],
   "MILE END":[["LAURIER","SAINT_VIATEUR"],["SAINT_VIATEUR","MONT_ROYAL"],["MONT_ROYAL","SAINT_URBAIN"],["SAINT_URBAIN","ROSEMONT"]],
   "PLATEAU":[["LAURIER","SAINT_DENIS"],["SAINT_DENIS","MONT_ROYAL"],["MONT_ROYAL","SAINT_LAURENT"],["SAINT_LAURENT","SHERBROOKE"]],
   "ROSEMONT":[["ROSEMONT","BEAUBIEN"],["BEAUBIEN","IBERVILLE"],["IBERVILLE","JEAN_TALON"]],
-  "DOWNTOWN":[["BERRI_UQAM","SAINT_DENIS"],["SAINT_DENIS","MCGILL"],["MCGILL","PEEL"],["PEEL","GUY_CONCORDIA"]],
+  "DOWNTOWN":[["SAINTE_CATHERINE","MCGILL"],["BERRI_UQAM","SAINT_DENIS"],["SAINT_DENIS","MCGILL"],["MCGILL","PEEL"],["PEEL","GUY_CONCORDIA"]],
   "OLD MONTREAL":[["CHAMP_DE_MARS","PLACE_DARMES"],["PLACE_DARMES","OLD_PORT"]],
   "SAINT-HENRI":[["SAINT_HENRI","PLACE_SAINT_HENRI"],["PLACE_SAINT_HENRI","NOTRE_DAME"],["NOTRE_DAME","VENDOME"]],
   "VERDUN":[["DE_LEGLISE","WELLINGTON"],["WELLINGTON","VERDUN"]]

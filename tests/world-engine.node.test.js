@@ -209,8 +209,32 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   }
   assert(/\.art-tab-image\{/.test(styleCss)&&/mask-image:linear-gradient/.test(styleCss),"ART header must fade into the page");
   assert(/\.art-carousel-tab\{[^}]*min-height:44px/.test(styleCss)&&/\.art-carousel-arrow\{[^}]*min-height:44px/.test(styleCss),"ART tab tap targets must stay at least 44px");
+  // Street + category card header images: eleven approved, one lazy embedded-WebP file each.
+  const streetMap=[["PARC-EXTENSION:HUTCHISON","street-hutchison"],["LITTLE ITALY:SAINT_LAURENT","street-saint-laurent"],["MILE END:SAINT_VIATEUR","street-saint-viateur"],["ROSEMONT:BEAUBIEN","street-beaubien"],["DOWNTOWN:SAINTE_CATHERINE","street-sainte-catherine"]];
+  for(const [node,key] of streetMap){
+    assert(src.includes('"'+node+'":{key:"'+key+'",file:"'+key+'.js"'),"street image mapping missing for "+node);
+    const imgFile=fs.readFileSync(key+".js","utf8");
+    assert(imgFile.includes('window.ESCIE_STREET_IMAGES["'+key+'"]="data:image/webp;base64,'),"street image file must register embedded WebP for "+key);
+    assert(imgFile.length<280000,"street image file too heavy for "+key+": "+imgFile.length);
+  }
+  for(const id of ["people","moments","objects","fragments","proof","bodies"]){
+    assert(src.includes('"'+id+'":{key:"card-'+id+'",file:"card-'+id+'.js"'),"card image mapping missing for "+id);
+    const imgFile=fs.readFileSync("card-"+id+".js","utf8");
+    assert(imgFile.includes('window.ESCIE_CARD_IMAGES["card-'+id+'"]="data:image/webp;base64,'),"card image file must register embedded WebP for "+id);
+    assert(imgFile.length<280000,"card image file too heavy for "+id+": "+imgFile.length);
+  }
+  assert(/streetImageMarkup\(district,street\)/.test(src)&&/cardImageMarkup\(state\.layer\)/.test(src),"street and category headers must render their images");
+  assert(/data-street-image/.test(src)&&/data-card-image/.test(src)&&/ESCIE_STREET_IMAGES/.test(src)&&/ESCIE_CARD_IMAGES/.test(src),"street/card images must lazy-load through the shared hydrator");
+  assert(!/(street-(hutchison|saint-laurent|saint-viateur|beaubien|sainte-catherine)|card-(people|moments|objects|fragments|proof|bodies))\.js/.test(indexHtml),"street/card images must not block first paint from index.html");
+  const city=fs.readFileSync("data/world-city.js","utf8");
+  assert(/"LITTLE ITALY":\[\s*\{id:"SAINT_LAURENT"/.test(city)&&/\{id:"SAINTE_CATHERINE",label:"SAINTE-CATHERINE"/.test(city),"Saint-Laurent and Sainte-Catherine street nodes must exist");
+  assert(/\["little-italy","parc-extension","mile-end","rosemont"\]\.includes/.test(src),"Mile End and Rosemont must open neighborhood detail so their streets are reachable");
+  for(const alt of ["rue Hutchison","Petite-Italie","rue Saint-Viateur","station de métro Beaubien","centre-ville de Montréal","Table d'échecs vide","banc vide","cassette vierge","Éclats de miroir","Enveloppe scellée","Manteaux et bottes","calle Hutchison","Pequeña Italia","calle Saint-Viateur","estación de metro Beaubien","centro de Montréal","Mesa de ajedrez vacía","banco vacío","casete en blanco","Fragmentos de espejo","Sobre sellado","Abrigos y botas"]){
+    assert(language.includes(alt),"street/card alt needs EN/FR/ES coverage: "+alt);
+  }
+  assert(/Nothing has been opened here yet\./.test(src),"empty category honesty must stay intact");
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
-  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js"]){
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js"]){
     assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
   }
 }
