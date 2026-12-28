@@ -50,4 +50,26 @@ const heroCss = fs.readFileSync(path.join(root, "hero-polish.css"), "utf8");
 assert(/\.hero-symbol-door\{[^}]*min-height:48px/.test(heroCss), "hero door tap target must stay at least 44px");
 assert(index.includes("Still in the lab") || app.includes("Still in the lab"));
 
+
+// Structural glyphs sinister set (27): gold/blue, no masonry, duplicates split.
+const structural = ['glass-eye', 'world', 'index', 'theme', 'montreal-mark', 'home', 'now', 'path', 'gravity', 'unknown', 'music', 'words', 'visual', 'project', 'case-files', 'trace', 'web', 'aperture', 'escie', 'fragment', 'camera', 'daisy', 'child-shoe', 'nightlight', 'key', 'empty-chair', 'vhs'];
+const symbolBody = (id) => {
+  const m = sprite.match(new RegExp('<symbol id="' + id + '" viewBox="0 0 32 32"[\\s\\S]*?</symbol>'));
+  assert(m, "missing structural symbol: " + id);
+  return m[0];
+};
+for (const id of structural) {
+  const body = symbolBody(id);
+  assert(body.includes("#e0aa3e"), id + " must carry gold");
+  assert(body.includes("#2e63d8") || body.includes("#12275e"), id + " must carry blue");
+  assert(!body.includes("#b07fff"), id + " must not carry ultraviolet");
+}
+assert.notStrictEqual(symbolBody("project"), symbolBody("case-files"), "project/case-files duplicate split");
+assert.notStrictEqual(symbolBody("path"), symbolBody("trace"), "path/trace duplicate split");
+// Preserved sets stay present.
+for (const glyph of ["people","place","moment","object","art","body","archives","connection","see-door","hear-door","read-door","meet","go-door","connect-door","arrow-right","arrow-left","globe-montreal","globe-place","globe-selected","globe-visited"]) {
+  assert(sprite.includes('<symbol id="' + glyph + '" viewBox="0 0 32 32"'), "preserved symbol missing: " + glyph);
+}
+assert(index.includes("Pirata") || fs.readFileSync(path.join(root, "style.css"), "utf8").includes("Pirata"), "Pirata identity stays");
+
 console.log("symbol portals: PASS");
