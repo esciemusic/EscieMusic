@@ -602,3 +602,9 @@
 .world-detail:has(.world-place-image) .world-encounter-artifact{display:none}
 .world-detail:has(.world-place-image) .world-detail-identity .world-kicker{display:none}
 .world-detail:has(.world-place-image) .world-close{min-width:48px;min-height:48px;background:transparent;border:0;color:var(--escie-ui-muted,rgba(216,212,202,.7));font-size:1.2rem;cursor:pointer}
+/* Street + category card headers reuse the place-image fade. */
+.world-home>.world-card-head,.world-home>.world-list,.world-home>.world-index-shell{grid-column:1/-1;min-width:0}
+.world-card-head{margin:0 0 10px}
+.world-card-head h3{margin:2px 0 0;font-family:var(--escie-font-display,"Pirata One",serif);font-weight:400;letter-spacing:.02em}
+.world-home-place .world-room,.world-node-door{min-height:44px}
+@media(max-width:760px){.world-home{display:block}.world-home>*{min-width:0}}
