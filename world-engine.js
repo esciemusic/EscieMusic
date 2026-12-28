@@ -521,7 +521,21 @@ const STREET_IMAGES={
  "LITTLE ITALY:SAINT_LAURENT":{key:"street-saint-laurent",file:"street-saint-laurent.js",alt:"Saint-Laurent Boulevard arch and church in Little Italy at night"},
  "MILE END:SAINT_VIATEUR":{key:"street-saint-viateur",file:"street-saint-viateur.js",alt:"Saint-Viateur Street snow sidewalk and storefronts at night"},
  "ROSEMONT:BEAUBIEN":{key:"street-beaubien",file:"street-beaubien.js",alt:"Beaubien métro entrance pavilion at night"},
- "DOWNTOWN:SAINTE_CATHERINE":{key:"street-sainte-catherine",file:"street-sainte-catherine.js",alt:"Sainte-Catherine Street downtown Montréal at night"}
+ "DOWNTOWN:SAINTE_CATHERINE":{key:"street-sainte-catherine",file:"street-sainte-catherine.js",alt:"Sainte-Catherine Street downtown Montréal at night"},
+ "PARC-EXTENSION:OGILVY":{key:"street-ogilvy",file:"street-ogilvy.js",alt:"Ogilvy Avenue and Parc métro entrance in Parc-Extension at night"},
+ "PARC-EXTENSION:JEAN_TALON":{key:"street-jean-talon-parcex",file:"street-jean-talon-parcex.js",alt:"Jean-Talon Street storefront strip in Parc-Extension at night"},
+ "PARC-EXTENSION:DUROCHER":{key:"street-durocher",file:"street-durocher.js",alt:"Durocher Street brick duplex in Parc-Extension at night"},
+ "PARC-EXTENSION:BEAUMONT":{key:"street-beaumont",file:"street-beaumont.js",alt:"Beaumont Avenue corner building in Parc-Extension at night"},
+ "PARC-EXTENSION:PARC":{key:"street-parc-metro",file:"street-parc-metro.js",alt:"Parc métro escalators under the glass pyramid at night"},
+ "PARC-EXTENSION:ACADIE":{key:"street-acadie",file:"street-acadie.js",alt:"Acadie métro entrance pavilion in Parc-Extension at night"},
+ "PARC-EXTENSION:HOME":{key:"street-home",file:"street-home.js",alt:"Symbolic trap house table with liquor, weed, handguns and cash at night"},
+ "MILE END:SAINT_URBAIN":{key:"street-saint-urbain",file:"street-saint-urbain.js",alt:"Saint-Urbain Street brick corner in Mile End at night"},
+ "MILE END:LAURIER":{key:"street-laurier",file:"street-laurier.js",alt:"Laurier métro canopy in Mile End at night"},
+ "MILE END:MONT_ROYAL":{key:"street-mont-royal",file:"street-mont-royal.js",alt:"Kondiaronk Lookout on Mount Royal over Montréal at night"},
+ "MILE END:ROSEMONT":{key:"street-rosemont-edge",file:"street-rosemont-edge.js",alt:"Rosemont Edge viaduct at the Mile End boundary at night"},
+ "ROSEMONT:IBERVILLE":{key:"street-iberville",file:"street-iberville.js",alt:"Iberville Street at the Jean-Talon corner in Rosemont at night"},
+ "ROSEMONT:ROSEMONT":{key:"street-rosemont-metro",file:"street-rosemont-metro.js",alt:"Rosemont métro plaza and boulevard at night"},
+ "ROSEMONT:JEAN_TALON":{key:"street-jean-talon-metro",file:"street-jean-talon-metro.js",alt:"Saint-Hubert plaza canopy and storefronts at Jean-Talon at night"}
 };
 const CARD_IMAGES={
  "people":{key:"card-people",file:"card-people.js",alt:"Empty alley chess table with two chairs at night"},
