@@ -5450,3 +5450,9 @@ html[data-theme="light"] .world-home-presence span{border-color:rgba(23,23,26,.0
   .world-node-door{width:100%;min-height:46px;padding:10px 7px}
 }
 @media(prefers-reduced-motion:reduce){.world-node-door{transition:none}}
+
+/* Realistic medallion icons: lazy engraved image takes the glyph's exact box;
+   the SVG sprite remains the fallback until the medallion has loaded. */
+.escie-realistic-icon{border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 0 6px rgba(224,170,62,.35)}
+svg.has-realistic-icon{display:none!important}
+@media(prefers-reduced-motion:reduce){.escie-realistic-icon{transition:none}}
