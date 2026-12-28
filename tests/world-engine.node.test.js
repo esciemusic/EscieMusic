@@ -177,8 +177,24 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   const typography=fs.readFileSync("typography.css","utf8");
   assert(/--escie-font-display:"Pirata One"/.test(typography)&&/--escie-font-signal:"Pirata One"/.test(typography),"Pirata One identity+signal lock must stay intact");
   assert(/STILL IN THE LAB/.test(app),"still-in-the-lab empty state must stay intact");
+  // Place header images: five approved places, one lazy embedded-WebP file each.
+  const placeIds=["montreal","little-italy","parc-extension","mile-end","rosemont"];
+  for(const id of placeIds){
+    assert(src.includes('"'+id+'":{file:"place-'+id+'.js"'),"place image mapping missing for "+id);
+    const imgFile=fs.readFileSync("place-"+id+".js","utf8");
+    assert(imgFile.includes('window.ESCIE_PLACE_IMAGES["'+id+'"]="data:image/webp;base64,'),"place image file must register embedded WebP for "+id);
+    assert(imgFile.length<280000,"place image file too heavy for "+id+": "+imgFile.length);
+  }
+  assert(/placeImageMarkup\(place\)/.test(src)&&/placeImageMarkup\(r\)/.test(src),"place detail headers must render the place image");
+  assert(/hydratePlaceImages\(container\)/.test(src)&&/document\.createElement\("script"\)/.test(src),"place images must lazy-load only when a place opens");
+  assert(!/place-(montreal|little-italy|parc-extension|mile-end|rosemont)\.js/.test(fs.readFileSync("index.html","utf8")),"place images must not block first paint from index.html");
+  for(const alt of ["Silhouette de Montréal depuis le mont Royal","portrait commémoratif fondu dans le ciel","Quai de la station de métro Parc","boutique de bagels du Mile End","Autobus 197 Rosemont sous le viaduc","Silueta de Montréal desde el monte Royal","retrato conmemorativo fundido en el cielo","Andén de la estación de metro Parc","tienda de bagels de Mile End","Autobús 197 Rosemont bajo el paso elevado"]){
+    assert(language.includes(alt),"place image alt needs EN/FR/ES coverage: "+alt);
+  }
+  assert(/\[alt\]/.test(language),"language engine must translate alt text");
+  assert(/\.world-place-image\{/.test(traceCss)&&/mask-image:linear-gradient/.test(traceCss),"place image must fade into the page");
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
-  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","trace.css"]){
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js"]){
     assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
   }
 }
