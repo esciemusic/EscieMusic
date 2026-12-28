@@ -376,18 +376,14 @@ main > .site-section:not(#entry) .section-drop-panel .content-container{
   margin:0 auto 24px;
   display:grid;
   place-items:center;
-  color:var(--escie-aesthetic-purple);
-  opacity:.92;
-  filter:drop-shadow(0 0 18px rgba(155,89,255,.08));
+  opacity:.95;
+  filter:drop-shadow(0 0 18px rgba(224,170,62,.14));
 }
 .escie-emblem-glyph{
   width:100%;
   height:100%;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.25;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+  object-fit:contain;
+  border-radius:50%;
 }
 .escie-section .escie-emblem{
   transition:transform var(--escie-motion-slow),opacity var(--escie-motion-standard),filter var(--escie-motion-standard);
@@ -395,7 +391,7 @@ main > .site-section:not(#entry) .section-drop-panel .content-container{
 .escie-section:hover .escie-emblem{
   opacity:1;
   transform:translateY(-2px);
-  filter:drop-shadow(0 0 22px rgba(155,89,255,.12));
+  filter:drop-shadow(0 0 22px rgba(224,170,62,.2));
 }
 @media(prefers-reduced-motion:reduce){
   .escie-section .escie-emblem{transition:none}
