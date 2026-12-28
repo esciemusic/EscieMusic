@@ -36,7 +36,7 @@ function build(){
   '<button type="button" class="player-skull-btn" aria-label="Expand player — drag to move" aria-expanded="false" aria-controls="player-body">'+
    '<span class="player-wisp" aria-hidden="true"></span>'+'<span class="player-label" aria-hidden="true">AUDIO</span>'+
    '<span class="player-skull-art">'+
-    '<img class="player-skull" alt="" draggable="false" width="880" height="726">'+
+    '<img class="player-skull" alt="" draggable="false" width="520" height="567">'+
     '<span class="player-eye left" aria-hidden="true"><span class="player-eye-layer smoke"></span><span class="player-eye-layer stars"></span><span class="player-eye-layer citylights"></span></span>'+
     '<span class="player-eye right" aria-hidden="true"><span class="player-eye-layer smoke"></span><span class="player-eye-layer stars"></span><span class="player-eye-layer moonglow"></span></span>'+
    '</span>'+
@@ -65,21 +65,21 @@ function build(){
  document.addEventListener("visibilitychange",function(){el.classList.toggle("eyes-paused",document.hidden);});
  var state=el.querySelector(".player-state"),now=el.querySelector(".player-now"),playBtn=el.querySelector(".player-play"),skullBtn=el.querySelector(".player-skull-btn");
  /* Position: session-remembered dragged spot, clamped on screen. */
- var SKULL=64,KEY="escie-audio-skull-pos",pos=null;
+ var SKULL=68,SKULL_H=74,KEY="escie-audio-skull-pos",pos=null;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
- if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")pos={x:window.innerWidth-SKULL-14,y:window.innerHeight-SKULL-104};
- function clamp(x,y,w,h){return{
+ if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")pos={x:window.innerWidth-SKULL-14,y:window.innerHeight-SKULL_H-104};
+ function clamp(x,y,w,h){var reserve=h>200?76:4;return{
    x:Math.min(Math.max(4,x),Math.max(4,window.innerWidth-w-4)),
-   y:Math.min(Math.max(4,y),Math.max(4,window.innerHeight-h-4))};}
- function place(){var c=clamp(pos.x,pos.y,SKULL,SKULL);pos=c;el.style.left=c.x+"px";el.style.top=c.y+"px";el.style.right="auto";el.style.bottom="auto";}
+   y:Math.min(Math.max(4,y),Math.max(4,window.innerHeight-h-reserve))};}
+ function place(){var c=clamp(pos.x,pos.y,SKULL,SKULL_H+18);pos=c;el.style.left=c.x+"px";el.style.top=c.y+"px";el.style.right="auto";el.style.bottom="auto";}
  function setExpanded(open){
    el.classList.toggle("closed",!open);
    skullBtn.setAttribute("aria-expanded",open?"true":"false");
    skullBtn.setAttribute("aria-label",open?"ESCIE player — drag to move":"Expand player — drag to move");
    if(open){
-     var w=Math.min(300,window.innerWidth-24);
+     var w=Math.min(260,window.innerWidth-24);
      el.style.width=w+"px";
-     var c=clamp(pos.x,pos.y,w,384);
+     var c=clamp(pos.x,pos.y,w,410);
      el.style.left=c.x+"px";el.style.top=c.y+"px";
    }else{el.style.width="";place();}
  }

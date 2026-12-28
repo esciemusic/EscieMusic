@@ -483,30 +483,30 @@ html,body{overflow-x:hidden}
 .empty-state a{color:inherit;text-underline-offset:3px}
 
 /* Frameless ghost skull AUDIO player (cuhz switch 2026-12-28): inverted
-   bone-ash and blue skull, icon bottom-right; collapsed is just a 64px
+   bone-ash and blue skull, icon bottom-right; collapsed is just a 68px
    ghost skull blended into the page; expanded is a larger skull only —
    no frame, plinth, slab or panel. Floating blue controls at the jaw,
    floating track text, teeth progress. Video is dark/gold bottom-left. */
 body{padding-bottom:168px}
 main{padding-bottom:88px}
-.player-node{width:64px;background:none;border:none;border-radius:0;box-shadow:none;overflow:visible;transition:width .35s ease,left .35s ease,top .35s ease}
+.player-node{width:68px;background:none;border:none;border-radius:0;box-shadow:none;overflow:visible;transition:width .35s ease,left .35s ease,top .35s ease}
 .player-node.dragging{transition:none}
-.player-node:not(.closed){width:min(300px,calc(100vw - 24px))}
-.player-skull-btn{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:100%;height:64px;padding:0;cursor:grab;border:none;background:none;touch-action:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(64,120,255,.35))}
-.player-node:not(.closed) .player-skull-btn{height:240px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(64,120,255,.4))}
+.player-node:not(.closed){width:min(260px,calc(100vw - 24px))}
+.player-skull-btn{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:block;width:100%;height:74px;padding:0;cursor:grab;border:none;background:none;touch-action:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(64,120,255,.35))}
+.player-node:not(.closed) .player-skull-btn{height:284px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(64,120,255,.4))}
 .player-skull-art{position:absolute;inset:0;display:block;touch-action:none;-webkit-mask-image:none;mask-image:none;opacity:.94;mix-blend-mode:normal;transition:opacity .35s ease}
 .player-node:not(.closed) .player-skull-art{opacity:.92;-webkit-mask-image:none;mask-image:none;mix-blend-mode:normal}
 .player-node.closed:hover .player-skull-btn,.player-node.touched .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(94,168,255,.45))}
 .player-node.playing .player-skull-btn{filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 18px rgba(94,168,255,.55))}
 .player-wisp{position:absolute;inset:-22%;pointer-events:none;filter:blur(9px);opacity:.55;background:radial-gradient(30% 18% at 18% 78%,rgba(80,150,255,.5),transparent 70%),radial-gradient(26% 16% at 84% 70%,rgba(40,90,220,.45),transparent 70%),radial-gradient(22% 14% at 55% 96%,rgba(94,168,255,.22),transparent 70%);animation:player-wisp 9s ease-in-out infinite alternate}
 @keyframes player-wisp{from{transform:translate3d(-4%,2%,0) scale(1);opacity:.4}to{transform:translate3d(5%,-3%,0) scale(1.1);opacity:.65}}
-.player-skull{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:brightness(.68) contrast(1.25) saturate(1.25)}
+.player-skull{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:contrast(1.08) saturate(1.12)}
 .player-node.touched .player-skull,.player-node.dragging .player-skull,.player-node.closed:hover .player-skull{filter:none}
-.player-node:not(.closed) .player-skull{object-fit:cover;object-position:50% 38%;filter:brightness(.6) contrast(1.25) saturate(1.3)}
+.player-node:not(.closed) .player-skull{object-fit:contain;filter:contrast(1.08) saturate(1.12)}
 .player-eye{opacity:.35;position:absolute;overflow:hidden;border-radius:48% 52% 50% 50%/55% 55% 45% 45%;mix-blend-mode:screen;pointer-events:none;will-change:transform}
-.player-eye.left{left:16.8%;top:34%;width:26.6%;height:16%;transform:rotate(-4deg)}
-.player-eye.right{left:57.7%;top:34%;width:26.6%;height:16%;transform:rotate(4deg)}
-.player-node:not(.closed) .player-eye{top:42.7%;height:27.7%}
+.player-eye.left{left:17%;top:39%;width:27%;height:17%;transform:rotate(-4deg)}
+.player-eye.right{left:56%;top:39%;width:27%;height:17%;transform:rotate(4deg)}
+.player-node:not(.closed) .player-eye{top:39%;height:17%}
 .player-eye-layer{position:absolute;inset:-35% -60%;display:block;will-change:transform,opacity}
 .player-eye-layer.smoke{background:radial-gradient(38% 30% at 30% 42%,rgba(150,80,255,.42),transparent 70%),radial-gradient(34% 28% at 68% 30%,rgba(90,40,190,.45),transparent 72%),radial-gradient(42% 34% at 55% 72%,rgba(190,110,255,.38),transparent 70%);filter:blur(6px);opacity:.7;animation:player-eye-drift 12s ease-in-out infinite alternate}
 .player-eye.left .smoke{background:radial-gradient(30% 26% at 26% 34%,rgba(10,4,30,.85),transparent 70%),radial-gradient(36% 30% at 70% 52%,rgba(170,95,255,.5),transparent 72%),radial-gradient(28% 24% at 48% 82%,rgba(20,8,50,.8),transparent 70%)}
@@ -522,9 +522,9 @@ main{padding-bottom:88px}
 .player-node.eyes-paused .player-eye-layer,.player-node.eyes-paused .player-wisp{animation-play-state:paused}
 .player-node .player-body{position:relative;padding:0;background:none}
 .player-node.closed .player-body{display:none}
-.player-teeth{position:absolute;left:50%;top:-58px;transform:translateX(-50%);width:118px;height:3px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.9)}
+.player-teeth{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:118px;height:3px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.9)}
 .player-teeth i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2e63d8,#7fc2ff)}
-.player-controls{position:relative;height:52px;margin-top:-26px}
+.player-controls{position:relative;height:52px;margin-top:2px}
 .player-controls button{position:absolute;min-width:44px;min-height:44px;width:44px;height:44px;display:grid;place-items:center;background:none;border:none;cursor:pointer;padding:6px;filter:drop-shadow(0 0 8px rgba(94,168,255,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.95))}
 .player-controls button svg{width:24px;height:24px;display:block}
 .player-controls .player-close{left:0;top:0}
