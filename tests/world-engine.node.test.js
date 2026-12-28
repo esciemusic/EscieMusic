@@ -16,7 +16,7 @@ assert(/const raf=typeof requestAnimationFrame==="function"\?requestAnimationFra
 assert(/let searchFrame=null;/.test(src), "search scheduler needs shared frame state for cancellation");
 assert(/function scheduleSearchRender\(render,filtered\)/.test(src), "search scheduler must accept render and filtered callbacks");
 assert(/caf\(searchFrame\);/.test(src)&&/searchFrame=raf\(\(\)=>\{/.test(src)&&/render\(filtered\(\)\)/.test(src), "search rendering must use the compatibility scheduler");
-assert(/const el=container\.querySelector\("\.world-detail"\)/.test(src)&&/const focused=focusElement\(el\)/.test(src),"node navigation must restore keyboard focus");
+assert(/root\.querySelector\("\.world-detail"\)/.test(src)&&/const focused=focusElement\(el\)/.test(src),"node navigation must restore keyboard focus");
 assert(/world-discovery-field/.test(src),"World must expose a discovery field rather than a navigation bar");
 assert(/world-node-door/.test(src),"World discovery controls must be node doors");
 assert(!/role="tablist"/.test(src),"World must not model conceptual layers as tab navigation");
@@ -130,4 +130,47 @@ assert(/state\.focusRestoreRequest=!!restore/.test(src),"Closing a World encount
 assert(/state\.focusDetailRequest=false;\n   state\.focusRestoreRequest=false;\n   state\.focusOrigin=null;/.test(src),"Back/forward restoration must clear stale focus state");
 assert(!/scrollIntoView\(/.test(src),"World Engine must not force scrolling during focus restoration");
 assert(/touch-action:manipulation/.test(css),"World mobile controls should use manipulation touch behavior");
+
+/* Glass Eye lens slice 1 guards */
+{
+  const about=require("../data/about.js");
+  const locations=require("../data/locations.js");
+  const relationships=require("../data/relationships.js");
+  const publicIds=new Set([about.id].concat(locations.map(r=>r.id)));
+  assert(about.visibility==="public"&&about.public_disclosure===true,"identity record must be public so the anchor thread resolves");
+  assert(about.presentation==="bandana-symbol","identity node presentation must stay symbolic");
+  for(const field of ["face","photo","image","likeness","portrait","avatar"]){
+    assert(!(field in about),"identity record must carry no "+field+" field");
+  }
+  for(const rel of relationships){
+    assert(publicIds.has(rel.from),"relationship "+rel.id+" from-endpoint must resolve to a public record");
+    assert(publicIds.has(rel.to),"relationship "+rel.id+" to-endpoint must resolve to a public record");
+  }
+  for(const place of locations){
+    assert(relationships.some(r=>r.from===place.id||r.to===place.id),"public place "+place.id+" must not be orphaned");
+  }
+  assert(/ESCIE_ABOUT/.test(src)&&/identity/.test(src),"records() must merge the identity record");
+  assert(/function lensMarkup\(r\)/.test(src),"Glass Eye reveal gate renderer missing");
+  assert(/data-lens-toggle/.test(src)&&/aria-expanded/.test(src)&&/world-lens-region/.test(src),"reveal gate needs an aria-expanded toggle controlling the region");
+  assert(/\(open\?"":" hidden"\)/.test(src),"connections region must stay hidden until look closer");
+  assert(/LOOK CLOSER/.test(src)&&/WHAT CONNECTS HERE/.test(src),"lens must use plain look/connect language");
+  assert(/function pathStripMarkup\(\)/.test(src)&&/world-path-strip/.test(src)&&/data-trace-back/.test(src),"visible path strip with RETURN missing");
+  assert(/PART OF/.test(src)&&/ANCHORED IN/.test(src)&&/CONTAINS/.test(src),"relationship labels must be plain words");
+  assert(!/SEARCH THIS NODE|COPY NODE LINK/.test(src),"detail actions must not use database jargon");
+  const app=fs.readFileSync("app.js","utf8");
+  assert(/OPEN THE WORLD AND LOOK CLOSER/.test(app)&&/#world-node=parc-extension/.test(app),"Glass Eye panel must point into the World lens");
+  assert(/LEAVE SOMETHING BEHIND/.test(app),"participation form stays until cuhz decides otherwise");
+  const language=fs.readFileSync("language.js","utf8");
+  for(const phrase of ["REGARDER DE PLUS PRÈS","MIRAR DE CERCA","VOTRE PARCOURS","TU RUTA"]){
+    assert(language.includes(phrase),"lens strings need EN/FR/ES coverage: "+phrase);
+  }
+  const typography=fs.readFileSync("typography.css","utf8");
+  assert(/--escie-font-display:"Pirata One"/.test(typography)&&/--escie-font-signal:"Pirata One"/.test(typography),"Pirata One identity+signal lock must stay intact");
+  assert(/STILL IN THE LAB/.test(app),"still-in-the-lab empty state must stay intact");
+  const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","trace.css"]){
+    assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
+  }
+}
+
 console.log("ESCIE world-engine contracts OK");

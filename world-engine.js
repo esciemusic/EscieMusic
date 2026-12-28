@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const safeDecode=value=>{try{return decodeURIComponent(String(value??""));}catch(_e){return String(value??"");}};
 const coll=(name,fallback=[])=>{const v=window[name];return Array.isArray(v)?v:(v&&Array.isArray(v.records)?v.records:fallback)};
-const state={layer:"atlas",q:"",type:"ALL",selected:null,trail:[],visited:[],eyeOpen:false,exploreOpen:false,outsideOpen:false,returningFrom:null,returnFlash:null,street:null,roomOrigin:null,depthOpenFor:null,attentionSince:0,attentionNoticed:false,focusOrigin:null,focusDetailRequest:false,focusRestoreRequest:false};
+const state={layer:"atlas",q:"",type:"ALL",selected:null,trail:[],visited:[],eyeOpen:false,revealedFor:null,exploreOpen:false,outsideOpen:false,returningFrom:null,returnFlash:null,street:null,roomOrigin:null,depthOpenFor:null,attentionSince:0,attentionNoticed:false,focusOrigin:null,focusDetailRequest:false,focusRestoreRequest:false};
 function glyph(name,label){const safe=String(name||"").replace(/[^a-z0-9-]/gi,"");if(!safe)return "";return '<svg class="escie-symbol-glyph world-entry-glyph symbol-'+esc(safe)+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+esc(safe)+'"></use></svg>';}
 const raf=typeof requestAnimationFrame==="function"?requestAnimationFrame:fn=>setTimeout(fn,0);
 const caf=typeof cancelAnimationFrame==="function"?cancelAnimationFrame:clearTimeout;
@@ -30,7 +30,8 @@ function isPublicWorldRecord(r){
  return true;
 }
 function records(){
- const sources=[coll("ESCIE_LIVE_RECORDS"),coll("ESCIE_MUSIC"),coll("ESCIE_PEOPLE"),coll("ESCIE_LOCATIONS"),coll("ESCIE_MOMENTS"),coll("ESCIE_OBJECTS"),coll("ESCIE_FRAGMENTS"),coll("ESCIE_BODIES"),coll("ESCIE_PATHS"),coll("ESCIE_PROOF"),coll("ESCIE_NODES"),coll("ESCIE_PROJECTS"),coll("ESCIE_ARCHIVE"),coll("ESCIE_INVESTIGATION"),coll("ESCIE_SYMBOLS")];
+ const identity=window.ESCIE_ABOUT&&typeof window.ESCIE_ABOUT==="object"?[window.ESCIE_ABOUT]:[];
+ const sources=[identity,coll("ESCIE_LIVE_RECORDS"),coll("ESCIE_MUSIC"),coll("ESCIE_PEOPLE"),coll("ESCIE_LOCATIONS"),coll("ESCIE_MOMENTS"),coll("ESCIE_OBJECTS"),coll("ESCIE_FRAGMENTS"),coll("ESCIE_BODIES"),coll("ESCIE_PATHS"),coll("ESCIE_PROOF"),coll("ESCIE_NODES"),coll("ESCIE_PROJECTS"),coll("ESCIE_ARCHIVE"),coll("ESCIE_INVESTIGATION"),coll("ESCIE_SYMBOLS")];
  const seen=new Set(),out=[];
  sources.flat().forEach(r=>{if(!isPublicWorldRecord(r))return;const id=r.id||r.recordId||r.slug||r.title;if(id&&!seen.has(id)){seen.add(id);out.push({...r,id})}});
  return out;
@@ -68,7 +69,7 @@ function related(id){
  if(selected&&Array.isArray(selected.related_records))selected.related_records.forEach(rid=>{if(map.has(String(rid))&&!out.some(x=>String(x.node.id)===String(rid)))out.push({r:{type:"related"},node:map.get(String(rid))})});
  return out;
 }
-function inverse(t){const inv={created_by:"created",part_of:"contains",located_at:"location_of",recorded_at:"recording_location_of",performed_at:"performance_location_of",inspired_by:"inspires",supports:"supported_by",contradicts:"contradicted_by"};return inv[t]||t||"related"}
+function inverse(t){const inv={created_by:"created",part_of:"contains",anchored_in:"anchors",located_at:"location_of",recorded_at:"recording_location_of",performed_at:"performance_location_of",inspired_by:"inspires",supports:"supported_by",contradicts:"contradicted_by"};return inv[t]||t||"related"}
 function liveContents(){
  const live=window.ESCIE_WORLD_LIVE&&window.ESCIE_WORLD_LIVE.data;
  if(!live||!Array.isArray(live.contents))return [];
@@ -374,7 +375,7 @@ function returnToPlace(id,from){
  }
  openWorldNode(target,{preserveTrail:true,preserveReturn:true});
  window.clearTimeout(window.__ESCIE_WORLD_RETURN_TIMER);
- window.__ESCIE_WORLD_RETURN_TIMER=window.setTimeout(function(){state.returningFrom=null;state.returnFlash=null;draw();},4200);
+ window.__ESCIE_WORLD_RETURN_TIMER=window.setTimeout(function(){state.returningFrom=null;state.returnFlash=null;if(typeof window.__ESCIE_WORLD_DRAW==="function")window.__ESCIE_WORLD_DRAW();},4200);
 }
 function pathContext(){const rs=records(),out=[];for(let i=1;i<state.trail.length;i++){const from=rs.find(r=>String(r.id)===String(state.trail[i-1])),to=rs.find(r=>String(r.id)===String(state.trail[i]));if(!from||!to)continue;const link=related(from.id).find(x=>String(x.node.id)===String(to.id));out.push({from,to,relationship:link&&link.r&&link.r.type?String(link.r.type).replace(/_/g," "):"WANDERED"});}return out;}
 function investigationSummary(){const p=pathContext();const unknowns=state.visited.map(id=>records().find(r=>String(r.id)===String(id))).filter(Boolean).filter(r=>String(r.certainty||"").toUpperCase()==="UNKNOWN").length;return {steps:p.length,unknowns};}
@@ -386,7 +387,8 @@ function focusElement(el){
 }
 function focusDetail(){
  if(!state.focusDetailRequest)return false;
- const el=container.querySelector(".world-detail");
+ const root=$("world-container");
+ const el=root?root.querySelector(".world-detail"):null;
  if(!el)return false;
  el.setAttribute("tabindex","-1");
  const focused=focusElement(el);
@@ -396,7 +398,8 @@ function focusDetail(){
 function focusNodeControl(id){
  const target=String(id||"");
  if(!target)return false;
- const nodes=container.querySelectorAll("[data-node]");
+ const root=$("world-container");
+ const nodes=root?root.querySelectorAll("[data-node]"):[];
  for(let i=0;i<nodes.length;i++){
   if(String(nodes[i].getAttribute("data-node")||"")===target)return focusElement(nodes[i]);
  }
@@ -470,6 +473,7 @@ function openWorldNode(id,options){
  const node=local||live||{id:target,type:"PLACE",title:target.replace(/^world-/,"").replace(/-/g," "),description:"A place in the World."};
  state.selected=target;
  state.depthOpenFor=null;
+ state.eyeOpen=false;state.revealedFor=null;
  state.attentionSince=Date.now();state.attentionNoticed=false;
  if(!options.preserveTrail)remember(target);
  recordGlassEyeEvent("ENTERED",target);
@@ -481,12 +485,43 @@ function openWorldNode(id,options){
  }catch(_e){}
  const originHash=state.roomOrigin&&state.roomOrigin.placeId?"&world-origin="+encodeURIComponent(String(state.roomOrigin.placeId))+(state.roomOrigin.street&&state.roomOrigin.street.id?"&world-origin-street="+encodeURIComponent(String(state.roomOrigin.street.id)):""):"";
  writeWorldHash("#world-node="+encodeURIComponent(target)+originHash,"push");
- draw();
+ if(typeof window.__ESCIE_WORLD_DRAW==="function")window.__ESCIE_WORLD_DRAW();
  focusDetail();
 }
 function relationshipLabel(r){
- const raw=String(r&&r.type||"related").replace(/_/g," ").trim();
- return raw?raw.toUpperCase():"RELATED";
+ const plain={part_of:"PART OF",contains:"CONTAINS",anchored_in:"ANCHORED IN",anchors:"ANCHORS",related:"CONNECTED",located_at:"IN",location_of:"HOLDS"};
+ const raw=String(r&&r.type||"related").trim();
+ return plain[raw]||raw.replace(/_/g," ").toUpperCase()||"CONNECTED";
+}
+function lensMarkup(r){
+ const links=related(r.id);
+ if(!links.length)return "";
+ const open=!!state.eyeOpen&&String(state.revealedFor||"")===String(r.id);
+ const connections=links.map(connectionMarkup).join("");
+ return '<section class="world-lens" aria-label="Glass Eye">'+
+  '<button type="button" class="world-lens-toggle" data-lens-toggle="'+esc(r.id)+'" aria-expanded="'+(open?"true":"false")+'" aria-controls="world-lens-region"><span class="world-kicker">GLASS EYE</span><strong>'+(open?"LOOK AWAY":"LOOK CLOSER")+'</strong><small>'+(open?"What connects here is showing.":"See what this connects to.")+'</small><span aria-hidden="true">'+(open?"−":"+")+'</span></button>'+
+  '<div id="world-lens-region" class="world-lens-region"'+(open?"":" hidden")+'>'+
+  '<div class="world-kicker world-encounter-section-label">WHAT CONNECTS HERE · '+links.length+'</div><div class="world-connections">'+connections+'</div>'+
+  discoveryRail(r)+
+  '</div></section>';
+}
+function pathStripMarkup(){
+ const map=new Map(records().map(function(r){return [String(r.id),r];}));
+ const steps=state.trail.map(function(id){return map.get(String(id));}).filter(Boolean);
+ if(!steps.length)return "";
+ const items=steps.map(function(step,i){
+   let between="";
+   if(i>0){
+     const link=related(steps[i-1].id).find(function(x){return String(x.node.id)===String(step.id);});
+     between='<span class="world-path-link"><span aria-hidden="true">→</span><small>'+esc(link?relationshipLabel(link.r).toLowerCase():"wandered")+'</small></span>';
+   }
+   const current=i===steps.length-1;
+   return between+'<button type="button" class="world-path-step'+(current?" is-current":"")+'" data-trace-node="'+esc(step.id)+'"'+(current?' aria-current="true"':"")+'>'+esc(title(step))+'</button>';
+ }).join("");
+ const previous=steps.length>1?steps[steps.length-2]:null;
+ return '<nav class="world-path-strip" aria-label="Your path"><span class="world-kicker">YOUR PATH</span><div class="world-path-steps">'+items+'</div>'+
+  (previous?'<button type="button" class="world-path-return" data-trace-back>← RETURN · '+esc(title(previous))+'</button>':"")+
+  '</nav>';
 }
 function relationshipContext(r){
  const context=String(r&&((r.context||r.reason||r.description)||"")).trim();
@@ -635,6 +670,7 @@ function homePlaceDetail(place){
    '<div class="world-home-place-threshold world-home-threshold-core"><button type="button" class="world-home-return" data-close-node>← WORLD</button><div class="world-home-core-line"><div class="world-home-core-mark" aria-hidden="true">'+glyph("montreal-mark","PLACE")+'</div><div><span class="world-kicker">HOME // MONTRÉAL // CORE</span><h3 data-no-translate class="record-identity">'+esc(live.name||title(place)||"MONTRÉAL")+'</h3></div></div><p>'+esc(place.description||"The place where ESCIE's world and the wider world meet.")+'</p></div>'+
    '<div class="world-home-place-atmosphere world-home-live-surface" data-atmosphere-character="'+esc(atmosphere.character)+'" data-atmosphere-layer="'+esc(atmosphere.layer)+'" data-world-celestial-surface><span class="world-kicker">THE WORLD, RIGHT NOW</span><strong>'+esc(atmosphere.weather)+'</strong><span>'+esc(atmosphere.light)+' · '+esc(atmosphere.surface)+' · '+esc(atmosphere.sound)+'</span></div>'+
    '<div class="world-home-place-copy"><span class="world-kicker">THIS IS HOME</span><p>Montréal is not a backdrop and not a border. It is the center from which the World opens: streets, rooms, people, memories, art and everything beyond them.</p></div>'+
+   pathStripMarkup()+lensMarkup(place)+
    '<div class="world-home-presence" aria-label="Public World presence"><span><b>'+esc(String(neighborhoods.length))+'</b><small>NEIGHBORHOODS</small></span><span><b>'+esc(String(people))+'</b><small>PEOPLE</small></span><span><b>'+esc(String(places))+'</b><small>PLACES</small></span><span><b>'+esc(String(moments))+'</b><small>MOMENTS</small></span></div>'+
    '<div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">ENTER THE CITY</span><p>Start close. A neighborhood becomes a street, a place, a room, a person, a moment.</p></div>'+roomCards+'</div>'+
    '<div class="world-home-place-outside"><span class="world-kicker">BEYOND HOME</span><button type="button" data-outside-world><strong>THE WORLD CONTINUES</strong><small>Leave Montréal without leaving the World.</small></button></div>'+
@@ -743,7 +779,9 @@ function neighborhoodDetail(place){
  }).join(""):'<div class="world-empty">The street layer has not been opened for this neighborhood yet.</div>';
  return '<div class="world-home-place world-neighborhood-place">'+
    '<div class="world-home-place-threshold"><button type="button" class="world-home-return" data-node="world-montreal">← MONTRÉAL</button><span class="world-kicker">NEIGHBORHOOD // MONTRÉAL</span><h3 data-no-translate class="record-identity">'+esc(live.name||title(place))+'</h3><p>'+esc(place.description||"A neighborhood in the Montréal home.")+'</p></div>'+
+   pathStripMarkup()+
    '<div class="world-home-place-atmosphere" data-atmosphere-character="'+esc(atmosphere.character)+'" data-atmosphere-layer="'+esc(atmosphere.layer)+'" data-world-celestial-surface><span class="world-kicker">RIGHT NOW</span><strong>'+esc(atmosphere.weather)+'</strong><span>'+esc(atmosphere.light)+' · '+esc(atmosphere.surface)+' · '+esc(atmosphere.sound)+'</span></div>'+
+   lensMarkup(place)+
    '<div class="world-home-place-copy"><span class="world-kicker">STREET LEVEL</span><p>Neighborhoods are the rooms of Montréal. From here, the World can narrow to a street, a building, or somewhere lived inside.</p></div>'+
    '<div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">STREETS</span><p>Walk into a real street node from the Montréal city graph.</p></div>'+streetCards+'</div>'+
    '<div class="world-home-rooms"><div class="world-room-life-head"><span class="world-kicker">PLACES WITHIN</span><p>Follow a place inward. Nothing here has to be a clue.</p></div>'+childCards+'</div>'+
@@ -819,7 +857,7 @@ function detail(r){
  const symbolRecord=r&&String(r.id||"").indexOf("symbol-")===0?coll("ESCIE_SYMBOLS").find(x=>x&&String(x.id)===String(r.id)):null;
  if(symbolRecord){
    const trail=coll("ESCIE_LIVE_RECORDS").concat(coll("ESCIE_MUSIC"),coll("ESCIE_ARCHIVE"),coll("ESCIE_INVESTIGATION")).filter(x=>x&&Array.isArray(x.symbols)&&x.symbols.includes(symbolRecord.id));
-   return '<aside class="world-detail" aria-live="polite"><div class="world-detail-head"><div><span class="world-kicker">MOTIF // RECURRING</span><h3 data-no-translate class="record-identity">'+esc(symbolRecord.name||"SYMBOL")+'</h3></div><button type="button" class="world-close" data-close-node aria-label="Close symbol">×</button></div><div class="world-detail-meta"><span>'+esc(symbolRecord.status||"RECURRING")+'</span><span>'+esc((symbolRecord.placements||[]).join(" / ")||"UNPLACED")+'</span></div><p>'+esc(symbolRecord.motif||"Meaning intentionally left open.")+'</p><div class="world-kicker">PUBLIC RECORD LINKS · '+trail.length+'</div><div class="world-connections">'+(trail.length?trail.map(x=>'<button type="button" data-node="'+esc(x.id)+'"><strong>'+esc(title(x))+'</strong><small>carries motif</small></button>').join(""):'<span class="world-empty">No public record is explicitly carrying this motif yet.</span>')+'</div><div class="world-detail-actions"><button type="button" data-copy-node>COPY NODE LINK</button></div></aside>';
+   return '<aside class="world-detail" aria-live="polite"><div class="world-detail-head"><div><span class="world-kicker">MOTIF // RECURRING</span><h3 data-no-translate class="record-identity">'+esc(symbolRecord.name||"SYMBOL")+'</h3></div><button type="button" class="world-close" data-close-node aria-label="Close symbol">×</button></div><div class="world-detail-meta"><span>'+esc(symbolRecord.status||"RECURRING")+'</span><span>'+esc((symbolRecord.placements||[]).join(" / ")||"UNPLACED")+'</span></div><p>'+esc(symbolRecord.motif||"Meaning intentionally left open.")+'</p><div class="world-kicker">PUBLIC RECORD LINKS · '+trail.length+'</div><div class="world-connections">'+(trail.length?trail.map(x=>'<button type="button" data-node="'+esc(x.id)+'"><strong>'+esc(title(x))+'</strong><small>carries motif</small></button>').join(""):'<span class="world-empty">No public record is explicitly carrying this motif yet.</span>')+'</div><div class="world-detail-actions"><button type="button" data-copy-node>COPY LINK</button></div></aside>';
  }
  const links=related(r.id);
  const kind=type(r);
@@ -827,13 +865,14 @@ function detail(r){
  const connections=links.length?links.map(connectionMarkup).join(""):'<span class="world-empty">No public connection recorded yet.</span>';
  const returning=returnMarkup(r);
  return '<aside class="world-detail world-encounter-'+esc(kind.toLowerCase())+'" data-world-kind="'+esc(kind)+'" aria-live="polite">'+
-   '<div class="world-detail-head"><div class="world-detail-identity"><div class="world-detail-signal" aria-hidden="true">'+glyph(symbol,kind)+'</div><div><span class="world-kicker">ENCOUNTER // '+esc(kind)+'</span><h3 data-no-translate class="record-identity">'+esc(title(r))+'</h3></div></div><button type="button" class="world-close" data-close-node aria-label="Close node">×</button></div>'+
+   '<div class="world-detail-head"><div class="world-detail-identity"><div class="world-detail-signal" aria-hidden="true">'+glyph(symbol,kind)+'</div><div><span class="world-kicker">ENCOUNTER // '+esc(kind)+'</span><h3 data-no-translate class="record-identity">'+esc(title(r))+'</h3></div></div><button type="button" class="world-close" data-close-node aria-label="Close">×</button></div>'+
    '<div class="world-detail-meta"><span>'+esc(String(r.certainty||"UNKNOWN").toUpperCase())+'</span><span>'+esc(String(r.status||"UNKNOWN").toUpperCase())+'</span></div>'+
    '<div class="world-encounter-threshold"><span class="world-kicker">THIS IS A '+esc(kind)+'</span><span class="world-encounter-line" aria-hidden="true"></span></div>'+
+   pathStripMarkup()+
    mediaPreview(r)+encounterContext(r)+'<p class="world-encounter-description">'+esc(r.description||r.summary||r.story||"No public description yet.")+'</p>'+encounterMeta(r)+returning+
-   '<div class="world-kicker world-encounter-section-label">WHAT CONNECTS HERE · '+links.length+'</div><div class="world-connections">'+connections+'</div>'+
-   meaningMarkup(r)+curiosityMarkup(r)+discoveryDepthMarkup(r)+discoveryRail(r)+
-   '<div class="world-detail-actions"><button type="button" data-focus-search>SEARCH THIS NODE</button><button type="button" data-copy-node>COPY NODE LINK</button></div><div class="world-path"><span class="world-kicker">YOUR PATH</span><div id="world-path-items">START HERE</div></div></aside>';
+   lensMarkup(r)+
+   meaningMarkup(r)+curiosityMarkup(r)+discoveryDepthMarkup(r)+
+   '<div class="world-detail-actions"><button type="button" data-focus-search>SEARCH HERE</button><button type="button" data-copy-node>COPY LINK</button></div></aside>';
 }
 function graphView(rows){
  const map=new Map(rows.map(r=>[String(r.id),r]));
@@ -1245,6 +1284,7 @@ function draw(){
    state.returningFrom=null;
    state.returnFlash=null;
  }
+ window.__ESCIE_WORLD_DRAW=draw;
  container.addEventListener("click",function(event){
    state.focusDetailRequest=event.detail===0;
    state.focusRestoreRequest=false;
@@ -1254,7 +1294,7 @@ function draw(){
    if(traceNode){const id=traceNode.getAttribute("data-trace-node");if(id){if(state.focusDetailRequest)state.focusOrigin={nodeId:String(id)};openWorldNode(id,{preserveTrail:true});}return;}
    const traceClear=event.target.closest("[data-trace-clear]");
    if(traceClear){state.trail=[];state.visited=[];try{localStorage.removeItem("escie_world_trail");localStorage.removeItem("escie_world_visited")}catch(e){}draw();return;}
-   const lens=event.target.closest("[data-world-layer]");
+   const lens=event.target.closest("button[data-world-layer]");
    if(lens){
      state.layer=lens.getAttribute("data-world-layer")||"atlas";
      state.outsideOpen=false;
@@ -1352,6 +1392,18 @@ function draw(){
      if(origin&&String(origin.placeId)===String(placeId)){state.selected=String(placeId);state.placeStreet=origin;state.roomOrigin=null;const streetHash=origin.street&&origin.street.id?"&world-place-street="+encodeURIComponent(String(origin.street.id)):"";writeWorldHash("#world-place="+encodeURIComponent(String(placeId))+streetHash,"replace");draw();focusDetail();}
      return;
    }
+   const lensToggle=event.target.closest("[data-lens-toggle]");
+   if(lensToggle){
+     const id=lensToggle.getAttribute("data-lens-toggle")||"";
+     const opening=!(state.eyeOpen&&String(state.revealedFor||"")===id);
+     state.eyeOpen=opening;
+     state.revealedFor=opening?id:null;
+     if(opening)recordGlassEyeEvent("DISCOVERED",id);
+     draw();
+     const next=container.querySelector("[data-lens-toggle]");
+     if(next&&typeof next.focus==="function"){try{next.focus({preventScroll:true});}catch(_e){next.focus();}}
+     return;
+   }
    const depthToggle=event.target.closest("[data-depth-toggle]");
    if(depthToggle){
      const id=depthToggle.getAttribute("data-depth-toggle")||"";
@@ -1403,6 +1455,7 @@ function draw(){
    state.exploreOpen=false;
    state.outsideOpen=false;
    state.moreOpen=false;
+   state.eyeOpen=false;state.revealedFor=null;
    state.layer="atlas";
    const h=String(location.hash||"");
    const sm=h.match(/(?:world-street=)([^&]+)/);
@@ -1434,6 +1487,7 @@ function draw(){
      const street=place?cityStreetNodes(title(place)).find(function(x){return String(x.id)===String(streetId);}):null;
      if(place&&street){state.selected=String(place.id);state.street={placeId:String(place.id),node:street};}
    }
+   if(state.selected&&records().some(function(r){return String(r.id)===String(state.selected);}))remember(state.selected);
    draw();
  }
  window.addEventListener("popstate",function(){syncFromHash();});
