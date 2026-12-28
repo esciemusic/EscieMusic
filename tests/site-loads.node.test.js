@@ -12,7 +12,7 @@ assert(!html.includes("\\\
 "), "index.html must not contain malformed literal newline escapes");
 assert(/<section id="world"[^>]*>/.test(html), "THE WORLD section must remain part of the public doorway");
 assert(html.includes("data/now.js"), "NOW editorial registry must load before app.js");
-assert(html.includes("WHAT IS ALIVE RIGHT NOW. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT."), "NOW must describe the present-tense work/event foreground");
+assert(html.includes("WHAT IS HERE RIGHT NOW."), "NOW must describe the present-tense work/event foreground");
 const nowSource=fs.readFileSync("data/now.js","utf8");
 assert(nowSource.includes("ESCIE_NOW"), "NOW editorial registry must exist");
 assert(nowSource.includes("entries: []"), "NOW must allow an intentionally empty foreground");

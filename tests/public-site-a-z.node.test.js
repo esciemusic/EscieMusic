@@ -322,7 +322,7 @@ test("A-Z NOW is the present-tense work and event foreground",()=>{
   const aesthetic=read("aesthetic.css");
   const now=read("data/now.js");
   assert.match(html,/data\/now\.js/);
-  assert.match(html,/WHAT IS ALIVE RIGHT NOW\. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT\./);
+  assert.match(html,/WHAT IS HERE RIGHT NOW\./);
   assert.match(now,/const ESCIE_NOW =/);
   assert.match(now,/entries: \[\]/);
   assert.match(app,/function getNowConfig\(\)/);
@@ -404,7 +404,7 @@ test("A-Z Pass 3 ART filters produce a distinct zero-match state without crossin
   const app=read("app.js");
   const aesthetic=read("aesthetic.css");
   const language=read("language.js");
-  assert.match(app,/NO PUBLIC WORK MATCHES THIS TRACE/);
+  assert.match(app,/STILL IN THE LAB\./);
   assert.match(app,/data-empty-state/);
   assert.match(app,/filter-quiet/);
   assert.match(app,/filteredWork\.length/);
