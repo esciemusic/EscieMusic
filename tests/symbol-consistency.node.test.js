@@ -80,4 +80,44 @@ for (const [name, src] of [["index.html", index], ["aesthetic.css", aesthetic], 
   assert(!sealedCleanup.test(src), name + " must not expose the sealed project");
 }
 
+
+// Realistic medallion icons (2026-12-28): all 51 approved medallions wired by
+// sprite id (fragment is one id serving category + type, so 50 unique ids),
+// split into three lazy sets; SVG sprite stays as fallback, nothing on first paint.
+const realisticSets = {
+  "icons-category-hero.js": ["people","place","moment","object","art","fragment","proof","body","archives","connection","see-door","hear-door","read-door","meet","go-door","connect-door"],
+  "icons-structural.js": ["glass-eye","world","index","theme","montreal-mark","home","now","path","gravity","unknown","music","words","visual","project","case-files","trace","web","aperture","escie","camera","daisy","child-shoe","nightlight","key","empty-chair","vhs"],
+  "icons-arrows.js": ["arrow-right","arrow-left","arrow-up","arrow-down","arrow-external","arrow-back","arrow-expand","arrow-nested"]
+};
+const enhancer = fs.readFileSync(path.join(root, "realistic-icons.js"), "utf8");
+const medallionPayloads = [];
+let approvedEntries = 0;
+for (const [file, ids] of Object.entries(realisticSets)) {
+  const src = fs.readFileSync(path.join(root, file), "utf8");
+  assert(src.length < 260000, file + " stays a bounded lazy set");
+  assert(!index.includes('src="' + file + '"'), file + " not on first paint");
+  assert(enhancer.includes('"' + file + '"'), "enhancer lazy-loads " + file);
+  for (const id of ids) {
+    approvedEntries += 1;
+    assert(svg.includes('id="' + id + '"'), "sprite fallback kept for " + id);
+    assert(src.includes('m["' + id + '"]="data:image/webp;base64,'), "medallion embedded for " + id);
+    medallionPayloads.push(src.split('m["' + id + '"]="data:image/webp;base64,')[1].slice(0, 200));
+  }
+  assert(!sealedCleanup.test(src), file + " must not expose the sealed project");
+}
+assert.strictEqual(approvedEntries + 1, 51, "51 approved medallions (fragment id shared)");
+assert.strictEqual(new Set(medallionPayloads).size, medallionPayloads.length, "every medallion distinct");
+assert(index.includes('src="realistic-icons.js" defer'), "enhancer deferred");
+assert(enhancer.includes("IntersectionObserver"), "sets load near use");
+assert(enhancer.includes("MutationObserver"), "dynamic world/app icons enhanced");
+assert(enhancer.includes('img.alt = ""') && enhancer.includes('aria-hidden'), "medallions decorative, aria preserved");
+assert(enhancer.includes("has-realistic-icon"), "swap only after medallion loads");
+assert(!enhancer.includes("globe-"), "globe medallions untouched");
+assert(aesthetic.includes(".escie-realistic-icon{border-radius:50%"), "medallion styled round");
+assert(aesthetic.includes("svg.has-realistic-icon{display:none!important}"), "glyph hidden once medallion live");
+assert(!sealedCleanup.test(enhancer), "enhancer must not expose the sealed project");
+// Player and globe lanes preserved.
+assert(index.includes("player-node.js"), "skull player intact");
+assert(index.includes("data-globe-medallion"), "globe medallions intact");
+
 console.log("ESCIE symbol consistency: PASS");
