@@ -1706,6 +1706,9 @@ function draw(){
  }
  window.addEventListener("popstate",function(){syncFromHash();});
  window.addEventListener("hashchange",function(){syncFromHash();});
+ // Street graph lazy-loads near #world / on deep link; re-resolve the
+ // hash once it arrives so street deep links land selected.
+ window.addEventListener("escie:world-city-loaded",function(){syncFromHash();});
  syncFromHash();
  draw();
 }

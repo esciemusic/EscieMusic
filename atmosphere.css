@@ -402,7 +402,7 @@ body::before{
 /* NOW clock — faded blend, consistent with hero. */
 .section-visual-now{height:auto!important;background:none!important;overflow:visible!important}
 .now-clock{position:relative;width:min(88vw,520px);margin:0 auto;text-align:center}
-.now-clock-face{display:block;width:100%;height:auto;
+.now-clock-face{display:block;width:100%;height:auto;filter:brightness(.8) saturate(.85) contrast(1.05);/* night grade: sunset-bright source */
   -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 72%,transparent 98%);
   mask-image:radial-gradient(circle at 50% 50%,#000 72%,transparent 98%)}
 .now-clock-tint{position:absolute;inset:9%;border-radius:50%;pointer-events:none;transition:background 8s ease-in-out;background:transparent}
