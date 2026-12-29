@@ -266,3 +266,27 @@
   mask-composite:intersect;
 }
 .entry-section .hero-skyline-layer{object-position:center bottom}
+
+/* Skyline contain fix (phone report 2026-12-29): the 1600x299 panorama
+   was forced to 100vw inside a padded container and cover-cropped in a
+   fixed-height box, so both ends ran out of frame. Contain it at its
+   true aspect inside the container; keep the soft top/bottom melt. */
+.entry-section .hero-skyline-map{width:min(100%,1040px);max-width:100%;}
+.entry-section .hero-skyline{
+  width:100%;
+  max-width:100%;
+  height:auto;
+  aspect-ratio:1600/299;
+  margin-left:auto;
+  margin-right:auto;
+  transform:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 99%),linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 99%),linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%);
+  mask-composite:intersect;
+}
+.entry-section .hero-skyline-layer{object-fit:contain;object-position:center bottom;}
+@media(max-width:700px){
+  .entry-section .hero-skyline-map{width:100%;}
+  .entry-section .hero-skyline{height:auto;}
+}
