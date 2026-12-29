@@ -136,3 +136,10 @@ assert(reset.includes("body:has(.video-node.expanded) .parent-skull{display:none
 for (const [name, src] of [["parent-skull.js", parent], ["parent-skull-art.js", parentArt]]) {
   assert(!sealed.test(src), name + " must not expose the sealed project");
 }
+
+// Skull accessories (cuhz 2026-12-29): see = locs + shades,
+// hear = headphones, speak = black-and-gold bandana around the mouth.
+assert(parentArt.includes("black-and-gold paisley bandana"), "speak wears black-and-gold bandana");
+assert(skull.includes("over-ear headphones"), "hear wears headphones");
+assert(videoSkull.includes("black locs and locs-style shades"), "see wears locs and shades");
+console.log("skull accessory guards pass");
