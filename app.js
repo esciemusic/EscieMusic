@@ -2860,3 +2860,10 @@ function renderClothing(){
     initialize();
   }
 })();
+/* Ghost skulls: fade while scrolling, sink further when idle;
+   any activity wakes them. CSS keeps touch/hover/focus legible. */
+(function(){var idleTimer=null,scrollTimer=null;
+function wake(){document.body.classList.remove("skulls-idle");clearTimeout(idleTimer);idleTimer=setTimeout(function(){document.body.classList.add("skulls-idle");},4000);}
+window.addEventListener("scroll",function(){document.body.classList.add("skulls-scrolling");clearTimeout(scrollTimer);scrollTimer=setTimeout(function(){document.body.classList.remove("skulls-scrolling");},700);wake();},{passive:true});
+["pointerdown","keydown","touchstart"].forEach(function(ev){window.addEventListener(ev,wake,{passive:true});});
+wake();})();
