@@ -1731,7 +1731,7 @@ test("A-Z Pass 20 globe node spacing uses globe-relative coordinates so nodes ca
   assert((lang.match(/^\s{2}es: \{/gm)||[]).length>=2, "voice es table present");
   assert(lang.includes('"NO PUBLIC WORK MATCHES THIS TRACE.":"NINGUNA OBRA'), "es runtime merged, not wiped by duplicate key");
   for(const key of ["Enter Glass Eye","Expand player — drag to move","Minimize player","Track list","Still in the lab","Open THE WORLD"]) assert(lang.includes('"'+key+'"'), "voice key "+key);
-  assert(lang.includes("OUVRIR MON MONDE") && lang.includes("ABRIR MI MUNDO"), "MY WORLD aligned FR/ES");
+  assert(lang.includes("Ouvrir LE MONDE") && lang.includes("Abrir EL MUNDO") && !lang.includes("OUVRIR MON MONDE") && !lang.includes("ABRIR MI MUNDO"), "THE WORLD heading/aria/index aligned FR/ES, no MY WORLD");
   assert(!app2.includes("AUDIO PENDING") && !app2.includes("NO ITEMS AVAILABLE") && !app2.includes("NOTHING IS BEING PUSHED"), "empty voice unified");
   assert(nf.includes("escie-language") && nf.includes("RETOURNER") && nf.includes("VOLVER A ESCIE"), "404 trilingual");
   assert(!idx.includes("BEING PUSHED INTO THE PRESENT"), "plain lede");

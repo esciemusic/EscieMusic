@@ -706,7 +706,6 @@
     if (!entries.length) {
       container.innerHTML =
         '<div class="empty-state" data-empty-state="now-quiet"><span>STILL IN THE LAB.</span>' +
-        '<p>Nothing is here yet.</p>' +
         '<p><a href="#art/music">ENTER THE WORK</a> · <a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOK / CONTACT</a></p></div>';
       return;
     }

@@ -40,11 +40,58 @@ const ESCIE_ORTHOGRAPHY = {
 
 let ESCIE_I18N_OBSERVER = null;
 let ESCIE_I18N_APPLYING = false;
+const ESCIE_I18N_TABLE_CACHE = {};
+const ESCIE_I18N_REGEX_CACHE = new WeakMap();
+
+function escieTranslationTable(language = "en") {
+  const normalized = ["en","fr","es"].includes(String(language).toLowerCase()) ? String(language).toLowerCase() : "en";
+  if (!ESCIE_I18N_TABLE_CACHE[normalized]) {
+    ESCIE_I18N_TABLE_CACHE[normalized] = Object.assign({},
+      ESCIE_INTERFACE_TRANSLATIONS.en, ESCIE_INTERFACE_EXTRA.en, ESCIE_INTERFACE_RUNTIME.en,
+      ESCIE_WORLD_TRANSLATIONS.en, ESCIE_VOICE_TRANSLATIONS.en, ESCIE_DEEP_TRANSLATIONS.en,
+      ESCIE_INTERFACE_TRANSLATIONS[normalized] || {}, ESCIE_INTERFACE_EXTRA[normalized] || {},
+      ESCIE_INTERFACE_RUNTIME[normalized] || {}, ESCIE_WORLD_TRANSLATIONS[normalized] || {},
+      ESCIE_VOICE_TRANSLATIONS[normalized] || {}, ESCIE_DEEP_TRANSLATIONS[normalized] || {});
+  }
+  return ESCIE_I18N_TABLE_CACHE[normalized];
+}
+
+/*
+  Phrase fallback is word-boundary only, longest-first, single pass:
+  - exact whole-string matches win before any phrase work;
+  - a phrase never matches inside a larger word (ART inside START,
+    GLASS EYE leaving a stray THE in THE GLASS EYE is prevented by the
+    longer exact phrase winning first);
+  - identity entries (known copy with no FR/ES yet) still match, so a
+    known line stays whole instead of half-translating;
+  - replacements are never re-scanned, so translated text cannot be
+    translated again into a mangled hybrid.
+*/
+function escieTranslateText(source, table) {
+  if (typeof source !== "string" || !source.trim()) return source;
+  const key = source.trim();
+  const lookup = table[key] || table[key.toUpperCase()];
+  if (lookup) {
+    const startIndex = source.indexOf(key);
+    return source.slice(0, startIndex) + lookup + source.slice(startIndex + key.length);
+  }
+  let regex = ESCIE_I18N_REGEX_CACHE.get(table);
+  if (!regex) {
+    const phrases = Object.keys(table)
+      .filter((phrase) => phrase && phrase.length >= 2 && table[phrase])
+      .sort((a, b) => b.length - a.length)
+      .map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    regex = new RegExp("(?<![\\p{L}\\p{N}])(" + phrases.join("|") + ")(?![\\p{L}\\p{N}])", "gu");
+    ESCIE_I18N_REGEX_CACHE.set(table, regex);
+  }
+  regex.lastIndex = 0;
+  return source.replace(regex, (match) => table[match] || match);
+}
 
 function applyEscieInterfaceTranslations(language = "en") {
   const normalized = ["en","fr","es"].includes(String(language).toLowerCase()) ? String(language).toLowerCase() : "en";
-  const table = Object.assign({}, ESCIE_INTERFACE_TRANSLATIONS.en, ESCIE_INTERFACE_EXTRA.en, ESCIE_INTERFACE_RUNTIME.en, ESCIE_INTERFACE_TRANSLATIONS[normalized] || {}, ESCIE_INTERFACE_EXTRA[normalized] || {}, ESCIE_INTERFACE_RUNTIME[normalized] || {}, ESCIE_WORLD_TRANSLATIONS[normalized] || {}, ESCIE_VOICE_TRANSLATIONS[normalized] || {});
-  const ignored = new Set(["SCRIPT","STYLE","NOSCRIPT","TEXTAREA","INPUT","SELECT","OPTION"]);
+  const table = escieTranslationTable(normalized);
+  const ignored = new Set(["SCRIPT","STYLE","NOSCRIPT","TEXTAREA","INPUT","SELECT"]);
   if (!document.body) return;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const nodes = [];
@@ -55,25 +102,20 @@ function applyEscieInterfaceTranslations(language = "en") {
     const source = textNode.__escieI18nSource ?? textNode.nodeValue;
     if (!source || !source.trim()) return;
     textNode.__escieI18nSource = source;
-    const key = source.trim();
-    const lookup = table[key] || table[key.toUpperCase()];
-    if (lookup) { const startIndex = source.indexOf(key); textNode.nodeValue = source.slice(0,startIndex) + lookup + source.slice(startIndex + key.length); return; }
-    let translated = source; Object.keys(table).sort((a,b)=>b.length-a.length).forEach((phrase)=>{ if(!phrase || phrase.length<3) return; const replacement=table[phrase]; if(!replacement || replacement===phrase) return; translated=translated.split(phrase).join(replacement); }); if (translated !== source) textNode.nodeValue = translated;
+    const translated = escieTranslateText(source, table);
+    if (translated !== textNode.nodeValue) textNode.nodeValue = translated;
   });
-  document.querySelectorAll("[aria-label],[title],[placeholder],[alt]").forEach((element) => { if (element.matches("[data-no-translate],.escie-proper,.personal-info,.personal-data,.record-identity")) return;
-    ["aria-label","title","placeholder","alt"].forEach((attribute) => {
+  document.querySelectorAll("[aria-label],[title],[placeholder],[alt],[data-node-label]").forEach((element) => { if (element.matches("[data-no-translate],.escie-proper,.personal-info,.personal-data,.record-identity")) return;
+    ["aria-label","title","placeholder","alt","data-node-label"].forEach((attribute) => {
       if (!element.hasAttribute(attribute)) return;
       const storeKey = "escieI18nSource_" + attribute.replace(/-/g, "_");
       const source = element.dataset[storeKey] ?? element.getAttribute(attribute) ?? "";
       element.dataset[storeKey] = source;
-      const key = source.trim(); const lookup = table[key] || table[key.toUpperCase()];
-      if (lookup) { element.setAttribute(attribute, lookup); return; }
-      let translated = source; Object.keys(table).sort((a,b)=>b.length-a.length).forEach((phrase)=>{ if(!phrase || phrase.length<3) return; const replacement=table[phrase]; if(!replacement || replacement===phrase) return; translated=translated.split(phrase).join(replacement); }); if (translated !== source) element.setAttribute(attribute, translated);
+      const translated = escieTranslateText(source, table);
+      if (translated !== element.getAttribute(attribute)) element.setAttribute(attribute, translated);
     });
   });
 }
-
-
 
 
 function observeEscieInterfaceTranslations() {
@@ -95,7 +137,7 @@ const ESCIE_INTERFACE_EXTRA = Object.freeze({
     "WHAT IS ALIVE RIGHT NOW. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT.":"WHAT IS ALIVE RIGHT NOW. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT.","NOTHING IS BEING PUSHED HERE YET.":"NOTHING IS BEING PUSHED HERE YET.","ENTER THE WORK":"ENTER THE WORK",
     "THE CONNECTIONS BETWEEN PEOPLE, PLACES, MOMENTS, RECORDS AND SIGNALS.":"THE CONNECTIONS BETWEEN PEOPLE, PLACES, MOMENTS, RECORDS AND SIGNALS.",
     "WHAT WAS LEFT BEHIND. RECORDS, FRAGMENTS, SOURCES, IMAGES AND TRACES.":"WHAT WAS LEFT BEHIND. RECORDS, FRAGMENTS, SOURCES, IMAGES AND TRACES.",
-    "OPEN ART":"OPEN ART","CLOSE ART":"CLOSE ART","OPEN THE WORLD":"OPEN MY WORLD","CLOSE THE WORLD":"CLOSE MY WORLD",
+    "OPEN ART":"OPEN ART","CLOSE ART":"CLOSE ART","OPEN THE WORLD":"OPEN THE WORLD","CLOSE THE WORLD":"CLOSE THE WORLD",
     "OPEN TRACE":"OPEN TRACE","CLOSE TRACE":"CLOSE TRACE","OPEN THE ARCHIVES":"OPEN THE ARCHIVES","CLOSE THE ARCHIVES":"CLOSE THE ARCHIVES",
     "OPEN THE CASE FILES":"OPEN THE CASE FILES","CLOSE THE CASE FILES":"CLOSE THE CASE FILES",
     "OPEN GLASS EYE":"OPEN GLASS EYE","CLOSE GLASS EYE":"CLOSE GLASS EYE","OPEN ESCIE":"OPEN ESCIE","CLOSE ESCIE":"CLOSE ESCIE",
@@ -108,7 +150,7 @@ const ESCIE_INTERFACE_EXTRA = Object.freeze({
     "WHAT IS ALIVE RIGHT NOW. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT.":"CE QUI EST VIVANT EN CE MOMENT. LES ŒUVRES ET LES ÉVÉNEMENTS QUI SONT POUSSÉS DANS LE PRÉSENT.","NOTHING IS BEING PUSHED HERE YET.":"RIEN N’EST POUSSÉ ICI POUR L’INSTANT.","ENTER THE WORK":"ENTRER DANS L’ŒUVRE",
     "THE CONNECTIONS BETWEEN PEOPLE, PLACES, MOMENTS, RECORDS AND SIGNALS.":"LES LIENS ENTRE LES PERSONNES, LES LIEUX, LES MOMENTS, LES REGISTRES ET LES SIGNAUX.",
     "WHAT WAS LEFT BEHIND. RECORDS, FRAGMENTS, SOURCES, IMAGES AND TRACES.":"CE QUI A ÉTÉ LAISSÉ DERRIÈRE. REGISTRES, FRAGMENTS, SOURCES, IMAGES ET TRACES.",
-    "OPEN ART":"OUVRIR ART","CLOSE ART":"FERMER ART","OPEN THE WORLD":"OUVRIR MON MONDE","CLOSE THE WORLD":"FERMER MON MONDE",
+    "OPEN ART":"OUVRIR ART","CLOSE ART":"FERMER ART","OPEN THE WORLD":"OUVRIR LE MONDE","CLOSE THE WORLD":"FERMER LE MONDE",
     "OPEN TRACE":"OUVRIR LA TRACE","CLOSE TRACE":"FERMER LA TRACE","OPEN THE ARCHIVES":"OUVRIR LES ARCHIVES","CLOSE THE ARCHIVES":"FERMER LES ARCHIVES",
     "OPEN THE CASE FILES":"OUVRIR LES DOSSIERS","CLOSE THE CASE FILES":"FERMER LES DOSSIERS",
     "OPEN GLASS EYE":"OUVRIR ŒIL DE VERRE","CLOSE GLASS EYE":"FERMER ŒIL DE VERRE","OPEN ESCIE":"OUVRIR ESCIE","CLOSE ESCIE":"FERMER ESCIE",
@@ -121,7 +163,7 @@ const ESCIE_INTERFACE_EXTRA = Object.freeze({
     "WHAT IS ALIVE RIGHT NOW. THE WORK AND EVENTS BEING PUSHED INTO THE PRESENT.":"LO QUE ESTÁ VIVO AHORA MISMO. LAS OBRAS Y LOS EVENTOS QUE SE IMPULSAN EN EL PRESENTE.","NOTHING IS BEING PUSHED HERE YET.":"TODAVÍA NO SE ESTÁ IMPULSANDO NADA AQUÍ.","ENTER THE WORK":"ENTRAR EN LA OBRA",
     "THE CONNECTIONS BETWEEN PEOPLE, PLACES, MOMENTS, RECORDS AND SIGNALS.":"LAS CONEXIONES ENTRE PERSONAS, LUGARES, MOMENTOS, REGISTROS Y SEÑALES.",
     "WHAT WAS LEFT BEHIND. RECORDS, FRAGMENTS, SOURCES, IMAGES AND TRACES.":"LO QUE QUEDÓ ATRÁS. REGISTROS, FRAGMENTOS, FUENTES, IMÁGENES Y HUELLAS.",
-    "OPEN ART":"ABRIR ARTE","CLOSE ART":"CERRAR ARTE","OPEN THE WORLD":"ABRIR MI MUNDO","CLOSE THE WORLD":"CERRAR MI MUNDO",
+    "OPEN ART":"ABRIR ARTE","CLOSE ART":"CERRAR ARTE","OPEN THE WORLD":"ABRIR EL MUNDO","CLOSE THE WORLD":"CERRAR EL MUNDO",
     "OPEN TRACE":"ABRIR LA HUELLA","CLOSE TRACE":"CERRAR LA HUELLA","OPEN THE ARCHIVES":"ABRIR LOS ARCHIVOS","CLOSE THE ARCHIVES":"CERRAR LOS ARCHIVOS",
     "OPEN THE CASE FILES":"ABRIR LOS EXPEDIENTES","CLOSE THE CASE FILES":"CERRAR LOS EXPEDIENTES",
     "OPEN GLASS EYE":"ABRIR OJO DE VIDRIO","CLOSE GLASS EYE":"CERRAR OJO DE VIDRIO","OPEN ESCIE":"ABRIR ESCIE","CLOSE ESCIE":"CERRAR ESCIE",
@@ -220,9 +262,342 @@ const ESCIE_INTERFACE_RUNTIME = Object.freeze({
 
 
 const ESCIE_VOICE_TRANSLATIONS = Object.freeze({
-  en: {"WHAT IS HERE RIGHT NOW.":"WHAT IS HERE RIGHT NOW.","PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.":"PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.","QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.":"QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.","Nothing is here yet.":"Nothing is here yet.","Art categories":"Art categories","Creative forms":"Creative forms","ESCIE summary":"ESCIE summary","Enter Glass Eye":"Enter Glass Eye","Enter Montréal, Home":"Enter Montréal, Home","Enter Parc-Extension":"Enter Parc-Extension","Enter music":"Enter music","Enter places":"Enter places","Enter the Archives":"Enter the Archives","Enter the Case Files":"Enter the Case Files","Explore Montréal":"Explore Montréal","External signal":"External signal","Follow traces":"Follow traces","Go to ESCIE bio":"Go to ESCIE bio","Hear audio work":"Hear audio work","Index":"Index","Language":"Language","Meet people":"Meet people","Montréal skyline doorway":"Montréal skyline doorway","Next art category":"Next art category","Open NOW":"Open NOW","Open THE WORLD":"Open MY WORLD","Open index":"Open index","Previous art category":"Previous art category","Read writing":"Read writing","See visual work":"See visual work","Site preferences":"Site preferences","Switch to light mode":"Switch to light mode","Switch to dark mode":"Switch to dark mode","The Glass Eye":"The Glass Eye","The World":"My World","Three-dimensional globe representing THE WORLD":"Three-dimensional globe representing MY WORLD","World entry doors":"World entry doors","Authored Montréal district index":"Montréal district index","Celestial context":"Sky context","Close record":"Close record","Close symbol":"Close symbol","Close":"Close","Connected places":"Connected places","Connected places, swipe sideways":"Connected places, swipe sideways","Deeper World discovery field":"More places to discover","Deeper record context":"More about this record","ESCIE Index":"ESCIE Index","ESCIE identity facets":"ESCIE identity","ESCIE social links":"ESCIE social links","Expand player — drag to move":"Expand player — drag to move","Audio player":"Audio player","Video player":"Video player","Open video player — drag to move":"Open video player — drag to move","Close video player":"Close video player","Fullscreen":"Fullscreen","Seek":"Seek","Video screen":"Video screen","Glass Eye actions":"Glass Eye actions","Glass Eye information":"Glass Eye information","Glass Eye sequence":"Glass Eye sequence","Go back":"Go back","Minimize player":"Minimize player","Next archive record":"Next archive record","Next case file":"Next case file","Next place":"Next place","Next track":"Next track","Play":"Play","Previous archive record":"Previous archive record","Previous case file":"Previous case file","Previous place":"Previous place","Previous track":"Previous track","Public World presence":"Places in the World","Recent personal trace":"Your recent path","The world beyond Montréal":"The world beyond Montréal","Track list":"Track list","What is being pushed right now":"What is here right now","World atlas":"World map","World discovery field":"Places to discover","World now":"World now","Still in the lab":"Still in the lab","STILL IN THE LAB":"STILL IN THE LAB","Nothing has been opened here yet.":"Still in the lab.","Nothing is public here yet.":"Still in the lab.","NOTHING IS PUBLIC HERE YET.":"STILL IN THE LAB.","The physical layer only shows garments that have a defined production path.":"Still in the lab.","Return":"Return","This door isn't on the map.":"This door isn't on the map.","RETURN TO ESCIE":"RETURN TO ESCIE"},
-  fr: {"WHAT IS HERE RIGHT NOW.":"CE QUI EST ICI EN CE MOMENT.","PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.":"PERSONNES, LIEUX ET MOMENTS — ET COMMENT ILS SE CONNECTENT.","QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.":"QUESTIONS ET FILS ENCORE OUVERTS. SUIVEZ CE QUI EST ICI.","Nothing is here yet.":"Rien n’est encore ici.","Art categories":"Catégories d’art","Creative forms":"Formes créatives","ESCIE summary":"Résumé ESCIE","Enter Glass Eye":"Entrer dans l’Œil de verre","Enter Montréal, Home":"Entrer dans Montréal, accueil","Enter Parc-Extension":"Entrer dans Parc-Extension","Enter music":"Entrer dans la musique","Enter places":"Entrer dans les lieux","Enter the Archives":"Entrer dans les archives","Enter the Case Files":"Entrer dans les dossiers","Explore Montréal":"Explorer Montréal","External signal":"Signal externe","Follow traces":"Suivre les traces","Go to ESCIE bio":"Aller à la bio d’ESCIE","Hear audio work":"Écouter les œuvres audio","Index":"Index","Language":"Langue","Meet people":"Rencontrer les personnes","Montréal skyline doorway":"Entrée avec la silhouette de Montréal","Next art category":"Catégorie d’art suivante","Open NOW":"Ouvrir MAINTENANT","Open THE WORLD":"Ouvrir MON MONDE","Open index":"Ouvrir l’index","Previous art category":"Catégorie d’art précédente","Read writing":"Lire les écrits","See visual work":"Voir les œuvres visuelles","Site preferences":"Préférences du site","Switch to light mode":"Passer au mode clair","Switch to dark mode":"Passer au mode sombre","The Glass Eye":"L’Œil de verre","The World":"Mon monde","Three-dimensional globe representing THE WORLD":"Globe tridimensionnel représentant MON MONDE","World entry doors":"Entrées du monde","Authored Montréal district index":"Index des quartiers de Montréal","Celestial context":"Contexte du ciel","Close record":"Fermer le registre","Close symbol":"Fermer le symbole","Close":"Fermer","Connected places":"Lieux connectés","Connected places, swipe sideways":"Lieux connectés, balayer sur le côté","Deeper World discovery field":"Plus de lieux à découvrir","Deeper record context":"Plus sur ce registre","ESCIE Index":"Index ESCIE","ESCIE identity facets":"Identité ESCIE","ESCIE social links":"Liens sociaux ESCIE","Expand player — drag to move":"Ouvrir le lecteur — glisser pour déplacer","Audio player":"Lecteur audio","Video player":"Lecteur vidéo","Open video player — drag to move":"Ouvrir le lecteur vidéo — glisser pour déplacer","Close video player":"Fermer le lecteur vidéo","Fullscreen":"Plein écran","Seek":"Avancer","Video screen":"Écran vidéo","Glass Eye actions":"Actions de l’Œil de verre","Glass Eye information":"Informations de l’Œil de verre","Glass Eye sequence":"Séquence de l’Œil de verre","Go back":"Retourner","Minimize player":"Réduire le lecteur","Next archive record":"Registre d’archive suivant","Next case file":"Dossier suivant","Next place":"Lieu suivant","Next track":"Morceau suivant","Play":"Lecture","Previous archive record":"Registre d’archive précédent","Previous case file":"Dossier précédent","Previous place":"Lieu précédent","Previous track":"Morceau précédent","Public World presence":"Lieux dans le monde","Recent personal trace":"Votre parcours récent","The world beyond Montréal":"Le monde au-delà de Montréal","Track list":"Liste des morceaux","What is being pushed right now":"Ce qui est ici en ce moment","World atlas":"Carte du monde","World discovery field":"Lieux à découvrir","World now":"Monde maintenant","Still in the lab":"Toujours dans le labo","STILL IN THE LAB":"TOUJOURS DANS LE LABO","Nothing has been opened here yet.":"Toujours dans le labo.","Nothing is public here yet.":"Toujours dans le labo.","NOTHING IS PUBLIC HERE YET.":"TOUJOURS DANS LE LABO.","The physical layer only shows garments that have a defined production path.":"Toujours dans le labo.","Return":"Retour","This door isn't on the map.":"Cette porte n’est pas sur la carte.","RETURN TO ESCIE":"RETOURNER À ESCIE"},
-  es: {"WHAT IS HERE RIGHT NOW.":"LO QUE ESTÁ AQUÍ AHORA.","PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.":"PERSONAS, LUGARES Y MOMENTOS — Y CÓMO SE CONECTAN.","QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.":"PREGUNTAS E HILOS AÚN ABIERTOS. SIGUE LO QUE ESTÁ AQUÍ.","Nothing is here yet.":"Aún no hay nada aquí.","Art categories":"Categorías de arte","Creative forms":"Formas creativas","ESCIE summary":"Resumen de ESCIE","Enter Glass Eye":"Entrar en el Ojo de vidrio","Enter Montréal, Home":"Entrar en Montreal, inicio","Enter Parc-Extension":"Entrar en Parc-Extension","Enter music":"Entrar en la música","Enter places":"Entrar en los lugares","Enter the Archives":"Entrar en los archivos","Enter the Case Files":"Entrar en los expedientes","Explore Montréal":"Explorar Montreal","External signal":"Señal externa","Follow traces":"Seguir las huellas","Go to ESCIE bio":"Ir a la bio de ESCIE","Hear audio work":"Escuchar obras de audio","Index":"Índice","Language":"Idioma","Meet people":"Conocer personas","Montréal skyline doorway":"Entrada con el horizonte de Montreal","Next art category":"Categoría de arte siguiente","Open NOW":"Abrir AHORA","Open THE WORLD":"Abrir MI MUNDO","Open index":"Abrir índice","Previous art category":"Categoría de arte anterior","Read writing":"Leer escritos","See visual work":"Ver obras visuales","Site preferences":"Preferencias del sitio","Switch to light mode":"Cambiar al modo claro","Switch to dark mode":"Cambiar al modo oscuro","The Glass Eye":"El Ojo de vidrio","The World":"Mi mundo","Three-dimensional globe representing THE WORLD":"Globo tridimensional que representa MI MUNDO","World entry doors":"Entradas del mundo","Authored Montréal district index":"Índice de barrios de Montreal","Celestial context":"Contexto del cielo","Close record":"Cerrar registro","Close symbol":"Cerrar símbolo","Close":"Cerrar","Connected places":"Lugares conectados","Connected places, swipe sideways":"Lugares conectados, desliza de lado","Deeper World discovery field":"Más lugares por descubrir","Deeper record context":"Más sobre este registro","ESCIE Index":"Índice ESCIE","ESCIE identity facets":"Identidad ESCIE","ESCIE social links":"Enlaces sociales de ESCIE","Expand player — drag to move":"Abrir el reproductor — arrastra para mover","Audio player":"Reproductor de audio","Video player":"Reproductor de video","Open video player — drag to move":"Abrir el reproductor de video — arrastra para mover","Close video player":"Cerrar el reproductor de video","Fullscreen":"Pantalla completa","Seek":"Buscar","Video screen":"Pantalla de video","Glass Eye actions":"Acciones del Ojo de vidrio","Glass Eye information":"Información del Ojo de vidrio","Glass Eye sequence":"Secuencia del Ojo de vidrio","Go back":"Volver","Minimize player":"Minimizar el reproductor","Next archive record":"Registro de archivo siguiente","Next case file":"Expediente siguiente","Next place":"Lugar siguiente","Next track":"Pista siguiente","Play":"Reproducir","Previous archive record":"Registro de archivo anterior","Previous case file":"Expediente anterior","Previous place":"Lugar anterior","Previous track":"Pista anterior","Public World presence":"Lugares en el mundo","Recent personal trace":"Tu recorrido reciente","The world beyond Montréal":"El mundo más allá de Montreal","Track list":"Lista de pistas","What is being pushed right now":"Lo que está aquí ahora","World atlas":"Mapa del mundo","World discovery field":"Lugares por descubrir","World now":"Mundo ahora","Still in the lab":"Sigue en el laboratorio","STILL IN THE LAB":"SIGUE EN EL LABORATORIO","Nothing has been opened here yet.":"Sigue en el laboratorio.","Nothing is public here yet.":"Sigue en el laboratorio.","NOTHING IS PUBLIC HERE YET.":"SIGUE EN EL LABORATORIO.","The physical layer only shows garments that have a defined production path.":"Sigue en el laboratorio.","Return":"Volver","This door isn't on the map.":"Esta puerta no está en el mapa.","RETURN TO ESCIE":"VOLVER A ESCIE"}
+  en: {"WHAT IS HERE RIGHT NOW.":"WHAT IS HERE RIGHT NOW.","PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.":"PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.","QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.":"QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.","Nothing is here yet.":"Nothing is here yet.","Art categories":"Art categories","Creative forms":"Creative forms","ESCIE summary":"ESCIE summary","Enter Glass Eye":"Enter Glass Eye","Enter Montréal, Home":"Enter Montréal, Home","Enter Parc-Extension":"Enter Parc-Extension","Enter music":"Enter music","Enter places":"Enter places","Enter the Archives":"Enter the Archives","Enter the Case Files":"Enter the Case Files","Explore Montréal":"Explore Montréal","External signal":"External signal","Follow traces":"Follow traces","Go to ESCIE bio":"Go to ESCIE bio","Hear audio work":"Hear audio work","Index":"Index","Language":"Language","Meet people":"Meet people","Montréal skyline doorway":"Montréal skyline doorway","Next art category":"Next art category","Open NOW":"Open NOW","Open THE WORLD":"Open THE WORLD","Open index":"Open index","Previous art category":"Previous art category","Read writing":"Read writing","See visual work":"See visual work","Site preferences":"Site preferences","Switch to light mode":"Switch to light mode","Switch to dark mode":"Switch to dark mode","The Glass Eye":"The Glass Eye","The World":"The World","Three-dimensional globe representing THE WORLD":"Three-dimensional globe representing THE WORLD","World entry doors":"World entry doors","Authored Montréal district index":"Montréal district index","Celestial context":"Sky context","Close record":"Close record","Close symbol":"Close symbol","Close":"Close","Connected places":"Connected places","Connected places, swipe sideways":"Connected places, swipe sideways","Deeper World discovery field":"More places to discover","Deeper record context":"More about this record","ESCIE Index":"ESCIE Index","ESCIE identity facets":"ESCIE identity","ESCIE social links":"ESCIE social links","Expand player — drag to move":"Expand player — drag to move","Audio player":"Audio player","Video player":"Video player","Open video player — drag to move":"Open video player — drag to move","Close video player":"Close video player","Fullscreen":"Fullscreen","Seek":"Seek","Video screen":"Video screen","Glass Eye actions":"Glass Eye actions","Glass Eye information":"Glass Eye information","Glass Eye sequence":"Glass Eye sequence","Go back":"Go back","Minimize player":"Minimize player","Next archive record":"Next archive record","Next case file":"Next case file","Next place":"Next place","Next track":"Next track","Play":"Play","Previous archive record":"Previous archive record","Previous case file":"Previous case file","Previous place":"Previous place","Previous track":"Previous track","Public World presence":"Places in the World","Recent personal trace":"Your recent path","The world beyond Montréal":"The world beyond Montréal","Track list":"Track list","What is being pushed right now":"What is here right now","World atlas":"World map","World discovery field":"Places to discover","World now":"World now","Still in the lab":"Still in the lab","STILL IN THE LAB":"STILL IN THE LAB","Nothing has been opened here yet.":"Still in the lab.","Nothing is public here yet.":"Still in the lab.","NOTHING IS PUBLIC HERE YET.":"STILL IN THE LAB.","The physical layer only shows garments that have a defined production path.":"Still in the lab.","Return":"Return","This door isn't on the map.":"This door isn't on the map.","RETURN TO ESCIE":"RETURN TO ESCIE"},
+  fr: {"WHAT IS HERE RIGHT NOW.":"CE QUI EST ICI EN CE MOMENT.","PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.":"PERSONNES, LIEUX ET MOMENTS — ET COMMENT ILS SE CONNECTENT.","QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.":"QUESTIONS ET FILS ENCORE OUVERTS. SUIVEZ CE QUI EST ICI.","Nothing is here yet.":"Rien n’est encore ici.","Art categories":"Catégories d’art","Creative forms":"Formes créatives","ESCIE summary":"Résumé ESCIE","Enter Glass Eye":"Entrer dans l’Œil de verre","Enter Montréal, Home":"Entrer dans Montréal, accueil","Enter Parc-Extension":"Entrer dans Parc-Extension","Enter music":"Entrer dans la musique","Enter places":"Entrer dans les lieux","Enter the Archives":"Entrer dans les archives","Enter the Case Files":"Entrer dans les dossiers","Explore Montréal":"Explorer Montréal","External signal":"Signal externe","Follow traces":"Suivre les traces","Go to ESCIE bio":"Aller à la bio d’ESCIE","Hear audio work":"Écouter les œuvres audio","Index":"Index","Language":"Langue","Meet people":"Rencontrer les personnes","Montréal skyline doorway":"Entrée avec la silhouette de Montréal","Next art category":"Catégorie d’art suivante","Open NOW":"Ouvrir MAINTENANT","Open THE WORLD":"Ouvrir LE MONDE","Open index":"Ouvrir l’index","Previous art category":"Catégorie d’art précédente","Read writing":"Lire les écrits","See visual work":"Voir les œuvres visuelles","Site preferences":"Préférences du site","Switch to light mode":"Passer au mode clair","Switch to dark mode":"Passer au mode sombre","The Glass Eye":"L’Œil de verre","The World":"Le monde","Three-dimensional globe representing THE WORLD":"Globe tridimensionnel représentant LE MONDE","World entry doors":"Entrées du monde","Authored Montréal district index":"Index des quartiers de Montréal","Celestial context":"Contexte du ciel","Close record":"Fermer le registre","Close symbol":"Fermer le symbole","Close":"Fermer","Connected places":"Lieux connectés","Connected places, swipe sideways":"Lieux connectés, balayer sur le côté","Deeper World discovery field":"Plus de lieux à découvrir","Deeper record context":"Plus sur ce registre","ESCIE Index":"Index ESCIE","ESCIE identity facets":"Identité ESCIE","ESCIE social links":"Liens sociaux ESCIE","Expand player — drag to move":"Ouvrir le lecteur — glisser pour déplacer","Audio player":"Lecteur audio","Video player":"Lecteur vidéo","Open video player — drag to move":"Ouvrir le lecteur vidéo — glisser pour déplacer","Close video player":"Fermer le lecteur vidéo","Fullscreen":"Plein écran","Seek":"Avancer","Video screen":"Écran vidéo","Glass Eye actions":"Actions de l’Œil de verre","Glass Eye information":"Informations de l’Œil de verre","Glass Eye sequence":"Séquence de l’Œil de verre","Go back":"Retourner","Minimize player":"Réduire le lecteur","Next archive record":"Registre d’archive suivant","Next case file":"Dossier suivant","Next place":"Lieu suivant","Next track":"Morceau suivant","Play":"Lecture","Previous archive record":"Registre d’archive précédent","Previous case file":"Dossier précédent","Previous place":"Lieu précédent","Previous track":"Morceau précédent","Public World presence":"Lieux dans le monde","Recent personal trace":"Votre parcours récent","The world beyond Montréal":"Le monde au-delà de Montréal","Track list":"Liste des morceaux","What is being pushed right now":"Ce qui est ici en ce moment","World atlas":"Carte du monde","World discovery field":"Lieux à découvrir","World now":"Monde maintenant","Still in the lab":"Toujours dans le labo","STILL IN THE LAB":"TOUJOURS DANS LE LABO","Nothing has been opened here yet.":"Toujours dans le labo.","Nothing is public here yet.":"Toujours dans le labo.","NOTHING IS PUBLIC HERE YET.":"TOUJOURS DANS LE LABO.","The physical layer only shows garments that have a defined production path.":"Toujours dans le labo.","Return":"Retour","This door isn't on the map.":"Cette porte n’est pas sur la carte.","RETURN TO ESCIE":"RETOURNER À ESCIE"},
+  es: {"WHAT IS HERE RIGHT NOW.":"LO QUE ESTÁ AQUÍ AHORA.","PEOPLE, PLACES AND MOMENTS — AND HOW THEY CONNECT.":"PERSONAS, LUGARES Y MOMENTOS — Y CÓMO SE CONECTAN.","QUESTIONS AND THREADS STILL OPEN. FOLLOW WHAT IS HERE.":"PREGUNTAS E HILOS AÚN ABIERTOS. SIGUE LO QUE ESTÁ AQUÍ.","Nothing is here yet.":"Aún no hay nada aquí.","Art categories":"Categorías de arte","Creative forms":"Formas creativas","ESCIE summary":"Resumen de ESCIE","Enter Glass Eye":"Entrar en el Ojo de vidrio","Enter Montréal, Home":"Entrar en Montreal, inicio","Enter Parc-Extension":"Entrar en Parc-Extension","Enter music":"Entrar en la música","Enter places":"Entrar en los lugares","Enter the Archives":"Entrar en los archivos","Enter the Case Files":"Entrar en los expedientes","Explore Montréal":"Explorar Montreal","External signal":"Señal externa","Follow traces":"Seguir las huellas","Go to ESCIE bio":"Ir a la bio de ESCIE","Hear audio work":"Escuchar obras de audio","Index":"Índice","Language":"Idioma","Meet people":"Conocer personas","Montréal skyline doorway":"Entrada con el horizonte de Montreal","Next art category":"Categoría de arte siguiente","Open NOW":"Abrir AHORA","Open THE WORLD":"Abrir EL MUNDO","Open index":"Abrir índice","Previous art category":"Categoría de arte anterior","Read writing":"Leer escritos","See visual work":"Ver obras visuales","Site preferences":"Preferencias del sitio","Switch to light mode":"Cambiar al modo claro","Switch to dark mode":"Cambiar al modo oscuro","The Glass Eye":"El Ojo de vidrio","The World":"El mundo","Three-dimensional globe representing THE WORLD":"Globo tridimensional que representa EL MUNDO","World entry doors":"Entradas del mundo","Authored Montréal district index":"Índice de barrios de Montreal","Celestial context":"Contexto del cielo","Close record":"Cerrar registro","Close symbol":"Cerrar símbolo","Close":"Cerrar","Connected places":"Lugares conectados","Connected places, swipe sideways":"Lugares conectados, desliza de lado","Deeper World discovery field":"Más lugares por descubrir","Deeper record context":"Más sobre este registro","ESCIE Index":"Índice ESCIE","ESCIE identity facets":"Identidad ESCIE","ESCIE social links":"Enlaces sociales de ESCIE","Expand player — drag to move":"Abrir el reproductor — arrastra para mover","Audio player":"Reproductor de audio","Video player":"Reproductor de video","Open video player — drag to move":"Abrir el reproductor de video — arrastra para mover","Close video player":"Cerrar el reproductor de video","Fullscreen":"Pantalla completa","Seek":"Buscar","Video screen":"Pantalla de video","Glass Eye actions":"Acciones del Ojo de vidrio","Glass Eye information":"Información del Ojo de vidrio","Glass Eye sequence":"Secuencia del Ojo de vidrio","Go back":"Volver","Minimize player":"Minimizar el reproductor","Next archive record":"Registro de archivo siguiente","Next case file":"Expediente siguiente","Next place":"Lugar siguiente","Next track":"Pista siguiente","Play":"Reproducir","Previous archive record":"Registro de archivo anterior","Previous case file":"Expediente anterior","Previous place":"Lugar anterior","Previous track":"Pista anterior","Public World presence":"Lugares en el mundo","Recent personal trace":"Tu recorrido reciente","The world beyond Montréal":"El mundo más allá de Montreal","Track list":"Lista de pistas","What is being pushed right now":"Lo que está aquí ahora","World atlas":"Mapa del mundo","World discovery field":"Lugares por descubrir","World now":"Mundo ahora","Still in the lab":"Sigue en el laboratorio","STILL IN THE LAB":"SIGUE EN EL LABORATORIO","Nothing has been opened here yet.":"Sigue en el laboratorio.","Nothing is public here yet.":"Sigue en el laboratorio.","NOTHING IS PUBLIC HERE YET.":"SIGUE EN EL LABORATORIO.","The physical layer only shows garments that have a defined production path.":"Sigue en el laboratorio.","Return":"Volver","This door isn't on the map.":"Esta puerta no está en el mapa.","RETURN TO ESCIE":"VOLVER A ESCIE"}
+});
+
+/* Deep copy: WORLD atlas, TRACE, CASE, GLASS, kickers, hero doors,
+   date conditions, index descriptions. Empty states speak with one
+   voice; dashboard jargon is plain in every language, English too. */
+const ESCIE_DEEP_TRANSLATIONS = Object.freeze({
+  en: {
+    "SEE":"SEE", "HEAR":"HEAR", "READ":"READ", "GO":"GO",
+    "CONNECT":"CONNECT", "MUSIC":"MUSIC", "PROJECTS":"PROJECTS", "ARCHIVES":"ARCHIVES",
+    "CASE FILES":"CASE FILES", "HOME · MONTRÉAL":"HOME · MONTRÉAL", "THE WORLD PLAYER":"THE WORLD PLAYER", "PLAYER":"PLAYER",
+    "ESCIE — rapper and artist from Montréal, Québec, Canada. A good person. I'm just not nice. The art speaks for itself. Still in the lab.":"ESCIE — rapper and artist from Montréal, Québec, Canada. A good person. I'm just not nice. The art speaks for itself. Still in the lab.", "THE PRESENT":"THE PRESENT", "CREATION":"CREATION", "THE SHARED WORLD":"THE SHARED WORLD",
+    "PRESERVED MEMORY":"PRESERVED MEMORY", "EXAMINATION":"EXAMINATION", "PERCEPTION":"PERCEPTION", "IDENTITY":"IDENTITY",
+    "A FIELD GUIDE TO THE WORLD":"A FIELD GUIDE TO THE WORLD", "entries":"entries", "Open":"Open", "Close":"Close",
+    "Return to":"Return to", "The current public signal.":"The current public signal.", "Photography, writing, sound, film, drawing, painting, objects and experiments made from life.":"Photography, writing, sound, film, drawing, painting, objects and experiments made from life.", "The living geographic record. Montréal first; locations appear as the world progresses.":"The living geographic record. Montréal first; locations appear as the world progresses.",
+    "See, hear, follow, miss, return — and leave something behind.":"See, hear, follow, miss, return — and leave something behind.", "The visible network connecting public records, people, places and signals.":"The visible network connecting public records, people, places and signals.", "Preserved traces, sources, images and records.":"Preserved traces, sources, images and records.", "Open questions, approved evidence, contradictions and unresolved threads.":"Open questions, approved evidence, contradictions and unresolved threads.",
+    "The shared place where people, places, moments, objects, and art meet.":"The shared place where people, places, moments, objects, and art meet.", "HOME / THE PLACE WHERE THE WORLD IS HERE.":"HOME / THE PLACE WHERE THE WORLD IS HERE.", "The people inside the World.":"The people inside the World.", "Places with memory, presence, and connection.":"Places with memory, presence, and connection.",
+    "Moments that give the World its time.":"Moments that give the World its time.", "Physical things that carry meaning.":"Physical things that carry meaning.", "Where life becomes the medium.":"Where life becomes the medium.", "DEEPER":"DEEPER",
+    "The layers beneath the first view.":"The layers beneath the first view.", "Pieces that do not tell the whole story alone.":"Pieces that do not tell the whole story alone.", "Records, sources, and things that can be examined.":"Records, sources, and things that can be examined.", "The physical and human record.":"The physical and human record.",
+    "What has been preserved.":"What has been preserved.", "Where separate records begin to touch.":"Where separate records begin to touch.", "The thread you build by moving through what you find.":"The thread you build by moving through what you find.", "Your path through the World.":"Your path through the World.",
+    "WORLD THREADS":"WORLD THREADS", "Connections already present between records.":"Connections already present between records.", "CONNECTED RECORDS":"CONNECTED RECORDS", "What becomes related as you discover it.":"What becomes related as you discover it.",
+    "DISCOVERIES":"DISCOVERIES", "The marks your passage leaves behind.":"The marks your passage leaves behind.", "Different forms of the same life.":"Different forms of the same life.", "Sound, tracks, and musical work.":"Sound, tracks, and musical work.",
+    "Writing, poetry, and language.":"Writing, poetry, and language.", "Drawings, painting, photography, and film.":"Drawings, painting, photography, and film.", "Larger bodies of work.":"Larger bodies of work.", "The forms the World can take when something is kept.":"The forms the World can take when something is kept.",
+    "THE EYE":"THE EYE", "The part of the World that lets you look, listen, respond, and return.":"The part of the World that lets you look, listen, respond, and return.", "The screen as an active point of contact.":"The screen as an active point of contact.", "OBSERVE":"OBSERVE",
+    "FOLLOW":"FOLLOW", "RETURN":"RETURN", "Questions, evidence, and records that may not resolve cleanly.":"Questions, evidence, and records that may not resolve cleanly.", "EVIDENCE":"EVIDENCE",
+    "QUESTIONS":"QUESTIONS", "UNRESOLVED":"UNRESOLVED", "Preserved material that gives the World a memory.":"Preserved material that gives the World a memory.", "DOCUMENTS":"DOCUMENTS",
+    "PHOTOGRAPHS":"PHOTOGRAPHS", "AUDIO":"AUDIO", "VIDEO":"VIDEO", "PRESERVED RECORDS":"PRESERVED RECORDS",
+    "START HERE":"START HERE", "HOME / PLACE":"HOME / PLACE", "WHERE HOME AND THE WORLD INTERTWINE.":"WHERE HOME AND THE WORLD INTERTWINE.", "WHAT’S HERE":"WHAT’S HERE",
+    "Look around first. People, places, moments, objects and art can enter through what is actually here.":"Look around first. People, places, moments, objects and art can enter through what is actually here.", "WANDER":"WANDER", "Return to Montréal home.":"Return to Montréal home.", "Leave the immediate thread and see what exists beyond Home.":"Leave the immediate thread and see what exists beyond Home.",
+    "The World gets deeper as you move through it. Nothing here asks you to solve it.":"The World gets deeper as you move through it. Nothing here asks you to solve it.", "ATLAS // THE WORLD":"ATLAS // THE WORLD", "HOME IS A CENTER, NOT AN EDGE.":"HOME IS A CENTER, NOT AN EDGE.", "The globe is the first view. This is what its signal becomes when you enter it: a living set of places, people, moments and things connected around what you chose to notice.":"The globe is the first view. This is what its signal becomes when you enter it: a living set of places, people, moments and things connected around what you chose to notice.",
+    "PUBLIC RECORDS":"PUBLIC RECORDS", "PUBLIC LINKS":"PUBLIC LINKS", "HOME LINKS":"HOME LINKS", "direct connections":"direct connections",
+    "HOME LINK":"HOME LINK", "OBJECTS":"OBJECTS", "CONNECTIONS":"CONNECTIONS", "LOOK CLOSER":"LOOK CLOSER",
+    "PERSON":"PERSON", "LOCATION":"LOCATION", "OBJECT":"OBJECT", "BODY":"BODY",
+    "OPEN SPACE":"OPEN SPACE", "The World does not end at Montréal. It simply has not been filled in here yet.":"The World does not end at Montréal. It simply has not been filled in here yet.", "Places enter this threshold as they become part of the public World.":"Places enter this threshold as they become part of the public World.", "BEYOND HOME":"BEYOND HOME",
+    "THE WORLD OUTSIDE":"THE WORLD OUTSIDE", "Montréal is where the World is entered from. It is not where the World ends.":"Montréal is where the World is entered from. It is not where the World ends.", "A place beyond Home.":"A place beyond Home.", "THE WORLD KEPT GOING.":"THE WORLD KEPT GOING.",
+    "Things may be different from the last time you were here.":"Things may be different from the last time you were here.", "WHILE YOU WERE GONE":"WHILE YOU WERE GONE", "SOMETHING NEW IS HERE.":"SOMETHING NEW IS HERE.", "The World has a new public presence to discover.":"The World has a new public presence to discover.",
+    "SEE WHAT CHANGED":"SEE WHAT CHANGED", "YOUR LAST THREAD":"YOUR LAST THREAD", "You can continue from where you left off, or wander somewhere else.":"You can continue from where you left off, or wander somewhere else.", "RETURN TO IT":"RETURN TO IT",
+    "OR WANDER":"OR WANDER", "You do not have to follow the thread you left behind.":"You do not have to follow the thread you left behind.", "WANDER THE WORLD":"WANDER THE WORLD", "ANOTHER THREAD":"ANOTHER THREAD",
+    "Not everything needs a reason. You can follow this one simply because it is here.":"Not everything needs a reason. You can follow this one simply because it is here.", "FOLLOW IT":"FOLLOW IT", "THE WORLD MOVED.":"THE WORLD MOVED.", "changed since your last visit.":"changed since your last visit.",
+    "Weather":"Weather", "Temperature":"Temperature", "Season":"Season", "Light":"Light",
+    "Signal":"Signal", "UNDER THIS SKY":"UNDER THIS SKY", "DAYLIGHT":"DAYLIGHT", "NIGHT SKY":"NIGHT SKY",
+    "STARS":"STARS", "NEW MOON":"NEW MOON", "WAXING CRESCENT":"WAXING CRESCENT", "FIRST QUARTER":"FIRST QUARTER",
+    "WAXING GIBBOUS":"WAXING GIBBOUS", "FULL MOON":"FULL MOON", "WANING GIBBOUS":"WANING GIBBOUS", "LAST QUARTER":"LAST QUARTER",
+    "WANING CRESCENT":"WANING CRESCENT", "WINTER":"WINTER", "SPRING":"SPRING", "SUMMER":"SUMMER",
+    "AUTUMN":"AUTUMN", "FALL":"FALL", "Winter":"Winter", "Spring":"Spring",
+    "Summer":"Summer", "Autumn":"Autumn", "CLOUDY":"CLOUDY", "SNOW":"SNOW",
+    "RAIN":"RAIN", "FOG":"FOG", "Monday":"Monday", "Tuesday":"Tuesday",
+    "Wednesday":"Wednesday", "Thursday":"Thursday", "Friday":"Friday", "Saturday":"Saturday",
+    "Sunday":"Sunday", "January":"January", "February":"February", "March":"March",
+    "April":"April", "May":"May", "June":"June", "July":"July",
+    "August":"August", "September":"September", "October":"October", "November":"November",
+    "December":"December", "Live Montréal clock":"Live Montréal clock", "MONTRÉAL / HERE":"MONTRÉAL / HERE", "THE WORLD IS HERE.":"THE WORLD IS HERE.",
+    "MONTRÉAL / DISTRICTS":"MONTRÉAL / DISTRICTS", "DISTRICT":"DISTRICT", "DISTRICTS":"DISTRICTS", "LINKS":"LINKS",
+    "YOUR THREAD":"YOUR THREAD", "BACK ONE STEP":"BACK ONE STEP", "CLEAR THREAD":"CLEAR THREAD", "THREAD MAP":"THREAD MAP",
+    "DIRECT":"DIRECT", "CONNECTED BY":"CONNECTED BY", "PUBLIC RELATIONSHIPS":"PUBLIC RELATIONSHIPS", "START ANYWHERE.":"START ANYWHERE.",
+    "PUBLIC WEB":"PUBLIC WEB", "CONFLICTING RECORDS":"CONFLICTING RECORDS", "THREAD UNRESOLVED":"THREAD UNRESOLVED", "UNKNOWN CONNECTION":"UNKNOWN CONNECTION",
+    "THE RECORD CONNECTS THESE TWO POINTS. THE REASON REMAINS OPEN.":"THE RECORD CONNECTS THESE TWO POINTS. THE REASON REMAINS OPEN.", "WHERE THIS THREAD CAN GO":"WHERE THIS THREAD CAN GO", "NO NEXT PUBLIC CONNECTION IS ESTABLISHED YET.":"NO NEXT PUBLIC CONNECTION IS ESTABLISHED YET.", "WHY THIS CONNECTION EXISTS":"WHY THIS CONNECTION EXISTS",
+    "FOLLOW THREAD":"FOLLOW THREAD", "FOLLOW THE THREAD.":"FOLLOW THE THREAD.", "THE SPACE BETWEEN THINGS. START WITH ONE RECORD. FOLLOW WHERE IT LEADS.":"THE SPACE BETWEEN THINGS. START WITH ONE RECORD. FOLLOW WHERE IT LEADS.", "FIND A THREAD":"FIND A THREAD",
+    "People, places, moments, fragments…":"People, places, moments, fragments…", "ALL CONNECTIONS":"ALL CONNECTIONS", "PUBLIC CONNECTIONS":"PUBLIC CONNECTIONS", "BRING A FINDING THROUGH GLASS EYE":"BRING A FINDING THROUGH GLASS EYE",
+    "EVERYTHING CAN CONNECT. NOTHING CONNECTS WITHOUT A REASON.":"EVERYTHING CAN CONNECT. NOTHING CONNECTS WITHOUT A REASON.", "NO CONNECTIONS YET":"NO CONNECTIONS YET", "VERIFIED":"VERIFIED", "UNVERIFIED":"UNVERIFIED",
+    "place":"place", "person":"person", "moment":"moment", "object":"object",
+    "fragment":"fragment", "body":"body", "proof":"proof", "record":"record",
+    "archive":"archive", "investigation":"investigation", "THE CASE FILES / OPEN":"THE CASE FILES / OPEN", "QUESTIONS BEFORE ANSWERS.":"QUESTIONS BEFORE ANSWERS.",
+    "This is the place for questions that matter. A case can gather evidence, contradictions, sources, context and unresolved material without forcing a conclusion.":"This is the place for questions that matter. A case can gather evidence, contradictions, sources, context and unresolved material without forcing a conclusion.", "CHECK":"CHECK", "LEAVE":"LEAVE", "What does the record still not explain?":"What does the record still not explain?",
+    "What can be documented, sourced or reviewed?":"What can be documented, sourced or reviewed?", "What remains open without being turned into fact?":"What remains open without being turned into fact?", "OPEN CASE FILE":"OPEN CASE FILE", "OPEN CASE FILES":"OPEN CASE FILES",
+    "QUESTIONS STAY OPEN UNTIL THE RECORD CAN SUPPORT AN ANSWER.":"QUESTIONS STAY OPEN UNTIL THE RECORD CAN SUPPORT AN ANSWER.", "CONTRADICTIONS":"CONTRADICTIONS", "THE GLASS EYE":"THE GLASS EYE", "What you notice, hear and follow belongs to your journey here.":"What you notice, hear and follow belongs to your journey here.",
+    "SEE WHAT I SAW":"SEE WHAT I SAW", "FOLLOW MY THREAD":"FOLLOW MY THREAD", "RETURN TO THE WORLD":"RETURN TO THE WORLD", "ⓘ INFO":"ⓘ INFO",
+    "LAST SIGNAL":"LAST SIGNAL", "YOUR PATH":"YOUR PATH", "The Glass Eye is the audience eye: a place to look through the screen, follow what catches you, and leave with your own path.":"The Glass Eye is the audience eye: a place to look through the screen, follow what catches you, and leave with your own path.", "PLAY THE SIGNAL":"PLAY THE SIGNAL",
+    "YOU ARE BACK. YOUR PATH IS STILL HERE.":"YOU ARE BACK. YOUR PATH IS STILL HERE.", "YOUR PATH IS STILL HERE.":"YOUR PATH IS STILL HERE.", "YOU ARE HERE. NOTHING HAS BEEN DECIDED FOR YOU.":"YOU ARE HERE. NOTHING HAS BEEN DECIDED FOR YOU.", "NONE RECORDED":"NONE RECORDED",
+    "NO THREAD YET":"NO THREAD YET", "YOU LOOKED":"YOU LOOKED", "YOU LISTENED":"YOU LISTENED", "YOU FOLLOWED":"YOU FOLLOWED",
+    "YOU RETURNED":"YOU RETURNED", "YOU MOVED":"YOU MOVED", "VIEWER STATE IS LOCAL. PUBLIC RECORD IS APPROVED SEPARATELY.":"VIEWER STATE IS LOCAL. PUBLIC RECORD IS APPROVED SEPARATELY.", "PARTICIPATION / THE RECORD IS OPEN":"PARTICIPATION / THE RECORD IS OPEN",
+    "LEAVE SOMETHING BEHIND.":"LEAVE SOMETHING BEHIND.", "Post a comment, fan theory, finding, mention or media. Submissions are reviewed before anything enters the public record.":"Post a comment, fan theory, finding, mention or media. Submissions are reviewed before anything enters the public record.", "YOU NOTICE":"YOU NOTICE", "YOU SEND":"YOU SEND",
+    "WE REVIEW":"WE REVIEW", "CONTRIBUTE":"CONTRIBUTE", "Something catches your eye, ear or memory.":"Something catches your eye, ear or memory.", "Leave a theory, finding, mention, comment or media.":"Leave a theory, finding, mention, comment or media.",
+    "Approved material can enter the public record and create new connections.":"Approved material can enter the public record and create new connections.", "SUBMISSION TYPE":"SUBMISSION TYPE", "NAME / ALIAS":"NAME / ALIAS", "LOCATION / CONTEXT":"LOCATION / CONTEXT",
+    "YOUR CONTRIBUTION":"YOUR CONTRIBUTION", "UPLOAD PHOTO / VIDEO / AUDIO":"UPLOAD PHOTO / VIDEO / AUDIO", "What did you see, hear, find or think?":"What did you see, hear, find or think?", "SUBMIT TO THE GLASS EYE":"SUBMIT TO THE GLASS EYE",
+    "APPROVED PUBLIC CONTRIBUTIONS":"APPROVED PUBLIC CONTRIBUTIONS", "LOADING…":"LOADING…", "OPEN APPROVED MEDIA":"OPEN APPROVED MEDIA", "SENDING…":"SENDING…",
+    "Approved Glass Eye contribution":"Approved Glass Eye contribution", "Glass Eye primary YouTube window":"Glass Eye primary YouTube window", "Start with a place. See what it is connected to.":"Start with a place. See what it is connected to.", "Start in Parc-Extension":"Start in Parc-Extension",
+    "PLAYBACK STARTED. LISTEN.":"PLAYBACK STARTED. LISTEN.", "PLAYBACK PAUSED.":"PLAYBACK PAUSED.", "STARTING PLAYBACK. LISTEN.":"STARTING PLAYBACK. LISTEN.", "PLAYBACK COULD NOT START.":"PLAYBACK COULD NOT START.",
+    "YOU LOOKED. THAT IS NOW PART OF YOUR PATH.":"YOU LOOKED. THAT IS NOW PART OF YOUR PATH.", "YOU CHOSE A THREAD. FOLLOW IT OR LEAVE IT.":"YOU CHOSE A THREAD. FOLLOW IT OR LEAVE IT.", "YOU LEFT. THE EYE REMEMBERS YOUR SIDE OF THE SCREEN.":"YOU LEFT. THE EYE REMEMBERS YOUR SIDE OF THE SCREEN.", "Nothing is here yet.":"Still in the lab.",
+    "Nothing has been opened yet.":"Still in the lab.", "THE PUBLIC WEB IS QUIET":"STILL IN THE LAB", "NO PUBLIC THREADS HAVE BEEN ESTABLISHED HERE YET.":"STILL IN THE LAB.", "The system stays honest when a connection does not exist. Public findings can enter through Glass Eye and become a thread only after they earn a place in the record.":"Nothing is invented here. A finding can enter through Glass Eye and become a thread only after it earns a place in the record.",
+    "THE ARCHIVE IS BEING PRESERVED. PUBLIC TRACES WILL APPEAR WHEN THEY ENTER THE ARCHIVE.":"STILL IN THE LAB.", "NO APPROVED CONTRIBUTIONS YET.":"STILL IN THE LAB.", "NO APPROVED AUDIO IS AVAILABLE YET.":"STILL IN THE LAB.", "THE WORK EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.":"STILL IN THE LAB.",
+    "THE WORDS EXIST. THEY HAVE NOT BEEN TRANSMITTED HERE YET.":"STILL IN THE LAB.", "THE VISUAL WORK EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.":"STILL IN THE LAB.", "THE WORK IS BEING PREPARED.":"STILL IN THE LAB.", "NO PUBLIC WORK RECORDS YET.":"STILL IN THE LAB.",
+    "Nothing is visibly present yet.":"Still in the lab.", "NETWORK DENSITY":"HOW CONNECTED IT IS", "SELECT A NODE TO ENTER IT":"CHOOSE ONE TO ENTER", "ANY CONNECTED NODE":"ANYTHING CONNECTED",
+    "STARTING NODE":"WHERE YOU START", "Select a connected node to see its immediate neighbours. The map only draws relationships that the public record actually establishes.":"Choose something connected to see what sits beside it. The map only draws links the public record actually establishes.", "MONTRÉAL / SIGNAL FIELD / HERE":"MONTRÉAL / THE SIGNAL / HERE", "DISCOVER BY METADATA":"LOOK CLOSER",
+    "TRACE / CONNECTION LEDGER":"TRACE / THE CONNECTIONS", "EXPLORE THE NETWORK":"FOLLOW THE CONNECTIONS", "NODES":"POINTS", "LOCAL / PRIVATE / NON-CANONICAL":"YOURS ONLY · NOT PART OF THE RECORD",
+    "LOCAL · PRIVATE · NON-CANONICAL":"YOURS ONLY · NOT PART OF THE RECORD", "LOCAL MEMORY / NON-CANONICAL":"YOUR MEMORY · NOT PART OF THE RECORD", "VIEWER LAYER / LOCAL MEMORY":"YOUR SIDE / YOUR MEMORY", "GLASS EYE / PRIMARY WINDOW":"GLASS EYE / WATCH",
+    "ESCIE WORLD ENGINE":"THE WORLD", "PLAYER DISCOVERY · NOT CANONICAL PROOF":"YOU FOUND THIS · NOT PROOF", "NO CANON":"NOT PART OF THE RECORD", "NO CENTRAL HISTORY":"NO SINGLE HISTORY",
+    "RECEIVED. HELD FOR REVIEW — NOT CANON.":"RECEIVED. HELD FOR REVIEW.",
+    "INDEX":"INDEX",
+    "What is here right now":"What is here right now",
+    "WORK":"WORK",
+    "START":"START",
+    "MISS":"MISS",
+    "FRAGMENT":"FRAGMENT",
+    "Home.":"Home.",
+    "Return to the surface":"Return to the surface",
+    "Follow the thread":"Follow the thread",
+    "INVESTIGATIONS":"INVESTIGATIONS",
+    "MONTRÉAL / NOW":"MONTRÉAL / NOW",
+    "THE PARTICIPANT EYE":"THE PARTICIPANT EYE",
+    "PUBLIC TRACE":"PUBLIC TRACE",
+    "OPEN QUESTIONS":"OPEN QUESTIONS",
+    "THE FATHER / THE MAN / THE MONSTER":"THE FATHER / THE MAN / THE MONSTER",
+    "EXISTENCE":"EXISTENCE",
+    "PRESENCE":"PRESENCE",
+    "TIME":"TIME",
+    "LIFE":"LIFE",
+    "EXPERIENCE":"EXPERIENCE",
+    "INTERPRETATION":"INTERPRETATION",
+    "PERSPECTIVE":"PERSPECTIVE",
+    "VISITOR":"VISITOR",
+    "PARTICIPATION":"PARTICIPATION",
+    "MEMORY":"MEMORY",
+    "OUTSIDE WORLD":"OUTSIDE WORLD",
+    "CURRENT STATE":"CURRENT STATE",
+  },
+  fr: {
+    "SEE":"VOIR", "HEAR":"ENTENDRE", "READ":"LIRE", "GO":"ALLER",
+    "CONNECT":"SE CONNECTER", "MUSIC":"MUSIQUE", "PROJECTS":"PROJETS", "ARCHIVES":"ARCHIVES",
+    "CASE FILES":"DOSSIERS", "HOME · MONTRÉAL":"ACCUEIL · MONTRÉAL", "THE WORLD PLAYER":"LE LECTEUR DU MONDE", "PLAYER":"LECTEUR",
+    "ESCIE — rapper and artist from Montréal, Québec, Canada. A good person. I'm just not nice. The art speaks for itself. Still in the lab.":"ESCIE — rappeur et artiste de Montréal, Québec, Canada. Une bonne personne. Je ne suis simplement pas gentil. L’art parle de lui-même. Toujours dans le labo.", "THE PRESENT":"LE PRÉSENT", "CREATION":"CRÉATION", "THE SHARED WORLD":"LE MONDE PARTAGÉ",
+    "PRESERVED MEMORY":"MÉMOIRE PRÉSERVÉE", "EXAMINATION":"EXAMEN", "PERCEPTION":"PERCEPTION", "IDENTITY":"IDENTITÉ",
+    "A FIELD GUIDE TO THE WORLD":"UN GUIDE DU MONDE", "entries":"entrées", "Open":"Ouvrir", "Close":"Fermer",
+    "Return to":"Retourner à", "The current public signal.":"Le signal public actuel.", "Photography, writing, sound, film, drawing, painting, objects and experiments made from life.":"Photographie, écriture, son, film, dessin, peinture, objets et expériences faits à partir de la vie.", "The living geographic record. Montréal first; locations appear as the world progresses.":"Le registre vivant des lieux. Montréal d’abord; les lieux apparaissent à mesure que le monde avance.",
+    "See, hear, follow, miss, return — and leave something behind.":"Voir, entendre, suivre, manquer, revenir — et laisser quelque chose derrière.", "The visible network connecting public records, people, places and signals.":"Le réseau visible qui relie registres publics, personnes, lieux et signaux.", "Preserved traces, sources, images and records.":"Traces, sources, images et registres préservés.", "Open questions, approved evidence, contradictions and unresolved threads.":"Questions ouvertes, preuves approuvées, contradictions et fils non résolus.",
+    "The shared place where people, places, moments, objects, and art meet.":"Le lieu partagé où personnes, lieux, moments, objets et art se rencontrent.", "HOME / THE PLACE WHERE THE WORLD IS HERE.":"ACCUEIL / LE LIEU OÙ LE MONDE EST ICI.", "The people inside the World.":"Les personnes dans le monde.", "Places with memory, presence, and connection.":"Des lieux avec mémoire, présence et liens.",
+    "Moments that give the World its time.":"Les moments qui donnent son temps au monde.", "Physical things that carry meaning.":"Des choses physiques qui portent un sens.", "Where life becomes the medium.":"Là où la vie devient le médium.", "DEEPER":"PLUS LOIN",
+    "The layers beneath the first view.":"Les couches sous le premier regard.", "Pieces that do not tell the whole story alone.":"Des pièces qui, seules, ne racontent pas toute l’histoire.", "Records, sources, and things that can be examined.":"Registres, sources et choses qu’on peut examiner.", "The physical and human record.":"Le registre physique et humain.",
+    "What has been preserved.":"Ce qui a été préservé.", "Where separate records begin to touch.":"Là où des registres séparés commencent à se toucher.", "The thread you build by moving through what you find.":"Le fil que vous construisez en avançant dans ce que vous trouvez.", "Your path through the World.":"Votre parcours dans le monde.",
+    "WORLD THREADS":"FILS DU MONDE", "Connections already present between records.":"Les liens déjà présents entre les registres.", "CONNECTED RECORDS":"REGISTRES CONNECTÉS", "What becomes related as you discover it.":"Ce qui se relie à mesure que vous le découvrez.",
+    "DISCOVERIES":"DÉCOUVERTES", "The marks your passage leaves behind.":"Les marques que votre passage laisse derrière.", "Different forms of the same life.":"Différentes formes de la même vie.", "Sound, tracks, and musical work.":"Son, morceaux et travail musical.",
+    "Writing, poetry, and language.":"Écriture, poésie et langue.", "Drawings, painting, photography, and film.":"Dessins, peinture, photographie et film.", "Larger bodies of work.":"Des corpus d’œuvres plus vastes.", "The forms the World can take when something is kept.":"Les formes que le monde peut prendre quand quelque chose est gardé.",
+    "THE EYE":"L’ŒIL", "The part of the World that lets you look, listen, respond, and return.":"La partie du monde qui vous laisse regarder, écouter, répondre et revenir.", "The screen as an active point of contact.":"L’écran comme point de contact actif.", "OBSERVE":"OBSERVER",
+    "FOLLOW":"SUIVRE", "RETURN":"RETOUR", "Questions, evidence, and records that may not resolve cleanly.":"Questions, preuves et registres qui ne se résolvent peut-être pas nettement.", "EVIDENCE":"PREUVES",
+    "QUESTIONS":"QUESTIONS", "UNRESOLVED":"NON RÉSOLU", "Preserved material that gives the World a memory.":"Le matériel préservé qui donne une mémoire au monde.", "DOCUMENTS":"DOCUMENTS",
+    "PHOTOGRAPHS":"PHOTOGRAPHIES", "AUDIO":"AUDIO", "VIDEO":"VIDÉO", "PRESERVED RECORDS":"REGISTRES PRÉSERVÉS",
+    "START HERE":"COMMENCER ICI", "HOME / PLACE":"ACCUEIL / LIEU", "WHERE HOME AND THE WORLD INTERTWINE.":"LÀ OÙ L’ACCUEIL ET LE MONDE S’ENTRECROISENT.", "WHAT’S HERE":"CE QUI EST ICI",
+    "Look around first. People, places, moments, objects and art can enter through what is actually here.":"Regardez d’abord autour de vous. Personnes, lieux, moments, objets et art peuvent entrer par ce qui est vraiment ici.", "WANDER":"ERRER", "Return to Montréal home.":"Retourner à l’accueil de Montréal.", "Leave the immediate thread and see what exists beyond Home.":"Quittez le fil immédiat et voyez ce qui existe au-delà de l’accueil.",
+    "The World gets deeper as you move through it. Nothing here asks you to solve it.":"Le monde devient plus profond à mesure que vous y avancez. Rien ici ne vous demande de le résoudre.", "ATLAS // THE WORLD":"ATLAS // LE MONDE", "HOME IS A CENTER, NOT AN EDGE.":"L’ACCUEIL EST UN CENTRE, PAS UN BORD.", "The globe is the first view. This is what its signal becomes when you enter it: a living set of places, people, moments and things connected around what you chose to notice.":"Le globe est le premier regard. Voici ce que son signal devient quand vous y entrez : un ensemble vivant de lieux, de personnes, de moments et de choses reliés autour de ce que vous avez choisi de remarquer.",
+    "PUBLIC RECORDS":"REGISTRES PUBLICS", "PUBLIC LINKS":"LIENS PUBLICS", "HOME LINKS":"LIENS À L’ACCUEIL", "direct connections":"liens directs",
+    "HOME LINK":"LIEN À L’ACCUEIL", "OBJECTS":"OBJETS", "CONNECTIONS":"CONNEXIONS", "LOOK CLOSER":"REGARDER DE PLUS PRÈS",
+    "PERSON":"PERSONNE", "LOCATION":"LIEU", "OBJECT":"OBJET", "BODY":"ENSEMBLE",
+    "OPEN SPACE":"ESPACE OUVERT", "The World does not end at Montréal. It simply has not been filled in here yet.":"Le monde ne s’arrête pas à Montréal. Il n’a simplement pas encore été rempli ici.", "Places enter this threshold as they become part of the public World.":"Les lieux entrent par ce seuil à mesure qu’ils font partie du monde public.", "BEYOND HOME":"AU-DELÀ DE L’ACCUEIL",
+    "THE WORLD OUTSIDE":"LE MONDE DEHORS", "Montréal is where the World is entered from. It is not where the World ends.":"C’est depuis Montréal qu’on entre dans le monde. Ce n’est pas là que le monde se termine.", "A place beyond Home.":"Un lieu au-delà de l’accueil.", "THE WORLD KEPT GOING.":"LE MONDE A CONTINUÉ.",
+    "Things may be different from the last time you were here.":"Les choses ont peut-être changé depuis votre dernière visite.", "WHILE YOU WERE GONE":"PENDANT VOTRE ABSENCE", "SOMETHING NEW IS HERE.":"QUELQUE CHOSE DE NOUVEAU EST ICI.", "The World has a new public presence to discover.":"Le monde a une nouvelle présence publique à découvrir.",
+    "SEE WHAT CHANGED":"VOIR CE QUI A CHANGÉ", "YOUR LAST THREAD":"VOTRE DERNIER FIL", "You can continue from where you left off, or wander somewhere else.":"Vous pouvez continuer là où vous vous étiez arrêté, ou errer ailleurs.", "RETURN TO IT":"Y RETOURNER",
+    "OR WANDER":"OU ERRER", "You do not have to follow the thread you left behind.":"Vous n’avez pas à suivre le fil que vous avez laissé derrière.", "WANDER THE WORLD":"ERRER DANS LE MONDE", "ANOTHER THREAD":"UN AUTRE FIL",
+    "Not everything needs a reason. You can follow this one simply because it is here.":"Tout n’a pas besoin d’une raison. Vous pouvez suivre celui-ci simplement parce qu’il est ici.", "FOLLOW IT":"LE SUIVRE", "THE WORLD MOVED.":"LE MONDE A BOUGÉ.", "changed since your last visit.":"a changé depuis votre dernière visite.",
+    "Weather":"Météo", "Temperature":"Température", "Season":"Saison", "Light":"Lumière",
+    "Signal":"Signal", "UNDER THIS SKY":"SOUS CE CIEL", "DAYLIGHT":"LUMIÈRE DU JOUR", "NIGHT SKY":"CIEL DE NUIT",
+    "STARS":"ÉTOILES", "NEW MOON":"NOUVELLE LUNE", "WAXING CRESCENT":"PREMIER CROISSANT", "FIRST QUARTER":"PREMIER QUARTIER",
+    "WAXING GIBBOUS":"GIBBEUSE CROISSANTE", "FULL MOON":"PLEINE LUNE", "WANING GIBBOUS":"GIBBEUSE DÉCROISSANTE", "LAST QUARTER":"DERNIER QUARTIER",
+    "WANING CRESCENT":"DERNIER CROISSANT", "WINTER":"HIVER", "SPRING":"PRINTEMPS", "SUMMER":"ÉTÉ",
+    "AUTUMN":"AUTOMNE", "FALL":"AUTOMNE", "Winter":"Hiver", "Spring":"Printemps",
+    "Summer":"Été", "Autumn":"Automne", "CLOUDY":"NUAGEUX", "SNOW":"NEIGE",
+    "RAIN":"PLUIE", "FOG":"BROUILLARD", "Monday":"lundi", "Tuesday":"mardi",
+    "Wednesday":"mercredi", "Thursday":"jeudi", "Friday":"vendredi", "Saturday":"samedi",
+    "Sunday":"dimanche", "January":"janvier", "February":"février", "March":"mars",
+    "April":"avril", "May":"mai", "June":"juin", "July":"juillet",
+    "August":"août", "September":"septembre", "October":"octobre", "November":"novembre",
+    "December":"décembre", "Live Montréal clock":"Horloge de Montréal en direct", "MONTRÉAL / HERE":"MONTRÉAL / ICI", "THE WORLD IS HERE.":"LE MONDE EST ICI.",
+    "MONTRÉAL / DISTRICTS":"MONTRÉAL / QUARTIERS", "DISTRICT":"QUARTIER", "DISTRICTS":"QUARTIERS", "LINKS":"LIENS",
+    "YOUR THREAD":"VOTRE FIL", "BACK ONE STEP":"RECULER D’UN PAS", "CLEAR THREAD":"EFFACER LE FIL", "THREAD MAP":"CARTE DU FIL",
+    "DIRECT":"DIRECTES", "CONNECTED BY":"RELIÉ PAR", "PUBLIC RELATIONSHIPS":"LIENS PUBLICS", "START ANYWHERE.":"COMMENCEZ N’IMPORTE OÙ.",
+    "PUBLIC WEB":"TOILE PUBLIQUE", "CONFLICTING RECORDS":"REGISTRES CONTRADICTOIRES", "THREAD UNRESOLVED":"FIL NON RÉSOLU", "UNKNOWN CONNECTION":"LIEN INCONNU",
+    "THE RECORD CONNECTS THESE TWO POINTS. THE REASON REMAINS OPEN.":"LE REGISTRE RELIE CES DEUX POINTS. LA RAISON RESTE OUVERTE.", "WHERE THIS THREAD CAN GO":"OÙ CE FIL PEUT ALLER", "NO NEXT PUBLIC CONNECTION IS ESTABLISHED YET.":"AUCUN PROCHAIN LIEN PUBLIC N’EST ENCORE ÉTABLI.", "WHY THIS CONNECTION EXISTS":"POURQUOI CE LIEN EXISTE",
+    "FOLLOW THREAD":"SUIVRE LE FIL", "FOLLOW THE THREAD.":"SUIVEZ LE FIL.", "THE SPACE BETWEEN THINGS. START WITH ONE RECORD. FOLLOW WHERE IT LEADS.":"L’ESPACE ENTRE LES CHOSES. COMMENCEZ PAR UN REGISTRE. SUIVEZ OÙ IL MÈNE.", "FIND A THREAD":"TROUVER UN FIL",
+    "People, places, moments, fragments…":"Personnes, lieux, moments, fragments…", "ALL CONNECTIONS":"TOUTES LES CONNEXIONS", "PUBLIC CONNECTIONS":"LIENS PUBLICS", "BRING A FINDING THROUGH GLASS EYE":"APPORTER UNE DÉCOUVERTE VIA L’ŒIL DE VERRE",
+    "EVERYTHING CAN CONNECT. NOTHING CONNECTS WITHOUT A REASON.":"TOUT PEUT SE RELIER. RIEN NE SE RELIE SANS RAISON.", "NO CONNECTIONS YET":"AUCUN LIEN POUR L’INSTANT", "VERIFIED":"VÉRIFIÉ", "UNVERIFIED":"NON VÉRIFIÉ",
+    "place":"lieu", "person":"personne", "moment":"moment", "object":"objet",
+    "fragment":"fragment", "body":"ensemble", "proof":"preuve", "record":"registre",
+    "archive":"archive", "investigation":"dossier", "THE CASE FILES / OPEN":"LES DOSSIERS / OUVERTS", "QUESTIONS BEFORE ANSWERS.":"LES QUESTIONS AVANT LES RÉPONSES.",
+    "This is the place for questions that matter. A case can gather evidence, contradictions, sources, context and unresolved material without forcing a conclusion.":"C’est le lieu des questions qui comptent. Un dossier peut rassembler preuves, contradictions, sources, contexte et matériel non résolu sans forcer de conclusion.", "CHECK":"VÉRIFIER", "LEAVE":"LAISSER", "What does the record still not explain?":"Qu’est-ce que le registre n’explique toujours pas?",
+    "What can be documented, sourced or reviewed?":"Qu’est-ce qui peut être documenté, sourcé ou examiné?", "What remains open without being turned into fact?":"Qu’est-ce qui reste ouvert sans devenir un fait?", "OPEN CASE FILE":"DOSSIER OUVERT", "OPEN CASE FILES":"DOSSIERS OUVERTS",
+    "QUESTIONS STAY OPEN UNTIL THE RECORD CAN SUPPORT AN ANSWER.":"LES QUESTIONS RESTENT OUVERTES JUSQU’À CE QUE LE REGISTRE PUISSE SOUTENIR UNE RÉPONSE.", "CONTRADICTIONS":"CONTRADICTIONS", "THE GLASS EYE":"L’ŒIL DE VERRE", "What you notice, hear and follow belongs to your journey here.":"Ce que vous remarquez, entendez et suivez appartient à votre parcours ici.",
+    "SEE WHAT I SAW":"VOIR CE QUE J’AI VU", "FOLLOW MY THREAD":"SUIVRE MON FIL", "RETURN TO THE WORLD":"RETOURNER AU MONDE", "ⓘ INFO":"ⓘ INFOS",
+    "LAST SIGNAL":"DERNIER SIGNAL", "YOUR PATH":"VOTRE PARCOURS", "The Glass Eye is the audience eye: a place to look through the screen, follow what catches you, and leave with your own path.":"L’Œil de verre est l’œil du public : un lieu pour regarder à travers l’écran, suivre ce qui vous attrape et repartir avec votre propre parcours.", "PLAY THE SIGNAL":"ÉCOUTER LE SIGNAL",
+    "YOU ARE BACK. YOUR PATH IS STILL HERE.":"VOUS ÊTES DE RETOUR. VOTRE PARCOURS EST TOUJOURS ICI.", "YOUR PATH IS STILL HERE.":"VOTRE PARCOURS EST TOUJOURS ICI.", "YOU ARE HERE. NOTHING HAS BEEN DECIDED FOR YOU.":"VOUS ÊTES ICI. RIEN N’A ÉTÉ DÉCIDÉ POUR VOUS.", "NONE RECORDED":"RIEN D’ENREGISTRÉ",
+    "NO THREAD YET":"AUCUN FIL POUR L’INSTANT", "YOU LOOKED":"VOUS AVEZ REGARDÉ", "YOU LISTENED":"VOUS AVEZ ÉCOUTÉ", "YOU FOLLOWED":"VOUS AVEZ SUIVI",
+    "YOU RETURNED":"VOUS ÊTES REVENU", "YOU MOVED":"VOUS AVEZ BOUGÉ", "VIEWER STATE IS LOCAL. PUBLIC RECORD IS APPROVED SEPARATELY.":"VOTRE PARCOURS RESTE SUR CET APPAREIL. LE REGISTRE PUBLIC EST APPROUVÉ SÉPARÉMENT.", "PARTICIPATION / THE RECORD IS OPEN":"PARTICIPATION / LE REGISTRE EST OUVERT",
+    "LEAVE SOMETHING BEHIND.":"LAISSEZ QUELQUE CHOSE DERRIÈRE.", "Post a comment, fan theory, finding, mention or media. Submissions are reviewed before anything enters the public record.":"Publiez un commentaire, une théorie, une découverte, une mention ou un média. Les contributions sont examinées avant que quoi que ce soit entre dans le registre public.", "YOU NOTICE":"VOUS REMARQUEZ", "YOU SEND":"VOUS ENVOYEZ",
+    "WE REVIEW":"NOUS EXAMINONS", "CONTRIBUTE":"CONTRIBUER", "Something catches your eye, ear or memory.":"Quelque chose attrape votre œil, votre oreille ou votre mémoire.", "Leave a theory, finding, mention, comment or media.":"Laissez une théorie, une découverte, une mention, un commentaire ou un média.",
+    "Approved material can enter the public record and create new connections.":"Le matériel approuvé peut entrer dans le registre public et créer de nouveaux liens.", "SUBMISSION TYPE":"TYPE DE CONTRIBUTION", "NAME / ALIAS":"NOM / ALIAS", "LOCATION / CONTEXT":"LIEU / CONTEXTE",
+    "YOUR CONTRIBUTION":"VOTRE CONTRIBUTION", "UPLOAD PHOTO / VIDEO / AUDIO":"TÉLÉVERSER PHOTO / VIDÉO / AUDIO", "What did you see, hear, find or think?":"Qu’avez-vous vu, entendu, trouvé ou pensé?", "SUBMIT TO THE GLASS EYE":"ENVOYER À L’ŒIL DE VERRE",
+    "APPROVED PUBLIC CONTRIBUTIONS":"CONTRIBUTIONS PUBLIQUES APPROUVÉES", "LOADING…":"CHARGEMENT…", "OPEN APPROVED MEDIA":"OUVRIR LE MÉDIA APPROUVÉ", "SENDING…":"ENVOI…",
+    "Approved Glass Eye contribution":"Contribution approuvée de l’Œil de verre", "Glass Eye primary YouTube window":"Fenêtre YouTube principale de l’Œil de verre", "Start with a place. See what it is connected to.":"Commencez par un lieu. Voyez à quoi il est relié.", "Start in Parc-Extension":"Commencer à Parc-Extension",
+    "PLAYBACK STARTED. LISTEN.":"LECTURE COMMENCÉE. ÉCOUTEZ.", "PLAYBACK PAUSED.":"LECTURE EN PAUSE.", "STARTING PLAYBACK. LISTEN.":"DÉBUT DE LA LECTURE. ÉCOUTEZ.", "PLAYBACK COULD NOT START.":"LA LECTURE N’A PAS PU COMMENCER.",
+    "YOU LOOKED. THAT IS NOW PART OF YOUR PATH.":"VOUS AVEZ REGARDÉ. CELA FAIT MAINTENANT PARTIE DE VOTRE PARCOURS.", "YOU CHOSE A THREAD. FOLLOW IT OR LEAVE IT.":"VOUS AVEZ CHOISI UN FIL. SUIVEZ-LE OU LAISSEZ-LE.", "YOU LEFT. THE EYE REMEMBERS YOUR SIDE OF THE SCREEN.":"VOUS ÊTES PARTI. L’ŒIL SE SOUVIENT DE VOTRE CÔTÉ DE L’ÉCRAN.", "Nothing is here yet.":"Toujours dans le labo.",
+    "Nothing has been opened yet.":"Toujours dans le labo.", "THE PUBLIC WEB IS QUIET":"TOUJOURS DANS LE LABO", "NO PUBLIC THREADS HAVE BEEN ESTABLISHED HERE YET.":"TOUJOURS DANS LE LABO.", "The system stays honest when a connection does not exist. Public findings can enter through Glass Eye and become a thread only after they earn a place in the record.":"Rien n’est inventé ici. Une découverte peut entrer par l’Œil de verre et devenir un fil seulement après avoir gagné sa place dans le registre.",
+    "THE ARCHIVE IS BEING PRESERVED. PUBLIC TRACES WILL APPEAR WHEN THEY ENTER THE ARCHIVE.":"TOUJOURS DANS LE LABO.", "NO APPROVED CONTRIBUTIONS YET.":"TOUJOURS DANS LE LABO.", "NO APPROVED AUDIO IS AVAILABLE YET.":"TOUJOURS DANS LE LABO.", "THE WORK EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.":"TOUJOURS DANS LE LABO.",
+    "THE WORDS EXIST. THEY HAVE NOT BEEN TRANSMITTED HERE YET.":"TOUJOURS DANS LE LABO.", "THE VISUAL WORK EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.":"TOUJOURS DANS LE LABO.", "THE WORK IS BEING PREPARED.":"TOUJOURS DANS LE LABO.", "NO PUBLIC WORK RECORDS YET.":"TOUJOURS DANS LE LABO.",
+    "Nothing is visibly present yet.":"Toujours dans le labo.", "NETWORK DENSITY":"À QUEL POINT TOUT EST RELIÉ", "SELECT A NODE TO ENTER IT":"CHOISISSEZ-EN UN POUR ENTRER", "ANY CONNECTED NODE":"TOUT CE QUI EST RELIÉ",
+    "STARTING NODE":"POINT DE DÉPART", "Select a connected node to see its immediate neighbours. The map only draws relationships that the public record actually establishes.":"Choisissez quelque chose de relié pour voir ce qui se trouve à côté. La carte ne trace que les liens que le registre public établit vraiment.", "MONTRÉAL / SIGNAL FIELD / HERE":"MONTRÉAL / LE SIGNAL / ICI", "DISCOVER BY METADATA":"REGARDER DE PLUS PRÈS",
+    "TRACE / CONNECTION LEDGER":"TRACE / LES LIENS", "EXPLORE THE NETWORK":"SUIVRE LES LIENS", "NODES":"POINTS", "LOCAL / PRIVATE / NON-CANONICAL":"À VOUS SEUL · HORS DU REGISTRE",
+    "LOCAL · PRIVATE · NON-CANONICAL":"À VOUS SEUL · HORS DU REGISTRE", "LOCAL MEMORY / NON-CANONICAL":"VOTRE MÉMOIRE · HORS DU REGISTRE", "VIEWER LAYER / LOCAL MEMORY":"VOTRE CÔTÉ / VOTRE MÉMOIRE", "GLASS EYE / PRIMARY WINDOW":"ŒIL DE VERRE / REGARDER",
+    "ESCIE WORLD ENGINE":"LE MONDE", "PLAYER DISCOVERY · NOT CANONICAL PROOF":"VOUS AVEZ TROUVÉ CECI · PAS UNE PREUVE", "NO CANON":"HORS DU REGISTRE", "NO CENTRAL HISTORY":"AUCUNE HISTOIRE UNIQUE",
+    "RECEIVED. HELD FOR REVIEW — NOT CANON.":"REÇU. EN ATTENTE DE RÉVISION.",
+    "INDEX":"INDEX",
+    "What is here right now":"Ce qui est ici en ce moment",
+    "WORK":"ŒUVRE",
+    "START":"DÉPART",
+    "MISS":"MANQUER",
+    "FRAGMENT":"FRAGMENT",
+    "Home.":"Chez nous.",
+    "Return to the surface":"Retourner à la surface",
+    "Follow the thread":"Suivre le fil",
+    "INVESTIGATIONS":"DOSSIERS",
+    "MONTRÉAL / NOW":"MONTRÉAL / MAINTENANT",
+    "THE PARTICIPANT EYE":"L’ŒIL DU PUBLIC",
+    "PUBLIC TRACE":"TRACE PUBLIQUE",
+    "OPEN QUESTIONS":"QUESTIONS OUVERTES",
+    "THE FATHER / THE MAN / THE MONSTER":"LE PÈRE / L’HOMME / LE MONSTRE",
+    "EXISTENCE":"EXISTENCE",
+    "PRESENCE":"PRÉSENCE",
+    "TIME":"TEMPS",
+    "LIFE":"VIE",
+    "EXPERIENCE":"EXPÉRIENCE",
+    "INTERPRETATION":"INTERPRÉTATION",
+    "PERSPECTIVE":"PERSPECTIVE",
+    "VISITOR":"VISITEUR",
+    "PARTICIPATION":"PARTICIPATION",
+    "MEMORY":"MÉMOIRE",
+    "OUTSIDE WORLD":"MONDE EXTÉRIEUR",
+    "CURRENT STATE":"ÉTAT ACTUEL",
+  },
+  es: {
+    "SEE":"VER", "HEAR":"OÍR", "READ":"LEER", "GO":"IR",
+    "CONNECT":"CONECTAR", "MUSIC":"MÚSICA", "PROJECTS":"PROYECTOS", "ARCHIVES":"ARCHIVOS",
+    "CASE FILES":"EXPEDIENTES", "HOME · MONTRÉAL":"HOGAR · MONTRÉAL", "THE WORLD PLAYER":"EL REPRODUCTOR DEL MUNDO", "PLAYER":"REPRODUCTOR",
+    "ESCIE — rapper and artist from Montréal, Québec, Canada. A good person. I'm just not nice. The art speaks for itself. Still in the lab.":"ESCIE — rapero y artista de Montréal, Québec, Canadá. Una buena persona. Simplemente no soy amable. El arte habla por sí mismo. Sigue en el laboratorio.", "THE PRESENT":"EL PRESENTE", "CREATION":"CREACIÓN", "THE SHARED WORLD":"EL MUNDO COMPARTIDO",
+    "PRESERVED MEMORY":"MEMORIA PRESERVADA", "EXAMINATION":"EXAMEN", "PERCEPTION":"PERCEPCIÓN", "IDENTITY":"IDENTIDAD",
+    "A FIELD GUIDE TO THE WORLD":"UNA GUÍA DEL MUNDO", "entries":"entradas", "Open":"Abrir", "Close":"Cerrar",
+    "Return to":"Volver a", "The current public signal.":"La señal pública actual.", "Photography, writing, sound, film, drawing, painting, objects and experiments made from life.":"Fotografía, escritura, sonido, cine, dibujo, pintura, objetos y experimentos hechos desde la vida.", "The living geographic record. Montréal first; locations appear as the world progresses.":"El registro vivo de los lugares. Montréal primero; los lugares aparecen a medida que el mundo avanza.",
+    "See, hear, follow, miss, return — and leave something behind.":"Ver, oír, seguir, perder, volver — y dejar algo atrás.", "The visible network connecting public records, people, places and signals.":"La red visible que conecta registros públicos, personas, lugares y señales.", "Preserved traces, sources, images and records.":"Huellas, fuentes, imágenes y registros preservados.", "Open questions, approved evidence, contradictions and unresolved threads.":"Preguntas abiertas, pruebas aprobadas, contradicciones e hilos sin resolver.",
+    "The shared place where people, places, moments, objects, and art meet.":"El lugar compartido donde se encuentran personas, lugares, momentos, objetos y arte.", "HOME / THE PLACE WHERE THE WORLD IS HERE.":"HOGAR / EL LUGAR DONDE EL MUNDO ESTÁ AQUÍ.", "The people inside the World.":"Las personas dentro del mundo.", "Places with memory, presence, and connection.":"Lugares con memoria, presencia y conexión.",
+    "Moments that give the World its time.":"Los momentos que le dan su tiempo al mundo.", "Physical things that carry meaning.":"Cosas físicas que cargan significado.", "Where life becomes the medium.":"Donde la vida se convierte en el medio.", "DEEPER":"MÁS PROFUNDO",
+    "The layers beneath the first view.":"Las capas bajo la primera mirada.", "Pieces that do not tell the whole story alone.":"Piezas que solas no cuentan toda la historia.", "Records, sources, and things that can be examined.":"Registros, fuentes y cosas que se pueden examinar.", "The physical and human record.":"El registro físico y humano.",
+    "What has been preserved.":"Lo que se ha preservado.", "Where separate records begin to touch.":"Donde registros separados empiezan a tocarse.", "The thread you build by moving through what you find.":"El hilo que construyes al moverte por lo que encuentras.", "Your path through the World.":"Tu recorrido por el mundo.",
+    "WORLD THREADS":"HILOS DEL MUNDO", "Connections already present between records.":"Las conexiones ya presentes entre registros.", "CONNECTED RECORDS":"REGISTROS CONECTADOS", "What becomes related as you discover it.":"Lo que se conecta a medida que lo descubres.",
+    "DISCOVERIES":"DESCUBRIMIENTOS", "The marks your passage leaves behind.":"Las marcas que deja tu paso.", "Different forms of the same life.":"Formas distintas de la misma vida.", "Sound, tracks, and musical work.":"Sonido, pistas y trabajo musical.",
+    "Writing, poetry, and language.":"Escritura, poesía y lenguaje.", "Drawings, painting, photography, and film.":"Dibujos, pintura, fotografía y cine.", "Larger bodies of work.":"Obras más grandes.", "The forms the World can take when something is kept.":"Las formas que el mundo puede tomar cuando algo se guarda.",
+    "THE EYE":"EL OJO", "The part of the World that lets you look, listen, respond, and return.":"La parte del mundo que te deja mirar, escuchar, responder y volver.", "The screen as an active point of contact.":"La pantalla como punto de contacto activo.", "OBSERVE":"OBSERVAR",
+    "FOLLOW":"SEGUIR", "RETURN":"VOLVER", "Questions, evidence, and records that may not resolve cleanly.":"Preguntas, pruebas y registros que quizá no se resuelvan limpiamente.", "EVIDENCE":"PRUEBAS",
+    "QUESTIONS":"PREGUNTAS", "UNRESOLVED":"SIN RESOLVER", "Preserved material that gives the World a memory.":"El material preservado que le da memoria al mundo.", "DOCUMENTS":"DOCUMENTOS",
+    "PHOTOGRAPHS":"FOTOGRAFÍAS", "AUDIO":"AUDIO", "VIDEO":"VIDEO", "PRESERVED RECORDS":"REGISTROS PRESERVADOS",
+    "START HERE":"EMPEZAR AQUÍ", "HOME / PLACE":"HOGAR / LUGAR", "WHERE HOME AND THE WORLD INTERTWINE.":"DONDE EL HOGAR Y EL MUNDO SE ENTRELAZAN.", "WHAT’S HERE":"LO QUE HAY AQUÍ",
+    "Look around first. People, places, moments, objects and art can enter through what is actually here.":"Mira primero a tu alrededor. Personas, lugares, momentos, objetos y arte pueden entrar por lo que realmente está aquí.", "WANDER":"VAGAR", "Return to Montréal home.":"Volver al hogar de Montréal.", "Leave the immediate thread and see what exists beyond Home.":"Deja el hilo inmediato y mira lo que existe más allá del hogar.",
+    "The World gets deeper as you move through it. Nothing here asks you to solve it.":"El mundo se hace más profundo a medida que lo recorres. Nada aquí te pide resolverlo.", "ATLAS // THE WORLD":"ATLAS // EL MUNDO", "HOME IS A CENTER, NOT AN EDGE.":"EL HOGAR ES UN CENTRO, NO UN BORDE.", "The globe is the first view. This is what its signal becomes when you enter it: a living set of places, people, moments and things connected around what you chose to notice.":"El globo es la primera mirada. Esto es lo que su señal se vuelve cuando entras: un conjunto vivo de lugares, personas, momentos y cosas conectados alrededor de lo que elegiste notar.",
+    "PUBLIC RECORDS":"REGISTROS PÚBLICOS", "PUBLIC LINKS":"ENLACES PÚBLICOS", "HOME LINKS":"ENLACES AL HOGAR", "direct connections":"conexiones directas",
+    "HOME LINK":"ENLACE AL HOGAR", "OBJECTS":"OBJETOS", "CONNECTIONS":"CONEXIONES", "LOOK CLOSER":"MIRAR DE CERCA",
+    "PERSON":"PERSONA", "LOCATION":"UBICACIÓN", "OBJECT":"OBJETO", "BODY":"CUERPO",
+    "OPEN SPACE":"ESPACIO ABIERTO", "The World does not end at Montréal. It simply has not been filled in here yet.":"El mundo no termina en Montréal. Simplemente aún no se ha llenado aquí.", "Places enter this threshold as they become part of the public World.":"Los lugares entran por este umbral a medida que forman parte del mundo público.", "BEYOND HOME":"MÁS ALLÁ DEL HOGAR",
+    "THE WORLD OUTSIDE":"EL MUNDO DE AFUERA", "Montréal is where the World is entered from. It is not where the World ends.":"Montréal es desde donde se entra al mundo. No es donde el mundo termina.", "A place beyond Home.":"Un lugar más allá del hogar.", "THE WORLD KEPT GOING.":"EL MUNDO SIGUIÓ.",
+    "Things may be different from the last time you were here.":"Las cosas pueden ser distintas desde la última vez que estuviste aquí.", "WHILE YOU WERE GONE":"MIENTRAS NO ESTABAS", "SOMETHING NEW IS HERE.":"ALGO NUEVO ESTÁ AQUÍ.", "The World has a new public presence to discover.":"El mundo tiene una nueva presencia pública por descubrir.",
+    "SEE WHAT CHANGED":"VER QUÉ CAMBIÓ", "YOUR LAST THREAD":"TU ÚLTIMO HILO", "You can continue from where you left off, or wander somewhere else.":"Puedes seguir desde donde lo dejaste, o vagar a otro lugar.", "RETURN TO IT":"VOLVER A ÉL",
+    "OR WANDER":"O VAGAR", "You do not have to follow the thread you left behind.":"No tienes que seguir el hilo que dejaste atrás.", "WANDER THE WORLD":"VAGAR POR EL MUNDO", "ANOTHER THREAD":"OTRO HILO",
+    "Not everything needs a reason. You can follow this one simply because it is here.":"No todo necesita una razón. Puedes seguir este simplemente porque está aquí.", "FOLLOW IT":"SEGUIRLO", "THE WORLD MOVED.":"EL MUNDO SE MOVIÓ.", "changed since your last visit.":"cambió desde tu última visita.",
+    "Weather":"Clima", "Temperature":"Temperatura", "Season":"Estación", "Light":"Luz",
+    "Signal":"Señal", "UNDER THIS SKY":"BAJO ESTE CIELO", "DAYLIGHT":"LUZ DEL DÍA", "NIGHT SKY":"CIELO NOCTURNO",
+    "STARS":"ESTRELLAS", "NEW MOON":"LUNA NUEVA", "WAXING CRESCENT":"LUNA CRECIENTE", "FIRST QUARTER":"CUARTO CRECIENTE",
+    "WAXING GIBBOUS":"GIBOSA CRECIENTE", "FULL MOON":"LUNA LLENA", "WANING GIBBOUS":"GIBOSA MENGUANTE", "LAST QUARTER":"CUARTO MENGUANTE",
+    "WANING CRESCENT":"LUNA MENGUANTE", "WINTER":"INVIERNO", "SPRING":"PRIMAVERA", "SUMMER":"VERANO",
+    "AUTUMN":"OTOÑO", "FALL":"OTOÑO", "Winter":"Invierno", "Spring":"Primavera",
+    "Summer":"Verano", "Autumn":"Otoño", "CLOUDY":"NUBLADO", "SNOW":"NIEVE",
+    "RAIN":"LLUVIA", "FOG":"NIEBLA", "Monday":"lunes", "Tuesday":"martes",
+    "Wednesday":"miércoles", "Thursday":"jueves", "Friday":"viernes", "Saturday":"sábado",
+    "Sunday":"domingo", "January":"enero", "February":"febrero", "March":"marzo",
+    "April":"abril", "May":"mayo", "June":"junio", "July":"julio",
+    "August":"agosto", "September":"septiembre", "October":"octubre", "November":"noviembre",
+    "December":"diciembre", "Live Montréal clock":"Reloj de Montréal en vivo", "MONTRÉAL / HERE":"MONTRÉAL / AQUÍ", "THE WORLD IS HERE.":"EL MUNDO ESTÁ AQUÍ.",
+    "MONTRÉAL / DISTRICTS":"MONTRÉAL / BARRIOS", "DISTRICT":"BARRIO", "DISTRICTS":"BARRIOS", "LINKS":"ENLACES",
+    "YOUR THREAD":"TU HILO", "BACK ONE STEP":"RETROCEDER UN PASO", "CLEAR THREAD":"BORRAR EL HILO", "THREAD MAP":"MAPA DEL HILO",
+    "DIRECT":"DIRECTAS", "CONNECTED BY":"CONECTADO POR", "PUBLIC RELATIONSHIPS":"RELACIONES PÚBLICAS", "START ANYWHERE.":"EMPIEZA DONDE QUIERAS.",
+    "PUBLIC WEB":"RED PÚBLICA", "CONFLICTING RECORDS":"REGISTROS EN CONFLICTO", "THREAD UNRESOLVED":"HILO SIN RESOLVER", "UNKNOWN CONNECTION":"CONEXIÓN DESCONOCIDA",
+    "THE RECORD CONNECTS THESE TWO POINTS. THE REASON REMAINS OPEN.":"EL REGISTRO CONECTA ESTOS DOS PUNTOS. LA RAZÓN SIGUE ABIERTA.", "WHERE THIS THREAD CAN GO":"ADÓNDE PUEDE IR ESTE HILO", "NO NEXT PUBLIC CONNECTION IS ESTABLISHED YET.":"AÚN NO HAY UN PRÓXIMO ENLACE PÚBLICO ESTABLECIDO.", "WHY THIS CONNECTION EXISTS":"POR QUÉ EXISTE ESTA CONEXIÓN",
+    "FOLLOW THREAD":"SEGUIR EL HILO", "FOLLOW THE THREAD.":"SIGUE EL HILO.", "THE SPACE BETWEEN THINGS. START WITH ONE RECORD. FOLLOW WHERE IT LEADS.":"EL ESPACIO ENTRE LAS COSAS. EMPIEZA CON UN REGISTRO. SIGUE ADÓNDE LLEVA.", "FIND A THREAD":"ENCONTRAR UN HILO",
+    "People, places, moments, fragments…":"Personas, lugares, momentos, fragmentos…", "ALL CONNECTIONS":"TODAS LAS CONEXIONES", "PUBLIC CONNECTIONS":"CONEXIONES PÚBLICAS", "BRING A FINDING THROUGH GLASS EYE":"TRAER UN HALLAZGO DESDE EL OJO DE VIDRIO",
+    "EVERYTHING CAN CONNECT. NOTHING CONNECTS WITHOUT A REASON.":"TODO PUEDE CONECTARSE. NADA SE CONECTA SIN UNA RAZÓN.", "NO CONNECTIONS YET":"AÚN NO HAY CONEXIONES", "VERIFIED":"VERIFICADO", "UNVERIFIED":"SIN VERIFICAR",
+    "place":"lugar", "person":"persona", "moment":"momento", "object":"objeto",
+    "fragment":"fragmento", "body":"cuerpo", "proof":"prueba", "record":"registro",
+    "archive":"archivo", "investigation":"expediente", "THE CASE FILES / OPEN":"LOS EXPEDIENTES / ABIERTOS", "QUESTIONS BEFORE ANSWERS.":"LAS PREGUNTAS ANTES QUE LAS RESPUESTAS.",
+    "This is the place for questions that matter. A case can gather evidence, contradictions, sources, context and unresolved material without forcing a conclusion.":"Este es el lugar de las preguntas que importan. Un expediente puede reunir pruebas, contradicciones, fuentes, contexto y material sin resolver sin forzar una conclusión.", "CHECK":"REVISAR", "LEAVE":"DEJAR", "What does the record still not explain?":"¿Qué sigue sin explicar el registro?",
+    "What can be documented, sourced or reviewed?":"¿Qué se puede documentar, respaldar o revisar?", "What remains open without being turned into fact?":"¿Qué permanece abierto sin convertirse en hecho?", "OPEN CASE FILE":"EXPEDIENTE ABIERTO", "OPEN CASE FILES":"EXPEDIENTES ABIERTOS",
+    "QUESTIONS STAY OPEN UNTIL THE RECORD CAN SUPPORT AN ANSWER.":"LAS PREGUNTAS SIGUEN ABIERTAS HASTA QUE EL REGISTRO PUEDA SOSTENER UNA RESPUESTA.", "CONTRADICTIONS":"CONTRADICCIONES", "THE GLASS EYE":"EL OJO DE VIDRIO", "What you notice, hear and follow belongs to your journey here.":"Lo que notas, oyes y sigues pertenece a tu recorrido aquí.",
+    "SEE WHAT I SAW":"VER LO QUE VI", "FOLLOW MY THREAD":"SEGUIR MI HILO", "RETURN TO THE WORLD":"VOLVER AL MUNDO", "ⓘ INFO":"ⓘ INFO",
+    "LAST SIGNAL":"ÚLTIMA SEÑAL", "YOUR PATH":"TU RECORRIDO", "The Glass Eye is the audience eye: a place to look through the screen, follow what catches you, and leave with your own path.":"El Ojo de vidrio es el ojo del público: un lugar para mirar a través de la pantalla, seguir lo que te atrapa y salir con tu propio recorrido.", "PLAY THE SIGNAL":"ESCUCHAR LA SEÑAL",
+    "YOU ARE BACK. YOUR PATH IS STILL HERE.":"VOLVISTE. TU RECORRIDO SIGUE AQUÍ.", "YOUR PATH IS STILL HERE.":"TU RECORRIDO SIGUE AQUÍ.", "YOU ARE HERE. NOTHING HAS BEEN DECIDED FOR YOU.":"ESTÁS AQUÍ. NADA SE HA DECIDIDO POR TI.", "NONE RECORDED":"NADA REGISTRADO",
+    "NO THREAD YET":"AÚN NO HAY HILO", "YOU LOOKED":"MIRASTE", "YOU LISTENED":"ESCUCHASTE", "YOU FOLLOWED":"SEGUISTE",
+    "YOU RETURNED":"VOLVISTE", "YOU MOVED":"TE MOVISTE", "VIEWER STATE IS LOCAL. PUBLIC RECORD IS APPROVED SEPARATELY.":"TU RECORRIDO QUEDA EN ESTE DISPOSITIVO. EL REGISTRO PÚBLICO SE APRUEBA POR SEPARADO.", "PARTICIPATION / THE RECORD IS OPEN":"PARTICIPACIÓN / EL REGISTRO ESTÁ ABIERTO",
+    "LEAVE SOMETHING BEHIND.":"DEJA ALGO ATRÁS.", "Post a comment, fan theory, finding, mention or media. Submissions are reviewed before anything enters the public record.":"Publica un comentario, una teoría, un hallazgo, una mención o un medio. Las contribuciones se revisan antes de que algo entre en el registro público.", "YOU NOTICE":"NOTAS", "YOU SEND":"ENVÍAS",
+    "WE REVIEW":"REVISAMOS", "CONTRIBUTE":"CONTRIBUIR", "Something catches your eye, ear or memory.":"Algo atrapa tu ojo, tu oído o tu memoria.", "Leave a theory, finding, mention, comment or media.":"Deja una teoría, un hallazgo, una mención, un comentario o un medio.",
+    "Approved material can enter the public record and create new connections.":"El material aprobado puede entrar en el registro público y crear nuevas conexiones.", "SUBMISSION TYPE":"TIPO DE CONTRIBUCIÓN", "NAME / ALIAS":"NOMBRE / ALIAS", "LOCATION / CONTEXT":"LUGAR / CONTEXTO",
+    "YOUR CONTRIBUTION":"TU CONTRIBUCIÓN", "UPLOAD PHOTO / VIDEO / AUDIO":"SUBIR FOTO / VIDEO / AUDIO", "What did you see, hear, find or think?":"¿Qué viste, oíste, encontraste o pensaste?", "SUBMIT TO THE GLASS EYE":"ENVIAR AL OJO DE VIDRIO",
+    "APPROVED PUBLIC CONTRIBUTIONS":"CONTRIBUCIONES PÚBLICAS APROBADAS", "LOADING…":"CARGANDO…", "OPEN APPROVED MEDIA":"ABRIR EL MEDIO APROBADO", "SENDING…":"ENVIANDO…",
+    "Approved Glass Eye contribution":"Contribución aprobada del Ojo de vidrio", "Glass Eye primary YouTube window":"Ventana principal de YouTube del Ojo de vidrio", "Start with a place. See what it is connected to.":"Empieza por un lugar. Mira con qué está conectado.", "Start in Parc-Extension":"Empezar en Parc-Extension",
+    "PLAYBACK STARTED. LISTEN.":"REPRODUCCIÓN INICIADA. ESCUCHA.", "PLAYBACK PAUSED.":"REPRODUCCIÓN EN PAUSA.", "STARTING PLAYBACK. LISTEN.":"INICIANDO LA REPRODUCCIÓN. ESCUCHA.", "PLAYBACK COULD NOT START.":"LA REPRODUCCIÓN NO PUDO INICIAR.",
+    "YOU LOOKED. THAT IS NOW PART OF YOUR PATH.":"MIRASTE. ESO AHORA FORMA PARTE DE TU RECORRIDO.", "YOU CHOSE A THREAD. FOLLOW IT OR LEAVE IT.":"ELEGISTE UN HILO. SÍGUELO O DÉJALO.", "YOU LEFT. THE EYE REMEMBERS YOUR SIDE OF THE SCREEN.":"TE FUISTE. EL OJO RECUERDA TU LADO DE LA PANTALLA.", "Nothing is here yet.":"Sigue en el laboratorio.",
+    "Nothing has been opened yet.":"Sigue en el laboratorio.", "THE PUBLIC WEB IS QUIET":"SIGUE EN EL LABORATORIO", "NO PUBLIC THREADS HAVE BEEN ESTABLISHED HERE YET.":"SIGUE EN EL LABORATORIO.", "The system stays honest when a connection does not exist. Public findings can enter through Glass Eye and become a thread only after they earn a place in the record.":"Nada se inventa aquí. Un hallazgo puede entrar por el Ojo de vidrio y convertirse en hilo solo después de ganarse un lugar en el registro.",
+    "THE ARCHIVE IS BEING PRESERVED. PUBLIC TRACES WILL APPEAR WHEN THEY ENTER THE ARCHIVE.":"SIGUE EN EL LABORATORIO.", "NO APPROVED CONTRIBUTIONS YET.":"SIGUE EN EL LABORATORIO.", "NO APPROVED AUDIO IS AVAILABLE YET.":"SIGUE EN EL LABORATORIO.", "THE WORK EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.":"SIGUE EN EL LABORATORIO.",
+    "THE WORDS EXIST. THEY HAVE NOT BEEN TRANSMITTED HERE YET.":"SIGUE EN EL LABORATORIO.", "THE VISUAL WORK EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.":"SIGUE EN EL LABORATORIO.", "THE WORK IS BEING PREPARED.":"SIGUE EN EL LABORATORIO.", "NO PUBLIC WORK RECORDS YET.":"SIGUE EN EL LABORATORIO.",
+    "Nothing is visibly present yet.":"Sigue en el laboratorio.", "NETWORK DENSITY":"QUÉ TAN CONECTADO ESTÁ", "SELECT A NODE TO ENTER IT":"ELIGE UNO PARA ENTRAR", "ANY CONNECTED NODE":"TODO LO CONECTADO",
+    "STARTING NODE":"DONDE EMPIEZAS", "Select a connected node to see its immediate neighbours. The map only draws relationships that the public record actually establishes.":"Elige algo conectado para ver lo que está a su lado. El mapa solo dibuja los enlaces que el registro público realmente establece.", "MONTRÉAL / SIGNAL FIELD / HERE":"MONTRÉAL / LA SEÑAL / AQUÍ", "DISCOVER BY METADATA":"MIRAR DE CERCA",
+    "TRACE / CONNECTION LEDGER":"HUELLA / LAS CONEXIONES", "EXPLORE THE NETWORK":"SEGUIR LAS CONEXIONES", "NODES":"PUNTOS", "LOCAL / PRIVATE / NON-CANONICAL":"SOLO TUYO · FUERA DEL REGISTRO",
+    "LOCAL · PRIVATE · NON-CANONICAL":"SOLO TUYO · FUERA DEL REGISTRO", "LOCAL MEMORY / NON-CANONICAL":"TU MEMORIA · FUERA DEL REGISTRO", "VIEWER LAYER / LOCAL MEMORY":"TU LADO / TU MEMORIA", "GLASS EYE / PRIMARY WINDOW":"OJO DE VIDRIO / MIRAR",
+    "ESCIE WORLD ENGINE":"EL MUNDO", "PLAYER DISCOVERY · NOT CANONICAL PROOF":"ENCONTRASTE ESTO · NO ES UNA PRUEBA", "NO CANON":"FUERA DEL REGISTRO", "NO CENTRAL HISTORY":"SIN UNA SOLA HISTORIA",
+    "RECEIVED. HELD FOR REVIEW — NOT CANON.":"RECIBIDO. EN REVISIÓN.",
+    "INDEX":"ÍNDICE",
+    "What is here right now":"Lo que está aquí ahora",
+    "WORK":"OBRA",
+    "START":"INICIO",
+    "MISS":"PERDER",
+    "FRAGMENT":"FRAGMENTO",
+    "Home.":"Hogar.",
+    "Return to the surface":"Volver a la superficie",
+    "Follow the thread":"Seguir el hilo",
+    "INVESTIGATIONS":"EXPEDIENTES",
+    "MONTRÉAL / NOW":"MONTRÉAL / AHORA",
+    "THE PARTICIPANT EYE":"EL OJO DEL PÚBLICO",
+    "PUBLIC TRACE":"HUELLA PÚBLICA",
+    "OPEN QUESTIONS":"PREGUNTAS ABIERTAS",
+    "THE FATHER / THE MAN / THE MONSTER":"EL PADRE / EL HOMBRE / EL MONSTRUO",
+    "EXISTENCE":"EXISTENCIA",
+    "PRESENCE":"PRESENCIA",
+    "TIME":"TIEMPO",
+    "LIFE":"VIDA",
+    "EXPERIENCE":"EXPERIENCIA",
+    "INTERPRETATION":"INTERPRETACIÓN",
+    "PERSPECTIVE":"PERSPECTIVA",
+    "VISITOR":"VISITANTE",
+    "PARTICIPATION":"PARTICIPACIÓN",
+    "MEMORY":"MEMORIA",
+    "OUTSIDE WORLD":"MUNDO EXTERIOR",
+    "CURRENT STATE":"ESTADO ACTUAL",
+  },
 });
 
 const ESCIE_LANGUAGE_MODES = {
@@ -578,8 +953,7 @@ const ESCIE_LANGUAGE_ENGINE = {
 
   translate(text, language = "en") {
     const key = String(text == null ? "" : text);
-    const table = Object.assign({}, ESCIE_INTERFACE_TRANSLATIONS.en, ESCIE_INTERFACE_EXTRA.en, ESCIE_INTERFACE_RUNTIME.en, ESCIE_WORLD_TRANSLATIONS.en, ESCIE_INTERFACE_TRANSLATIONS[language] || {}, ESCIE_INTERFACE_EXTRA[language] || {}, ESCIE_INTERFACE_RUNTIME[language] || {}, ESCIE_WORLD_TRANSLATIONS[language] || {});
-    return this.speak(table[key] || key);
+    return this.speak(escieTranslateText(key, escieTranslationTable(language)));
   },
 
   interfaceLabel(text, language = "en") {
@@ -634,6 +1008,7 @@ const ESCIE_LANGUAGE_ENGINE = {
       ESCIE_I18N_APPLYING = true;
       try { applyEscieInterfaceTranslations(normalized); } finally { ESCIE_I18N_APPLYING = false; }
       observeEscieInterfaceTranslations();
+      if (typeof window.ESCIE_WORLD_CLOCK_REFRESH === "function") window.ESCIE_WORLD_CLOCK_REFRESH();
       Promise.resolve().then(() => applyEscieInterfaceTranslations(normalized));
     }
     return normalized;
@@ -787,5 +1162,8 @@ window.ESCIE_ORTHOGRAPHY = ESCIE_ORTHOGRAPHY;
 window.ESCIE_LANGUAGE_MODES = ESCIE_LANGUAGE_MODES;
 window.ESCIE_INTERFACE_TRANSLATIONS = ESCIE_INTERFACE_TRANSLATIONS;
 window.applyEscieInterfaceTranslations = applyEscieInterfaceTranslations;
+window.escieTranslateText = escieTranslateText;
+window.escieTranslationTable = escieTranslationTable;
+window.ESCIE_DEEP_TRANSLATIONS = ESCIE_DEEP_TRANSLATIONS;
 window.ESCIE_LANGUAGE = ESCIE_LANGUAGE;
 window.ESCIE_LANGUAGE_ENGINE = ESCIE_LANGUAGE_ENGINE;

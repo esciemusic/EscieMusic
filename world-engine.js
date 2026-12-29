@@ -149,8 +149,9 @@ function worldNow(){
  const d=new Date();
  let dateLabel="",timeLabel="";
  if(!Number.isNaN(d.getTime())){
-  dateLabel=new Intl.DateTimeFormat("en-CA",{weekday:"long",month:"long",day:"numeric",timeZone:"America/Toronto"}).format(d);
-  timeLabel=new Intl.DateTimeFormat("en-CA",{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}).format(d);
+  const locale={fr:"fr-CA",es:"es"}[(window.ESCIE_STATE&&window.ESCIE_STATE.language)||"en"]||"en-CA";
+  dateLabel=new Intl.DateTimeFormat(locale,{weekday:"long",month:"long",day:"numeric",timeZone:"America/Toronto"}).format(d);
+  timeLabel=new Intl.DateTimeFormat(locale,{hour:"numeric",minute:"2-digit",timeZone:"America/Toronto"}).format(d);
  }
  return {date:dateLabel,time:timeLabel,season:String(env.season||"").trim(),weather:String(env.weather||"").trim(),temperature:env.temperature};
 }
@@ -1390,6 +1391,7 @@ container.dataset.worldOntologyCoverage=record?worldLayerCoverage(record).join("
  }
  syncLiveState();
  loadTrail();
+ window.ESCIE_WORLD_CLOCK_REFRESH=function(){refreshWorldClock(container);};
  refreshWorldClock(container);
  syncAttention(container);
  scheduleWorldRefresh(container);
