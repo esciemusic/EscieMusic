@@ -440,3 +440,144 @@ main > .site-section:not(#entry) .section-drop-panel,
 .index-map-primary .nav-link,.world-node-card .record-identity{
   font-size:18px;letter-spacing:.03em;
 }
+
+/* =========================================================
+   SKULL / HEADER / TAP / PIRATA / A11Y PASS (2026-12-28)
+   Final cascade layer: smaller collapsed skulls clear of
+   content, opaque connected video jaw, medallions off the
+   section photos, 44px taps, Pirata >=18px at weight 400,
+   Orbitron for tiny labels only, AA faint tokens.
+   Original dark/gold skulls, VIDEO left, AUDIO right,
+   fullscreen is the video only — all preserved.
+   ========================================================= */
+:root{
+  --faint:rgba(240,237,228,.66);
+  --escie-atmo-faint:rgba(216,212,202,.66);
+  --escie-ui-faint:rgba(216,212,202,.66);
+  --escie-section-faint:rgba(216,212,202,.66);
+  --hero-faint:rgba(226,222,212,.72);
+}
+html[data-theme="light"]{--faint:rgba(24,25,27,.72);--escie-ui-faint:rgba(24,25,27,.72);--escie-section-faint:rgba(24,25,27,.72)}
+html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+main{padding-bottom:56px}
+.site-footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+
+/* Collapsed skulls: smaller, safe-area aware, labels clear. */
+.player-node{width:56px;right:calc(12px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom))}
+.player-skull-btn{height:61px}
+.player-node:not(.closed){width:min(240px,calc(100vw - 24px))}
+.player-node:not(.closed) .player-skull-btn{height:262px}
+.player-controls button[data-a="prev"]{left:8px}
+.player-controls button[data-a="next"]{right:52px}
+.video-node{width:60px;left:calc(12px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom))}
+.player-label,.video-label{font-size:10px;bottom:-17px}
+
+/* Expanded video: jaw opaque and connected to the mouth screen,
+   no page showing through, no detached scanline rectangle. */
+.video-node.expanded{width:min(calc(100vw - 16px),520px,calc((100dvh - 280px)*.786));bottom:calc(188px + env(safe-area-inset-bottom))}
+.video-node.expanded .video-stage::before{
+  content:"";position:absolute;left:1%;right:1%;top:50%;height:64%;z-index:1;
+  background:radial-gradient(90% 70% at 50% 30%,rgba(20,28,58,.98),rgba(4,6,14,.99) 72%);
+  border-radius:0 0 48% 48%/0 0 34% 34%;
+}
+.video-node.expanded .video-openjaw{transform:scaleX(1.04) scaleY(1)}
+.video-node.expanded .video-openjaw.video-lowerjaw{transform:scaleX(1.18) translateY(6%) rotate(-.8deg)}
+.video-mouth{top:60.5%;width:97%;background:#02030a}
+.video-mouth::after{background:radial-gradient(80% 90% at 50% 45%,transparent 62%,rgba(2,6,20,.42) 100%)}
+.video-jaw-controls button,.player-controls button{
+  border:1px solid rgba(201,162,75,.55);
+  background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.92),rgba(5,7,14,.96) 74%);
+  box-shadow:0 0 10px rgba(201,162,75,.22);
+}
+body:has(.video-node.expanded) .player-node{display:none}
+body:has(.player-node:not(.closed)) .video-node{display:none}
+
+/* Medallions off the photos: the section photo is the header;
+   decorative glyphs (ARCHIVES shoe+chair included) no longer
+   stack centred over it with black backing. */
+.section-visual:has(.section-photo) > :not(.section-photo){display:none!important}
+.section-visual:has(.section-photo)::before,.section-visual:has(.section-photo)::after{display:none!important}
+.glass-eye-section .glass-aperture{width:64px;height:64px;margin-bottom:14px}
+.glass-eye-section .glass-aperture .escie-realistic-icon{width:64px;height:64px;max-width:64px;max-height:64px}
+
+/* Tap targets >=44px: index, NOW, Glass, motif, DEEPER. */
+.index-map-link,.index-map-section-toggle,.index-map-primary .nav-link,
+.index-navigation .nav-link,.index-navigation a,
+#now .empty-state a,#now a,.now-record .record-action,
+.glass-submit,.glass-participation-types button,.glass-eye-actions button,
+.glass-memory-clear-inline,.section-motif-item,
+.world-discovery-depth-toggle,[data-depth-toggle],
+.hero-scroll-cue,.hero-location,.footer-booking a,.about-booking a{
+  min-height:44px;min-width:44px;
+}
+.index-map-link{padding:10px 6px!important;grid-template-columns:28px minmax(0,1fr) auto!important}
+.index-map-section-toggle{padding:10px 6px}
+.index-map-primary .nav-link{display:flex;align-items:center;padding:10px 6px}
+#now .empty-state a{display:inline-flex;align-items:center;padding:10px 8px}
+.now-record .record-action{display:inline-flex;align-items:center;justify-content:center;padding:12px 16px}
+.glass-submit,.glass-participation-types button{padding:12px 16px}
+.section-motif-item{display:inline-flex;align-items:center;gap:8px;padding:6px 10px}
+.world-discovery-depth-toggle{display:flex;align-items:center;width:100%;padding:12px 8px;cursor:pointer}
+.hero-scroll-cue{min-width:64px;justify-content:center;padding:8px}
+.hero-location{display:inline-flex;align-items:center;padding:10px 8px}
+.footer-booking a,.about-booking a{display:inline-flex;align-items:center;padding:10px 8px}
+
+/* Pirata rendered floor: >=18px, weight 400 only (no synthetic 500). */
+.hero-path,.entry-social-link,.social-link-label,.hero-identity-line,
+.entry-section #entry-container #entry-location,
+.entry-section #entry-container #entry-tagline,
+.index-navigation a,.index-navigation .nav-link,.index-map-primary .nav-link,
+main > .site-section:not(#entry) .section-drop-title,
+.nested-drop-title,.art-category .nested-drop-title,
+.world-room-item strong,.world-trace-network strong,.world-trace-copy strong,
+.world-node-card .record-identity,.world-place-copy h3,.world-now strong,
+#now .now-record-copy h3,.art-carousel-tab,.glass-eye-section .glass-center strong,
+.footer-booking a,.about-booking a,.entry-inner h1{
+  font-weight:400;font-synthesis:none;
+}
+.hero-path,.entry-social-link,.social-link-label,.hero-identity-line,
+.entry-section #entry-container #entry-location,
+.index-navigation a,.index-navigation .nav-link,.index-map-primary .nav-link,
+main > .site-section:not(#entry) .section-drop-title,
+.nested-drop-title,.art-category .nested-drop-title,
+.world-room-item strong,.world-trace-network strong,.world-trace-copy strong,
+.art-carousel-tab,.footer-booking a,.about-booking a{font-size:18px}
+.entry-section #entry-container #entry-tagline{font-size:clamp(18px,2.5vw,30px)}
+.world-node-card .record-identity{font-size:clamp(18px,2.4vw,22px)}
+.world-place-copy h3{font-size:clamp(18px,3vw,23px)}
+.world-now strong{font-size:clamp(18px,2.7vw,27px)}
+#now .now-record-copy h3{font-size:clamp(18px,3vw,28px)}
+
+/* Orbitron is tiny labels/numerals only: sentences read in body. */
+.glass-eye-section .glass-eye-body,.glass-eye-section .glass-boundary-note,
+.glass-participation-status,.glass-participation-head p:not(.eyebrow),
+.world-place-copy p,.empty-state p,.world-home-intro p,
+.index-map-description,.glass-eye-section .glass-memory-inline p{
+  font-family:var(--escie-font-body);font-size:14px;line-height:1.65;letter-spacing:.01em;
+}
+
+/* Medallion floors + one social row treatment everywhere. */
+.index-map-link-symbol{width:28px;height:28px}
+.world-entry-glyph,.world-node-door .world-entry-glyph,
+.nested-drop-symbol,.record-symbol-link .escie-symbol-glyph,
+.hero-symbol-door .escie-symbol-glyph,.hero-art-door .escie-symbol-glyph{
+  width:28px;height:28px;flex:0 0 28px;
+}
+.nested-drop-symbol{display:inline-grid;place-items:center}
+.site-logo .site-logo-glyph{width:36px;height:36px}
+.social-icon,.entry-social-link .social-icon,
+.footer-social-link .social-icon,.about-social-link .social-icon{
+  width:32px;height:32px;flex:0 0 32px;
+}
+.social-icon svg{width:18px;height:18px}
+.entry-social-link,.footer-social-link,.about-social-link{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;
+}
+@media(max-width:700px){
+  .hero-path,.entry-social-link{font-size:18px}
+  .video-node.expanded{bottom:calc(172px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .player-node,.video-node,.video-mouth,.video-openjaw{transition:none!important}
+}

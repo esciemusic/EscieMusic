@@ -434,7 +434,7 @@ function mediaPreview(r){
  }
  if(kind.includes("audio"))return '<div class="world-encounter-media world-encounter-audio"><span class="world-kicker">SOUND</span><audio controls preload="metadata" src="'+esc(url)+'"></audio></div>';
  if(kind.includes("video")||new RegExp("\\.(mp4|webm|mov)(?:$|\\?)","i").test(url))return '<div class="world-encounter-media"><span class="world-kicker">MOVING IMAGE</span><video controls preload="metadata" playsinline src="'+esc(url)+'"></video></div>';
- return '<div class="world-encounter-media"><span class="world-kicker">IMAGE</span><img loading="lazy" src="'+esc(url)+'" alt="" /></div>';
+ return '<div class="world-encounter-media"><span class="world-kicker">IMAGE</span><img loading="lazy" src="'+esc(url)+'" alt="'+esc(title(r))+'" /></div>';
 }
 function encounterMeta(r){
  const tags=Array.isArray(r.tags)?r.tags.slice(0,6):[];
@@ -1244,7 +1244,7 @@ function eyePanel(){
  const button=x=>"<button type=\"button\" data-node=\""+esc(x.r.id)+"\"><strong>"+esc(title(x.r))+"</strong>"+discoveryAssociationMarkup(x)+"</button>";
  const follow=connected.length?"<div class=\"glass-eye-discovery-group\"><p>Places connected to where you are.</p><div class=\"glass-eye-discovery\">"+connected.map(button).join("")+"</div></div>":"";
  const roam=wander.length?"<div class=\"glass-eye-discovery-group\"><span class=\"world-kicker\">WANDER</span><p>These are nearby discoveries, not established connections.</p><div class=\"glass-eye-discovery\">"+wander.map(button).join("")+"</div></div>":"";
- return "<div id=\"glass-eye-panel\" role=\"region\" aria-label=\"The Glass Eye\" class=\"glass-eye-panel\"><div><span class=\"world-kicker\">GLASS EYE</span><h3>SEE · HEAR · FOLLOW · MISS · RETURN</h3><p>The audience eye. This is your side of the screen. Your path is remembered on this device, but it never becomes canon.</p></div>"+(last?"<div class=\"glass-eye-last\"><span class=\"world-kicker\">LAST SIGNAL</span><button type=\"button\" data-node=\""+esc(last.id)+"\">"+esc(title(last))+"</button></div>":"")+follow+roam+"<div class=\"glass-eye-actions\"><button type=\"button\" data-eye-clear>CLEAR MY PATH</button><button type=\"button\" data-eye-close>CLOSE EYE</button></div></div>";
+ return "<div id=\"glass-eye-world-panel\" role=\"region\" aria-label=\"The Glass Eye\" class=\"glass-eye-panel\"><div><span class=\"world-kicker\">GLASS EYE</span><h3>SEE · HEAR · FOLLOW · MISS · RETURN</h3><p>The audience eye. This is your side of the screen. Your path is remembered on this device, but it never becomes canon.</p></div>"+(last?"<div class=\"glass-eye-last\"><span class=\"world-kicker\">LAST SIGNAL</span><button type=\"button\" data-node=\""+esc(last.id)+"\">"+esc(title(last))+"</button></div>":"")+follow+roam+"<div class=\"glass-eye-actions\"><button type=\"button\" data-eye-clear>CLEAR MY PATH</button><button type=\"button\" data-eye-close>CLOSE EYE</button></div></div>";
 }
 function montrealRecord(){
  const rows=coll("ESCIE_LOCATIONS",[]).filter(r=>r&&String(r.visibility||"").toLowerCase()!=="withheld"&&r.public_disclosure!==false);
