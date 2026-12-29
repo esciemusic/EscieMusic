@@ -695,3 +695,45 @@ body.parent-skull-open .video-node.closed{
 .entry-social{justify-content:center;gap:2px}
 .entry-social-link{justify-content:center;padding:4px;min-width:44px;min-height:44px}
 .entry-social-link .social-link-label{display:none}
+
+/* Parent skull grows (cuhz 2026-12-29): press the speak-no-evil
+   parent and it grows, revealing see + hear inside it. Same skull
+   art at every size — one uniform scale from the bottom-right
+   corner, true aspect kept, no crop or stretch; accessories keep
+   their proportions. Children sit inside the grown parent, solid,
+   labels clear; press again / outside / Escape / idle and the
+   parent shrinks back with them inside. */
+.parent-skull{transform-origin:100% 100%;will-change:transform;
+  transition:opacity .6s ease,transform .45s cubic-bezier(.34,1.25,.5,1)}
+.parent-skull-art{transform:scale(.9)}
+.parent-skull::before{
+  content:"";position:absolute;inset:6% 4%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 46%,rgba(4,6,16,.88),rgba(4,6,16,.55) 62%,transparent 78%);
+  opacity:0;transition:opacity .45s ease;pointer-events:none;
+}
+body.parent-skull-open .parent-skull{transform:scale(3);opacity:1!important}
+body.parent-skull-open .parent-skull::before{opacity:1}
+body.parent-skull-open .parent-skull-art{opacity:.5;transform:scale(.9)}
+body.skulls-scrolling:not(.parent-skull-open) .parent-skull{transform:scale(.94)}
+/* Children live inside the parent's footprint at all times, so
+   they emerge from it as it grows instead of jumping in. */
+body:has(.parent-skull) .player-node.closed,
+body:has(.parent-skull) .video-node.closed{
+  right:auto!important;bottom:auto!important;
+  top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 52px)!important;
+}
+body:has(.parent-skull) .video-node.closed{
+  left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 70px)!important}
+body:has(.parent-skull) .player-node.closed{
+  left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 18px)!important}
+body:not(.parent-skull-open) .player-node.closed,
+body:not(.parent-skull-open) .video-node.closed{
+  transform:translateY(12px) scale(.45)}
+body.parent-skull-open .player-node.closed,
+body.parent-skull-open .video-node.closed{
+  z-index:1201;transform:none}
+body.parent-skull-open .player-node.closed .player-skull-art,
+body.parent-skull-open .video-node.closed .video-skullart{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){
+  .parent-skull,.parent-skull::before{transition:none!important}
+}
