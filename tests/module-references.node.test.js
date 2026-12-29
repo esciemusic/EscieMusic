@@ -32,6 +32,18 @@ scripts.forEach((src, index) => {
   });
 });
 
+// Lazy image payloads: app.js declares data-lazy-image-file and loads the
+// script on demand; the payload file must exist and define its global.
+const appForLazy = fs.readFileSync("app.js", "utf8");
+[...appForLazy.matchAll(/data-lazy-image-file="([^"]+)"/g)].forEach((match) => {
+  const src = match[1];
+  assert(fs.existsSync(src), "lazy image payload missing: " + src);
+  const content = fs.readFileSync(src, "utf8");
+  [...content.matchAll(/(?:window|root)\.(ESCIE_[A-Z0-9_]+)\s*=/g)].forEach((m) => {
+    if (!providers.has(m[1])) providers.set(m[1], { src, index: -1 });
+  });
+});
+
 const app = fs.readFileSync("app.js", "utf8");
 const referenced = new Set([
   ...[...app.matchAll(/getGlobal\("([^"]+)"/g)].map((match) => match[1]),
