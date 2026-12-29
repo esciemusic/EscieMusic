@@ -458,19 +458,19 @@ main > .site-section:not(#entry) .section-drop-panel,
   --hero-faint:rgba(226,222,212,.72);
 }
 html[data-theme="light"]{--faint:rgba(24,25,27,.72);--escie-ui-faint:rgba(24,25,27,.72);--escie-section-faint:rgba(24,25,27,.72)}
-html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 main{padding-bottom:56px}
-.site-footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 /* Collapsed skulls: smaller, safe-area aware, labels clear. */
-.player-node{width:56px;right:calc(12px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom))}
-.player-skull-btn{height:61px}
+.player-node{width:44px;right:calc(10px + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom))}
+.player-skull-btn{height:48px}
 .player-node:not(.closed){width:min(240px,calc(100vw - 24px))}
 .player-node:not(.closed) .player-skull-btn{height:262px}
 .player-controls button[data-a="prev"]{left:8px}
 .player-controls button[data-a="next"]{right:52px}
-.video-node{width:60px;left:calc(12px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom))}
+.video-node{width:44px;left:calc(10px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom))}
 .player-label,.video-label{font-size:10px;bottom:-17px}
 
 /* Expanded video: jaw opaque and connected to the mouth screen,
@@ -581,3 +581,24 @@ main > .site-section:not(#entry) .section-drop-title,
 @media(prefers-reduced-motion:reduce){
   .player-node,.video-node,.video-mouth,.video-openjaw{transition:none!important}
 }
+
+/* Ghost skulls (cuhz 2026-12-29): considerably smaller, legible,
+   almost invisible while scrolling or idle, never out of place.
+   44px hit area kept; art sits smaller inside it. Touch, hover,
+   focus or playing brings the skull back to full legibility.
+   Expanded skulls are unaffected. */
+.player-node.closed,.video-node.closed{transition:opacity .6s ease,transform .6s ease}
+.player-node.closed .player-skull-art{opacity:.45;transform:scale(.86);filter:saturate(.8) brightness(.9)}
+.player-node.closed .player-wisp{opacity:.18}
+.video-node.closed .video-skullart{opacity:.45;transform:scale(.86)}
+.video-node.closed .video-smoke{opacity:.25}
+.player-label,.video-label{opacity:.62}
+body.skulls-idle .player-node.closed,body.skulls-idle .video-node.closed{opacity:.55}
+body.skulls-scrolling .player-node.closed,body.skulls-scrolling .video-node.closed{opacity:.22;transform:scale(.94)}
+.player-node.closed:hover,.player-node.closed:focus-within,.player-node.closed.touched,.player-node.closed.playing,
+.video-node.closed:hover,.video-node.closed:focus-within,.video-node.closed.touched,.video-node.closed.playing{opacity:1!important;transform:none}
+.player-node.closed:hover .player-skull-art,.player-node.closed:focus-within .player-skull-art,.player-node.closed.touched .player-skull-art,.player-node.closed.playing .player-skull-art{opacity:.96;transform:scale(.94);filter:none}
+.video-node.closed:hover .video-skullart,.video-node.closed:focus-within .video-skullart,.video-node.closed.touched .video-skullart,.video-node.closed.playing .video-skullart{opacity:.96;transform:scale(.94)}
+.player-node.closed:hover .player-label,.video-node.closed:hover .video-label,
+.player-node.closed:focus-within .player-label,.video-node.closed:focus-within .video-label{opacity:1}
+@media(prefers-reduced-motion:reduce){.player-node.closed,.video-node.closed{transition:none!important}}
