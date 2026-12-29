@@ -267,6 +267,31 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   for(const alt of ["Montréal archive vault with tapes","Voûte d'archives de Montréal avec bandes","Bóveda de archivos de Montréal con cintas"]){
     assert(language.includes(alt),"Archives header alt needs EN/FR/ES coverage: "+alt);
   }
+  // Room headers: approved apartment + street corner v7 stills, lazy room view.
+  assert(/"world-apartment":\{key:"room-apartment",file:"room-apartment\.js",alt:"Montréal apartment room at night, spiral staircase and skyline through the window"\}/.test(src),"Apartment room image mapping missing");
+  assert(/"world-street-corner":\{key:"room-street-corner",file:"room-street-corner\.js",alt:"Montréal street corner at night, lit stone building under a blood moon"\}/.test(src),"Street corner room image mapping missing");
+  for(const key of ["room-apartment","room-street-corner"]){
+    const roomFile=fs.readFileSync(key+".js","utf8");
+    assert(roomFile.includes('window.ESCIE_ROOM_IMAGES["'+key+'"]="data:image/webp;base64,'),"room image file must register embedded WebP for "+key);
+    assert(roomFile.length<280000,"room image file too heavy for "+key+": "+roomFile.length);
+  }
+  assert(/roomImageMarkup\(room\)/.test(src)&&/data-room-image/.test(src)&&/ESCIE_ROOM_IMAGES/.test(src),"room headers must render and lazy-load through the shared hydrator");
+  assert(!/(room-apartment|room-street-corner)\.js/.test(indexHtml),"room images must not block first paint from index.html");
+  for(const alt of ["Montréal apartment room at night","Pièce d'appartement à Montréal la nuit","Habitación de apartamento en Montréal de noche","Montréal street corner at night","Coin de rue à Montréal la nuit","Esquina de calle en Montréal de noche"]){
+    assert(language.includes(alt),"Room header alt needs EN/FR/ES coverage: "+alt);
+  }
+  // Glass participation header: approved v5 eye still, lazy, form untouched.
+  const appSrc=fs.readFileSync("app.js","utf8");
+  assert(/data-glass-image="glass-participation" data-lazy-image-file="card-glass-participation\.js"/.test(appSrc)&&/ESCIE_GLASS_IMAGES/.test(appSrc),"Glass participation header must render and lazy-load");
+  const glassFile=fs.readFileSync("card-glass-participation.js","utf8");
+  assert(glassFile.includes('window.ESCIE_GLASS_IMAGES["glass-participation"]="data:image/webp;base64,'),"glass image file must register embedded WebP");
+  assert(glassFile.length<280000,"glass image file too heavy: "+glassFile.length);
+  assert(!/card-glass-participation\.js/.test(indexHtml),"glass image must not block first paint from index.html");
+  assert(/data-glass-participation-form/.test(appSrc)&&/SUBMIT TO THE GLASS EYE/.test(appSrc),"participation form behaviour must stay intact");
+  assert(/\.glass-participation-image\{[^}]*aspect-ratio:1280\/853/.test(aestheticCss),"Glass header must reserve aspect ratio");
+  for(const alt of ["A real eye dissolved into purple smoke","Un œil réel dissous dans la fumée violette","Un ojo real disuelto en humo morado"]){
+    assert(language.includes(alt),"Glass header alt needs EN/FR/ES coverage: "+alt);
+  }
   // Arrows v2: one bone-claw sprite system replaces text arrow glyphs in UI.
   for(const id of ["arrow-right","arrow-left","arrow-up","arrow-down","arrow-external","arrow-back","arrow-expand","arrow-nested"]){
     assert(new RegExp('<symbol id="'+id+'" viewBox="0 0 32 32"').test(sprite),"arrow symbol missing: "+id);
@@ -288,7 +313,7 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   }
   assert(/Still in the lab/.test(indexHtml),"Still in the lab honesty must stay intact");
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(x=>Buffer.from(x,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
-  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-places.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","card-connections.js","card-archives.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js","assets/escie-symbols.svg","aesthetic.css","identity-escie.js"]){
+  for(const f of ["world-engine.js","app.js","language.js","data/about.js","data/relationships.js","data/world-city.js","trace.css","place-montreal.js","place-little-italy.js","place-parc-extension.js","place-mile-end.js","place-rosemont.js","index.html","style.css","art-music.js","art-words.js","art-visual.js","art-projects.js","street-hutchison.js","street-saint-laurent.js","street-saint-viateur.js","street-beaubien.js","street-sainte-catherine.js","card-places.js","card-people.js","card-moments.js","card-objects.js","card-fragments.js","card-proof.js","card-bodies.js","card-connections.js","card-archives.js","room-apartment.js","room-street-corner.js","card-glass-participation.js","street-ogilvy.js","street-jean-talon-parcex.js","street-durocher.js","street-beaumont.js","street-parc-metro.js","street-acadie.js","street-home.js","street-saint-urbain.js","street-laurier.js","street-mont-royal.js","street-rosemont-edge.js","street-iberville.js","street-rosemont-metro.js","street-jean-talon-metro.js","assets/escie-symbols.svg","aesthetic.css","identity-escie.js"]){
     assert(!sealed.test(fs.readFileSync(f,"utf8")),f+" must not expose the sealed project");
   }
 }

@@ -1504,6 +1504,7 @@ function renderClothing(){
     const p=participationCopy||{};
     container.insertAdjacentHTML("beforeend",
       '<section class="glass-participation" aria-labelledby="glass-participation-title">'+
+        '<figure class="glass-participation-image" data-glass-image="glass-participation" data-lazy-image-file="card-glass-participation.js"><img alt="A real eye dissolved into purple smoke over Montréal at night" width="1280" height="853" loading="lazy" decoding="async"></figure>'+
         '<div class="glass-participation-head"><p class="eyebrow">'+esc(p.open)+'</p><h3 id="glass-participation-title">'+esc(p.title)+'</h3><p>'+esc(p.intro)+'</p></div><div class="glass-participation-path"><div><span class="eyebrow">01 / '+esc(p.notice)+'</span><strong>'+esc(p.observe)+'</strong><p>'+esc(p.noticeText)+'</p></div><div><span class="eyebrow">02 / '+esc(p.send)+'</span><strong>'+esc(p.contribute)+'</strong><p>'+esc(p.sendText)+'</p></div><div><span class="eyebrow">03 / '+esc(p.review)+'</span><strong>'+esc(p.record)+'</strong><p>'+esc(p.reviewText)+'</p></div></div>'+
         '<form class="glass-participation-form" data-glass-participation-form>'+
           '<div class="glass-participation-types" role="group" aria-label="'+esc(p.submission)+'">'+
@@ -1519,6 +1520,21 @@ function renderClothing(){
         '</form>'+
         '<div class="glass-approved" data-glass-approved><p class="eyebrow">'+esc(p.approved)+'</p><div data-glass-approved-list><span class="inspector-note">'+esc(p.loading)+'</span></div></div>'+
       '</section>');
+    (function hydrateGlassParticipationImage(){
+      const fig=container.querySelector("[data-glass-image]");
+      const img=fig&&fig.querySelector("img");
+      if(!fig||!img)return;
+      const apply=function(){
+        const src=window.ESCIE_GLASS_IMAGES&&window.ESCIE_GLASS_IMAGES["glass-participation"];
+        if(src&&img.getAttribute("src")!==src){img.src=src;fig.classList.add("is-loaded");}
+      };
+      if(window.ESCIE_GLASS_IMAGES&&window.ESCIE_GLASS_IMAGES["glass-participation"]){apply();return;}
+      const script=document.createElement("script");
+      script.src="card-glass-participation.js";script.async=true;
+      script.onload=apply;
+      script.onerror=function(){fig.classList.add("is-missing");};
+      document.head.appendChild(script);
+    })();
     const participation=window.ESCIE_GLASS_EYE_PARTICIPATION;
     const form=container.querySelector("[data-glass-participation-form]");
     const status=container.querySelector("[data-glass-participation-status]");
