@@ -26,16 +26,17 @@ function build(){
  document.body.appendChild(el);
  var img=el.querySelector(".parent-skull-art");
  if(window.ESCIE_SKULL_PARENT){img.src=window.ESCIE_SKULL_PARENT;}
- else{var s=document.createElement("script");s.src="parent-skull-art.js?v=grow1";
+ else{var s=document.createElement("script");s.src="parent-skull-art.js?v=grow2";
   s.onload=function(){if(window.ESCIE_SKULL_PARENT)img.src=window.ESCIE_SKULL_PARENT;};
   document.head.appendChild(s);}
  /* Family position: bottom-right by default, session-remembered.
     CSS places the children from these two variables. */
  var KEY="escie-parent-skull-pos-v2",pos=null,open=false,preOpenPos=null,draggedOpen=false;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
- /* Grown parent is 3x from its bottom-right corner (132x144), so
-    while open the family needs room up and to the left. */
- function clamp(x,y){var minX=open?94:58,minY=open?102:72;return{
+ /* Grown parent is 4.6x from its bottom-right corner (~202x221),
+    so while open the family needs room up and to the left for the
+    bigger skull and the 68px options sitting in its eyes. */
+ function clamp(x,y){var minX=open?166:58,minY=open?181:72;return{
   x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-52)),
   y:Math.min(Math.max(minY,y),Math.max(minY,window.innerHeight-76))};}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")
