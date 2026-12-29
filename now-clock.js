@@ -1814,7 +1814,7 @@ function tick(){
   set(".nc-hour",(h%12)*30+m*.5); set(".nc-min",m*6+s*.1); set(".nc-sec",s*6);
   var t=document.querySelector(".nc-time"), d=document.querySelector(".nc-date");
   if(t)t.textContent=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
-  if(d)d.textContent=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(n).toUpperCase();
+  if(d)d.textContent=new Intl.DateTimeFormat({fr:"fr-CA",es:"es"}[(window.ESCIE_STATE&&window.ESCIE_STATE.language)||"en"]||"en-CA",{timeZone:"America/Toronto",weekday:"long",year:"numeric",month:"long",day:"numeric"}).format(n).toUpperCase();
   var phase=(h<6||h>=19)?"night":h<9?"dawn":h<16?"day":"dusk";
   var clock=document.querySelector(".now-clock");
   if(clock)clock.setAttribute("data-phase",phase);
