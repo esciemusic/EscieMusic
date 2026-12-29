@@ -155,3 +155,12 @@ assert(reset.includes("body:not(.parent-skull-open) .video-node.closed"), "child
 assert(parent.includes("escie-parent-skull-pos-v2"), "fresh family position, old big offset dropped");
 assert(index.includes("visual-language-reset.css?v=skull3"), "skull CSS cache-busted for phones");
 console.log("skull family phone-fix guards pass");
+
+// Skull-moon background phone fix guards
+const atmosphere = fs.readFileSync(path.join(root, "atmosphere.css"), "utf8");
+const loader = fs.readFileSync(path.join(root, "performance-loader.js"), "utf8");
+assert(index.includes('href="atmosphere.css?v=skull3"'), "atmosphere CSS cache-busted");
+assert(index.includes('<script src="performance-loader.js?v=skull3" defer></script>'), "performance loader cache-busted");
+assert(loader.includes('load("site-background.js?v=skull3")'), "skull-moon background cache-busted");
+assert(atmosphere.includes("body{background:transparent}"), "body transparent so skull moon is not painted over");
+console.log("skull-moon background guards pass");

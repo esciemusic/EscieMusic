@@ -61,11 +61,11 @@
   }
   window.ESCIE_LOAD_WORLD_CITY = loadWorldCity;
   function idle(fn) {
-    if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 2500 });
+    if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 800 });
     else setTimeout(fn, 1200);
   }
   // Skull-moon background: after first paint, on idle.
-  idle(function () { load("site-background.js"); });
+  idle(function () { load("site-background.js?v=skull3"); });
   // Hidden surfaces: no container in the public page today, so nothing
   // loads. If a container is restored, its data arrives on demand and
   // app.js re-renders on escie:hidden-data-loaded.

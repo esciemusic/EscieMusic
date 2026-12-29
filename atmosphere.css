@@ -398,6 +398,10 @@ body::before{
     #030306;
   pointer-events:none;
 }
+/* Phone fix: opaque body gradient painted over the fixed skull-moon
+   layer (z-index:-1), so the moon never showed. Canvas (html) keeps
+   the void colour; body stays transparent so the moon shows. */
+body{background:transparent}
 
 /* NOW clock — faded blend, consistent with hero. */
 .section-visual-now{height:auto!important;background:none!important;overflow:visible!important}
