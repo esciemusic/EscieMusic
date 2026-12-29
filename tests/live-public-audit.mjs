@@ -221,10 +221,10 @@ async function auditTypographyAndTheme(label) {
   const displayFont = await page.locator(".hero-identity-link").evaluate(el => getComputedStyle(el).fontFamily);
   const signalFont = await page.locator(".index-trigger").evaluate(el => getComputedStyle(el).fontFamily);
   check(/Source Sans 3/i.test(bodyFont), label + " body is not using Source Sans 3: " + bodyFont);
-  check(/DM Serif Display/i.test(displayFont), label + " display is not using DM Serif Display: " + displayFont);
+  check(/Pirata One/i.test(displayFont), label + " display is not using Pirata One: " + displayFont);
   check(/IBM Plex Mono/i.test(signalFont), label + " interface is not using IBM Plex Mono: " + signalFont);
   check(await page.evaluate(() => document.fonts.check('12px "Source Sans 3"')), label + " Source Sans 3 font is not loaded");
-  check(await page.evaluate(() => document.fonts.check('12px "DM Serif Display"')), label + " DM Serif Display font is not loaded");
+  check(await page.evaluate(() => document.fonts.check('18px "Pirata One"')), label + " Pirata One font is not loaded");
   check(await page.evaluate(() => document.fonts.check('12px "IBM Plex Mono"')), label + " IBM Plex Mono font is not loaded");
 
   const theme = page.locator("#theme-toggle");

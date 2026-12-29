@@ -274,7 +274,7 @@ assert(/touch-action:manipulation/.test(css),"World mobile controls should use m
   for(const f of ["index.html","app.js","world-engine.js","ui/game.js","world/index.html"]){
     assert(!/[\u2197\u2190\u2192\u2039\u203a\u21b3\u25b8\u2193]/.test(fs.readFileSync(f,"utf8")),f+" must not keep text arrow glyphs in UI");
   }
-  assert(/\.escie-arrow\{width:18px;height:18px/.test(styleCss),"arrow glyphs must render at 18px");
+  assert(/\.escie-arrow\{width:28px;height:28px/.test(styleCss),"arrow glyphs must render at the 28px medallion floor");
   assert(/\.record-carousel-arrow\{width:44px;height:44px;min-width:44px;min-height:44px\}/.test(styleCss),"record carousel tap target must stay at least 44px");
   // Identity header image: approved v3, one lazy embedded-WebP file, no face.
   assert(src.includes('"escie":{key:"identity-escie",file:"identity-escie.js"'),"identity image mapping missing");

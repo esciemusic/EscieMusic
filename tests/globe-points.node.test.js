@@ -24,9 +24,9 @@ for (const label of ["HOME \u00b7 MONTR\u00c9AL", "MUSIC", "ARCHIVES", "CASE FIL
 }
 assert(aesthetic.includes("content:attr(data-node-label)"), "label renders from data-node-label");
 
-// True 28px glyph and 44px tap despite projection scale.
+// True 32px glyph and 44px tap despite projection scale.
 assert(css.includes("width:calc(44px / var(--point-scale,1))"), "44px tap target");
-assert(css.includes("width:calc(28px / var(--point-scale,1))"), "28px glyph");
+assert(css.includes("width:calc(32px / var(--point-scale,1))"), "32px glyph");
 assert(css.includes(".entry-globe-point:hover .entry-globe-point-selected"), "selected on hover");
 assert(css.includes(".entry-globe-point:focus-visible .entry-globe-point-selected"), "selected on focus");
 
@@ -61,7 +61,7 @@ assert(!index.includes("globe-medallions.js"), "medallions not on first paint");
 assert(js.includes('s.src="globe-medallions.js"'), "medallions lazy-loaded");
 assert(js.includes("has-medallion"), "medallion swap state");
 assert(css.includes(".entry-globe-point-medallion{position:absolute"), "medallion styled");
-assert(css.includes("width:calc(28px / var(--point-scale,1));height:calc(28px / var(--point-scale,1));transform:translate3d(-50%,-50%,0);border-radius:50%"), "medallion 28px glyph");
+assert(css.includes("width:calc(32px / var(--point-scale,1));height:calc(32px / var(--point-scale,1));transform:translate3d(-50%,-50%,0);border-radius:50%"), "medallion 32px glyph");
 assert(css.includes(".entry-globe-point.is-visited.has-medallion"), "visited ring preserved");
 assert(index.includes("Pirata") || aesthetic.includes("Pirata") || index.includes("pirata"), "Pirata intact");
 for (const [name, src] of [["globe-medallions.js", medallions]]) {

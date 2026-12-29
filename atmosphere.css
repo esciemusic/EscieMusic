@@ -16,7 +16,7 @@
   --escie-atmo-text:#d8d4ca;
   --escie-atmo-paper:#f0ede4;
   --escie-atmo-muted:rgba(216,212,202,.62);
-  --escie-atmo-faint:rgba(216,212,202,.34);
+  --escie-atmo-faint:rgba(216,212,202,.54);
 
   --escie-atmo-blue:#2f80ff;
   --escie-atmo-blue-bright:#4da3ff;
@@ -30,8 +30,8 @@
   --escie-atmo-purple-line:rgba(155,89,255,.28);
   --escie-atmo-purple-glow:rgba(155,89,255,.14);
 
-  --escie-atmo-panel:rgba(8,10,13,.78);
-  --escie-atmo-panel-strong:rgba(5,7,10,.92);
+  --escie-atmo-panel:rgba(8,10,13,.62);
+  --escie-atmo-panel-strong:rgba(5,7,10,.84);
   --escie-atmo-hairline:rgba(216,212,202,.10);
   --escie-atmo-shadow:rgba(0,0,0,.58);
 
@@ -168,10 +168,6 @@ body[data-time="night"] .sky{
 
 .index-map-link-symbol,
 .index-map-arrow,
-.entry-globe-legend a:hover,
-.entry-globe-legend a:focus-visible{
-  color:var(--escie-atmo-blue-bright);
-}
 
 /* Cards, records and nested surfaces share one quiet material. */
 .record-card,
@@ -397,7 +393,7 @@ body::before{
   inset:0;
   z-index:-1;
   background:
-    linear-gradient(180deg,rgba(3,3,6,.48),rgba(3,3,6,.34) 45%,rgba(3,3,6,.62)),
+    linear-gradient(180deg,rgba(3,3,6,.26),rgba(3,3,6,.16) 45%,rgba(3,3,6,.38)),
     var(--escie-bg,none) center top/cover no-repeat,
     #030306;
   pointer-events:none;

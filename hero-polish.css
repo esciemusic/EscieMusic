@@ -35,7 +35,7 @@
 
 .entry-section .entry-inner h1{
   margin:0;
-  font:600 clamp(72px,14vw,156px)/.80 var(--escie-font-escie);
+  font:400 clamp(72px,14vw,156px)/.80 var(--escie-font-escie);
   letter-spacing:.015em;
   text-wrap:balance;
 }

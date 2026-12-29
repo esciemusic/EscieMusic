@@ -24,7 +24,7 @@ test("live public audit contract follows the current ESCIE doorway architecture"
   assert.match(audit,/#world-container \[data-world-explore\]/);
   assert.match(audit,/warnings/);
   assert.match(audit,/Montréal is home\. Everything else is still the world\./);
-  assert.match(audit,/DM Serif Display/);
+  assert.match(audit,/Pirata One/);
   assert.match(audit,/IBM Plex Mono/);
   assert.match(audit,/Source Sans 3/);
   assert.match(audit,/document\.fonts\.check/);
