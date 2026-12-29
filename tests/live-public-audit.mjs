@@ -6,7 +6,48 @@ const expectedSha = process.env.EXPECTED_SHA || "";
 if (!baseURL) throw new Error("LIVE_URL is required");
 if (expectedSha && !/^[0-9a-f]{40}$/i.test(expectedSha)) throw new Error("EXPECTED_SHA must be a 40-character commit SHA");
 
+// Pages CDN propagation takes minutes after deploy-pages returns, so when an
+// expected revision is given the audit polls for it (cache-busted, every
+// ~15s, up to ~5 minutes) before auditing. Without this the single-shot
+// check almost always observes the previous deploy and turns the run red
+// even though the deploy itself landed.
+const propagationTimeoutMs = Number(process.env.AUDIT_PROPAGATION_TIMEOUT_MS || 300000);
+const propagationIntervalMs = Number(process.env.AUDIT_PROPAGATION_INTERVAL_MS || 15000);
+
 const browser = await chromium.launch({ headless: true });
+
+// Poll on a throwaway page so console/network errors from the stale deploy
+// still being served during propagation never enter the audit results.
+let observedSha = "";
+let propagationAttempts = 0;
+const propagationStartedAt = Date.now();
+{
+  const pollPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  try {
+    while (true) {
+      propagationAttempts += 1;
+      const pollURL = new URL(baseURL);
+      pollURL.searchParams.set("escie_audit_sha", expectedSha || Date.now().toString());
+      pollURL.searchParams.set("escie_audit_attempt", propagationAttempts + "-" + Date.now());
+      try {
+        await pollPage.goto(pollURL.toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
+        observedSha = await pollPage.evaluate(() =>
+          document.querySelector('meta[name="escie-deployment-sha"]')?.getAttribute("content") || ""
+        );
+      } catch {
+        // Transient navigation failure while the new deploy propagates:
+        // keep polling until the deadline instead of failing the audit.
+      }
+      if (!expectedSha || observedSha.toLowerCase() === expectedSha.toLowerCase()) break;
+      if (Date.now() - propagationStartedAt >= propagationTimeoutMs) break;
+      await pollPage.waitForTimeout(propagationIntervalMs);
+    }
+  } finally {
+    await pollPage.close().catch(() => {});
+  }
+}
+const propagationWaitMs = Date.now() - propagationStartedAt;
+
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
 const failures = [];
 const warnings = [];
@@ -44,6 +85,15 @@ page.on("console", message => {
     warnings.push("console resource warning: " + text);
     return;
   }
+  // The public live-data endpoint being unavailable (any 4xx/5xx) is the
+  // degraded state the TRACE empty state already handles honestly; it is
+  // recorded as a warning below, not a deploy failure.
+  let locationUrl = "";
+  try { locationUrl = message.location()?.url || ""; } catch {}
+  if (/supabase\.co\/functions\/v1\/escie-public/i.test(locationUrl)) {
+    warnings.push("console resource warning: " + text + " (" + locationUrl + ")");
+    return;
+  }
   failures.push("console error: " + text);
 });
 page.on("response", response => {
@@ -51,7 +101,7 @@ page.on("response", response => {
     failures.push("public runtime contacted Central/private API: " + response.url());
     return;
   }
-  if (/supabase\.co\/functions\/v1\/escie-public/i.test(response.url()) && response.status() >= 500) {
+  if (/supabase\.co\/functions\/v1\/escie-public/i.test(response.url()) && response.status() >= 400) {
     publicDataDegraded = true;
     warnings.push("public live-data endpoint returned " + response.status() + ": " + response.url());
     return;
@@ -219,13 +269,22 @@ async function auditTypographyAndTheme(label) {
   await page.evaluate(() => document.fonts.ready);
   const bodyFont = await page.locator("body").evaluate(el => getComputedStyle(el).fontFamily);
   const displayFont = await page.locator(".hero-identity-link").evaluate(el => getComputedStyle(el).fontFamily);
-  const signalFont = await page.locator(".index-trigger").evaluate(el => getComputedStyle(el).fontFamily);
+  // Locked typography (typography.css): Pirata One carries display/signal,
+  // Orbitron is the tiny face below the Pirata floor (the Index trigger),
+  // IBM Plex Mono is data/mono only.
+  const tinyFont = await page.locator(".index-trigger").evaluate(el => getComputedStyle(el).fontFamily);
   check(/Source Sans 3/i.test(bodyFont), label + " body is not using Source Sans 3: " + bodyFont);
   check(/Pirata One/i.test(displayFont), label + " display is not using Pirata One: " + displayFont);
-  check(/IBM Plex Mono/i.test(signalFont), label + " interface is not using IBM Plex Mono: " + signalFont);
-  check(await page.evaluate(() => document.fonts.check('12px "Source Sans 3"')), label + " Source Sans 3 font is not loaded");
-  check(await page.evaluate(() => document.fonts.check('18px "Pirata One"')), label + " Pirata One font is not loaded");
-  check(await page.evaluate(() => document.fonts.check('12px "IBM Plex Mono"')), label + " IBM Plex Mono font is not loaded");
+  check(/^\s*"?Orbitron"?\b/i.test(tinyFont), label + " tiny interface text is not using Orbitron: " + tinyFont);
+  // fonts.check alone is brittle: a declared face that nothing on this view
+  // happened to render yet reports unloaded. Explicitly load each face
+  // first, then verify it is actually available.
+  for (const [spec, name] of [['12px "Source Sans 3"', "Source Sans 3"], ['18px "Pirata One"', "Pirata One"], ['12px "Orbitron"', "Orbitron"], ['12px "IBM Plex Mono"', "IBM Plex Mono"]]) {
+    check(await page.evaluate(async fontSpec => {
+      try { await document.fonts.load(fontSpec); } catch {}
+      return document.fonts.check(fontSpec);
+    }, spec), label + " " + name + " font is not loaded");
+  }
 
   const theme = page.locator("#theme-toggle");
   await theme.click();
@@ -251,9 +310,10 @@ async function auditViewport(label, width, height) {
   await page.screenshot({ path: "artifacts/public-" + label + ".png", fullPage: true });
 }
 
+auditURL.searchParams.set("escie_audit_attempt", "final-" + Date.now());
 await page.goto(auditURL.toString(), { waitUntil: "domcontentloaded", timeout: 30000 });
 await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
-let observedSha = "";
+observedSha = "";
 const deploymentMeta = page.locator('meta[name="escie-deployment-sha"]').first();
 check(await deploymentMeta.count() === 1, "deployment revision marker missing");
 if (await deploymentMeta.count()) {
@@ -273,6 +333,8 @@ fs.writeFileSync("artifacts/audit-manifest.json", JSON.stringify({
   expectedSha: expectedSha || null,
   observedSha: observedSha || null,
   deploymentIdentity: expectedSha ? observedSha.toLowerCase() === expectedSha.toLowerCase() : "not-required",
+  propagationAttempts,
+  propagationWaitMs,
   viewports: [{ width: 390, height: 844 }, { width: 1440, height: 900 }],
   checks,
   warnings,
