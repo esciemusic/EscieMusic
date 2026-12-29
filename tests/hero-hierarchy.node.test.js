@@ -6,12 +6,12 @@ const root = path.resolve(__dirname, "..");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "hero-polish.css"), "utf8");
 
-assert(index.includes('href="hero-polish.css?v=fates1"'), "index must load the cache-busted hero polish layer");
+assert(index.includes('href="hero-polish.css?v=doors1"'), "index must load the cache-busted hero polish layer");
 assert(css.includes(".entry-section .entry-inner h1"), "hero identity must have an explicit hierarchy rule");
 assert(css.includes(".entry-section .hero-tagline"), "hero tagline must have an explicit hierarchy rule");
 assert(css.includes(".entry-section .hero-location"), "hero location must have an explicit hierarchy rule");
 assert(css.includes(".entry-section .entry-world-globe"), "globe must remain the primary spatial visual");
-assert(css.includes(".entry-section .hero-symbol-doors"), "hero doors must remain a field of verbs");
+assert(!index.includes("hero-symbol-door"), "competing hero verb doors removed");
 assert(css.includes("min-height:44px"), "hero doors must preserve reachable touch targets");
 assert(css.includes("prefers-reduced-motion"), "hero polish must respect reduced motion");
 assert(css.includes("var(--escie-font-escie)"), "hero display must use authored ESCIE typography");
@@ -56,7 +56,7 @@ assert(loader.includes('load("assets/fates/hero-fates.js?v=fates1")'), "Fate pay
 assert(!index.includes("hero-fates.js"), "Fate payload must not block first paint from index");
 
 // Cache-bust chain + translations for the new hero copy.
-assert(index.includes('src="language.js?v=fates1"'), "language.js cache-busted with the hero chain");
+assert(index.includes('src="language.js?v=doors1"'), "language.js cache-busted with the hero chain");
 assert(index.includes('src="performance-loader.js?v=fates1"'), "performance-loader cache-busted with the hero chain");
 assert(index.includes('src="skyline-atmosphere.js?v=fates1"'), "skyline atmosphere cache-busted with the hero chain");
 for (const copy of ['"WATCH":"REGARDER"', '"BOOKING":"RÉSERVER"', '"WATCH":"MIRAR"', '"BOOKING":"RESERVAR"',

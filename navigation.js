@@ -43,34 +43,7 @@ const ESCIE_INDEX=[
     description:"The shared place where people, places, moments, objects, and art meet.",
     entries:[
       {label:"MONTRÉAL",target:"#world-node=world-montreal",description:"HOME / THE PLACE WHERE THE WORLD IS HERE.",symbol:"montreal-mark"},
-      {label:"PEOPLE",target:"#world-layer=people",description:"The people inside the World." ,symbol:"people"},
-      {label:"PLACES",target:"#world-layer=places",description:"Places with memory, presence, and connection." ,symbol:"place"},
-      {label:"MOMENTS",target:"#world-layer=moments",description:"Moments that give the World its time." ,symbol:"moment"},
-      {label:"OBJECTS",target:"#world-layer=objects",description:"Physical things that carry meaning." ,symbol:"object"},
-      {label:"ART",target:"#art",description:"Where life becomes the medium." ,symbol:"art"}
-    ]
-  },
-  {
-    id:"depth",
-    label:"DEEPER",
-    description:"The layers beneath the first view.",
-    entries:[
-      {label:"FRAGMENTS",target:"#world-layer=fragments",description:"Pieces that do not tell the whole story alone." ,symbol:"fragment"},
-      {label:"PROOF",target:"#world-layer=proof",description:"Records, sources, and things that can be examined." ,symbol:"proof"},
-      {label:"BODIES",target:"#world-layer=bodies",description:"The physical and human record." ,symbol:"body"},
-      {label:"ARCHIVES",target:"#archives",description:"What has been preserved." ,symbol:"archives"},
-      {label:"CONNECTIONS",target:"#trace",description:"Where separate records begin to touch." ,symbol:"connection"}
-    ]
-  },
-  {
-    id:"trace",
-    label:"TRACE",
-    description:"The thread you build by moving through what you find.",
-    entries:[
-      {label:"YOUR THREAD",target:"#trace",description:"Your path through the World." ,symbol:"trace"},
-      {label:"WORLD THREADS",target:"#trace",description:"Connections already present between records." ,symbol:"connection"},
-      {label:"CONNECTED RECORDS",target:"#trace",description:"What becomes related as you discover it." ,symbol:"connection"},
-      {label:"DISCOVERIES",target:"#trace",description:"The marks your passage leaves behind." ,symbol:"trace"}
+      {label:"PLACES",target:"#world-layer=places",description:"Places with memory, presence, and connection.",symbol:"place"}
     ]
   },
   {
@@ -78,60 +51,31 @@ const ESCIE_INDEX=[
     label:"ART",
     description:"Different forms of the same life.",
     entries:[
-      {label:"MUSIC",target:"#art/music",description:"Sound, tracks, and musical work." ,symbol:"music"},
-      {label:"WORDS",target:"#art/words",description:"Writing, poetry, and language." ,symbol:"words"},
-      {label:"VISUAL",target:"#art/visual",description:"Drawings, painting, photography, and film." ,symbol:"visual"},
-      {label:"PROJECTS",target:"#art/projects",description:"Larger bodies of work." ,symbol:"project"}
+      {label:"ART",target:"#art",description:"Where life becomes the medium.",symbol:"art"},
+      {label:"MUSIC",target:"#art/music",description:"Sound, tracks, and musical work.",symbol:"music"},
+      {label:"WORDS",target:"#art/words",description:"Writing, poetry, and language.",symbol:"words"},
+      {label:"VISUAL",target:"#art/visual",description:"Drawings, painting, photography, and film.",symbol:"visual"},
+      {label:"PROJECTS",target:"#art/projects",description:"Larger bodies of work.",symbol:"project"}
     ]
   },
   {
-    id:"records",
-    label:"RECORDS",
-    description:"The forms the World can take when something is kept.",
+    id:"trace",
+    label:"TRACE",
+    description:"The thread you build by moving through what you find.",
     entries:[
-      {label:"PEOPLE",target:"#world-layer=people",symbol:"people"},
-      {label:"PLACES",target:"#world-layer=places",symbol:"place"},
-      {label:"MOMENTS",target:"#world-layer=moments",symbol:"moment"},
-      {label:"OBJECTS",target:"#world-layer=objects",symbol:"object"},
-      {label:"FRAGMENTS",target:"#world-layer=fragments",symbol:"fragment"},
-      {label:"PROOF",target:"#world-layer=proof",symbol:"proof"},
-      {label:"BODIES",target:"#world-layer=bodies",symbol:"body"},
-      {label:"ARCHIVES",target:"#archives",symbol:"archives"}
+      {label:"TRACE",target:"#trace",description:"Your path through the World.",symbol:"trace"},
+      {label:"GLASS EYE",target:"#glass-eye",description:"The screen as an active point of contact.",symbol:"aperture"},
+      {label:"ARCHIVES",target:"#archives",description:"What has been preserved.",symbol:"archives"},
+      {label:"CASE FILES",target:"#investigation",description:"Questions, evidence, and records that may not resolve cleanly.",symbol:"case-files"}
     ]
   },
   {
-    id:"eye",
-    label:"THE EYE",
-    description:"The part of the World that lets you look, listen, respond, and return.",
+    id:"escie",
+    label:"ESCIE",
+    description:"ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.",
     entries:[
-      {label:"GLASS EYE",target:"#glass-eye",description:"The screen as an active point of contact." ,symbol:"aperture"},
-      {label:"OBSERVE",target:"#glass-eye",symbol:"aperture"},
-      {label:"HEAR",target:"#glass-eye",symbol:"aperture"},
-      {label:"FOLLOW",target:"#glass-eye",symbol:"aperture"},
-      {label:"RETURN",target:"#glass-eye",symbol:"aperture"}
-    ]
-  },
-  {
-    id:"investigations",
-    label:"INVESTIGATIONS",
-    description:"Questions, evidence, and records that may not resolve cleanly.",
-    entries:[
-      {label:"CASE FILES",target:"#investigation" ,symbol:"case-files"},
-      {label:"EVIDENCE",target:"#investigation",symbol:"proof"},
-      {label:"QUESTIONS",target:"#investigation",symbol:"unknown"},
-      {label:"UNRESOLVED",target:"#investigation",symbol:"unknown"}
-    ]
-  },
-  {
-    id:"archive",
-    label:"ARCHIVE",
-    description:"Preserved material that gives the World a memory.",
-    entries:[
-      {label:"DOCUMENTS",target:"#archives",symbol:"archives"},
-      {label:"PHOTOGRAPHS",target:"#archives",symbol:"visual"},
-      {label:"AUDIO",target:"#archives",symbol:"music"},
-      {label:"VIDEO",target:"#archives",symbol:"visual"},
-      {label:"PRESERVED RECORDS",target:"#archives",symbol:"archives"}
+      {label:"ABOUT ESCIE",target:"#escie",description:"ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.",symbol:"escie"},
+      {label:"BOOK / CONTACT",target:"mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact",description:"escie.mgmt@gmail.com",symbol:"connection"}
     ]
   }
 ];

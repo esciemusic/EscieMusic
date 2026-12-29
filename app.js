@@ -491,6 +491,12 @@
       "</span></div>";
   }
 
+  // Empty WATCH/LISTEN landings keep one door out: follow the signal.
+  function followDoorMarkup() {
+    return '<p class="follow-door"><span>The first transmission lands here. Follow @officialescie until it does.</span> ' +
+      '<a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a></p>';
+  }
+
   function getInformationNodes() {
     const registry = getGlobal("ESCIE_RECORD_REGISTRY", null);
     const metadata = registry && typeof registry.publicNodes === "function"
@@ -553,7 +559,11 @@
         '</a>';
     }).join("");
 
-    const sectionMarkup = index.map(section => {
+    const nowActive = getNowConfig().filter(entry => entry && entry.active !== false).map(entry => nowEntryRecord(entry)).filter(Boolean).length > 0;
+    const indexGroups = nowActive
+      ? [{ id: "now", label: "NOW", description: "WHAT IS HERE RIGHT NOW.", entries: [{ label: "NOW", target: "#now", description: "WHAT IS HERE RIGHT NOW.", symbol: "now" }] }].concat(index)
+      : index;
+    const sectionMarkup = indexGroups.map(section => {
       if (!section || !section.label) return "";
       const entries = normalizeCollection(section.entries).filter(entry => entry && entry.target && entry.label);
       if (!entries.length) return "";
@@ -681,9 +691,11 @@
       .map(entry => nowEntryRecord(entry))
       .filter(Boolean);
     const active = entries.length > 0;
-    // NOW is a stable doorway even when its live registry is intentionally empty.
-    trigger.hidden = false;
-    trigger.setAttribute("aria-hidden", "false");
+    // NOW stays hidden until its first entry exists; data/infra preserved.
+    trigger.hidden = !active;
+    trigger.setAttribute("aria-hidden", String(!active));
+    const nowSection = byId("now");
+    if (nowSection) nowSection.classList.toggle("door-held", !active);
     const title = active ? recordTitle(entries[0]) : "";
     trigger.setAttribute("aria-label", "Open NOW" + (title ? " — " + title : ""));
   }
@@ -706,7 +718,7 @@
     if (!entries.length) {
       container.innerHTML =
         '<div class="empty-state" data-empty-state="now-quiet"><span>STILL IN THE LAB.</span>' +
-        '<p><a href="#art/music">ENTER THE WORK</a> · <a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOK / CONTACT</a></p></div>';
+        followDoorMarkup() + '</div>';
       return;
     }
 
@@ -816,9 +828,10 @@
       if (filteredWork.length) {
         container.innerHTML =
           '<div class="empty-state" data-empty-state="music-quiet"><span>STILL IN THE LAB.</span>' +
-          '<p><a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a> · <a href="https://audiomack.com/esciemgmt" target="_blank" rel="noopener noreferrer">AUDIOMACK</a> · <a href="https://soundcloud.com/escie-232784638" target="_blank" rel="noopener noreferrer">SOUNDCLOUD</a></p></div>';
+          followDoorMarkup() + '</div>';
       } else {
         renderEmpty(container, "STILL IN THE LAB.", "filter-quiet");
+        container.innerHTML += followDoorMarkup();
       }
       return;
     }
@@ -853,6 +866,7 @@
     })).filter(entry=>entry.records.length);
     if(!populated.length){
       renderEmpty(container,emptyMessage||"THE WORK EXISTS. IT HAS NOT BEEN TRANSMITTED HERE YET.","art-group-quiet");
+      container.innerHTML += followDoorMarkup();
       return;
     }
     container.innerHTML=populated.map(entry=>{
@@ -1259,6 +1273,8 @@ function renderClothing(){
       return manifestArchive || archiveType || archivedState;
     }).filter(isPublic);
 
+    const archivesSection = byId("archives");
+    if (archivesSection) archivesSection.classList.toggle("door-held", !records.length);
     if (!records.length) {
       renderEmpty(container, "THE ARCHIVE IS BEING PRESERVED. PUBLIC TRACES WILL APPEAR WHEN THEY ENTER THE ARCHIVE.");
       return;
@@ -1304,6 +1320,8 @@ function renderClothing(){
       return manifest ? !!(manifest.sections && manifest.sections.investigation) : String(record.type || "").toLowerCase() === "investigation";
     }).filter(isPublic);
 
+    const caseSection = byId("investigation");
+    if (caseSection) caseSection.classList.toggle("door-held", !investigations.length);
     if (!investigations.length) {
       container.innerHTML = '<div class="investigation-status">' +
         motifMarkup("investigation") +
@@ -1385,6 +1403,19 @@ function renderClothing(){
     const container = byId("footer-social");
     if (!container) return;
     renderSocialLinks("footer-social", "footer-social-link", true);
+    const copyButton = document.querySelector("[data-copy-booking]");
+    if (copyButton && !copyButton.dataset.copyReady) {
+      copyButton.dataset.copyReady = "1";
+      copyButton.addEventListener("click", function () {
+        const done = function () {
+          copyButton.textContent = "COPIED";
+          window.setTimeout(function () { copyButton.textContent = "COPY"; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText("escie.mgmt@gmail.com").then(done, done);
+        } else { done(); }
+      });
+    }
   }
 
   function renderAbout() {
@@ -1393,39 +1424,18 @@ function renderClothing(){
 
     const site = getSite();
     const about = getGlobal("ESCIE_ABOUT", {});
-    const socialNormalizer = getGlobal("normalizeEscieSocial", null);
-    const social = typeof socialNormalizer === "function"
-      ? socialNormalizer(getGlobal("ESCIE_SOCIAL", []))
-      : normalizeCollection(getGlobal("ESCIE_SOCIAL", [])).filter(
-          item => item && item.url && /^https?:\/\//i.test(String(item.url))
-        );
-
-    const socialMarkup = social.length
-      ? '<div class="about-social" aria-label="ESCIE social links">' +
-          '<p class="eyebrow">EXTERNAL SIGNAL</p>' +
-          '<div class="about-social-list">' +
-            social.map(item =>
-              '<a class="about-social-link" href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHTML(item.label || item.platform || "SOCIAL") + '" title="' + escapeHTML(item.label || item.platform || "SOCIAL") + '">' +
-                '<span class="social-icon" aria-hidden="true">' + socialIconMarkup(item.platform) + '</span><span class="social-link-label">' + escapeHTML(item.label || item.platform || "SOCIAL") + '</span>' +
-              '</a>'
-            ).join("") +
-          '</div>' +
-          '<p class="about-booking"><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a></p>' +
-        '</div>'
-      : '<div class="about-social"><p class="about-booking"><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a></p></div>';
-
     const identity = Array.isArray(about.role) && about.role.length
       ? about.role.join(" · ").toUpperCase()
       : "THE FATHER · THE MAN · THE MONSTER";
 
+    // Socials and booking live once, in the footer right below About.
     container.innerHTML =
       '<p class="about-identity" aria-label="ESCIE identity facets">' + escapeHTML(identity) + "</p>" +
       '<div class="about-principles">' +
         '<p><span>PRINCIPLE</span>' + escapeHTML(
           about.principle || site.philosophy || "The art does not create the universe. The universe creates the art."
         ) + "</p>" +
-      '</div>' +
-      socialMarkup;
+      '</div>';
   }
 
   function renderGlassEye() {
@@ -2436,7 +2446,11 @@ function renderClothing(){
       const isDeepWorldRoute=/^(world-node=|world-layer=)/.test(hashRoute);
       const route = isDeepWorldRoute ? "world" : hashRoute;
       const resolved = typeof router.resolve === "function" ? router.resolve(route) : null;
-      const activeRoute = resolved || route || "entry";
+      const knownRoute = resolved || isDeepWorldRoute || /^art\//.test(hashRoute) ||
+        ["entry", "top", "main-content"].includes(hashRoute) || !!byId(hashRoute);
+      const doorNotice = byId("door-notice");
+      if (doorNotice) doorNotice.hidden = !!knownRoute;
+      const activeRoute = knownRoute ? (resolved || route || "entry") : "entry";
       document.body.dataset.route = activeRoute;
       document.documentElement.dataset.route = activeRoute;
       renderEntry();
