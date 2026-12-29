@@ -895,7 +895,7 @@ main > .site-section:not(#entry) .section-drop-symbol{
   color:var(--faint);
   font:400 16px/1 var(--escie-font-display);
 }
-main > .site-section:not(#entry).section-open main > .site-section:not(#entry).section-open .section-drop-symbol{
+main > .site-section:not(#entry).section-open .section-drop-symbol{
   color:var(--escie-blue-bright);
 }
 #now[hidden]{display:none!important}
