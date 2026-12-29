@@ -343,7 +343,7 @@ body[data-time="night"] .sky {
 
   font-family: var(--escie-font-escie);
 
-  font-size: 13px;
+  font-size: 18px;
 
   font-weight: 700;
 
@@ -597,7 +597,7 @@ body.menu-open .index-navigation.is-open {
 .index-map-primary .nav-link{
   padding:4px 4px;
   font-family:var(--escie-font-signal,monospace);
-  font-size:clamp(16px,2vw,19px);
+  font-size:clamp(18px,2vw,19px);
   letter-spacing:.06em;
 }
 .index-map-primary .nav-link:hover{letter-spacing:.1em}
@@ -640,7 +640,7 @@ body.menu-open .index-navigation.is-open {
 }
 .index-map-plus{
   color:var(--escie-aesthetic-purple);
-  font:400 15px/1 var(--escie-font-signal,monospace);
+  font:400 18px/1 var(--escie-font-signal,monospace);
   width:18px;
   text-align:center;
 }
@@ -2648,7 +2648,7 @@ body.inspector-open{overflow:hidden}
 }
 .art-category .nested-drop-title{
   font-family:var(--escie-font-signal);
-  font-size:16px;
+  font-size:18px;
   letter-spacing:.06em;
 }
 .art-category .nested-drop-meta{

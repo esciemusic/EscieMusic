@@ -18,10 +18,13 @@ for (const dead of ["player-plinth", "player-slab", "player-reopen", "player-mar
   assert(!player.includes(dead), dead + " frame markup removed");
   assert(!css.includes("." + dead), dead + " frame styles removed");
 }
-assert(css.includes(".player-node{width:68px;background:none;border:none"), "collapsed is a 68px frameless skull");
+const reset=fs.readFileSync(path.join(root,"visual-language-reset.css"),"utf8");
+assert(reset.includes(".player-node{width:56px"), "collapsed is a smaller 56px frameless skull");
+assert(reset.includes("env(safe-area-inset-bottom)"), "skulls respect the safe area");
+assert(reset.includes("body{padding-bottom:calc(132px"), "page bottom padding clears the skulls");
 assert(css.includes("opacity:.94;mix-blend-mode:normal"), "collapsed dark skull reads on dark page");
 assert(css.includes(".player-skull-art{position:absolute;inset:0"), "collapsed skull art layer");
-assert(css.includes(".player-node:not(.closed){width:min(260px"), "expanded larger skull only");
+assert(reset.includes(".player-node:not(.closed){width:min(240px"), "expanded larger skull only");
 assert(player.includes('sessionStorage.getItem(KEY)'), "dragged position remembered for session");
 assert(player.includes('"escie-audio-skull-pos"'), "audio session position key");
 
@@ -65,8 +68,8 @@ assert(!index.includes("video-skull.js"), "video skull images must not load in f
 assert(video.includes('s.src="video-skull.js"'), "video node lazy-loads skull images");
 assert(videoSkull.includes("ESCIE_SKULL_VIDEO_CLOSED") && videoSkull.includes("ESCIE_SKULL_VIDEO_OPEN"), "closed and open-jaw art embedded");
 assert(videoSkull.length < 460000, "video skull images stay under the lazy size cap");
-assert(css.includes(".video-node{position:fixed;z-index:90;width:76px;left:16px;bottom:104px"), "video icon bottom-left");
-assert(player.includes("window.innerWidth-SKULL-14"), "audio icon defaults bottom-right");
+assert(reset.includes(".video-node{width:60px;left:calc(12px + env(safe-area-inset-left))"), "video icon smaller, bottom-left, safe-area");
+assert(player.includes("window.innerWidth-SKULL-12"), "audio icon defaults bottom-right");
 assert(player.includes('fill="#e0aa3e"') && !player.includes("#5ea8ff"), "audio controls original gold, no blue switch");
 assert(video.includes("Still in the lab"), "video empty state stays honest");
 assert(video.includes('<video class="video-screen" playsinline'), "real video element in the mouth");
@@ -86,15 +89,21 @@ for (const [name, src] of [["video-node.js", video], ["video-skull.js", videoSku
 
 // Audio skull fix 2026-12-28: full jaw, true aspect, no cover crop/washout.
 // Original colours restored same day: dark/gold art, gold label/controls.
-assert(css.includes(".player-node{width:68px"), "audio icon width");
-assert(css.includes("height:74px"), "audio icon true aspect height");
-assert(css.includes(".player-node:not(.closed) .player-skull-btn{height:284px"), "expanded true aspect");
+assert(reset.includes(".player-node{width:56px"), "audio icon width");
+assert(reset.includes(".player-skull-btn{height:61px}"), "audio icon true aspect height");
+assert(reset.includes(".player-node:not(.closed) .player-skull-btn{height:262px"), "expanded true aspect");
 assert(!css.includes(".player-node:not(.closed) .player-skull{object-fit:cover"), "expanded skull not cropped");
 assert(!css.includes("brightness(.6)"), "expanded skull not washed/darkened by legacy grade");
 assert(player.includes('width="520" height="567"'), "audio asset dimensions");
-assert(player.includes("SKULL_H=74"), "drag clamp uses skull height");
+assert(player.includes("SKULL_H=61"), "drag clamp uses skull height");
 assert(player.includes('class="player-label" aria-hidden="true">AUDIO<'), "AUDIO label present");
 assert(video.includes('class="video-label" aria-hidden="true">VIDEO<'), "VIDEO label present");
 assert(css.includes(".player-label{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);color:#f0c35c"), "AUDIO label gold");
 assert(!css.includes("bone-ash and blue"), "no inverted-colour copy remains");
+assert((player.match(/aria-label="Minimize player"/g)||[]).length===1, "exactly one Minimize control");
+assert(player.includes('"Player expanded — drag to move"'), "expanded aria-label is fresh, not stale");
+assert(player.includes('body.inert=!open'), "collapsed player body leaves the tab order");
+assert(reset.includes(".video-node.expanded .video-stage::before"), "expanded jaw backing is opaque");
+assert(reset.includes("background:#02030a"), "mouth screen is opaque");
+assert(!reset.includes("repeating-linear-gradient(0deg,rgba(255,220,150"), "no detached scanline rectangle");
 console.log("skull-player guards pass");

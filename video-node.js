@@ -32,10 +32,10 @@ function build(){
     '<video class="video-screen" playsinline preload="none" aria-label="Video screen"></video>'+
     '<span class="video-bigplay" aria-hidden="true">&#9654;</span>'+
    '</div>'+
-   '<img class="video-openjaw" alt="" draggable="false">'+
-   '<img class="video-openjaw video-lowerjaw" alt="" draggable="false">'+
-   '<img class="video-skullart video-upper" alt="" draggable="false">'+
-   '<img class="video-skullart video-jawart" alt="" draggable="false">'+
+   '<img class="video-openjaw" alt="" aria-hidden="true" draggable="false">'+
+   '<img class="video-openjaw video-lowerjaw" alt="" aria-hidden="true" draggable="false">'+
+   '<img class="video-skullart video-upper" alt="" aria-hidden="true" draggable="false">'+
+   '<img class="video-skullart video-jawart" alt="" aria-hidden="true" draggable="false">'+
    '<span class="video-mouthslit" aria-hidden="true"></span>'+
    '<span class="video-jawplay" aria-hidden="true">&#9654;</span>'+
    '<span class="video-label" aria-hidden="true">VIDEO</span>'+
@@ -74,10 +74,10 @@ function build(){
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")pos=null;
  function clamp(x,y,w,h){return{
    x:Math.min(Math.max(4,x),Math.max(4,window.innerWidth-w-4)),
-   y:Math.min(Math.max(4,y),Math.max(4,window.innerHeight-h-4))};}
+   y:Math.min(Math.max(4,y),Math.max(4,window.innerHeight-h-30))};}
  function place(){
    if(!pos){el.style.left="";el.style.top="";return;}
-   var c=clamp(pos.x,pos.y,76,96);pos=c;
+   var c=clamp(pos.x,pos.y,60,84);pos=c;
    el.style.left=c.x+"px";el.style.top=c.y+"px";
    el.style.right="auto";el.style.bottom="auto";
  }
@@ -166,7 +166,7 @@ function build(){
    if(!drag)return;
    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){moved=true;el.classList.add("dragging");}
    if(!moved)return;
-   var c=clamp(e.clientX-drag.dx,e.clientY-drag.dy,76,96);
+   var c=clamp(e.clientX-drag.dx,e.clientY-drag.dy,60,84);
    pos=c;el.style.left=c.x+"px";el.style.top=c.y+"px";
    el.style.right="auto";el.style.bottom="auto";
  });

@@ -143,10 +143,10 @@
    const image=document.createElement("img");
    image.className="section-visual-album";
    image.src=item.url;
-   image.alt="";
+   image.alt=item.alt||"";
    image.loading="lazy";
    image.decoding="async";
-   image.setAttribute("aria-hidden","true");
+   if(!item.alt)image.setAttribute("aria-hidden","true");
    image.onload=()=>{
     image.classList.add("is-ready");
     if(current)window.setTimeout(()=>current.remove(),420);
