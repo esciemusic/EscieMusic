@@ -52,7 +52,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="aesthetic.css">
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="entry-globe.css">
+  <link rel="stylesheet" href="entry-globe.css?v=routing1">
   <link rel="stylesheet" href="atmosphere.css?v=heroicons1">
   <link rel="stylesheet" href="ui-primitives.css">
   <link rel="preload" as="style" href="trace.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="trace.css"></noscript>
@@ -61,7 +61,7 @@
   <link rel="stylesheet" href="hero-polish.css?v=fates1">
   <link rel="preload" as="style" href="glass-eye-polish.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="glass-eye-polish.css"></noscript>
   <link rel="stylesheet" href="accessibility-performance.css">
-  <link rel="stylesheet" href="visual-language-reset.css?v=grow1">
+  <link rel="stylesheet" href="visual-language-reset.css?v=routing1">
 </head>
 
 <body id="top">
@@ -149,7 +149,7 @@
                   <a class="entry-globe-enter" href="#world" aria-label="Open THE WORLD"></a>
                 </span>
               </div>
-              <span class="entry-globe-label">THE WORLD</span>
+              <a class="entry-globe-label" href="#world" aria-label="Open THE WORLD">THE WORLD</a>
               
             </div>
             <nav class="hero-art-doors hero-symbol-doors" aria-label="World entry doors">
@@ -365,7 +365,7 @@
         function setOpen(open){
           sections.forEach(function(other){
             var p=other.querySelector(".section-drop-panel"),b=other.querySelector(".section-drop-trigger"),active=other===section&&open;
-            other.classList.toggle("section-open",active);other.classList.toggle("section-collapsed",!active);other.hidden=!active;
+            other.classList.toggle("section-open",active);other.classList.toggle("section-collapsed",!active);other.hidden=open?!active:false;
             if(p)p.hidden=!active;
             if(b){
               b.setAttribute("aria-expanded",String(active));
@@ -777,7 +777,7 @@
   <script src="data/visuals.js" defer></script>
   <script src="data/nodes.js" defer></script>
   <script src="data/release-runtime.js" defer></script>
-  <script src="data/registry.js" defer></script>
+  <script src="data/registry.js?v=routing1" defer></script>
   <script src="data/now.js" defer></script>
   <script src="data/public-live.js" defer></script>
   <script src="data/unified-entities.js" defer></script>
@@ -786,7 +786,7 @@
 
   <!-- Public navigation / language / narration -->
   <script src="navigation.js" defer></script>
-  <script src="world-engine.js" defer></script>
+  <script src="world-engine.js?v=routing1" defer></script>
   
   <script src="language.js?v=fates1" defer></script>
   <script src="narration.js" defer></script>
@@ -798,7 +798,7 @@
                     <script src="player-node.js?v=skull3" defer></script>
 <script src="video-node.js?v=skull3" defer></script>
 <script src="parent-skull.js?v=grow1" defer></script>
-<script src="app.js?v=heroicons1" defer></script>
+<script src="app.js?v=routing1" defer></script>
 <script src="performance-loader.js?v=fates1" defer></script>
 <script src="realistic-icons.js" defer></script>
 <div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div></body>

@@ -60,7 +60,7 @@ for(const sel of [".glass-submit",".world-trace-back",".merch-filter",".section-
 }
 assert(/min-height:44px/.test(reset),"tap-target floor must be 44px");
 assert(globeJs.includes("el.tabIndex=visible?0:-1")&&globeJs.includes('el.style.pointerEvents=visible?"auto":"none"'),"globe back-side points must leave the tab order and tap path");
-assert(globeCss.includes(".entry-globe-enter{")&&globeCss.includes("pointer-events:none"),"invisible globe centre link must not steal taps");
+assert(/\.entry-globe-enter\{[^}]*pointer-events:auto/.test(globeCss)&&!/\.entry-globe-enter\{[^}]*pointer-events:none/.test(globeCss),"globe centre link must take the tap into THE WORLD");
 assert(!/\.hero-path\{[^}]*font-size:10px/.test(reset),"hero paths must not render Pirata at 10px");
 assert(reset.includes(".hero-path")&&/font-size:18px/.test(reset),"Pirata floor is 18px");
 for(const css of [style,aesthetic,reset,atmosphere,header,globeCss,typography]){

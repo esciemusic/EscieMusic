@@ -153,7 +153,7 @@ assert(reset.includes("body.parent-skull-open .player-node.closed .player-skull-
 assert(reset.includes("body.parent-skull-open .video-node.closed .video-skullart"), "open video solid, locs/shades read");
 assert(reset.includes("body:not(.parent-skull-open) .video-node.closed"), "children contained at rest");
 assert(parent.includes("escie-parent-skull-pos-v2"), "fresh family position, old big offset dropped");
-assert(index.includes("visual-language-reset.css?v=grow1"), "skull CSS cache-busted for phones");
+assert(index.includes("visual-language-reset.css?v=routing1"), "skull CSS cache-busted for phones");
 console.log("skull family phone-fix guards pass");
 
 // Skull-moon background phone fix guards

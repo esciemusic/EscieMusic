@@ -1278,20 +1278,26 @@ function worldLensMarkup(){
   ["connections","CONNECTIONS","connection"],
   ["archives","ARCHIVES","archives"]
  ];
+ const layerHasRecords=function(layer){
+   const map={people:"ESCIE_PEOPLE",places:"ESCIE_LOCATIONS",moments:"ESCIE_MOMENTS",objects:"ESCIE_OBJECTS",fragments:"ESCIE_FRAGMENTS",bodies:"ESCIE_BODIES",proof:"ESCIE_PROOF",connections:"ESCIE_PATHS",archives:"ESCIE_ARCHIVE"};
+   return coll(map[layer],[]).some(function(r){return isPublicWorldRecord(r);});
+ };
+ const visiblePrimary=primary.filter(function(t){return layerHasRecords(t[0]);});
+ const visibleDeeper=deeper.filter(function(t){return layerHasRecords(t[0]);});
  const advanced=state.exploreOpen;
  const door=(t,deep)=>'<button type="button" class="world-node-door '+(deep?"world-node-door-deeper":"")+'" '+lensAttrs[t[0]]+' aria-label="'+esc(t[1])+'">'+glyph(t[2],t[1])+'<span>'+esc(t[1])+'</span></button>';
  return '<div class="world-index-shell">'+
    '<div class="world-discovery-field" aria-label="World discovery field">'+
     '<span class="world-kicker">THE WORLD</span>'+
-    '<div class="world-discovery-nodes">'+primary.map(function(t){return door(t,false);}).join("")+
+    '<div class="world-discovery-nodes">'+visiblePrimary.map(function(t){return door(t,false);}).join("")+
       '<a class="world-node-door world-node-door-art" href="#art" aria-label="ART">'+glyph("art","ART")+'<span>ART</span></a>'+
     '</div>'+
-    '<button type="button" class="world-index-toggle" data-world-explore aria-expanded="'+(advanced?"true":"false")+'"><span class="world-kicker">'+(advanced?"LOOK CLOSER":"DEEPER")+'</span><strong>'+(advanced?"CLOSE":"OPEN")+'</strong><span aria-hidden="true">'+(advanced?"−":"+")+'</span></button>'+
+    (visibleDeeper.length?'<button type="button" class="world-index-toggle" data-world-explore aria-expanded="'+(advanced?"true":"false")+'"><span class="world-kicker">'+(advanced?"LOOK CLOSER":"DEEPER")+'</span><strong>'+(advanced?"CLOSE":"OPEN")+'</strong><span aria-hidden="true">'+(advanced?"−":"+")+'</span></button>':"")+
    '</div>'+
-   '<div class="world-discovery-field world-discovery-field-deeper"'+(advanced?"":" hidden")+' aria-label="Deeper World discovery field">'+
+   (visibleDeeper.length?'<div class="world-discovery-field world-discovery-field-deeper"'+(advanced?"":" hidden")+' aria-label="Deeper World discovery field">'+
     '<span class="world-deeper-label">DEEPER</span>'+
-    '<div class="world-discovery-nodes">'+deeper.map(function(t){return door(t,true);}).join("")+'</div>'+
-   '</div>'+
+    '<div class="world-discovery-nodes">'+visibleDeeper.map(function(t){return door(t,true);}).join("")+'</div>'+
+   '</div>':"")+
   '</div>';
 }
 function lensRows(){
@@ -1670,6 +1676,16 @@ function draw(){
    state.eyeOpen=false;state.revealedFor=null;
    state.layer="atlas";
    const h=String(location.hash||"");
+   const lm=h.match(/(?:world-layer=)([^&]+)/);
+   if(lm){
+     const wanted=safeDecode(lm[1]).toLowerCase();
+     const knownLayers=["people","places","moments","objects","fragments","bodies","proof","connections","archives"];
+     if(knownLayers.includes(wanted)){
+       state.layer=wanted;
+       state.selected=null;
+       if(["fragments","proof","bodies","connections","archives"].includes(wanted))state.exploreOpen=true;
+     }
+   }
    const sm=h.match(/(?:world-street=)([^&]+)/);
    const pm=h.match(/(?:world-place=)([^&]+)/);
    const m=h.match(/(?:world-node=)([^&]+)/);

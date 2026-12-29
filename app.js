@@ -1507,7 +1507,7 @@ function renderClothing(){
     };
     const p=participationCopy||{};
     container.insertAdjacentHTML("beforeend",
-      '<section class="glass-participation" aria-labelledby="glass-participation-title">'+
+      '<section class="glass-participation" id="glass-participation" aria-labelledby="glass-participation-title">'+
         '<figure class="glass-participation-image" data-glass-image="glass-participation" data-lazy-image-file="card-glass-participation.js"><img alt="A real eye dissolved into purple smoke over Montréal at night" width="1280" height="853" loading="lazy" decoding="async"></figure>'+
         '<div class="glass-participation-head"><p class="eyebrow">'+esc(p.open)+'</p><h3 id="glass-participation-title">'+esc(p.title)+'</h3><p>'+esc(p.intro)+'</p></div><div class="glass-participation-path"><div><span class="eyebrow">01 / '+esc(p.notice)+'</span><strong>'+esc(p.observe)+'</strong><p>'+esc(p.noticeText)+'</p></div><div><span class="eyebrow">02 / '+esc(p.send)+'</span><strong>'+esc(p.contribute)+'</strong><p>'+esc(p.sendText)+'</p></div><div><span class="eyebrow">03 / '+esc(p.review)+'</span><strong>'+esc(p.record)+'</strong><p>'+esc(p.reviewText)+'</p></div></div>'+
         '<form class="glass-participation-form" data-glass-participation-form>'+
@@ -1667,9 +1667,20 @@ function renderClothing(){
       if(response)response.textContent=messages[action]||t.local;
       const eventType={observe:"OBSERVED",follow:"CONNECTED",return:"RETURNED"}[action]||null;
       if(eventType&&memory&&typeof memory.record==="function")memory.record({type:eventType,target_id:"glass-eye",timestamp:new Date().toISOString()});
-      if(action==="return"){
-        const world=byId("world"),trigger=world&&world.querySelector(".section-drop-trigger");
-        if(trigger&&!world.classList.contains("section-open"))trigger.click();
+      const destinations={observe:"#world-layer=places",follow:"#trace",return:"#world"};
+      const destination=destinations[action];
+      if(destination){
+        try{history.pushState(null,"",destination);}catch(error){window.location.hash=destination.slice(1);}
+        window.dispatchEvent(new Event("hashchange"));
+        const targetId=destination==="#trace"?"trace":"world";
+        window.requestAnimationFrame(()=>{
+          const target=byId(targetId);
+          if(!target)return;
+          const header=document.querySelector(".site-header");
+          const offset=(header?header.getBoundingClientRect().height:0)+12;
+          const top=target.getBoundingClientRect().top+window.pageYOffset-offset;
+          window.scrollTo({top:Math.max(0,top),behavior:reduceMotion()?"auto":"smooth"});
+        });
       }
     }));
   }

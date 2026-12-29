@@ -313,8 +313,11 @@ function allPublicRecords(){
     // A raw relationship must never make THE WEB section appear public.
     const hasPublicConnection=publicRelationships({record:id}).length>0;
     const work=["project","music","body","poetry","drawing","drawings","painting","writing","visual","film","photography","other_art"].includes(record.type)||!!record.project;
-    const archive=record.type==="archive"||media.length>0||evidence.length>0||record.archive_state==="active";
-    const investigation=record.type==="investigation"||hasPublicConnection||record.type==="moment"||record.type==="fragment"||evidence.length>0;
+    // Archives / Case Files hold only records made for them. A live place
+    // (archive_state "active"), a connection, or attached media/evidence
+    // must not relabel a neighbourhood as an archive record or a case.
+    const archive=record.type==="archive"||record.archive_state==="archived";
+    const investigation=record.type==="investigation";
     const glassEye=media.some(item=>{
       if(typeof item==="string") return /image|photo|video|film|vhs|jpg|jpeg|png|webp|gif|mp4|mov/i.test(item);
       if(!item) return false;
