@@ -1,6 +1,12 @@
 /* ESCIE performance loader: heavy embedded-image scripts load near their
    section instead of on first paint. Visuals are unchanged; each script
-   still builds its own image/clock/background when it arrives. */
+   still builds its own image/clock/background when it arrives.
+   Hidden-lane data (clothing/merch/games) and the held-district street
+   graph (data/world-city.js) are preserved in the repo but no longer
+   eager: hidden data loads only if its container exists (or on explicit
+   ESCIE_LOAD_HIDDEN_DATA()), and the street graph loads near #world or
+   on a world deep link. This is option B (lazy-load): it removes the
+   per-visit cost, it does not make the files private. */
 (function () {
   "use strict";
   var MAP = [
@@ -14,31 +20,70 @@
     ["#glass-eye", "section-glasseye.js"],
     ["#escie", "section-escie.js"]
   ];
+  var HIDDEN_DATA = ["data/clothing.js", "data/merch.js", "data/games.js"];
   var loaded = {};
-  function load(src) {
+  var pending = {};
+  function load(src, done) {
+    if (!src) { if (done) done(); return; }
+    if (loaded[src] === true) { if (done) done(); return; }
+    if (done) (pending[src] = pending[src] || []).push(done);
     if (loaded[src]) return;
-    loaded[src] = true;
+    loaded[src] = "loading";
     var s = document.createElement("script");
     s.src = src;
     s.defer = true;
+    s.onload = s.onerror = function () {
+      loaded[src] = true;
+      (pending[src] || []).forEach(function (fn) { fn(); });
+      delete pending[src];
+    };
     document.head.appendChild(s);
   }
   window.ESCIE_LAZY_LOAD = load;
+  function loadAll(list, done) {
+    var left = list.length;
+    if (!left) { if (done) done(); return; }
+    list.forEach(function (src) {
+      load(src, function () { if (--left === 0 && done) done(); });
+    });
+  }
+  function loadHiddenData(done) {
+    loadAll(HIDDEN_DATA, function () {
+      window.dispatchEvent(new Event("escie:hidden-data-loaded"));
+      if (done) done();
+    });
+  }
+  window.ESCIE_LOAD_HIDDEN_DATA = loadHiddenData;
+  function loadWorldCity() {
+    load("data/world-city.js", function () {
+      window.dispatchEvent(new Event("escie:world-city-loaded"));
+    });
+  }
+  window.ESCIE_LOAD_WORLD_CITY = loadWorldCity;
   function idle(fn) {
     if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 2500 });
     else setTimeout(fn, 1200);
   }
   // Skull-moon background: after first paint, on idle.
   idle(function () { load("site-background.js"); });
+  // Hidden surfaces: no container in the public page today, so nothing
+  // loads. If a container is restored, its data arrives on demand and
+  // app.js re-renders on escie:hidden-data-loaded.
+  if (document.querySelector("#clothing-container,#merch-container,#merch-filters,#game-shop-container")) {
+    loadHiddenData();
+  }
   var hash = window.location.hash || "";
+  var worldDeepLink = hash === "#world" || hash.indexOf("#world-") === 0 || hash.indexOf("world-") !== -1;
   if (!("IntersectionObserver" in window)) {
     MAP.forEach(function (pair) { load(pair[1]); });
+    loadWorldCity();
     return;
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       load(entry.target.getAttribute("data-lazy-script"));
+      if (entry.target.id === "world") loadWorldCity();
       io.unobserve(entry.target);
     });
   }, { rootMargin: "900px 0px" });
@@ -49,4 +94,10 @@
     el.setAttribute("data-lazy-script", pair[1]);
     io.observe(el);
   });
+  if (worldDeepLink) loadWorldCity();
+  else {
+    var worldEl = document.querySelector("#world");
+    if (worldEl) io.observe(worldEl);
+    else loadWorldCity();
+  }
 })();

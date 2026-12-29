@@ -8,14 +8,29 @@ function assert(condition, message) {
 }
 
 const appIndex = scripts.indexOf("app.js");
-const gameIndex = scripts.indexOf("data/games.js");
 assert(appIndex >= 0, "app.js must be loaded");
-assert(gameIndex >= 0, "data/games.js must be loaded");
+// Hidden-lane data + street graph lazy-load via performance-loader.js
+// (option B): providers must exist there, not eagerly in index.html.
+// app.js guards every read of these globals until they arrive.
+const loader = fs.readFileSync("performance-loader.js", "utf8");
+const lazyScripts = [...loader.matchAll(/"([a-z0-9/_-]+\.js)"/gi)].map((m) => m[1]);
+for (const src of ["data/clothing.js", "data/merch.js", "data/games.js", "data/world-city.js"]) {
+  assert(!scripts.includes(src), src + " must not load eagerly");
+  assert(lazyScripts.includes(src), src + " must lazy-load via performance loader");
+  assert(fs.existsSync(src), src + " data must be preserved");
+}
 
 const providers = new Map();
 
 [...html.matchAll(/(?:window|root)\.(ESCIE_[A-Z0-9_]+)\s*=/g)].forEach((match) => {
   providers.set(match[1], { src: "index.html:inline", index: -1 });
+});
+
+const lazyProviders = new Set();
+lazyScripts.forEach((src) => {
+  if (!fs.existsSync(src)) return;
+  const content = fs.readFileSync(src, "utf8");
+  [...content.matchAll(/(?:window|root)\.(ESCIE_[A-Z0-9_]+)\s*=/g)].forEach((m) => lazyProviders.add(m[1]));
 });
 
 scripts.forEach((src, index) => {
@@ -62,6 +77,8 @@ referenced.forEach((name) => {
   if (internal.has(name)) return;
 
   const provider = providers.get(name);
+
+  if (!provider && lazyProviders.has(name)) return; // lazy, guarded reads
 
   if (!provider) {
     missing.push(name);

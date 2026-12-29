@@ -1843,6 +1843,8 @@ body[data-route="escie"] #escie {
 .art-tab-image{margin:0 0 18px;aspect-ratio:1280/853;max-height:46vh;overflow:hidden;background:rgba(10,12,28,.55);-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
 .art-tab-image img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
 .art-tab-image.is-loaded img{opacity:1}
+/* Night grade: ART Music source is daylight-bright vs the rest. */
+.art-tab-image[data-art-image="music"] img{filter:brightness(.72) saturate(.82) contrast(1.06) hue-rotate(-8deg)}
 .art-tab-image.is-missing{display:none}
 @media(prefers-reduced-motion:reduce){.art-tab-image img{transition:none}.art-carousel-tab,.art-carousel-arrow{transition:none}}
 .art-carousel-slide > h3{margin:0 0 10px;color:var(--white);font-family:var(--escie-font-signal);font-size:clamp(1.5rem,4vw,3rem);font-weight:400;letter-spacing:.08em;line-height:1;}
