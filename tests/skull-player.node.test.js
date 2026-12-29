@@ -120,7 +120,7 @@ assert(appSrc.includes("skulls-scrolling") && appSrc.includes("skulls-idle"), "s
 // video see-no-evil + audio hear-no-evil, same skull, labels kept.
 const parent = fs.readFileSync(path.join(root, "parent-skull.js"), "utf8");
 const parentArt = fs.readFileSync(path.join(root, "parent-skull-art.js"), "utf8");
-assert(index.includes('<script src="parent-skull.js?v=grow2" defer></script>'), "parent skull loads, cache-busted");
+assert(index.includes('<script src="parent-skull.js?v=grow3" defer></script>'), "parent skull loads, cache-busted");
 assert(!index.includes("parent-skull-art.js"), "parent art lazy, not first paint");
 assert(parent.includes('s.src="parent-skull-art.js?v=grow2"'), "parent lazy-loads speak art, cache-busted");
 assert(parentArt.includes("ESCIE_SKULL_PARENT"), "speak-no-evil art embedded");
@@ -153,7 +153,7 @@ assert(reset.includes("body.parent-skull-open .player-node.closed .player-skull-
 assert(reset.includes("body.parent-skull-open .video-node.closed .video-skullart"), "open video solid, locs/shades read");
 assert(reset.includes("body:not(.parent-skull-open) .video-node.closed"), "children contained at rest");
 assert(parent.includes("escie-parent-skull-pos-v2"), "fresh family position, old big offset dropped");
-assert(index.includes("visual-language-reset.css?v=skulleyes1"), "skull CSS cache-busted for phones");
+assert(index.includes("visual-language-reset.css?v=skullabove1"), "skull CSS cache-busted for phones");
 console.log("skull family phone-fix guards pass");
 
 // Skull-moon background phone fix guards
@@ -174,14 +174,22 @@ assert(reset.includes(".parent-skull-art{transform:scale(.9)}"), "parent art one
 assert(reset.includes("left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 131px)"), "video inside grown parent");
 assert(reset.includes("left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 51px)"), "audio inside grown parent");
 assert(reset.includes("z-index:1201"), "children above grown parent art");
-assert(parent.includes("minX=open?166:58"), "open clamp leaves room to grow");
+assert(parent.includes("minX=open?166:58"), "open clamp leaves room to grow + top-left video");
 assert(parent.includes("drag.px+(e.clientX-drag.sx)"), "drag by delta, consistent at any scale");
 console.log("parent-grow guards pass");
 
 // Bigger open, eyes readable (cuhz phone check 2026-12-29): 3x left
 // the two options in the parent's eyes too small to read.
-assert(reset.includes("body.parent-skull-open .player-node.closed,\nbody.parent-skull-open .video-node.closed{width:68px}"), "eye options 68px, up from 44px");
+assert(reset.includes("body.parent-skull-open .player-node.closed,\nbody.parent-skull-open .video-node.closed{width:68px}"), "child options 68px, up from 44px");
 assert(reset.includes("font-size:13px;font-weight:700"), "AUDIO/VIDEO labels readable on pills");
-assert(reset.includes("box-shadow:0 0 0 1px rgba(240,195,92,.55)"), "gold ring disc behind each eye option");
-assert(parent.includes("minY=open?181:72"), "open clamp leaves headroom for 4.6x parent");
+assert(reset.includes("box-shadow:0 0 0 1px rgba(240,195,92,.55)"), "gold ring disc behind each child option");
+assert(parent.includes("minY=open?252:72"), "open clamp leaves headroom for children above parent");
 console.log("skull-eyes guards pass");
+
+// Children above the parent (cuhz 2026-12-29): out of the eyes —
+// video top-left, audio top-right, crowning the grown parent.
+assert(reset.includes("left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 160px)"), "video above parent top-left");
+assert(reset.includes("left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 22px)"), "audio above parent top-right");
+assert(reset.includes("top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 246px)"), "children above the crown, not in the eyes");
+assert(reset.includes("body.parent-skull-open .parent-skull-art{opacity:.95}"), "parent art full strength, eyes clear");
+console.log("skull-above guards pass");

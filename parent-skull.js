@@ -4,7 +4,7 @@
    only the parent shows, ghost-faded while scrolling or idle and
    solid on touch. Press it and the parent grows (same skull art,
    one uniform scale, true aspect) revealing the two children
-   inside it;
+   above it, video top-left and audio top-right;
    tap a child and it expands as before; minimize/close returns to
    the open pair; tap the parent again, tap outside, press Escape,
    or leave it alone and they go back inside. Drag the parent to
@@ -33,10 +33,11 @@ function build(){
     CSS places the children from these two variables. */
  var KEY="escie-parent-skull-pos-v2",pos=null,open=false,preOpenPos=null,draggedOpen=false;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
- /* Grown parent is 4.6x from its bottom-right corner (~202x221),
-    so while open the family needs room up and to the left for the
-    bigger skull and the 68px options sitting in its eyes. */
- function clamp(x,y){var minX=open?166:58,minY=open?181:72;return{
+ /* Grown parent is 4.6x from its bottom-right corner (~202x221)
+    with the 68px children above its top corners, so while open
+    the family needs room up (children clear the crown) and to
+    the left (video at the top-left corner stays on screen). */
+ function clamp(x,y){var minX=open?166:58,minY=open?252:72;return{
   x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-52)),
   y:Math.min(Math.max(minY,y),Math.max(minY,window.innerHeight-76))};}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")
