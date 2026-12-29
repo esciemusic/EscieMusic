@@ -765,3 +765,22 @@ body.parent-skull-open .video-label{
 @media(prefers-reduced-motion:reduce){
   .parent-skull,.parent-skull::before{transition:none!important}
 }
+
+/* Children above the parent (cuhz 2026-12-29): out of the eyes.
+   Video see-no-evil sits above the grown parent's top-left corner,
+   audio hear-no-evil above its top-right, labels on pills clear of
+   the crown. Grown parent box: left = x-158, top = y-173, right =
+   x+44 (44x48 scaled 4.6 from bottom-right). Children 68px wide,
+   centres symmetric about the parent centre; skull bottoms just
+   clear the crown so the pair crowns the parent, never covers it.
+   Parent art back to full strength — nothing sits in its eyes. */
+body:has(.parent-skull) .video-node.closed{
+  left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 160px)!important;
+  top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 246px)!important}
+body:has(.parent-skull) .player-node.closed{
+  left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 22px)!important;
+  top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 246px)!important}
+body.parent-skull-open .parent-skull-art{opacity:.95}
+@media(prefers-reduced-motion:reduce){
+  .player-node.closed,.video-node.closed{transition:none!important}
+}
