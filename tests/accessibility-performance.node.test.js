@@ -69,7 +69,20 @@ for(const css of [style,aesthetic,reset,atmosphere,header,globeCss,typography]){
 assert(!index.includes("Pinyon")&&!typography.includes("DM Serif"),"unused Pinyon load and unloaded DM Serif fallback stay removed");
 assert(header.includes("width:34px;height:34px"),"header emblem must render at 34px, not a 24px smudge");
 assert(reset.includes("width:28px;height:28px"),"small medallions/glyphs must render at 28px or larger");
-assert(style.includes("--faint:rgba(240,237,228,.54)"),"faint text token must clear AA contrast on the dark ground");
+assert(reset.includes("--faint:rgba(240,237,228,.66)")&&reset.includes("--escie-ui-faint:rgba(216,212,202,.66)")&&reset.includes("--escie-section-faint:rgba(216,212,202,.66)"),"faint text tokens must clear AA contrast on the dark ground");
 assert(reset.includes("--escie-purple:#a78fae"),"purple text token must clear AA contrast on the dark ground");
 assert(!globeCss.includes("opacity:.35}"),"globe selected state must not dim the medallion flat");
+// Skull/header/tap/Pirata/a11y pass guards.
+const worldEngine=fs.readFileSync(path.join(root,"world-engine.js"),"utf8");
+assert(index.includes('id="glass-eye-panel"')&&worldEngine.includes('glass-eye-world-panel')&&!worldEngine.includes('id=\\"glass-eye-panel\\"'),"glass-eye-panel id must be unique");
+for(const sel of [".index-map-link",".index-map-section-toggle","#now .empty-state a",".glass-participation-types button",".section-motif-item",".world-discovery-depth-toggle",".hero-scroll-cue"]){
+  assert(reset.includes(sel),sel+" must reach the 44px tap floor");
+}
+assert(reset.includes(".glass-eye-section .glass-eye-body")&&reset.includes("font-family:var(--escie-font-body)"),"Orbitron sentences must read in the body face");
+assert(reset.includes("font-weight:400;font-synthesis:none"),"Pirata renders at weight 400 only");
+assert(reset.includes(".index-map-link-symbol{width:28px;height:28px}"),"index medallions render at 28px or larger");
+assert(reset.includes(".social-icon,.entry-social-link .social-icon"),"social rows share one medallion treatment");
+const sectionArchives=fs.readFileSync(path.join(root,"section-archives.js"),"utf8");
+assert(sectionArchives.includes('img.setAttribute("aria-hidden","true")'),"decorative section photos are hidden from assistive tech");
+assert(worldEngine.includes("esc(title(r))"),"encounter images carry meaningful alt text");
 console.log("Accessibility/performance contract: PASS");

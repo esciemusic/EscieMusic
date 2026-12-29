@@ -1733,7 +1733,7 @@ function build(){
   var host=document.querySelector(".world-globe");
   if(!host||host.querySelector(".globe-photo"))return;
   var img=document.createElement("img");
-  img.className="globe-photo"; img.alt=""; img.src=src;
+  img.className="globe-photo"; img.alt=""; img.setAttribute("aria-hidden","true"); img.src=src;
   host.insertBefore(img,host.firstChild);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();

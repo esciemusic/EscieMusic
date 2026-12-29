@@ -47,7 +47,10 @@ assert.match(aestheticFix, /\.glass-eye-section \.glass-core-line\{display:none\
 assert.match(aestheticFix, /input\[type="file"\]::file-selector-button\{min-height:44px/, "file button styled, 44px");
 assert.match(aestheticFix, /\.world-atlas-field\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/, "world atlas mobile grid, no overlap");
 assert.match(aestheticFix, /\.world-atlas-home\{position:relative;left:auto;top:auto;transform:none;grid-column:1\/-1/, "atlas home in flow on mobile");
-assert.match(atmosphere, /body\{padding-bottom:168px\}/, "player occlusion padding");
+const resetCss = fs.readFileSync("visual-language-reset.css", "utf8");
+assert.match(resetCss, /body\{padding-bottom:calc\(132px \+ env\(safe-area-inset-bottom\)\)\}/, "player occlusion padding with safe area");
+assert.match(resetCss, /\.section-visual:has\(\.section-photo\) > :not\(\.section-photo\)\{display:none!important\}/, "medallions off section photos, no ARCHIVES double");
+assert.match(resetCss, /\.glass-aperture\{width:64px;height:64px/, "Glass medallion shrunk off the headline");
 const playerNode = fs.readFileSync("player-node.js", "utf8");
-assert.match(playerNode, /innerHeight-SKULL_H-104/, "player default sits above bottom content");
+assert.match(playerNode, /innerHeight-SKULL_H-46/, "player default sits above bottom content");
 console.log("mobile break fix A guards: PASS");

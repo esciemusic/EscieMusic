@@ -25,7 +25,7 @@ assert(!/aria-selected=/.test(src),"World node doors must not expose selected-ta
 assert(/PEOPLE/.test(src)&&/PLACES/.test(src)&&/MOMENTS/.test(src)&&/OBJECTS/.test(src),"World must expose canonical Level 2 layer nodes");
 assert(/FRAGMENTS/.test(src)&&/PROOF/.test(src)&&/BODIES/.test(src)&&/ARCHIVES/.test(src)&&/CONNECTIONS/.test(src),"World must expose canonical deeper layer nodes");
 
-assert(/id=\\"glass-eye-panel\\" role=\\"region\\" aria-label=\\"The Glass Eye\\"/.test(src),"Glass Eye needs an accessible region");
+assert(/id=\\"glass-eye-world-panel\\" role=\\"region\\" aria-label=\\"The Glass Eye\\"/.test(src),"Glass Eye needs an accessible region");
 assert(/const reduceMotion=\(\)=>typeof window\.matchMedia==="function"/.test(src),"World Engine needs reduced-motion detection");
 assert(/function safeMediaURL\(value\)/.test(src),"World Engine media must use a safe URL boundary");
 assert(/function syncWorldLayer\(\)/.test(src),"World Engine needs a spatial atmosphere layer");
