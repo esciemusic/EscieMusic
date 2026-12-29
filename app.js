@@ -970,9 +970,12 @@
     ["person","place","moment","fragment","proof","investigation"].forEach(type=>counts[type]=records.filter(r=>String(r.type||"").toLowerCase()===type).length);
     const nowRecord=getGlobal("ESCIE_SITE",{});
     const city=getGlobal("ESCIE_WORLD_CITY",{});
-    const districtCount=city&&city.districts&&typeof city.districts==="object" ? Object.keys(city.districts).length : 0;
+    // Held districts stay in data/world-city.js but off the public strip:
+    // only districts with a public door are named here.
+    const OPEN_DISTRICTS=["PARC-EXTENSION","MILE END","ROSEMONT"];
+    const districts=city&&city.districts&&typeof city.districts==="object" ? OPEN_DISTRICTS.filter(name=>Object.prototype.hasOwnProperty.call(city.districts,name)) : [];
+    const districtCount=districts.length;
     const districtLabel=districtCount===1?"DISTRICT":"DISTRICTS";
-    const districts=districtCount ? Object.keys(city.districts).sort((x,y)=>x.localeCompare(y)) : [];
     const cityConnections=Array.isArray(city.cityConnections) ? city.cityConnections : [];
     const districtLinks=districts.map(district=>cityConnections.filter(connection=>Array.isArray(connection)&&connection.slice(0,2).includes(district)).length);
     container.innerHTML='<div class="world-index">'+motifMarkup("world")+
@@ -2726,6 +2729,13 @@ function renderClothing(){
 
     validateUniverseContract();
     ESCIE_RUNTIME.initialized = true;
+    // Hidden-lane data lazy-loads only when its container exists; render
+    // those surfaces once it arrives (globals are guarded until then).
+    window.addEventListener("escie:hidden-data-loaded", function () {
+      renderClothing();
+      renderMerch();
+      bindMerchFilters();
+    });
     initializeSystemContracts();
     render();
     setupHeaderOrientation();
