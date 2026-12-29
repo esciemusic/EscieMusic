@@ -25,8 +25,10 @@ test("live public audit contract follows the current ESCIE doorway architecture"
   assert.match(audit,/warnings/);
   assert.match(audit,/Montréal is home\. Everything else is still the world\./);
   assert.match(audit,/Pirata One/);
+  assert.match(audit,/Orbitron/);
   assert.match(audit,/IBM Plex Mono/);
   assert.match(audit,/Source Sans 3/);
+  assert.match(audit,/document\.fonts\.load/);
   assert.match(audit,/document\.fonts\.check/);
   assert.match(audit,/reducedMotion/);
   assert.match(audit,/390, 844/);
@@ -36,6 +38,27 @@ test("live public audit contract follows the current ESCIE doorway architecture"
   assert.doesNotMatch(audit,/page\.locator\("\[aria-selected\]/);
   assert.doesNotMatch(audit,/floating audio player node missing/);
   assert.doesNotMatch(audit,/expected canonical section dropdown triggers/);
+});
+
+test("live public audit polls for Pages propagation before auditing",()=>{
+  const audit=read("tests/live-public-audit.mjs");
+  // Retry the initial load, cache-busted, until the stamped deployment SHA
+  // matches EXPECTED_SHA; a single-shot check races CDN propagation and
+  // turns green deploys red.
+  assert.match(audit,/AUDIT_PROPAGATION_TIMEOUT_MS/);
+  assert.match(audit,/300000/);
+  assert.match(audit,/AUDIT_PROPAGATION_INTERVAL_MS/);
+  assert.match(audit,/15000/);
+  assert.match(audit,/escie_audit_attempt/);
+  assert.match(audit,/meta\[name="escie-deployment-sha"\]/);
+  assert.match(audit,/observedSha\.toLowerCase\(\) === expectedSha\.toLowerCase\(\)/);
+  assert.match(audit,/propagationAttempts/);
+  // Polling runs on a throwaway page so stale-deploy errors stay out.
+  assert.match(audit,/pollPage/);
+  // Hard failure is preserved when the revision never arrives.
+  assert.match(audit,/live deployment revision mismatch/);
+  // Public live-data endpoint unavailable (4xx or 5xx) is degraded, not fatal.
+  assert.match(audit,/escie-public[\s\S]{0,80}status\(\) >= 400/);
 });
 
 test("World runtime is no longer expressed as tab navigation",()=>{
