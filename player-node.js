@@ -57,7 +57,7 @@ function build(){
  /* Lazy skull image: embedded WebP loads only when the player builds. */
  var img=el.querySelector(".player-skull");
  if(window.ESCIE_SKULL_PLAYER){img.src=window.ESCIE_SKULL_PLAYER;}
- else{var s=document.createElement("script");s.src="player-skull.js?v=skull3";s.onload=function(){if(window.ESCIE_SKULL_PLAYER)img.src=window.ESCIE_SKULL_PLAYER;};document.head.appendChild(s);}
+ else{var s=document.createElement("script");s.src="player-skull.js?v=nohands1";s.onload=function(){if(window.ESCIE_SKULL_PLAYER)img.src=window.ESCIE_SKULL_PLAYER;};document.head.appendChild(s);}
  /* Eye sky pauses offscreen or when the tab is hidden. */
  if("IntersectionObserver" in window){
    new IntersectionObserver(function(e){el.classList.toggle("eyes-paused",!e[0].isIntersecting);},{threshold:.05}).observe(el);

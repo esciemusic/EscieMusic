@@ -26,7 +26,7 @@ function build(){
  document.body.appendChild(el);
  var img=el.querySelector(".parent-skull-art");
  if(window.ESCIE_SKULL_PARENT){img.src=window.ESCIE_SKULL_PARENT;}
- else{var s=document.createElement("script");s.src="parent-skull-art.js?v=grow2";
+ else{var s=document.createElement("script");s.src="parent-skull-art.js?v=nohands1";
   s.onload=function(){if(window.ESCIE_SKULL_PARENT)img.src=window.ESCIE_SKULL_PARENT;};
   document.head.appendChild(s);}
  /* Family position: bottom-right by default, session-remembered.
