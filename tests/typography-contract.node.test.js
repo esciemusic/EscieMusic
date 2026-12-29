@@ -51,14 +51,14 @@ test('locked 2026-12-27: Pirata is identity and signal, Orbitron is tiny only', 
   assert.doesNotMatch(typography, /--escie-font-mono:var\(--escie-font-signal\)/);
 });
 
-test('no Pirata signal text is declared below the 14px legibility floor', () => {
+test('no Pirata signal text is declared below the 18px legibility floor', () => {
   const cssFiles = fs.readdirSync('.').filter((name) => name.endsWith('.css'));
   const offenders = [];
   for (const file of cssFiles) {
     const css = fs.readFileSync(file, 'utf8');
     for (const match of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
       const [, selector, body] = match;
-      if (!body.includes('var(--escie-font-signal')) continue;
+      if (!/var\(--escie-font-(signal|display|escie)/.test(body)) continue;
       const size = body.match(/font(?:-size)?:([^;]+)/);
       if (!size) continue;
       const clamp = size[1].match(/clamp\(([\d.]+)(px|rem),/);
@@ -66,7 +66,7 @@ test('no Pirata signal text is declared below the 14px legibility floor', () => 
       const found = clamp || plain;
       if (!found) continue;
       const px = parseFloat(found[1]) * (found[2] === 'rem' ? 16 : 1);
-      if (px < 14) offenders.push(`${file}: ${selector.trim().slice(-80)} at ${px}px`);
+      if (px < 18) offenders.push(`${file}: ${selector.trim().slice(-80)} at ${px}px`);
     }
   }
   assert.deepEqual(offenders, []);

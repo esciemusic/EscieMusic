@@ -1408,7 +1408,7 @@ function build(){
   var host=document.querySelector(".section-visual-web");
   if(!host||host.querySelector(".section-photo"))return;
   var img=document.createElement("img");
-  img.className="section-photo"; img.alt=""; img.loading="lazy"; img.src=src;
+  img.className="section-photo"; img.alt=""; img.setAttribute("aria-hidden","true"); img.loading="lazy"; img.src=src;
   host.appendChild(img);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();

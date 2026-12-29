@@ -1794,7 +1794,7 @@ function build(){
   host.removeAttribute("aria-hidden");
   host.innerHTML=
   '<div class="now-clock" role="img" aria-label="Live Montréal clock">'+
-    '<img class="now-clock-face" alt="" src="'+face+'">'+
+    '<img class="now-clock-face" alt="" aria-hidden="true" src="'+face+'">'+
     '<span class="now-clock-tint"></span>'+
     '<svg class="now-clock-hands" viewBox="0 0 200 200" aria-hidden="true">'+
       '<g class="nc-hour"><line x1="100" y1="100" x2="100" y2="62"/></g>'+
