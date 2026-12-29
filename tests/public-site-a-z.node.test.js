@@ -1725,7 +1725,7 @@ test("A-Z Pass 20 globe node spacing uses globe-relative coordinates so nodes ca
 {
   const lang=read("language.js"); const idx=read("index.html"); const app2=read("app.js"); const nf=read("404.html");
   assert(!idx.includes('src="ui/player.js"'), "legacy player dock must not load; skull player is the one player");
-  assert(idx.includes('src="player-node.js"'), "skull player loads");
+  assert(/src="player-node\.js(\?v=[^"]+)?"/.test(idx), "skull player loads");
   assert(lang.includes("escieI18nSource_"), "attribute sources stored per attribute");
   assert(!lang.includes("element.dataset.escieI18nSource"), "shared attribute source bug gone");
   assert((lang.match(/^\s{2}es: \{/gm)||[]).length>=2, "voice es table present");

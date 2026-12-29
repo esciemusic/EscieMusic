@@ -1358,12 +1358,14 @@ function renderClothing(){
       spotify: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path class="social-icon-cut" d="M7 9.5c3.3-1 7.2-.7 10.1.7M7.6 12.4c2.8-.7 6.1-.5 8.7.7M8.5 15.1c2.2-.5 4.7-.3 6.7.5"></path></svg>',
       tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 4.1v10.2a4.7 4.7 0 1 1-3.4-4.5v3.1a1.8 1.8 0 1 0 1.8 1.7V4.1h3.2c.3 1.6 1.3 2.8 2.8 3.4v3a7 7 0 0 1-4.4-2.2v5.9a4.9 4.9 0 1 1-4.9-4.9c.6 0 1.2.1 1.7.3V4.1h3.2Z"></path></svg>',
       facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.7 20v-7h2.4l.4-2.8h-2.8V8.4c0-.8.3-1.4 1.5-1.4h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2H8.3V13h2.5v7Z"></path></svg>',
-      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.2h3.5l3.2 4.3 3.7-4.3h3.1l-5.4 6.1 6 7.5h-3.5l-3.8-4.9-4.2 4.9H4.5l5.9-6.7Z"></path></svg>'
+      x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.2h3.5l3.2 4.3 3.7-4.3h3.1l-5.4 6.1 6 7.5h-3.5l-3.8-4.9-4.2 4.9H4.5l5.9-6.7Z"></path></svg>',
+      audiomack: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 21.2 20.4h-3.7L12 10.1l-5.5 10.3H2.8Z"></path><path class="social-icon-cut" d="M8.7 16.4h6.6"></path></svg>',
+      soundcloud: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 10.4h1.8v4.4H2.5zM5.3 8.6h1.8v7.8H5.3zM8.1 6.9h1.8v9.5H8.1z"></path><path d="M11.2 16.4V8.4c.9-.6 2-.9 3.1-.9 3 0 5.4 2.2 5.8 5.1.3.1.6.2.9.4 1 .6 1.4 1.9.8 2.9-.4.7-1.2 1-2 1.1H11.2Z"></path></svg>'
     };
     return icons[String(platform || "").toLowerCase()] || '<span aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></span>';
   }
 
-  function renderSocialLinks(containerId, className, includeLabel) {
+  function renderSocialLinks(containerId, className, includeLabel, iconsOnly) {
     const container = byId(containerId);
     if (!container) return;
     const socialNormalizer = getGlobal("normalizeEscieSocial", null);
@@ -1373,7 +1375,7 @@ function renderClothing(){
     container.innerHTML = social.length
       ? (includeLabel ? '<span class="footer-social-label">EXTERNAL SIGNAL</span>' : '') + social.map(item =>
           '<a class="' + className + '" href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHTML(item.label || item.platform || "SIGNAL") + '" title="' + escapeHTML(item.label || item.platform || "SIGNAL") + '">' +
-          '<span class="social-icon" aria-hidden="true">' + socialIconMarkup(item.platform) + '</span><span class="social-link-label">' + escapeHTML(item.label || item.platform || "SIGNAL") + '</span>' +
+          '<span class="social-icon" aria-hidden="true">' + socialIconMarkup(item.platform) + '</span>' + (iconsOnly ? '' : '<span class="social-link-label">' + escapeHTML(item.label || item.platform || "SIGNAL") + '</span>') +
         '</a>'
         ).join("")
       : "";
@@ -2325,7 +2327,7 @@ function renderClothing(){
         renderArchive();
         renderInvestigation();
         renderAbout();
-    renderSocialLinks("entry-social", "entry-social-link", false);
+    renderSocialLinks("entry-social", "entry-social-link", false, true);
     renderFooterSocial();
       });
 
@@ -2650,7 +2652,7 @@ function renderClothing(){
     renderArchive();
     renderInvestigation();
     renderAbout();
-    renderSocialLinks("entry-social", "entry-social-link", false);
+    renderSocialLinks("entry-social", "entry-social-link", false, true);
     renderFooterSocial();
     renderGlassEye();
     const narration = getNarrationEngine();
