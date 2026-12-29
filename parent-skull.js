@@ -24,18 +24,18 @@ function build(){
  document.body.appendChild(el);
  var img=el.querySelector(".parent-skull-art");
  if(window.ESCIE_SKULL_PARENT){img.src=window.ESCIE_SKULL_PARENT;}
- else{var s=document.createElement("script");s.src="parent-skull-art.js";
+ else{var s=document.createElement("script");s.src="parent-skull-art.js?v=skull2";
   s.onload=function(){if(window.ESCIE_SKULL_PARENT)img.src=window.ESCIE_SKULL_PARENT;};
   document.head.appendChild(s);}
  /* Family position: bottom-right by default, session-remembered.
     CSS places the children from these two variables. */
- var KEY="escie-parent-skull-pos",pos=null;
+ var KEY="escie-parent-skull-pos-v2",pos=null;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
  function clamp(x,y){return{
-  x:Math.min(Math.max(64,x),Math.max(64,window.innerWidth-58)),
-  y:Math.min(Math.max(76,y),Math.max(76,window.innerHeight-86))};}
+  x:Math.min(Math.max(58,x),Math.max(58,window.innerWidth-52)),
+  y:Math.min(Math.max(72,y),Math.max(72,window.innerHeight-76))};}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")
-  pos={x:window.innerWidth-58,y:window.innerHeight-86};
+  pos={x:window.innerWidth-52,y:window.innerHeight-76};
  function place(){var c=clamp(pos.x,pos.y);pos=c;
   document.documentElement.style.setProperty("--skull-parent-x",c.x+"px");
   document.documentElement.style.setProperty("--skull-parent-y",c.y+"px");}
@@ -52,7 +52,7 @@ function build(){
  }
  function armAutoClose(){
   clearTimeout(closeTimer);
-  if(open)closeTimer=setTimeout(function(){if(!expanded())setOpen(false);},9000);
+  if(open)closeTimer=setTimeout(function(){if(!expanded())setOpen(false);},6000);
  }
  function setOpen(on){
   open=on;

@@ -666,3 +666,26 @@ body.parent-skull-open.skulls-scrolling .video-node.closed{opacity:.35}
 @media(prefers-reduced-motion:reduce){
   .parent-skull,.parent-skull-art,.player-node.closed,.video-node.closed{transition:none!important}
 }
+
+/* Skull family fix (cuhz phone screenshot 2026-12-29): parent was
+   too big, open children ghost-faded over the links so the
+   accessories vanished. Parent art smaller inside its 44px tap
+   area; children contained at rest, solid and bright when out;
+   accessories bold gold in the art itself. */
+.parent-skull{width:44px;height:48px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.8)) drop-shadow(0 0 7px rgba(224,170,62,.22))}
+.parent-skull-art{opacity:.68;transform:scale(.86);filter:saturate(1.05) brightness(1.02)}
+body.skulls-scrolling .parent-skull{opacity:.18}
+body.skulls-idle .parent-skull{opacity:.5}
+.parent-skull:hover .parent-skull-art,.parent-skull:focus-visible .parent-skull-art,
+.parent-skull.touched .parent-skull-art,.parent-skull.playing .parent-skull-art,
+body.parent-skull-open .parent-skull-art{opacity:.98;transform:scale(.9);filter:none}
+body.parent-skull-open .player-node.closed .player-skull-art,
+body.parent-skull-open .video-node.closed .video-skullart{
+  opacity:1;transform:scale(.92);filter:saturate(1.12) brightness(1.07)}
+body.parent-skull-open .player-label,body.parent-skull-open .video-label{opacity:1}
+body.parent-skull-open .player-node.closed{
+  top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 68px)!important}
+body.parent-skull-open .video-node.closed{
+  left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 52px)!important;
+  top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 68px)!important}

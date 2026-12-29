@@ -65,7 +65,7 @@ function build(){
    return true;
  }
  if(!setArt()){
-   var s=document.createElement("script");s.src="video-skull.js";
+   var s=document.createElement("script");s.src="video-skull.js?v=skull2";
    s.onload=setArt;document.head.appendChild(s);
  }
  /* Position: bottom-left by default, session-remembered dragged spot. */
