@@ -783,5 +783,3 @@ assert(publicIndexRuntime.includes('var router=window.ESCIE_UI_ROUTER;'), "publi
 assert(publicIndexRuntime.includes('router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw'), "public index accordion deep links must resolve legacy route aliases");
 assert(appRuntime.includes('button.addEventListener("click"'), "public generated controls must retain click handlers");
 
-
-process.on("exit",code=>{if(code===0)console.log("::notice title=CHECK system::ok");});
