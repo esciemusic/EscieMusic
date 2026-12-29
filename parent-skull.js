@@ -2,7 +2,9 @@
    containing the other two — video see-no-evil, audio hear-no-evil,
    same dark navy/gold skull, AUDIO / VIDEO labels kept. Resting,
    only the parent shows, ghost-faded while scrolling or idle and
-   solid on touch. Tap it and the two children come out beside it;
+   solid on touch. Press it and the parent grows (same skull art,
+   one uniform scale, true aspect) revealing the two children
+   inside it;
    tap a child and it expands as before; minimize/close returns to
    the open pair; tap the parent again, tap outside, press Escape,
    or leave it alone and they go back inside. Drag the parent to
@@ -24,16 +26,18 @@ function build(){
  document.body.appendChild(el);
  var img=el.querySelector(".parent-skull-art");
  if(window.ESCIE_SKULL_PARENT){img.src=window.ESCIE_SKULL_PARENT;}
- else{var s=document.createElement("script");s.src="parent-skull-art.js?v=skull3";
+ else{var s=document.createElement("script");s.src="parent-skull-art.js?v=grow1";
   s.onload=function(){if(window.ESCIE_SKULL_PARENT)img.src=window.ESCIE_SKULL_PARENT;};
   document.head.appendChild(s);}
  /* Family position: bottom-right by default, session-remembered.
     CSS places the children from these two variables. */
- var KEY="escie-parent-skull-pos-v2",pos=null;
+ var KEY="escie-parent-skull-pos-v2",pos=null,open=false,preOpenPos=null,draggedOpen=false;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
- function clamp(x,y){return{
-  x:Math.min(Math.max(58,x),Math.max(58,window.innerWidth-52)),
-  y:Math.min(Math.max(72,y),Math.max(72,window.innerHeight-76))};}
+ /* Grown parent is 3x from its bottom-right corner (132x144), so
+    while open the family needs room up and to the left. */
+ function clamp(x,y){var minX=open?94:58,minY=open?102:72;return{
+  x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-52)),
+  y:Math.min(Math.max(minY,y),Math.max(minY,window.innerHeight-76))};}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")
   pos={x:window.innerWidth-52,y:window.innerHeight-76};
  function place(){var c=clamp(pos.x,pos.y);pos=c;
@@ -41,7 +45,7 @@ function build(){
   document.documentElement.style.setProperty("--skull-parent-y",c.y+"px");}
  place();
  window.addEventListener("resize",place);
- var open=false,closeTimer=null;
+ var closeTimer=null;
  function expanded(){return !audio.classList.contains("closed")||video.classList.contains("expanded");}
  function syncInert(){
   [audio,video].forEach(function(n){
@@ -55,7 +59,10 @@ function build(){
   if(open)closeTimer=setTimeout(function(){if(!expanded())setOpen(false);},6000);
  }
  function setOpen(on){
+  if(on&&!open){preOpenPos={x:pos.x,y:pos.y};draggedOpen=false;}
   open=on;
+  if(on){place();}
+  else if(preOpenPos&&!draggedOpen){pos=preOpenPos;preOpenPos=null;place();}
   document.body.classList.toggle("parent-skull-open",on);
   el.setAttribute("aria-expanded",on?"true":"false");
   el.setAttribute("aria-label",on?"Hide audio and video players":"Open audio and video players");
@@ -83,8 +90,7 @@ function build(){
  el.addEventListener("dragstart",function(e){e.preventDefault();});
  el.addEventListener("pointerdown",function(e){
   el.classList.add("touched");
-  var r=el.getBoundingClientRect();
-  drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};
+  drag={sx:e.clientX,sy:e.clientY,px:pos.x,py:pos.y};
   moved=false;
   try{el.setPointerCapture(e.pointerId);}catch(err){}
  });
@@ -92,7 +98,8 @@ function build(){
   if(!drag)return;
   if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6)moved=true;
   if(!moved)return;
-  pos=clamp(e.clientX-drag.dx,e.clientY-drag.dy);place();
+  pos=clamp(drag.px+(e.clientX-drag.sx),drag.py+(e.clientY-drag.sy));place();
+  if(open)draggedOpen=true;
  });
  function endDrag(){
   if(!drag)return;drag=null;
