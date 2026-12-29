@@ -290,3 +290,82 @@
   .entry-section .hero-skyline-map{width:100%;}
   .entry-section .hero-skyline{height:auto;}
 }
+
+/* Three Fates + blended skyline horizon (approved preview, 2026-12-29):
+   the skyline is a horizon band above the Fate tabs, edges melting into
+   the hero — never a rectangular block. Full band is the Montréal tap. */
+.entry-section .hero-skyline-map{width:min(100%,1040px);max-width:100%}
+.entry-section .hero-skyline-link{display:block;min-height:clamp(148px,40vw,168px)}
+.entry-section .hero-skyline{
+  width:100%;
+  max-width:100%;
+  height:clamp(148px,40vw,168px);
+  aspect-ratio:auto;
+  margin:0 auto;
+  transform:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 38%,#000 66%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,#000 38%,#000 66%,transparent),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
+  mask-composite:intersect;
+}
+.entry-section .hero-skyline-layer{object-fit:cover;object-position:57% bottom;filter:brightness(.92) saturate(.88)}
+.entry-section .hero-skyline::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(38,24,64,.42),transparent 38%,transparent 66%,rgba(24,14,44,.46));
+}
+@media(min-width:701px){
+  .entry-section .hero-skyline-link{min-height:clamp(180px,18vw,220px)}
+  .entry-section .hero-skyline{height:clamp(180px,18vw,220px)}
+  .entry-section .hero-skyline-layer{object-position:50% bottom}
+}
+.entry-section .hero-fates{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  width:min(100%,560px);
+  margin:14px auto 0;
+  padding-inline:0;
+  box-sizing:border-box;
+}
+.entry-section .hero-fate{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  min-height:44px;
+  min-width:44px;
+  padding:6px 4px 10px;
+  text-decoration:none;
+  border:1px solid rgba(201,162,75,.55);
+  border-radius:999px 999px 10px 10px;
+  background:linear-gradient(180deg,rgba(10,14,28,.72),rgba(4,5,9,.88));
+  box-sizing:border-box;
+}
+.entry-section .hero-fate img{
+  width:100%;
+  height:auto;
+  aspect-ratio:256/428;
+  object-fit:cover;
+  border-radius:999px 999px 4px 4px;
+  pointer-events:none;
+}
+.entry-section .hero-fate-label{
+  font-family:var(--escie-font-signal);
+  font-size:18px;
+  font-weight:400;
+  letter-spacing:.04em;
+  color:#e0aa3e;
+  line-height:1.1;
+  white-space:nowrap;
+}
+.entry-section .hero-fate:hover,
+.entry-section .hero-fate:focus-visible{
+  border-color:#e0aa3e;
+  box-shadow:0 0 14px rgba(201,162,75,.28);
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-section .hero-fate{transition:none}
+}

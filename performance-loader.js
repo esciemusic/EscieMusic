@@ -66,6 +66,21 @@
   }
   // Skull-moon background: after first paint, on idle.
   idle(function () { load("site-background.js?v=skull3"); });
+  // Three Fates tab art: embedded WebP payload, loaded when the hero
+  // tabs are near the viewport instead of blocking first paint.
+  var fatesEl = document.querySelector(".hero-fates");
+  if (fatesEl) {
+    if ("IntersectionObserver" in window) {
+      var fatesIo = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        load("assets/fates/hero-fates.js?v=fates1");
+        fatesIo.disconnect();
+      }, { rootMargin: "900px 0px" });
+      fatesIo.observe(fatesEl);
+    } else {
+      load("assets/fates/hero-fates.js?v=fates1");
+    }
+  }
   // Hidden surfaces: no container in the public page today, so nothing
   // loads. If a container is restored, its data arrives on demand and
   // app.js re-renders on escie:hidden-data-loaded.
