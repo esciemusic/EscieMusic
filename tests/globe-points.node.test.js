@@ -17,9 +17,9 @@ assert(svg.includes("#e0aa3e") && svg.includes("#2e63d8"), "gold and blue presen
 
 // Montreal pyramid eye, other doors square-and-compasses, keystone selected layer.
 assert(index.includes('data-node-symbol="globe-montreal"'), "Montreal point uses pyramid eye");
-assert.strictEqual((index.match(/data-node-symbol="globe-place"/g) || []).length, 4, "four place points");
-assert.strictEqual((index.match(/escie-symbols\.svg#globe-selected/g) || []).length, 5, "selected keystone on every point");
-for (const label of ["HOME \u00b7 MONTR\u00c9AL", "MUSIC", "ARCHIVES", "CASE FILES", "GLASS EYE"]) {
+assert.strictEqual((index.match(/data-node-symbol="globe-place"/g) || []).length, 3, "three place points");
+assert.strictEqual((index.match(/escie-symbols\.svg#globe-selected/g) || []).length, 4, "selected keystone on every point");
+for (const label of ["PLACES", "TRACE", "ART", "GLASS EYE"]) {
   assert(index.includes('data-node-label="' + label + '"'), "stable label " + label);
 }
 assert(aesthetic.includes("content:attr(data-node-label)"), "label renders from data-node-label");
@@ -49,14 +49,14 @@ for (const [name, src] of [["index.html", index], ["entry-globe.css", css], ["en
   assert(!sealed.test(src), name + " must not expose the sealed project");
 }
 // Realistic masonic medallions: one distinct lazy image per destination.
-const medallionKeys = ["montreal", "music", "archives", "case", "glass"];
+const medallionKeys = ["montreal", "music", "archives", "glass"];
 for (const key of medallionKeys) {
   assert(index.includes('data-globe-medallion="' + key + '"'), "medallion point " + key);
   assert(medallions.includes(key + ':"data:image/webp;base64,"'), "embedded medallion " + key);
 }
-assert.strictEqual((index.match(/entry-globe-point-medallion/g) || []).length, 5, "five medallion images");
+assert.strictEqual((index.match(/entry-globe-point-medallion/g) || []).length, 4, "four medallion images");
 const payloads = medallionKeys.map(k => medallions.split(k + ':"data:image/webp;base64,')[1].slice(0, 200));
-assert.strictEqual(new Set(payloads).size, 5, "medallions distinct per destination");
+assert.strictEqual(new Set(payloads).size, 4, "medallions distinct per destination");
 assert(!index.includes("globe-medallions.js"), "medallions not on first paint");
 assert(js.includes('s.src="globe-medallions.js"'), "medallions lazy-loaded");
 assert(js.includes("has-medallion"), "medallion swap state");
@@ -68,3 +68,5 @@ for (const [name, src] of [["globe-medallions.js", medallions]]) {
   assert(!sealed.test(src), name + " must not expose the sealed project");
 }
 console.log("globe-points guards pass");
+
+assert.strictEqual((index.match(/entry-globe-point-label/g)||[]).length,4,"visible phone label on every medallion");

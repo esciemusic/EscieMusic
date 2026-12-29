@@ -369,3 +369,14 @@
 @media(prefers-reduced-motion:reduce){
   .entry-section .hero-fate{transition:none}
 }
+
+/* Doubled-doors pass: held rooms, follow door, booking copy fallback. */
+main > .site-section.door-held.section-collapsed{display:none !important}
+.hero-now-node[hidden]{display:none !important}
+.entry-section .door-notice{margin:12px auto 0;max-width:min(92vw,560px);font-family:var(--escie-font-signal);font-size:13px;letter-spacing:.08em;color:#e0aa3e}
+.entry-section .door-notice a{display:inline-flex;align-items:center;min-height:44px;color:#f2efe9}
+.follow-door{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;margin-top:14px}
+.follow-door a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid rgba(224,170,62,.55);border-radius:999px;color:#e0aa3e;text-decoration:none;font-family:var(--escie-font-signal);letter-spacing:.08em}
+.footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:#f2efe9;font-family:var(--escie-font-signal);letter-spacing:.08em}
+.footer-booking-copy{min-height:44px;min-width:44px;padding:0 12px;background:transparent;border:1px solid rgba(224,170,62,.55);border-radius:999px;color:#e0aa3e;font-family:var(--escie-font-signal);letter-spacing:.08em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.follow-door a,.footer-booking-copy{transition:none}}

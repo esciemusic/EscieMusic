@@ -109,7 +109,7 @@ test("A-Z Pass 4 locks standalone ESCIE identity metadata",()=>{
   assert.match(index,/name="description" content="ESCIE — rapper and artist from Montréal/);
   assert.match(index,/application\/ld\+json/);
   assert.match(index,/"@type": "Person"/);
-  assert.match(index,/"sameAs": \["https:\/\/www\.instagram\.com\/officialescie","https:\/\/www\.youtube\.com\/@esciemusic","https:\/\/www\.tiktok\.com\/@esciemusic","https:\/\/audiomack\.com\/esciemgmt","https:\/\/soundcloud\.com\/escie-232784638"\]/);
+  assert.match(index,/"sameAs": \["https:\/\/www\.instagram\.com\/officialescie","https:\/\/audiomack\.com\/esciemgmt","https:\/\/soundcloud\.com\/escie-232784638"\]/);
   assert.match(index,/name="theme-color" content="#050505"/);
   assert.match(emblem,/<title id="title">ESCIE<\/title>/);
   assert.match(emblem,/ESCIE claw E emblem/);
@@ -886,7 +886,7 @@ test("A-Z Pass 3 hero supporting copy preserves signal hierarchy",()=>{
   const aesthetic=read("aesthetic.css");
   const index=read("index.html");
   assert.match(index,/id="entry-tagline" class="hero-tagline"/);
-  assert.match(index,/id="entry-location" class="hero-location hero-location-link"/);
+  assert.match(index,/id="entry-location" class="hero-location"/);
   assert.ok(aesthetic.includes("#entry-container #entry-tagline{margin:clamp(20px,3vw,34px)"));
   assert.ok(aesthetic.includes("color:var(--escie-white)"));
   assert.ok(aesthetic.includes("#entry-container #entry-location{margin-top:clamp(12px,1.8vw,18px)"));
@@ -1120,7 +1120,7 @@ test("A-Z Pass 3 ESCIE field preserves the external signal without exposing priv
   const app=read("app.js");
   const about=read("data/about.js");
   assert.match(app,/normalizeEscieSocial/);
-  assert.match(app,/about-social/);
+  assert.doesNotMatch(app,/about-social/);
   assert.match(app,/EXTERNAL SIGNAL/);
   assert.match(about,/tagline:"ARS LONGA, VITA BREVIS\."/);
   assert.match(app,/ESCIE_RUNTIME\.brain\s*=\s*null/);

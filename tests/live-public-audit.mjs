@@ -180,13 +180,15 @@ async function auditSharedShell(label) {
   }
   check(await page.locator("#theme-toggle").count() === 1, label + " theme control missing");
 
-  for (const door of ["SEE", "HEAR", "READ", "MEET", "GO", "CONNECT"]) {
-    check(await page.locator(".hero-symbol-door").filter({ hasText: door }).count() === 1, label + " hero backdoor missing: " + door);
+  check(await page.locator(".hero-symbol-door").count() === 0, label + " competing hero verb doors returned");
+  for (const door of ["WATCH", "LISTEN", "BOOKING"]) {
+    check(await page.locator(".hero-fate").filter({ hasText: door }).count() === 1, label + " Fate door missing: " + door);
   }
+  check(await page.locator(".entry-globe-point-label").count() === 4, label + " globe medallion labels missing");
   check(await page.locator(".entry-world-globe").count() === 1, label + " real World globe doorway missing");
   check(await page.locator('.world-globe[role="group"]').count() === 1, label + " globe accessibility surface missing");
 
-  const targetControls = page.locator(".index-trigger,.preference-button,.hero-symbol-door,.hero-now-node");
+  const targetControls = page.locator(".index-trigger,.preference-button,.hero-fate");
   for (let i = 0; i < Math.min(await targetControls.count(), 20); i++) {
     const box = await targetControls.nth(i).boundingBox();
     if (box) check(box.width >= 40 && box.height >= 40, label + " primary control is too small: " + i);

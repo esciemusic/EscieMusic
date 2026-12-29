@@ -34,15 +34,16 @@
     <nav aria-label="Return">
       <a href="/EscieMusic/" data-404-return>RETURN TO ESCIE</a>
       <a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+      <a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact" data-404-booking>BOOKING</a>
     </nav>
   </main>
 <script>
 (function(){var lang="en";try{lang=localStorage.getItem("escie-language")||lang;}catch(e){}
-var copy={fr:{line:"Cette porte n’est pas sur la carte. La page demandée n’existe pas ici — toujours dans le labo.",ret:"RETOURNER À ESCIE",nav:"Retour",title:"ESCIE — Page introuvable"},es:{line:"Esta puerta no está en el mapa. La página que buscas no existe aquí — sigue en el laboratorio.",ret:"VOLVER A ESCIE",nav:"Volver",title:"ESCIE — Página no encontrada"}};
+var copy={fr:{line:"Cette porte n’est pas sur la carte. La page demandée n’existe pas ici — toujours dans le labo.",ret:"RETOURNER À ESCIE",nav:"Retour",title:"ESCIE — Page introuvable",booking:"RÉSERVATION"},es:{line:"Esta puerta no está en el mapa. La página que buscas no existe aquí — sigue en el laboratorio.",ret:"VOLVER A ESCIE",nav:"Volver",title:"ESCIE — Página no encontrada",booking:"RESERVAS"}};
 var c=copy[lang];if(!c)return;document.documentElement.lang=lang;document.title=c.title;
 var line=document.querySelector("[data-404-line]");if(line)line.textContent=c.line;
 var ret=document.querySelector("[data-404-return]");if(ret)ret.textContent=c.ret;
-var nav=document.querySelector("nav");if(nav)nav.setAttribute("aria-label",c.nav);})();
+var nav=document.querySelector("nav");if(nav)nav.setAttribute("aria-label",c.nav);var bk=document.querySelector("[data-404-booking]");if(bk&&c.booking)bk.textContent=c.booking;})();
 </script>
 </body>
 </html>
