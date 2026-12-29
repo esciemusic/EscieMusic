@@ -23,6 +23,31 @@ test("hero external signal container exists for the social registry renderer",()
   assert.match(css,/min-height:44px/);
 });
 
+test("hero external links are icons only, labels stay at the bottom",()=>{
+  const html=read("index.html");
+  const app=read("app.js");
+  const reset=read("visual-language-reset.css");
+  // hero row renders icons only (aria-label/title still name each link)
+  assert.match(app,/renderSocialLinks\("entry-social", "entry-social-link", false, true\)/);
+  assert.match(app,/iconsOnly \? '' : '<span class="social-link-label">/);
+  assert.match(reset,/\.entry-social-link \.social-link-label\{display:none\}/);
+  // footer keeps its labels
+  assert.match(app,/renderSocialLinks\("footer-social", "footer-social-link", true\)/);
+  assert.doesNotMatch(reset,/\.footer-social-link \.social-link-label\{display:none\}/);
+  // no duplicate labelled INSTAGRAM button in the hero paths
+  const heroPaths=html.slice(html.indexOf('class="hero-paths"'),html.indexOf('id="entry-social"'));
+  assert.doesNotMatch(heroPaths,/INSTAGRAM/);
+  assert.match(heroPaths,/LISTEN/);
+  assert.match(heroPaths,/BOOK \/ CONTACT/);
+  // every hero platform has its own glyph, no shared fallback arrow
+  for(const platform of ["instagram","youtube","tiktok","audiomack","soundcloud"]){
+    assert.match(app,new RegExp(platform+": '<svg"),platform+" glyph");
+  }
+  // changed assets cache-busted so phones do not reuse labelled row code
+  assert.match(html,/app\.js\?v=heroicons1/);
+  assert.match(html,/visual-language-reset\.css\?v=heroicons1/);
+});
+
 test("art carousel controls are real buttons",()=>{
   const html=read("index.html");
   assert.doesNotMatch(html,/<span[^>]*role="button"[^>]*art-carousel/);

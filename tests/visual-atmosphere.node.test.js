@@ -16,7 +16,7 @@ assert.match(atmosphere, /body\[data-time="night"\] \.sky/, "night must use the 
 assert.match(atmosphere, /entry-world-globe \.world-globe/, "entry globe must inherit the atmosphere");
 assert.match(atmosphere, /body\.escie-world-page \.world-shell/, "World must inherit the atmosphere");
 assert.match(atmosphere, /#glass-eye/, "Glass Eye must inherit the atmosphere");
-assert.ok(index.indexOf('<link rel="stylesheet" href="atmosphere.css">') > index.indexOf('<link rel="stylesheet" href="entry-globe.css">'), "main atmosphere stylesheet must load after visual layers");
+assert.ok(index.search(/<link rel="stylesheet" href="atmosphere\.css(\?v=[^"]+)?">/) > index.indexOf('<link rel="stylesheet" href="entry-globe.css">'), "main atmosphere stylesheet must load after visual layers");
 assert.ok(worldIndex.indexOf('<link rel="stylesheet" href="../atmosphere.css">') > worldIndex.indexOf('<link rel="stylesheet" href="game-shell.css">'), "World atmosphere stylesheet must load after World visual layers");
 
 
@@ -26,7 +26,7 @@ assert.match(siteBackground, /skull moon over ghost Montreal skyline/, "skull-mo
 assert.match(siteBackground, /data:image\/webp;base64,/, "background embedded as WebP");
 assert.match(siteBackground, /--escie-bg/, "background sets the shared variable");
 assert.ok(Buffer.byteLength(siteBackground, "utf8") < 90000, "background script stays under size cap");
-assert.ok(index.includes('<script src="performance-loader.js" defer></script>'), "background loads lazily via performance loader");
+assert.ok(/<script src="performance-loader\.js(\?v=[^"]+)?" defer><\/script>/.test(index), "background loads lazily via performance loader");
 assert.ok(!index.includes('<script src="site-background.js"'), "background image script must not block first paint");
 assert.match(atmosphere, /linear-gradient\(180deg,rgba\(3,3,6,\.26\),rgba\(3,3,6,\.16\) 45%,rgba\(3,3,6,\.38\)\)/, "D-polish overlay ceiling kept so the background shows");
 assert.match(atmosphere, /var\(--escie-bg,none\) center top\/cover no-repeat/, "moon anchored top, cover");

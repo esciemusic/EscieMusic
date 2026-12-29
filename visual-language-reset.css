@@ -689,3 +689,9 @@ body.parent-skull-open .player-node.closed{
 body.parent-skull-open .video-node.closed{
   left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 52px)!important;
   top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 68px)!important}
+
+/* Hero external links icons only (cuhz 2026-12-29): labels live at the
+   bottom of the page (footer/about); hero keeps aria-label + title. */
+.entry-social{justify-content:center;gap:2px}
+.entry-social-link{justify-content:center;padding:4px;min-width:44px;min-height:44px}
+.entry-social-link .social-link-label{display:none}
