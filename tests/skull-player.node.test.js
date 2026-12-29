@@ -113,3 +113,26 @@ assert(reset.includes("body.skulls-idle .player-node.closed"), "skulls sink when
 assert(reset.includes(".player-node.closed:hover"), "touch/hover restores legibility");
 const appSrc = fs.readFileSync(path.join(root, "app.js"), "utf8");
 assert(appSrc.includes("skulls-scrolling") && appSrc.includes("skulls-idle"), "scroll/idle ghost wiring present");
+
+// Parent skull (cuhz 2026-12-29): speak-no-evil parent contains
+// video see-no-evil + audio hear-no-evil, same skull, labels kept.
+const parent = fs.readFileSync(path.join(root, "parent-skull.js"), "utf8");
+const parentArt = fs.readFileSync(path.join(root, "parent-skull-art.js"), "utf8");
+assert(index.includes('<script src="parent-skull.js" defer></script>'), "parent skull loads");
+assert(!index.includes("parent-skull-art.js"), "parent art lazy, not first paint");
+assert(parent.includes('s.src="parent-skull-art.js"'), "parent lazy-loads speak art");
+assert(parentArt.includes("ESCIE_SKULL_PARENT"), "speak-no-evil art embedded");
+assert(parentArt.length < 180000, "parent art under lazy cap");
+assert(parent.includes("Open audio and video players"), "parent aria label");
+assert(parent.includes("parent-skull-open"), "parent toggle state");
+assert(parent.includes("Escape"), "escape closes the family");
+assert(parent.includes("n.inert=hide"), "contained children leave tab order");
+assert(reset.includes("body:not(.parent-skull-open) .player-node.closed"), "audio contained at rest");
+assert(reset.includes("body:not(.parent-skull-open) .video-node.closed"), "video contained at rest");
+assert(reset.includes("body.parent-skull-open .player-node.closed"), "audio comes out above parent");
+assert(reset.includes("body.parent-skull-open .video-node.closed"), "video comes out beside audio");
+assert(reset.includes("body.skulls-scrolling .parent-skull"), "parent ghosts while scrolling");
+assert(reset.includes("body:has(.video-node.expanded) .parent-skull{display:none}"), "parent hides while video expanded");
+for (const [name, src] of [["parent-skull.js", parent], ["parent-skull-art.js", parentArt]]) {
+  assert(!sealed.test(src), name + " must not expose the sealed project");
+}
