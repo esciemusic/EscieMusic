@@ -1019,6 +1019,11 @@ main > .site-section:not(#entry) .section-drop-trigger[data-section="escie"]::be
 .trace-record-result span{font:400 8px/1 var(--escie-font-mono);opacity:.5}
 .trace-participate-link{margin-top:10px;padding:10px 13px;background:transparent;border:1px solid rgba(77,163,255,.35);color:inherit;font:700 9px/1.2 var(--escie-font-mono);letter-spacing:.1em;cursor:pointer}
 .glass-participation{margin-top:20px;padding-top:20px;border-top:1px solid rgba(216,212,202,.12)}
+.glass-participation-image{margin:0 0 14px;aspect-ratio:1280/853;max-height:52vh;overflow:hidden;background:rgba(10,12,28,.55);-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+.glass-participation-image img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.glass-participation-image.is-loaded img{opacity:1}
+.glass-participation-image.is-missing{display:none}
+@media(prefers-reduced-motion:reduce){.glass-participation-image img{transition:none}}
 .glass-participation-head{max-width:65ch}
 .glass-participation-head h3{margin:.2rem 0 .5rem;font:400 clamp(18px,4vw,28px)/1.05 var(--escie-font-display);letter-spacing:.08em}
 .glass-participation-head p:not(.eyebrow){font-size:.9rem;line-height:1.65;opacity:.72}

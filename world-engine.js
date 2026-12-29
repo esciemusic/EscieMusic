@@ -551,6 +551,10 @@ const CARD_IMAGES={
 const IDENTITY_IMAGES={
  "escie":{key:"identity-escie",file:"identity-escie.js",alt:"Hooded silhouette on a fanged skull throne before the Montréal skyline at night"}
 };
+const ROOM_IMAGES={
+ "world-apartment":{key:"room-apartment",file:"room-apartment.js",alt:"Montréal apartment room at night, spiral staircase and skyline through the window"},
+ "world-street-corner":{key:"room-street-corner",file:"room-street-corner.js",alt:"Montréal street corner at night, lit stone building under a blood moon"}
+};
 const placeImageLoads={};
 function lazyImageFigure(spec,attr,extraClass){
  const smoke=spec.smoke?'<canvas class="world-places-smoke" aria-hidden="true"></canvas>':"";
@@ -669,9 +673,14 @@ function identityImageMarkup(r){
  if(!spec)return "";
  return lazyImageFigure(spec,"data-identity-image","world-identity-image");
 }
+function roomImageMarkup(r){
+ const spec=ROOM_IMAGES[String(r&&r.id||"")];
+ if(!spec)return "";
+ return lazyImageFigure(spec,"data-room-image","world-room-image");
+}
 function hydratePlaceImages(container){
  if(!container||!container.querySelectorAll)return;
- const registries=[["data-place-image","ESCIE_PLACE_IMAGES"],["data-street-image","ESCIE_STREET_IMAGES"],["data-card-image","ESCIE_CARD_IMAGES"],["data-identity-image","ESCIE_IDENTITY_IMAGES"]];
+ const registries=[["data-place-image","ESCIE_PLACE_IMAGES"],["data-street-image","ESCIE_STREET_IMAGES"],["data-card-image","ESCIE_CARD_IMAGES"],["data-identity-image","ESCIE_IDENTITY_IMAGES"],["data-room-image","ESCIE_ROOM_IMAGES"]];
  registries.forEach(function(pair){
   container.querySelectorAll("["+pair[0]+"]").forEach(function(fig){
    const key=fig.getAttribute(pair[0]);
@@ -759,7 +768,7 @@ const returnNotice=state.returnFlash&&state.returningFrom?'<div class="world-roo
  const textureLine=texture.length?texture.map(function(x){return '<span>'+esc(String(x).replace(/-/g," "))+'</span>';}).join(''):'';
  const anchorLine=anchors.length?anchors.map(function(x){return '<span>'+esc(x)+'</span>';}).join(''):'';
  return `<div class="world-room-scene">${returnNotice}
-   <div class="world-room-threshold"><button type="button" class="world-home-return" data-node="world-montreal"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-back"></use></svg> ${esc(state.roomOrigin&&state.roomOrigin.place?title(state.roomOrigin.place):"MONTRÉAL")}</button><span class="world-kicker">MONTRÉAL / ${esc(roomNeighborhood[String(room.id)]||"PLACE")}</span><span class="world-kicker">${temporal}</span><span class="world-kicker">A ROOM IN THE HOME</span><h3 data-no-translate class="record-identity">${esc(title(room))}</h3><p>${esc(room.description||"A room in the Montréal home.")}</p></div>
+   <div class="world-room-threshold">${roomImageMarkup(room)}<button type="button" class="world-home-return" data-node="world-montreal"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-back"></use></svg> ${esc(state.roomOrigin&&state.roomOrigin.place?title(state.roomOrigin.place):"MONTRÉAL")}</button><span class="world-kicker">MONTRÉAL / ${esc(roomNeighborhood[String(room.id)]||"PLACE")}</span><span class="world-kicker">${temporal}</span><span class="world-kicker">A ROOM IN THE HOME</span><h3 data-no-translate class="record-identity">${esc(title(room))}</h3><p>${esc(room.description||"A room in the Montréal home.")}</p></div>
    <div class="world-room-place" data-atmosphere-character="${esc(atmosphere.character)}" data-atmosphere-layer="${esc(atmosphere.layer)}" data-world-celestial-surface><div class="world-room-place-image" data-world-celestial-surface aria-hidden="true"><span></span><span></span><span></span></div><div class="world-room-place-copy"><span class="world-kicker">PLACE</span><strong>${esc(live.role||room.profile&&room.profile.role||"LIVED PLACE")}</strong><p>${esc(atmosphere.light+" · "+atmosphere.surface+" · "+atmosphere.sound)}</p></div></div>
    <div class="world-room-presence"><div class="world-room-presence-head"><span class="world-kicker">PRESENCE</span><p>The room is not a list. Look around first.</p></div><div class="world-room-presence-field">${presence||'<span class="world-room-presence-empty">Nothing is visibly present yet.</span>'}</div></div>
    <div class="world-room-details"><span class="world-kicker">THE AIR</span><div class="world-room-tags"><span>${esc(atmosphere.weather)}</span><span>${esc(atmosphere.temperature==null?"":String(atmosphere.temperature)+"°")}</span><span>${esc(atmosphere.signal)}</span></div></div>
