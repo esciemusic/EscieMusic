@@ -79,10 +79,10 @@
   }
 
   function seasonFilter(month) {
-    if (month === 12 || month <= 2) return "none";                    /* winter: as painted */
-    if (month >= 3 && month <= 5) return "saturate(1.08) hue-rotate(-6deg)";
-    if (month >= 6 && month <= 8) return "saturate(1.15) brightness(1.05) hue-rotate(-10deg)";
-    return "saturate(1.1) sepia(.18) hue-rotate(-8deg)";              /* fall */
+    if (month === 12 || month <= 2) return "brightness(.92) saturate(.88)"; /* winter: blend tone */
+    if (month >= 3 && month <= 5) return "brightness(.92) saturate(.95) hue-rotate(-6deg)";
+    if (month >= 6 && month <= 8) return "brightness(.97) saturate(1.01) hue-rotate(-10deg)";
+    return "brightness(.92) saturate(.97) sepia(.18) hue-rotate(-8deg)"; /* fall */
   }
 
   var weather = { precip: null, cloud: 0, fog: false };

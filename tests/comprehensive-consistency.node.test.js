@@ -35,10 +35,12 @@ test("hero external links are icons only, labels stay at the bottom",()=>{
   assert.match(app,/renderSocialLinks\("footer-social", "footer-social-link", true\)/);
   assert.doesNotMatch(reset,/\.footer-social-link \.social-link-label\{display:none\}/);
   // no duplicate labelled INSTAGRAM button in the hero paths
-  const heroPaths=html.slice(html.indexOf('class="hero-paths"'),html.indexOf('id="entry-social"'));
+  const heroPaths=html.slice(html.indexOf('class="hero-paths hero-fates"'),html.indexOf('id="entry-social"'));
   assert.doesNotMatch(heroPaths,/INSTAGRAM/);
   assert.match(heroPaths,/LISTEN/);
-  assert.match(heroPaths,/BOOK \/ CONTACT/);
+  assert.match(heroPaths,/WATCH/);
+  assert.match(heroPaths,/BOOKING/);
+  assert.doesNotMatch(heroPaths,/BOOK \/ CONTACT/);
   // every hero platform has its own glyph, no shared fallback arrow
   for(const platform of ["instagram","youtube","tiktok","audiomack","soundcloud"]){
     assert.match(app,new RegExp(platform+": '<svg"),platform+" glyph");
