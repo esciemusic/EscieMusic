@@ -406,7 +406,7 @@ main > .site-section:not(#entry) .section-drop-panel,
 }
 .footer-social-link,.about-social-link,.entry-social-link{min-width:44px}
 .record-filter-grid select,.trace-discovery-selects select{padding-block:10px}
-.entry-globe-enter{pointer-events:none}
+.entry-globe-enter{pointer-events:auto}
 
 /* 5. Pirata floors: nothing in Pirata below 18px. */
 .hero-path,.entry-social-link,.social-link-label,

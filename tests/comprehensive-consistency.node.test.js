@@ -46,8 +46,8 @@ test("hero external links are icons only, labels stay at the bottom",()=>{
     assert.match(app,new RegExp(platform+": '<svg"),platform+" glyph");
   }
   // changed assets cache-busted so phones do not reuse labelled row code
-  assert.match(html,/app\.js\?v=heroicons1/);
-  assert.match(html,/visual-language-reset\.css\?v=grow1/);
+  assert.match(html,/app\.js\?v=routing1/);
+  assert.match(html,/visual-language-reset\.css\?v=routing1/);
 });
 
 test("art carousel controls are real buttons",()=>{
