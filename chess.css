@@ -169,3 +169,9 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-sq.is-check{animation:chessCheck 1.5s ease-in-out infinite}
 .chess-sq.is-capture::after{animation:chessGlow 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#chess-root,.chess-board::after,.chess-sq.is-last,.chess-sq.is-check,.chess-sq.is-capture::after{animation:none}.chess-piece-img{transition:none}}
+
+/* parallax depth: scenery behind, slab foreground */
+#chess-root{perspective:1200px;overflow:visible}
+.chess-slab{transform:translateZ(46px);z-index:3}
+.chess-controls,.chess-moves,.chess-status{position:relative;z-index:4;transform:translateZ(24px)}
+@media (prefers-reduced-motion:reduce){.chess-slab,.chess-controls,.chess-moves,.chess-status{transform:none}}
