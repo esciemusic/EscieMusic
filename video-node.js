@@ -48,6 +48,7 @@ function build(){
    '<span class="video-time video-time-cur">0:00</span>'+
    '<span class="video-time video-time-dur">0:00</span>'+
    '<div class="video-title"><b>Still in the lab</b><span>VIDEO</span></div>'+
+   '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
  document.body.appendChild(el);
  var stage=el.querySelector(".video-stage"),

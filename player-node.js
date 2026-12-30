@@ -52,6 +52,7 @@ function build(){
    '</div>'+
    '<div class="player-tracks" role="list" aria-label="Track list">'+rows+'</div>'+
    '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">STILL IN THE LAB</span></div>'+
+   '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
  document.body.appendChild(el);
  /* Lazy skull image: embedded WebP loads only when the player builds. */
