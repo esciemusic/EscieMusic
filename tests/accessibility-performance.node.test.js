@@ -98,7 +98,7 @@ assert(index.includes('hreflang="fr"')&&index.includes('hreflang="es"')&&index.i
 assert(index.includes('URLSearchParams(window.location.search).get("lang")'),"?lang= wins on first paint");
 assert(languageJs.includes('url.searchParams.set("lang", normalized)'),"language switch updates the shareable URL");
 assert(languageJs.includes("characterData:true")&&languageJs.includes("attributeFilter"),"dynamic copy and aria attributes re-translate");
-assert((appJs.match(/id=\\"record-inspector-title\\"/g)||[]).length>=2,"inspector dialog keeps its aria-labelledby target when opened");
+assert((appJs.match(/<h3 id="record-inspector-title">/g)||[]).length>=3,"inspector dialog keeps its aria-labelledby target when opened");
 assert(appJs.includes('event.key === "Tab" && !modal.hidden'),"inspector dialog traps Tab while aria-modal");
 assert(notFound.includes("font-size:18px")&&notFound.includes("min-height:44px"),"404 links meet the Pirata and tap floors");
 console.log("A11y/i18n/mobile guards: PASS");
