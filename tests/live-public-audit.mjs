@@ -201,19 +201,27 @@ async function auditWorld(label) {
   check(await page.locator("#world-container").count() === 1, label + " World container missing");
   await page.waitForSelector("#world-container .world-discovery-field", { timeout: 15000 }).catch(() => {});
   check(await page.locator("#world-container .world-discovery-field").count() >= 1, label + " World discovery field missing");
-  check(await page.locator("#world-container .world-node-door").count() >= 5, label + " World node doors missing");
+  // Empty World layers are hidden by design (hide-empty-layers): a layer
+  // door renders only when that layer has public records, so PEOPLE /
+  // MOMENTS / OBJECTS may legitimately be absent while their registries
+  // are empty. PLACES (Montréal home records) and ART are always present.
+  check(await page.locator("#world-container .world-node-door").count() >= 2, label + " World node doors missing");
 
   const text = await page.locator("#world-container").innerText();
-  for (const node of ["PEOPLE", "PLACES", "MOMENTS", "OBJECTS", "ART"]) {
+  for (const node of ["PLACES", "ART"]) {
     check(text.includes(node), label + " canonical Level 2 World node missing: " + node);
   }
   check(text.includes("Montréal is home. Everything else is still the world."), label + " canonical World statement missing");
 
   check(await page.locator('#world-container [role="tab"],#world-container [role="tablist"],#world-container [aria-selected],#world-container [data-world-tab]').count() === 0, label + " World still exposes tab semantics");
-  check(await page.locator(".world-discovery-field-deeper").count() === 1, label + " deeper World field missing");
+  // Deeper field renders only when a deeper layer has public records.
+  const deeperCount = await page.locator(".world-discovery-field-deeper").count();
+  check(deeperCount <= 1, label + " deeper World field duplicated");
 
   const deeperToggle = page.locator("#world-container [data-world-explore]:visible").first();
-  check(await deeperToggle.count() === 1, label + " deeper World control missing");
+  if (deeperCount === 1) {
+    check(await deeperToggle.count() === 1, label + " deeper World control missing");
+  }
   if (await deeperToggle.count()) {
     check(await deeperToggle.getAttribute("aria-expanded") === "false", label + " deeper World field should start closed");
     await deeperToggle.scrollIntoViewIfNeeded();
@@ -222,13 +230,15 @@ async function auditWorld(label) {
     const expanded = await page.locator("#world-container [data-world-explore]:visible").first().getAttribute("aria-expanded");
     check(expanded === "true", label + " deeper World field did not open");
     const deeper = await page.locator(".world-discovery-field-deeper").innerText();
-    for (const node of ["FRAGMENTS", "PROOF", "BODIES", "ARCHIVES", "CONNECTIONS"]) {
-      check(deeper.includes(node), label + " canonical deeper World node missing: " + node);
-    }
+    // Only deeper layers with public records render a door (hide-empty).
+    check(["FRAGMENTS", "PROOF", "BODIES", "ARCHIVES", "CONNECTIONS"].some(node => deeper.includes(node)),
+      label + " deeper World field opened with no canonical node");
   }
 
   const people = page.locator('#world-container [data-world-layer="people"]').first();
-  check(await people.count() === 1, label + " PEOPLE node door missing");
+  // PEOPLE door is hidden while the people registry is empty (hide-empty);
+  // when it renders, its route is exercised below.
+  check(await people.count() <= 1, label + " PEOPLE node door duplicated");
   if (await people.count()) {
     await people.click();
     check((await page.evaluate(() => location.hash)).includes("world-layer=people"), label + " PEOPLE node did not create a layer route");
@@ -251,7 +261,8 @@ async function auditTrace(label) {
   const traceConnections = await page.locator("#trace-container .trace-connection").count();
   if (publicDataDegraded && traceConnections === 0) {
     warnings.push(label + " TRACE is in the honest empty state because the public data endpoint is degraded");
-    check(text.includes("THE PUBLIC WEB IS QUIET"), label + " TRACE degraded state is not explicit");
+    // Language pass renamed the empty-state line to the lab voice.
+    check(text.includes("THE PUBLIC WEB IS QUIET") || text.includes("STILL IN THE LAB"), label + " TRACE degraded state is not explicit");
   } else {
     check(traceConnections >= 1, label + " public TRACE connections missing");
   }
