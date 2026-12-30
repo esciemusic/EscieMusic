@@ -5471,3 +5471,10 @@ svg.has-realistic-icon{display:none!important}
   .world-atlas-node small{overflow-wrap:anywhere}
 }
 main > .site-section:not(#entry) .section-visual-web{height:auto!important;overflow:visible!important}
+
+/* UX fix 2026-12-30: tab rows carry a plain subline, no skipping numbers. */
+.section-drop-heading{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left}
+.section-drop-sub{font:400 12px/1.35 var(--escie-font-body,"Source Sans 3",sans-serif);letter-spacing:.01em;color:var(--escie-cold-grey,#9aa3ad);white-space:normal}
+.section-drop-trigger:hover .section-drop-sub,.section-drop-trigger:focus-visible .section-drop-sub,.section-open .section-drop-trigger .section-drop-sub{color:var(--escie-white,#f2f2ed)}
+.index-trigger-label{display:inline-block !important;font-size:10px;letter-spacing:.16em}
+.section-drop-sub{text-transform:none}

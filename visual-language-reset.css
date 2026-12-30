@@ -784,3 +784,13 @@ body.parent-skull-open .parent-skull-art{opacity:.95}
 @media(prefers-reduced-motion:reduce){
   .player-node.closed,.video-node.closed{transition:none!important}
 }
+
+/* UX fix 2026-12-30: AUDIO / VIDEO hint sits left of the parent skull,
+   clear of the hero doors, and never intercepts taps. */
+.parent-skull-hint{
+  position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%);
+  font:600 8px/1 var(--escie-font-tiny,Orbitron,sans-serif);letter-spacing:.14em;
+  color:#f0c35c;white-space:nowrap;opacity:.75;pointer-events:none;
+  text-shadow:0 1px 6px rgba(0,0,0,.9);
+}
+body.parent-skull-open .parent-skull-hint{opacity:0}

@@ -22,6 +22,7 @@ function build(){
  el.setAttribute("aria-label","Open audio and video players");
  el.setAttribute("aria-expanded","false");
  el.innerHTML='<img class="parent-skull-art" alt="" aria-hidden="true" draggable="false" width="520" height="567">'+
+  '<span class="parent-skull-hint" aria-hidden="true">AUDIO · VIDEO</span>'+
   '<span class="parent-skull-dots" aria-hidden="true"><i></i><i></i></span>';
  document.body.appendChild(el);
  var img=el.querySelector(".parent-skull-art");
