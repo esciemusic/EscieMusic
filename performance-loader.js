@@ -29,15 +29,29 @@
     if (done) (pending[src] = pending[src] || []).push(done);
     if (loaded[src]) return;
     loaded[src] = "loading";
-    var s = document.createElement("script");
-    s.src = src;
-    s.defer = true;
-    s.onload = s.onerror = function () {
-      loaded[src] = true;
-      (pending[src] || []).forEach(function (fn) { fn(); });
-      delete pending[src];
-    };
-    document.head.appendChild(s);
+    // One retry on a transient failure (dropped connection, deploy
+    // window): a single failed lazy script used to leave its section
+    // empty for the whole visit. The retry cache-busts past any
+    // poisoned cache entry; callbacks fire once, after it settles.
+    var attempt = 0;
+    (function tryLoad() {
+      var s = document.createElement("script");
+      s.src = attempt ? src + (src.indexOf("?") === -1 ? "?r=1" : "&r=1") : src;
+      s.defer = true;
+      s.onload = function () {
+        loaded[src] = true;
+        (pending[src] || []).forEach(function (fn) { fn(); });
+        delete pending[src];
+      };
+      s.onerror = function () {
+        s.remove();
+        if (++attempt < 2) { setTimeout(tryLoad, 1200); return; }
+        loaded[src] = true;
+        (pending[src] || []).forEach(function (fn) { fn(); });
+        delete pending[src];
+      };
+      document.head.appendChild(s);
+    })();
   }
   window.ESCIE_LAZY_LOAD = load;
   function loadAll(list, done) {

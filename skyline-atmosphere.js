@@ -19,11 +19,20 @@
     if (loaded[name]) return loaded[name];
     loaded[name] = new Promise(function (resolve) {
       if (window.ESCIE_SKYLINE && window.ESCIE_SKYLINE[name]) return resolve();
-      var s = document.createElement("script");
-      s.src = "assets/skyline/skyline-" + name + ".js";
-      s.onload = resolve;
-      s.onerror = resolve;
-      document.head.appendChild(s);
+      var attempt = 0;
+      (function tryLoad() {
+        var s = document.createElement("script");
+        s.src = "assets/skyline/skyline-" + name + ".js" + (attempt ? "?r=1" : "");
+        s.onload = resolve;
+        s.onerror = function () {
+          s.remove();
+          // One retry: a transient failure used to leave the hero
+          // skyline layer blank for the whole visit.
+          if (++attempt < 2) setTimeout(tryLoad, 1200);
+          else resolve();
+        };
+        document.head.appendChild(s);
+      })();
     }).then(function () {
       if (window.ESCIE_SKYLINE && window.ESCIE_SKYLINE[name] && layers[name]) {
         layers[name].src = window.ESCIE_SKYLINE[name];
