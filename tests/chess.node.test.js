@@ -85,11 +85,12 @@ test("board section is wired at the bottom, footer preserved, lazy init", () => 
   const chessAt = html.indexOf('id="chess"');
   const footerAt = html.indexOf('class="site-footer"');
   const escieAt = html.indexOf('id="escie"');
-  assert.ok(chessAt > escieAt && chessAt < footerAt, "chess sits after About, before footer");
+  const bookingAt = html.lastIndexOf("footer-booking");
+  assert.ok(chessAt > footerAt && chessAt > bookingAt, "chess sits under the last booking, after the footer");
   assert.match(html, /id="footer-social"/);
   assert.match(html, /footer-booking/);
-  assert.match(html, /chess\.js\?v=slab1" defer/);
-  assert.match(html, /preload" as="style" href="chess\.css\?v=slab1"/);
+  assert.match(html, /chess\.js\?v=slab2" defer/);
+  assert.match(html, /preload" as="style" href="chess\.css\?v=slab2"/);
   const js = read("chess.js");
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /aria-live="polite"/);
