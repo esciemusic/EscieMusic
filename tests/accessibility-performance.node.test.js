@@ -9,7 +9,7 @@ const visuals=fs.readFileSync(path.join(root,"ui","visuals.js"),"utf8");
 
 assert(index.includes('rel="preconnect" href="https://fonts.googleapis.com"'),"Google Fonts origin must be preconnected");
 assert(index.includes('family=Pirata+One') && index.includes('family=IBM+Plex+Mono') && index.includes('family=Source+Sans+3'),"three public font families must be loaded");
-assert(index.includes('href="accessibility-performance.css"'),"accessibility/performance layer must load");
+assert(index.includes('href="accessibility-performance.css?v=a11y1"'),"accessibility/performance layer must load");
 assert(!/:(?:hover|focus-visible)[^{]*\{[^}]*outline\s*:\s*none/i.test(style),"public style must not remove focus outlines");
 assert(!/:(?:hover|focus-visible)[^{]*\{[^}]*outline\s*:\s*none/i.test(aesthetic),"public aesthetic styles must not remove focus outlines");
 assert(/iframe[^>]*(?:aria-hidden="true"[^>]*tabindex="-1"|tabindex="-1"[^>]*aria-hidden="true")/.test(visuals),"decorative visual iframes must be removed from the accessibility focus order");
@@ -86,3 +86,19 @@ const sectionArchives=fs.readFileSync(path.join(root,"section-archives.js"),"utf
 assert(sectionArchives.includes('img.setAttribute("aria-hidden","true")'),"decorative section photos are hidden from assistive tech");
 assert(worldEngine.includes("esc(title(r))"),"encounter images carry meaningful alt text");
 console.log("Accessibility/performance contract: PASS");
+
+// A11y + i18n + mobile-fit guards (2026-12-29).
+const a11yCss=fs.readFileSync(path.join(root,"accessibility-performance.css"),"utf8");
+const appJs=fs.readFileSync(path.join(root,"app.js"),"utf8");
+const languageJs=fs.readFileSync(path.join(root,"language.js"),"utf8");
+assert(index.indexOf("accessibility-performance.css")>index.indexOf("visual-language-reset.css"),"accessibility layer must load last so its floors win");
+assert(a11yCss.includes("overflow-x:clip")&&a11yCss.includes("min-height:44px")&&a11yCss.includes("font-size:max(16px,1em)"),"mobile overflow, tap and iOS-zoom floors present");
+assert(!index.includes('behavior:"smooth"'),"no unconditional smooth scroll; reduced-motion visitors get auto");
+assert(index.includes('hreflang="fr"')&&index.includes('hreflang="es"')&&index.includes("?lang=fr"),"shareable language alternates declared");
+assert(index.includes('URLSearchParams(window.location.search).get("lang")'),"?lang= wins on first paint");
+assert(languageJs.includes('url.searchParams.set("lang", normalized)'),"language switch updates the shareable URL");
+assert(languageJs.includes("characterData:true")&&languageJs.includes("attributeFilter"),"dynamic copy and aria attributes re-translate");
+assert((appJs.match(/<h3 id="record-inspector-title">/g)||[]).length>=3,"inspector dialog keeps its aria-labelledby target when opened");
+assert(appJs.includes('event.key === "Tab" && !modal.hidden'),"inspector dialog traps Tab while aria-modal");
+assert(notFound.includes("font-size:18px")&&notFound.includes("min-height:44px"),"404 links meet the Pirata and tap floors");
+console.log("A11y/i18n/mobile guards: PASS");
