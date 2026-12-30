@@ -42,12 +42,14 @@
 
   function startState() {
     var back = ["r", "n", "b", "q", "k", "b", "n", "r"];
+    /* Egyptian queen side / Mayan king side gods, mirrored pairs */
+    var gods = ["sekhmet", "anubis", "horus", "isis", "kukulkan", "itzamna", "jaguar", "chaac"];
     var board = new Array(64).fill(null);
     for (var f = 0; f < 8; f++) {
-      board[sq(f, 0)] = { t: back[f], c: "b" };
-      board[sq(f, 1)] = { t: "p", c: "b" };
-      board[sq(f, 6)] = { t: "p", c: "w" };
-      board[sq(f, 7)] = { t: back[f], c: "w" };
+      board[sq(f, 0)] = { t: back[f], c: "b", v: gods[f] };
+      board[sq(f, 1)] = { t: "p", c: "b", v: "pawn" };
+      board[sq(f, 6)] = { t: "p", c: "w", v: "pawn" };
+      board[sq(f, 7)] = { t: back[f], c: "w", v: gods[f] };
     }
     return { board: board, turn: "w", castling: { K: 1, Q: 1, k: 1, q: 1 },
              ep: -1, half: 0, full: 1 };
@@ -180,7 +182,7 @@
     var n = clone(s), board = n.board, p = board[m.from];
     board[m.from] = null;
     if (m.enPassant) board[sq(fileOf(m.to), rankOf(m.from))] = null;
-    board[m.to] = m.promotion ? { t: m.promotion, c: p.c } : p;
+    board[m.to] = m.promotion ? { t: m.promotion, c: p.c, v: { q: "isis", r: "sekhmet", b: "horus", n: "anubis" }[m.promotion] } : p;
     if (m.castle) {
       var home = p.c === "w" ? 7 : 0;
       if (m.castle === "K") { board[sq(5, home)] = board[sq(7, home)]; board[sq(7, home)] = null; }
@@ -305,15 +307,20 @@
 
   var GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
 
-  /* Caliber pieces as individual inline SVG assets (approved v8 look):
-     pawn 9mm, rook 12ga slug, bishop .223, knight .45 hollow point,
-     queen .30-06, king 8x68mm. Gold army vs navy-with-gold. */
-  function pieceSVG(t,c){
-    var a=(window.ESCIE_CHESS_ASSETS||{})[c+t]||"";
-    return '<span class="chess-piece-wrap piece-'+t+' piece-'+c+'" aria-hidden="true"><img class="chess-piece-img" src="'+a+'" alt="" draggable="false"><span class="chess-headstamp">'+GLYPH[t]+'</span></span>';
+  /* Gods v6: pawns are 9mm bullets; back row Egyptian queen side
+     (Sekhmet/Anubis/Horus/Isis) and Mayan king side
+     (Kukulkan/Itzamna/jaguar/Chaac), mirrored refined pairs.
+     Gold army vivid gold + subtle purple accent; navy army blue
+     enamel detailing + gold trim. Individual assets per god. */
+  var GOD = { kukulkan: "Kukulkan", isis: "Isis", sekhmet: "Sekhmet", chaac: "Chaac",
+              horus: "Horus", itzamna: "Itzamna", anubis: "Anubis", jaguar: "Jaguar", pawn: "" };
+  function pieceSVG(t,c,v){
+    var key = (c === "w" ? "gold-" : "blue-") + (v || {k:"kukulkan",q:"isis",r:"sekhmet",b:"horus",n:"anubis",p:"pawn"}[t]);
+    var a=(window.ESCIE_CHESS_ASSETS||{})[key]||"";
+    return '<span class="chess-piece-wrap piece-'+t+' piece-'+c+'" aria-hidden="true"><img class="chess-piece-img" src="'+a+'" alt="" draggable="false"></span>';
   }
   var STR = {
-    en: { title: "ESCIE CHESS", lede: "You made it to the end. Make your move.",
+    en: { title: "Escie Chess", lede: "You made it to the end. Make your move.",
       yourMove: "Your move.", thinking: "The house is thinking…",
       check: "Check.", checkmateYou: "Checkmate. The board is yours.",
       checkmateHouse: "Checkmate. The house takes it.",
@@ -324,8 +331,8 @@
       promote: "Promote to", boardLabel: "Chess board",
       piece: { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" },
       colour: { w: "gold", b: "navy" }, empty: "empty",
-      legalTarget: "legal move", selected: "selected", moves: "Moves", legend: "THE ROUNDS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "12 gauge", b: ".223", n: ".45 hollow point", p: "9mm" } },
-    fr: { title: "ESCIE CHESS", lede: "Tu es arrivé au bout. À toi de jouer.",
+      legalTarget: "legal move", selected: "selected", moves: "Moves", legend: "THE GODS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "12 gauge", b: ".223", n: ".45 hollow point", p: "9mm" } },
+    fr: { title: "Escie Chess", lede: "Tu es arrivé au bout. À toi de jouer.",
       yourMove: "À toi de jouer.", thinking: "La maison réfléchit…",
       check: "Échec.", checkmateYou: "Échec et mat. L'échiquier est à toi.",
       checkmateHouse: "Échec et mat. La maison l'emporte.",
@@ -336,8 +343,8 @@
       promote: "Promouvoir en", boardLabel: "Échiquier",
       piece: { k: "roi", q: "dame", r: "tour", b: "fou", n: "cavalier", p: "pion" },
       colour: { w: "blanc", b: "noir" }, empty: "vide",
-      legalTarget: "coup légal", selected: "sélectionné", moves: "Coups", legend: "LES MUNITIONS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 pointe creuse", p: "9mm" } },
-    es: { title: "ESCIE CHESS", lede: "Llegaste al final. Haz tu jugada.",
+      legalTarget: "coup légal", selected: "sélectionné", moves: "Coups", legend: "LES DIEUX", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 pointe creuse", p: "9mm" } },
+    es: { title: "Escie Chess", lede: "Llegaste al final. Haz tu jugada.",
       yourMove: "Tu turno.", thinking: "La casa está pensando…",
       check: "Jaque.", checkmateYou: "Jaque mate. El tablero es tuyo.",
       checkmateHouse: "Jaque mate. La casa se lo lleva.",
@@ -348,7 +355,7 @@
       promote: "Coronar como", boardLabel: "Tablero de ajedrez",
       piece: { k: "rey", q: "dama", r: "torre", b: "alfil", n: "caballo", p: "peón" },
       colour: { w: "blanco", b: "negro" }, empty: "vacío",
-      legalTarget: "jugada legal", selected: "seleccionado", moves: "Jugadas", legend: "LAS MUNICIONES", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 punta hueca", p: "9mm" } }
+      legalTarget: "jugada legal", selected: "seleccionado", moves: "Jugadas", legend: "LOS DIOSES", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 punta hueca", p: "9mm" } }
   };
   function lang() {
     var l = (global.ESCIE_STATE && global.ESCIE_STATE.language) || "";
@@ -440,9 +447,10 @@
       statusEl.textContent = inspected ? inspected : statusText() + (log.length ? "  " + log[log.length-1] : "");
       var legendEl = root.querySelector("#chess-legend");
       legendEl.innerHTML = '<span class="chess-legend-title">' + s.legend + '</span>' +
-        ["k","q","r","b","n","p"].map(function(pt){
-          var nm = s.piece[pt]; nm = nm.charAt(0).toUpperCase() + nm.slice(1);
-          return '<span class="chess-legend-item">' + pieceSVG(pt, player) + '<span>' + nm + '<small>' + s.caliber[pt] + '</small></span></span>';
+        [["k","kukulkan"],["q","isis"],["r","sekhmet"],["r","chaac"],["b","horus"],["b","itzamna"],["n","anubis"],["n","jaguar"],["p","pawn"]].map(function(e){
+          var pt=e[0], v=e[1], nm = s.piece[pt]; nm = nm.charAt(0).toUpperCase() + nm.slice(1);
+          var sub = v === "pawn" ? s.caliber.p : GOD[v];
+          return '<span class="chess-legend-item">' + pieceSVG(pt, player, v) + '<span>' + nm + '<small>' + sub + '</small></span></span>';
         }).join("");
 
       var targetSet = {};
@@ -458,7 +466,7 @@
           (targetSet[idx] ? " is-target" + (targetSet[idx].capture ? " is-capture" : "") : "") +
           (last && (idx === last.from || idx === last.to) ? " is-last" : "") +
           (idx === checkSq ? " is-check" : "");
-        btn.innerHTML = p ? pieceSVG(p.t,p.c) : "";
+        btn.innerHTML = p ? pieceSVG(p.t,p.c,p.v) : "";
         var label = nameOf(idx) + ", " + (p ? s.colour[p.c] + " " + s.piece[p.t] : s.empty);
         if (idx === selected) label += ", " + s.selected;
         if (targetSet[idx]) label += ", " + s.legalTarget;
@@ -503,7 +511,7 @@
         doMove(target[0]); houseMove(); return;
       }
       var p = state.board[idx];
-      if (p) { var pn = t().piece[p.t]; inspected = (p.c === "w" ? t().white : t().black) + " \u2014 " + pn.charAt(0).toUpperCase() + pn.slice(1) + " \u2014 " + t().caliber[p.t] + " \u2014 " + nameOf(idx); }
+      if (p) { var pn = t().piece[p.t]; inspected = (p.c === "w" ? t().white : t().black) + " \u2014 " + pn.charAt(0).toUpperCase() + pn.slice(1) + (p.v && p.v !== "pawn" ? " " + GOD[p.v] : " \u2014 " + t().caliber[p.t]) + " \u2014 " + nameOf(idx); }
       else inspected = null;
       if (p && p.c === player) {
         selected = idx === selected ? -1 : idx;
