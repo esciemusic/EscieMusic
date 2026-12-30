@@ -199,3 +199,30 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-legend-item .chess-piece-wrap{width:26px;height:38px}
 .chess-legend-item .chess-headstamp{width:13px;height:13px;font-size:9px}
 .chess-promo-btn .chess-piece-wrap{width:34px;height:44px}
+
+/* Integrated, not boxed: scenery is page background, slab emerges, pieces fit squares */
+.chess-section{padding-left:0;padding-right:0}
+#chess-root{width:100%;max-width:none;padding:56px 0 28px;border:0;border-radius:0;
+ background:linear-gradient(180deg,#070b1d 0,rgba(24,16,54,.55) 14%,rgba(5,8,20,.18) 42%,rgba(5,8,20,.55) 78%,#070b1d 100%),var(--chess-scenery,none) center 30%/cover no-repeat;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 92%,transparent 100%);
+ mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 92%,transparent 100%)}
+.chess-slab{background:none;border:0;border-radius:0;padding:10px 0 18px;box-shadow:none}
+.chess-slab::before,.chess-slab::after{display:none}
+.chess-board{width:min(92vw,500px);border:1px solid rgba(216,178,92,.65);box-shadow:0 30px 70px rgba(0,0,0,.85),0 0 70px rgba(80,50,140,.35)}
+.chess-slab.is-tilt .chess-board{transform:rotateX(7deg);transform-origin:50% 92%}
+.chess-sq{overflow:hidden;min-height:0}
+.chess-piece-wrap{width:86%;height:92%}
+.chess-piece-wrap .chess-piece-img{position:static;transform:none;max-height:100%}
+.chess-piece-wrap.piece-p .chess-piece-img{height:46%}
+.chess-piece-wrap.piece-n .chess-piece-img{height:58%}
+.chess-piece-wrap.piece-r .chess-piece-img{height:62%}
+.chess-piece-wrap.piece-b .chess-piece-img{height:72%}
+.chess-piece-wrap.piece-q .chess-piece-img{height:84%}
+.chess-piece-wrap.piece-k .chess-piece-img{height:90%}
+.chess-sq.is-selected .chess-piece-img{transform:translateY(-8%) scale(1.05)}
+.chess-controls{gap:4px 18px;max-width:94vw}
+.chess-btn,.chess-select{min-height:44px;padding:6px 8px;background:transparent;border:0;border-bottom:1px solid rgba(216,178,92,.55);border-radius:0;backdrop-filter:none;font-size:18px;color:#e8c877;text-shadow:0 2px 10px #000}
+.chess-btn:hover,.chess-btn:focus-visible,.chess-select:focus-visible{background:rgba(216,178,92,.12);outline:none;border-bottom-color:#f3d27a}
+.chess-select option{background:#0a1128;color:#e8dcbc}
+.chess-field{font-size:15px;gap:6px}
+.chess-legend{background:transparent;border:0;outline:0;border-top:1px solid rgba(216,178,92,.35);border-bottom:1px solid rgba(216,178,92,.35);border-radius:0}
