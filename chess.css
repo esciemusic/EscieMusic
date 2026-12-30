@@ -120,3 +120,12 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-slab{isolation:isolate}
 .chess-slab::before{z-index:4}.chess-slab::after{z-index:4}
 #chess-root{position:relative;padding:18px 10px;border-radius:12px;background:linear-gradient(rgba(5,8,20,.55),rgba(5,8,20,.78)),var(--chess-scenery,none) center/cover no-repeat}
+
+/* Elegant typography: Pirata One locked display, Source Sans body */
+#chess-heading{font-family:"Pirata One",serif;font-size:clamp(44px,11vw,72px);letter-spacing:.06em;line-height:1.05;color:#e8c877;text-shadow:0 2px 18px rgba(216,178,92,.35);margin:.2em 0}
+#chess-lede{font-family:"Source Sans 3",sans-serif;font-size:clamp(16px,4.4vw,20px);letter-spacing:.14em;text-transform:uppercase;color:#e8dcbc}
+.chess-status{font-family:"Pirata One",serif;font-size:clamp(24px,6vw,34px);letter-spacing:.05em}
+.chess-btn,.chess-select{font-family:"Pirata One",serif;font-size:clamp(19px,5vw,23px);letter-spacing:.09em;padding:12px 22px}
+.chess-field{font-family:"Pirata One",serif;font-size:19px;letter-spacing:.12em}
+.chess-moves{font-family:"Pirata One",serif;font-size:clamp(18px,4.8vw,22px);letter-spacing:.05em;line-height:1.9;color:#f0e2ba}
+.chess-promo-label{font-family:"Pirata One",serif;font-size:24px;letter-spacing:.06em}
