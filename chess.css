@@ -237,3 +237,13 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-piece-wrap.piece-p .chess-piece-img{height:52%!important}.chess-piece-wrap.piece-n .chess-piece-img{height:64%!important}.chess-piece-wrap.piece-r .chess-piece-img{height:68%!important}.chess-piece-wrap.piece-b .chess-piece-img{height:78%!important}.chess-piece-wrap.piece-q .chess-piece-img{height:88%!important}.chess-piece-wrap.piece-k .chess-piece-img{height:96%!important}
 .chess-slab.is-tilt .chess-board{transform:rotateX(6deg)}
 .chess-controls{max-width:92vw}
+
+/* slab19 containment: board pieces absolute in square; legend/promo static capped (slab18 absolute leaked to legend -> giant pieces) */
+.chess-board .chess-sq{position:relative!important;overflow:hidden!important}
+.chess-board .chess-piece-wrap{position:absolute!important;inset:3%!important;width:auto!important;height:auto!important;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.chess-board .chess-piece-img{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:88%!important;max-height:96%!important;object-fit:contain!important}
+.chess-board .chess-sq.is-selected .chess-piece-img{transform:translateY(-6%)!important}
+.chess-legend-item .chess-piece-wrap,.chess-promo-btn .chess-piece-wrap{position:relative!important;inset:auto!important;flex:none}
+.chess-legend-item .chess-piece-wrap{width:26px!important;height:38px!important}
+.chess-promo-btn .chess-piece-wrap{width:34px!important;height:44px!important}
+.chess-legend-item .chess-piece-img,.chess-promo-btn .chess-piece-img{position:static!important;transform:none!important;width:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
