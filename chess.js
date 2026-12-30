@@ -362,7 +362,7 @@
     root.dataset.ready = "1";
 
     var state = startState(), history = [], log = [];
-    var player = "w", depth = 2, adaptive = true, scenery = "street", tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null;
+    var player = "w", depth = 2, adaptive = true, scenery = "city", tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null;
 
     root.innerHTML =
       '<p class="chess-status" id="chess-status" role="status" aria-live="polite"></p>' +
