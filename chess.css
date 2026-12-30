@@ -129,3 +129,6 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-field{font-family:"Pirata One",serif;font-size:19px;letter-spacing:.12em}
 .chess-moves{font-family:"Pirata One",serif;font-size:clamp(18px,4.8vw,22px);letter-spacing:.05em;line-height:1.9;color:#f0e2ba}
 .chess-promo-label{font-family:"Pirata One",serif;font-size:24px;letter-spacing:.06em}
+
+/* intimate move list */
+.chess-moves{font-family:"Pinyon Script",cursive;font-size:clamp(28px,7.5vw,36px);line-height:1.55;letter-spacing:.02em;color:#f6e8c4;text-shadow:0 1px 10px rgba(0,0,0,.8)}
