@@ -466,7 +466,11 @@
 
     function doMove(m) {
       history.push({ state: state, move: m });
-      log.push(notation(state, m));
+      var mp = state.board[m.from], s2 = t();
+      var colourName = mp.c === "w" ? s2.white : s2.black;
+      var pieceName = s2.piece[m.promotion || mp.t];
+      pieceName = pieceName.charAt(0).toUpperCase() + pieceName.slice(1);
+      log.push(colourName + " \u2014 " + pieceName + " \u2014 to " + nameOf(m.to));
       state = applyMove(state, m);
       selected = -1; targets = []; pendingPromo = null; promoEl.hidden = true;
       render();
