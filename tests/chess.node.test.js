@@ -89,8 +89,8 @@ test("board section is wired at the bottom, footer preserved, lazy init", () => 
   assert.ok(chessAt > footerAt && chessAt > bookingAt, "chess sits under the last booking, after the footer");
   assert.match(html, /id="footer-social"/);
   assert.match(html, /footer-booking/);
-  assert.match(html, /chess\.js\?v=slab2" defer/);
-  assert.match(html, /preload" as="style" href="chess\.css\?v=slab2"/);
+  assert.match(html, /chess\.js\?v=slab15" defer/);
+  assert.match(html, /preload" as="style" href="chess\.css\?v=slab15"/);
   const js = read("chess.js");
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /aria-live="polite"/);
@@ -98,4 +98,7 @@ test("board section is wired at the bottom, footer preserved, lazy init", () => 
   const css = read("chess.css");
   assert.match(css, /min-height: 44px/);
   assert.match(css, /Pirata One/);
+  assert.match(js, /chess-headstamp/);
+  assert.match(js, /chess-legend/);
+  assert.match(css, /Integrated, not boxed/);
 });

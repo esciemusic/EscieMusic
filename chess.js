@@ -310,7 +310,7 @@
      queen .30-06, king 8x68mm. Gold army vs navy-with-gold. */
   function pieceSVG(t,c){
     var a=(window.ESCIE_CHESS_ASSETS||{})[c+t]||"";
-    return '<img class="chess-piece-img piece-'+t+' piece-'+c+'" src="'+a+'" alt="" aria-hidden="true" draggable="false">';
+    return '<span class="chess-piece-wrap piece-'+t+' piece-'+c+'" aria-hidden="true"><img class="chess-piece-img" src="'+a+'" alt="" draggable="false"><span class="chess-headstamp">'+GLYPH[t]+'</span></span>';
   }
   var STR = {
     en: { title: "THE BOARD", lede: "You made it to the end. Make your move.",
@@ -324,7 +324,7 @@
       promote: "Promote to", boardLabel: "Chess board",
       piece: { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" },
       colour: { w: "gold", b: "navy" }, empty: "empty",
-      legalTarget: "legal move", selected: "selected", moves: "Moves" },
+      legalTarget: "legal move", selected: "selected", moves: "Moves", legend: "THE ROUNDS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "12 gauge", b: ".223", n: ".45 hollow point", p: "9mm" } },
     fr: { title: "L'ÉCHIQUIER", lede: "Tu es arrivé au bout. À toi de jouer.",
       yourMove: "À toi de jouer.", thinking: "La maison réfléchit…",
       check: "Échec.", checkmateYou: "Échec et mat. L'échiquier est à toi.",
@@ -336,7 +336,7 @@
       promote: "Promouvoir en", boardLabel: "Échiquier",
       piece: { k: "roi", q: "dame", r: "tour", b: "fou", n: "cavalier", p: "pion" },
       colour: { w: "blanc", b: "noir" }, empty: "vide",
-      legalTarget: "coup légal", selected: "sélectionné", moves: "Coups" },
+      legalTarget: "coup légal", selected: "sélectionné", moves: "Coups", legend: "LES MUNITIONS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 pointe creuse", p: "9mm" } },
     es: { title: "EL TABLERO", lede: "Llegaste al final. Haz tu jugada.",
       yourMove: "Tu turno.", thinking: "La casa está pensando…",
       check: "Jaque.", checkmateYou: "Jaque mate. El tablero es tuyo.",
@@ -348,7 +348,7 @@
       promote: "Coronar como", boardLabel: "Tablero de ajedrez",
       piece: { k: "rey", q: "dama", r: "torre", b: "alfil", n: "caballo", p: "peón" },
       colour: { w: "blanco", b: "negro" }, empty: "vacío",
-      legalTarget: "jugada legal", selected: "seleccionado", moves: "Jugadas" }
+      legalTarget: "jugada legal", selected: "seleccionado", moves: "Jugadas", legend: "LAS MUNICIONES", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 punta hueca", p: "9mm" } }
   };
   function lang() {
     var l = (global.ESCIE_STATE && global.ESCIE_STATE.language) || "";
@@ -362,7 +362,7 @@
     root.dataset.ready = "1";
 
     var state = startState(), history = [], log = [];
-    var player = "w", depth = 2, adaptive = true, scenery = "city", tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null;
+    var player = "w", depth = 2, adaptive = true, scenery = "city", tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null, inspected = null;
 
     root.innerHTML =
       '<p class="chess-status" id="chess-status" role="status" aria-live="polite"></p>' +
@@ -380,6 +380,7 @@
             '<option value="w" selected></option><option value="b"></option>' +
           '</select></label>' +
       '</div>' +
+      '<div class="chess-legend" id="chess-legend"></div>' +
       '<ol class="chess-moves" id="chess-moves" aria-label=""></ol>';
 
     var boardEl = root.querySelector("#chess-board");
@@ -432,7 +433,13 @@
       var side = root.querySelector("#chess-side");
       side.options[0].textContent = s.white; side.options[1].textContent = s.black;
       movesEl.setAttribute("aria-label", s.moves);
-      statusEl.textContent = statusText() + (log.length ? "  " + log[log.length-1] : "");
+      statusEl.textContent = inspected ? inspected : statusText() + (log.length ? "  " + log[log.length-1] : "");
+      var legendEl = root.querySelector("#chess-legend");
+      legendEl.innerHTML = '<span class="chess-legend-title">' + s.legend + '</span>' +
+        ["k","q","r","b","n","p"].map(function(pt){
+          var nm = s.piece[pt]; nm = nm.charAt(0).toUpperCase() + nm.slice(1);
+          return '<span class="chess-legend-item">' + pieceSVG(pt, player) + '<span>' + nm + '<small>' + s.caliber[pt] + '</small></span></span>';
+        }).join("");
 
       var targetSet = {};
       targets.forEach(function (m) { targetSet[m.to] = m; });
@@ -472,7 +479,7 @@
       pieceName = pieceName.charAt(0).toUpperCase() + pieceName.slice(1);
       log.push(colourName + " \u2014 " + pieceName + " \u2014 to " + nameOf(m.to));
       state = applyMove(state, m);
-      selected = -1; targets = []; pendingPromo = null; promoEl.hidden = true;
+      selected = -1; targets = []; pendingPromo = null; promoEl.hidden = true; inspected = null;
       render();
     }
     function houseMove() {
@@ -492,6 +499,8 @@
         doMove(target[0]); houseMove(); return;
       }
       var p = state.board[idx];
+      if (p) { var pn = t().piece[p.t]; inspected = (p.c === "w" ? t().white : t().black) + " \u2014 " + pn.charAt(0).toUpperCase() + pn.slice(1) + " \u2014 " + t().caliber[p.t] + " \u2014 " + nameOf(idx); }
+      else inspected = null;
       if (p && p.c === player) {
         selected = idx === selected ? -1 : idx;
         targets = selected >= 0
