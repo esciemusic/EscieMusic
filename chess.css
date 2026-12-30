@@ -150,3 +150,22 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-controls{background:transparent;border:0;box-shadow:none}
 .chess-btn,.chess-select{background:rgba(7,11,29,.55);backdrop-filter:blur(3px)}
 .chess-moves{background:linear-gradient(rgba(7,11,29,.72),rgba(7,11,29,.84))}
+
+/* alive: smoke, shimmer, lift, glow — no twinkle */
+@keyframes chessSmoke{0%{transform:translate3d(-4%,0,0) scale(1.05);opacity:.5}50%{transform:translate3d(4%,-2%,0) scale(1.12);opacity:.72}100%{transform:translate3d(-4%,0,0) scale(1.05);opacity:.5}}
+@keyframes chessShimmer{0%{background-position:-160% 0}100%{background-position:260% 0}}
+@keyframes chessGlow{0%,100%{box-shadow:inset 0 0 0 3px rgba(243,210,122,.95),inset 0 0 34px rgba(216,178,92,.55)}50%{box-shadow:inset 0 0 0 3px rgba(243,210,122,.55),inset 0 0 18px rgba(216,178,92,.3)}}
+@keyframes chessCheck{0%,100%{box-shadow:inset 0 0 0 100px rgba(180,30,40,.62),inset 0 0 42px rgba(255,60,60,.55)}50%{box-shadow:inset 0 0 0 100px rgba(180,30,40,.38),inset 0 0 22px rgba(255,60,60,.3)}}
+#chess-root{animation:chessSmokeBg 26s ease-in-out infinite alternate;background-size:cover,112% 112%}
+@keyframes chessSmokeBg{from{background-position:center,42% 50%}to{background-position:center,58% 46%}}
+.chess-slab{position:relative}
+.chess-board{position:relative}
+.chess-board::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+ background:linear-gradient(115deg,transparent 32%,rgba(255,236,190,.13) 47%,rgba(255,255,255,.05) 52%,transparent 66%);
+ background-size:220% 100%;animation:chessShimmer 9s ease-in-out infinite}
+.chess-piece-img{transition:transform .28s ease,filter .28s ease}
+.chess-sq.is-selected .chess-piece-img{transform:translateX(-50%) translateY(-14%) scale(1.07);filter:drop-shadow(0 16px 10px rgba(0,0,0,.78)) brightness(1.14)}
+.chess-sq.is-last{animation:chessGlow 2.6s ease-in-out infinite}
+.chess-sq.is-check{animation:chessCheck 1.5s ease-in-out infinite}
+.chess-sq.is-capture::after{animation:chessGlow 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#chess-root,.chess-board::after,.chess-sq.is-last,.chess-sq.is-check,.chess-sq.is-capture::after{animation:none}.chess-piece-img{transition:none}}
