@@ -313,7 +313,7 @@
     return '<span class="chess-piece-wrap piece-'+t+' piece-'+c+'" aria-hidden="true"><img class="chess-piece-img" src="'+a+'" alt="" draggable="false"><span class="chess-headstamp">'+GLYPH[t]+'</span></span>';
   }
   var STR = {
-    en: { title: "THE BOARD", lede: "You made it to the end. Make your move.",
+    en: { title: "ESCIE CHESS", lede: "You made it to the end. Make your move.",
       yourMove: "Your move.", thinking: "The house is thinking…",
       check: "Check.", checkmateYou: "Checkmate. The board is yours.",
       checkmateHouse: "Checkmate. The house takes it.",
@@ -325,7 +325,7 @@
       piece: { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" },
       colour: { w: "gold", b: "navy" }, empty: "empty",
       legalTarget: "legal move", selected: "selected", moves: "Moves", legend: "THE ROUNDS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "12 gauge", b: ".223", n: ".45 hollow point", p: "9mm" } },
-    fr: { title: "L'ÉCHIQUIER", lede: "Tu es arrivé au bout. À toi de jouer.",
+    fr: { title: "ESCIE CHESS", lede: "Tu es arrivé au bout. À toi de jouer.",
       yourMove: "À toi de jouer.", thinking: "La maison réfléchit…",
       check: "Échec.", checkmateYou: "Échec et mat. L'échiquier est à toi.",
       checkmateHouse: "Échec et mat. La maison l'emporte.",
@@ -337,7 +337,7 @@
       piece: { k: "roi", q: "dame", r: "tour", b: "fou", n: "cavalier", p: "pion" },
       colour: { w: "blanc", b: "noir" }, empty: "vide",
       legalTarget: "coup légal", selected: "sélectionné", moves: "Coups", legend: "LES MUNITIONS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 pointe creuse", p: "9mm" } },
-    es: { title: "EL TABLERO", lede: "Llegaste al final. Haz tu jugada.",
+    es: { title: "ESCIE CHESS", lede: "Llegaste al final. Haz tu jugada.",
       yourMove: "Tu turno.", thinking: "La casa está pensando…",
       check: "Jaque.", checkmateYou: "Jaque mate. El tablero es tuyo.",
       checkmateHouse: "Jaque mate. La casa se lo lleva.",
