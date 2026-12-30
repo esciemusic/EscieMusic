@@ -33,4 +33,11 @@ for (const set of ["icons-category-hero.js","icons-structural.js","icons-arrows.
 }
 assert(indexPerf.includes("Still in the lab"), "Still in the lab intact");
 assert(indexPerf.includes("Pirata+One"), "Pirata intact");
+assert(loaderPerf.includes("?r=1") && loaderPerf.includes("&r=1"), "lazy loader retries once cache-busted");
+const skylinePerf = fsPerf.readFileSync("skyline-atmosphere.js", "utf8");
+assert(skylinePerf.includes("?r=1"), "skyline layer retries once cache-busted");
+for (const big of ["world-engine.js?v=doors1", "language.js?v=doors1", "app.js?v=doors1"]) {
+  assert(indexPerf.includes('<link rel="preload" as="script" href="' + big + '">'), big + " preloads ahead of the deferred chain");
+  assert(indexPerf.includes('<script src="' + big + '" defer></script>'), big + " preload matches its script tag exactly");
+}
 console.log("performance C guards: PASS eagerBytes=" + eagerBytes);

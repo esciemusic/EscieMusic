@@ -107,7 +107,7 @@ for (const [file, ids] of Object.entries(realisticSets)) {
 }
 assert.strictEqual(approvedEntries + 1, 51, "51 approved medallions (fragment id shared)");
 assert.strictEqual(new Set(medallionPayloads).size, medallionPayloads.length, "every medallion distinct");
-assert(index.includes('src="realistic-icons.js" defer'), "enhancer deferred");
+assert(index.includes('src="realistic-icons.js?v=perf1" defer'), "enhancer deferred");
 assert(enhancer.includes("IntersectionObserver"), "sets load near use");
 assert(enhancer.includes("MutationObserver"), "dynamic world/app icons enhanced");
 assert(enhancer.includes('img.alt = ""') && enhancer.includes('aria-hidden'), "medallions decorative, aria preserved");
