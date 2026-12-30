@@ -292,11 +292,12 @@ html[data-theme="light"]{--faint:rgba(24,25,27,.62)}
 /* 1. Section header bars */
 main > .site-section:not(#entry) .section-drop-trigger{
   min-height:56px!important;
-  grid-template-columns:30px minmax(0,1fr) 34px auto 28px;
-  gap:10px;
-  padding:10px 12px!important;
+  grid-template-columns:minmax(0,1fr) 34px 28px;
+  align-items:center;
+  gap:12px;
+  padding:12px 18px!important;
   border:1px solid rgba(201,162,75,.38)!important;
-  border-radius:999px;
+  border-radius:20px;
   background:linear-gradient(100deg,var(--escie-d-black),var(--escie-d-navy) 62%,rgba(24,16,40,.66))!important;
   color:var(--escie-atmo-text,#d8d4ca);
   box-shadow:inset 0 1px 0 rgba(224,170,62,.16),0 6px 22px rgba(0,0,0,.42);
@@ -333,10 +334,21 @@ main > .site-section:not(#entry) .section-drop-state{
   background:radial-gradient(circle at 38% 32%,rgba(32,44,84,.85),rgba(5,7,14,.95) 74%);
   color:var(--escie-d-gold-bright);display:grid;place-items:center;
 }
+main > .site-section:not(#entry) .section-drop-heading{
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  min-width:0;width:100%;text-align:left;
+}
+main > .site-section:not(#entry) .section-drop-title{
+  white-space:nowrap;overflow:visible;text-overflow:clip;
+}
+main > .site-section:not(#entry) .section-drop-sub{
+  white-space:normal;overflow-wrap:normal;word-break:normal;
+}
 @media(max-width:700px){
   main > .site-section:not(#entry) .section-drop-trigger{
-    grid-template-columns:26px minmax(0,1fr) 34px 28px;
-    min-height:54px!important;padding:9px 10px!important;gap:8px;
+    grid-template-columns:minmax(0,1fr) 34px 28px;
+    min-height:54px!important;padding:11px 16px!important;gap:10px;
+    border-radius:18px;
   }
   main > .site-section:not(#entry) .section-drop-meaning{display:none}
 }
