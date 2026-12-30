@@ -539,6 +539,20 @@
     document.querySelectorAll("[data-language]").forEach(function (btn) {
       btn.addEventListener("click", function () { setTimeout(render, 0); });
     });
+    /* parallax: scenery drifts slower than slab on scroll/pointer */
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var ticking=false;
+      function parallax(){
+        var r=root.getBoundingClientRect(), vh=window.innerHeight||800;
+        var p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));
+        root.style.backgroundPosition="center, "+(50+p*4)+"% "+(50+p*7)+"%";
+        var slab=root.querySelector("#chess-slab");
+        if(slab) slab.style.transform="translateZ(46px) translateY("+(p*-10)+"px)";
+        ticking=false;
+      }
+      window.addEventListener("scroll",function(){ if(!ticking){ticking=true;requestAnimationFrame(parallax);} },{passive:true});
+      parallax();
+    }
     render();
   }
 
