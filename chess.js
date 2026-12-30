@@ -304,39 +304,60 @@
   if (typeof document === "undefined") return;
 
   var GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+
+  /* Caliber pieces as individual inline SVG assets (approved v8 look):
+     pawn 9mm, rook 12ga slug, bishop .223, knight .45 hollow point,
+     queen .30-06, king 8x68mm. Gold army vs navy-with-gold. */
+  function pieceSVG(t,c){
+    var body=c==="w"?"url(#cg)":"url(#cn)", edge=c==="w"?"#7a5a14":"#d8b25c";
+    var skull='<circle cx="30" cy="52" r="5" fill="none" stroke="'+edge+'" stroke-width="1.4"/><circle cx="28" cy="51" r="1.1" fill="'+edge+'"/><circle cx="32" cy="51" r="1.1" fill="'+edge+'"/>';
+    var shapes={
+      p:'<path d="M22 70 L24 42 Q30 34 36 42 L38 70 Z"/>',
+      r:'<path d="M16 70 L17 34 Q17 28 23 28 L37 28 Q43 28 43 34 L44 70 Z"/><rect x="16" y="58" width="28" height="7" fill="'+edge+'" opacity=".55"/>',
+      b:'<path d="M25 70 L27 34 L30 12 L33 34 L35 70 Z"/>',
+      n:'<path d="M19 70 L20 40 Q20 26 30 26 Q40 26 40 40 L41 70 Z"/><ellipse cx="30" cy="32" rx="5" ry="3.4" fill="#0a1128" stroke="'+edge+'"/>',
+      q:'<path d="M24 72 L26 36 L28 20 L30 6 L32 20 L34 36 L36 72 Z"/>',
+      k:'<path d="M23 72 L25 34 L27 18 L30 2 L33 18 L35 34 L37 72 Z"/>'
+    };
+    return '<svg class="chess-piece-svg" viewBox="0 0 60 76" aria-hidden="true"><defs>'+
+      '<linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f3d27a"/><stop offset="1" stop-color="#a87e2c"/></linearGradient>'+
+      '<linearGradient id="cn" x1="0" x2="1"><stop offset="0" stop-color="#050a1c"/><stop offset=".5" stop-color="#27407a"/><stop offset="1" stop-color="#0a1736"/></linearGradient></defs>'+
+      '<g fill="'+body+'" stroke="'+edge+'" stroke-width="1.6">'+shapes[t]+'</g>'+
+      '<rect x="20" y="68" width="20" height="4" rx="2" fill="'+edge+'"/>'+skull+'</svg>';
+  }
   var STR = {
-    en: { title: "THE BOARD", lede: "EVERY MOVE IS A MOVE. PLAY THE HOUSE.",
+    en: { title: "THE BOARD", lede: "You made it to the end. Make your move.",
       yourMove: "Your move.", thinking: "The house is thinking…",
       check: "Check.", checkmateYou: "Checkmate. The board is yours.",
       checkmateHouse: "Checkmate. The house takes it.",
       stalemate: "Stalemate. Nobody moves.", draw: "Draw. The board rests.",
-      newGame: "NEW GAME", undo: "UNDO", level: "LEVEL",
+      newGame: "NEW GAME", undo: "UNDO", level: "LEVEL", adaptive:"ADAPTIVE", flip:"FLIP BOARD", tilt:"3D / FLAT",
       easy: "STREET", medium: "CITY", hard: "HOUSE",
-      side: "PLAY AS", white: "WHITE", black: "BLACK",
+      side: "PLAY AS", white: "GOLD", black: "NAVY",
       promote: "Promote to", boardLabel: "Chess board",
       piece: { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" },
-      colour: { w: "white", b: "black" }, empty: "empty",
+      colour: { w: "gold", b: "navy" }, empty: "empty",
       legalTarget: "legal move", selected: "selected", moves: "Moves" },
-    fr: { title: "L'ÉCHIQUIER", lede: "CHAQUE COUP COMPTE. JOUE CONTRE LA MAISON.",
+    fr: { title: "L'ÉCHIQUIER", lede: "Tu es arrivé au bout. À toi de jouer.",
       yourMove: "À toi de jouer.", thinking: "La maison réfléchit…",
       check: "Échec.", checkmateYou: "Échec et mat. L'échiquier est à toi.",
       checkmateHouse: "Échec et mat. La maison l'emporte.",
       stalemate: "Pat. Personne ne bouge.", draw: "Nulle. L'échiquier se repose.",
-      newGame: "NOUVELLE PARTIE", undo: "ANNULER", level: "NIVEAU",
+      newGame: "NOUVELLE PARTIE", undo: "ANNULER", level: "NIVEAU", adaptive:"ADAPTATIF", flip:"RETOURNER", tilt:"3D / PLAT",
       easy: "RUE", medium: "VILLE", hard: "MAISON",
-      side: "JOUER", white: "BLANCS", black: "NOIRS",
+      side: "JOUER", white: "OR", black: "MARINE",
       promote: "Promouvoir en", boardLabel: "Échiquier",
       piece: { k: "roi", q: "dame", r: "tour", b: "fou", n: "cavalier", p: "pion" },
       colour: { w: "blanc", b: "noir" }, empty: "vide",
       legalTarget: "coup légal", selected: "sélectionné", moves: "Coups" },
-    es: { title: "EL TABLERO", lede: "CADA JUGADA CUENTA. JUEGA CONTRA LA CASA.",
+    es: { title: "EL TABLERO", lede: "Llegaste al final. Haz tu jugada.",
       yourMove: "Tu turno.", thinking: "La casa está pensando…",
       check: "Jaque.", checkmateYou: "Jaque mate. El tablero es tuyo.",
       checkmateHouse: "Jaque mate. La casa se lo lleva.",
       stalemate: "Ahogado. Nadie se mueve.", draw: "Tablas. El tablero descansa.",
-      newGame: "NUEVA PARTIDA", undo: "DESHACER", level: "NIVEL",
+      newGame: "NUEVA PARTIDA", undo: "DESHACER", level: "NIVEL", adaptive:"ADAPTATIVO", flip:"GIRAR", tilt:"3D / PLANO",
       easy: "CALLE", medium: "CIUDAD", hard: "CASA",
-      side: "JUGAR COMO", white: "BLANCAS", black: "NEGRAS",
+      side: "JUGAR COMO", white: "ORO", black: "AZUL",
       promote: "Coronar como", boardLabel: "Tablero de ajedrez",
       piece: { k: "rey", q: "dama", r: "torre", b: "alfil", n: "caballo", p: "peón" },
       colour: { w: "blanco", b: "negro" }, empty: "vacío",
@@ -354,18 +375,18 @@
     root.dataset.ready = "1";
 
     var state = startState(), history = [], log = [];
-    var player = "w", depth = 2, selected = -1, targets = [], busy = false, pendingPromo = null;
+    var player = "w", depth = 2, adaptive = true, tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null;
 
     root.innerHTML =
       '<p class="chess-status" id="chess-status" role="status" aria-live="polite"></p>' +
-      '<div class="chess-board" id="chess-board" role="group"></div>' +
+      '<div class="chess-slab is-tilt" id="chess-slab"><div class="chess-board" id="chess-board" role="group"></div></div>' +
       '<div class="chess-promo" id="chess-promo" hidden></div>' +
       '<div class="chess-controls">' +
         '<button type="button" class="chess-btn" id="chess-new"></button>' +
-        '<button type="button" class="chess-btn" id="chess-undo"></button>' +
+        '<button type="button" class="chess-btn" id="chess-undo"></button>' + '<button type="button" class="chess-btn" id="chess-flip"></button>' + '<button type="button" class="chess-btn" id="chess-tilt" aria-pressed="true"></button>' +
         '<label class="chess-field"><span id="chess-level-label"></span>' +
           '<select id="chess-level" class="chess-select">' +
-            '<option value="1"></option><option value="2" selected></option><option value="3"></option>' +
+            '<option value="0" selected></option><option value="1"></option><option value="2"></option><option value="3"></option>' +
           '</select></label>' +
         '<label class="chess-field"><span id="chess-side-label"></span>' +
           '<select id="chess-side" class="chess-select">' +
@@ -401,7 +422,13 @@
       if (busy) return s.thinking;
       return (st.check ? s.check + " " : "") + s.yourMove;
     }
-    function render() {
+
+    function loadAdaptive(){ try{ var d=JSON.parse(localStorage.getItem("escie-chess-adaptive")||"{}"); if(d.depth>=1&&d.depth<=3) depth=d.depth; }catch(e){} }
+    function saveAdaptive(){ try{ localStorage.setItem("escie-chess-adaptive", JSON.stringify({depth:depth})); }catch(e){} }
+    function rateIfOver(){ var st=status(state); if(!adaptive||ratedGame||!st.over) return; ratedGame=true;
+      if(st.result==="checkmate"){ depth = st.winner===player ? Math.min(3,depth+1) : Math.max(1,depth-1); saveAdaptive(); } }
+    loadAdaptive();
+    function render() { rateIfOver();
       var s = t(), order = displayOrder();
       var title = document.getElementById("chess-heading");
       var lede = document.getElementById("chess-lede");
@@ -409,12 +436,12 @@
       if (lede) lede.textContent = s.lede;
       boardEl.setAttribute("aria-label", s.boardLabel);
       root.querySelector("#chess-new").textContent = s.newGame;
-      root.querySelector("#chess-undo").textContent = s.undo;
+      root.querySelector("#chess-undo").textContent = s.undo; root.querySelector("#chess-flip").textContent = s.flip; root.querySelector("#chess-tilt").textContent = s.tilt;
       root.querySelector("#chess-undo").disabled = busy || history.length === 0;
       root.querySelector("#chess-level-label").textContent = s.level;
       root.querySelector("#chess-side-label").textContent = s.side;
       var lvl = root.querySelector("#chess-level");
-      lvl.options[0].textContent = s.easy; lvl.options[1].textContent = s.medium; lvl.options[2].textContent = s.hard;
+      lvl.options[0].textContent = s.adaptive; lvl.options[1].textContent = s.easy; lvl.options[2].textContent = s.medium; lvl.options[3].textContent = s.hard;
       var side = root.querySelector("#chess-side");
       side.options[0].textContent = s.white; side.options[1].textContent = s.black;
       movesEl.setAttribute("aria-label", s.moves);
@@ -433,7 +460,7 @@
           (targetSet[idx] ? " is-target" + (targetSet[idx].capture ? " is-capture" : "") : "") +
           (last && (idx === last.from || idx === last.to) ? " is-last" : "") +
           (idx === checkSq ? " is-check" : "");
-        btn.innerHTML = p ? '<span class="chess-piece is-' + p.c + '" aria-hidden="true">' + GLYPH[p.t] + "</span>" : "";
+        btn.innerHTML = p ? pieceSVG(p.t,p.c) : "";
         var label = nameOf(idx) + ", " + (p ? s.colour[p.c] + " " + s.piece[p.t] : s.empty);
         if (idx === selected) label += ", " + s.selected;
         if (targetSet[idx]) label += ", " + s.legalTarget;
@@ -490,7 +517,7 @@
       options.forEach(function (m) {
         var b = document.createElement("button");
         b.type = "button"; b.className = "chess-btn chess-promo-btn";
-        b.innerHTML = '<span class="chess-piece is-' + player + '" aria-hidden="true">' + GLYPH[m.promotion] + "</span>";
+        b.innerHTML = pieceSVG(m.promotion,player);
         b.setAttribute("aria-label", t().promote + " " + t().piece[m.promotion]);
         b.addEventListener("click", function () { doMove(m); houseMove(); });
         promoEl.appendChild(b);
@@ -500,7 +527,7 @@
     }
     function newGame() {
       state = startState(); history = []; log = [];
-      selected = -1; targets = []; busy = false; pendingPromo = null; promoEl.hidden = true;
+      selected = -1; targets = []; busy = false; pendingPromo = null; promoEl.hidden = true; ratedGame = false;
       render(); houseMove();
     }
     root.querySelector("#chess-new").addEventListener("click", newGame);
@@ -511,7 +538,9 @@
       for (var i = 0; i < steps; i++) { state = history.pop().state; log.pop(); }
       selected = -1; targets = []; render();
     });
-    root.querySelector("#chess-level").addEventListener("change", function (e) { depth = +e.target.value; });
+    root.querySelector("#chess-level").addEventListener("change", function (e) { var v=+e.target.value; adaptive = v===0; if(!adaptive) depth=v; else loadAdaptive(); });
+    root.querySelector("#chess-flip").addEventListener("click", function(){ player = opp(player); var sel=root.querySelector("#chess-side"); sel.value=player; newGame(); });
+    root.querySelector("#chess-tilt").addEventListener("click", function(e){ tilt=!tilt; root.querySelector("#chess-slab").classList.toggle("is-tilt",tilt); e.currentTarget.setAttribute("aria-pressed", tilt?"true":"false"); });
     root.querySelector("#chess-side").addEventListener("change", function (e) { player = e.target.value; newGame(); });
     document.querySelectorAll("[data-language]").forEach(function (btn) {
       btn.addEventListener("click", function () { setTimeout(render, 0); });
