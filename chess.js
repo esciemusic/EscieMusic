@@ -432,7 +432,7 @@
       var side = root.querySelector("#chess-side");
       side.options[0].textContent = s.white; side.options[1].textContent = s.black;
       movesEl.setAttribute("aria-label", s.moves);
-      statusEl.textContent = statusText();
+      statusEl.textContent = statusText() + (log.length ? "  " + log[log.length-1] : "");
 
       var targetSet = {};
       targets.forEach(function (m) { targetSet[m.to] = m; });
