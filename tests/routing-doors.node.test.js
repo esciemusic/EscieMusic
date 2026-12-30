@@ -44,8 +44,9 @@ test("empty world layers get no door; deeper field hides when empty", () => {
   assert.match(world, /visibleDeeper\.length\?'<button type="button" class="world-index-toggle"/);
   assert.doesNotMatch(world, /primary\.map\(function\(t\)\{return door\(t,false\)/);
   assert.doesNotMatch(world, /deeper\.map\(function\(t\)\{return door\(t,true\)/);
-  // Empty layers stay reachable from the Index, landing on still-in-the-lab.
-  assert.match(read("navigation.js"), /#world-layer=people/);
+  // Index carries one populated Places door, not empty-layer duplicates.
+  assert.match(read("navigation.js"), /#world-layer=places/);
+  assert.doesNotMatch(read("navigation.js"), /#world-layer=people/);
 });
 
 test("closing the open section returns to the contents list, never zero-visible", () => {
@@ -85,7 +86,7 @@ test("neighbourhoods are not archive records or case files", () => {
 
 test("changed chain is cache-busted", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=routing1", "visual-language-reset.css?v=routing1", "data/registry.js?v=routing1", "world-engine.js?v=routing1", "app.js?v=routing1"]) {
+  for (const asset of ["entry-globe.css?v=doors1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=doors1", "world-engine.js?v=doors1", "language.js?v=doors1", "entry-globe.js?v=doors1", "app.js?v=doors1"]) {
     assert.ok(index.includes(asset), asset + " must be cache-busted");
   }
 });

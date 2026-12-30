@@ -9,12 +9,12 @@ test("live public audit contract follows the current ESCIE doorway architecture"
   const audit=read("tests/live-public-audit.mjs");
   assert.match(audit,/.site-header/);
   assert.match(audit,/.index-trigger/);
-  assert.match(audit,/SEE/);
-  assert.match(audit,/HEAR/);
-  assert.match(audit,/READ/);
-  assert.match(audit,/MEET/);
-  assert.match(audit,/GO/);
-  assert.match(audit,/CONNECT/);
+  assert.doesNotMatch(audit,/hero backdoor missing: " \+ door/);
+
+
+
+
+
   assert.match(audit,/entry-world-globe/);
   assert.match(audit,/world-discovery-field/);
   assert.match(audit,/world-node-door/);
@@ -75,5 +75,5 @@ test("World runtime is no longer expressed as tab navigation",()=>{
   assert.doesNotMatch(world,/role="tab"/);
   assert.doesNotMatch(world,/aria-selected=/);
   assert.doesNotMatch(navigation,/#world-tab=/);
-  assert.match(navigation,/#world-layer=people/);
+  assert.match(navigation,/#world-layer=places/);
 });

@@ -15,11 +15,12 @@ const portals = [
   ["symbol-connect", "connect-door", "#trace"]
 ];
 
+// Doubled-doors pass: portal glyphs stay in the registry/sprite, but the
+// competing hero verb doors no longer render in the hero.
 for (const [id, glyph, route] of portals) {
   assert(symbolsSource.includes('id:"' + id + '"'));
-  assert(index.includes('data-symbol-id="' + id + '"'));
-  assert(index.includes('escie-symbols.svg#' + glyph));
-  assert(app.includes('"' + route.replace("#","") + '"') || app.includes("'" + route + "'"));
+  assert(!index.includes('data-symbol-id="' + id + '"'), id + " hero door removed");
+  assert(app.includes('"' + route + '"'), id + " portal route remains available: " + route);
 }
 
 for (const retired of ["symbol-oju","symbol-maya-speech","symbol-thoth","symbol-vitruvian-man","symbol-stargate","symbol-orion"]) {

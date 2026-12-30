@@ -18,9 +18,12 @@ const expected = [
   ["CONNECT", "connection"]
 ];
 
-for (const [verb, glyph] of expected) {
-  assert.match(index, new RegExp('data-symbol-id="symbol-' + {camera:"see",music:"hear",words:"read",people:"meet",path:"go",connection:"connect"}[glyph] + '"[\\s\\S]*?<span>' + verb + '</span>'));
+// Doubled-doors pass: the competing hero verb doors are removed; the
+// portal glyph registry below stays as the symbol language record.
+for (const [verb] of expected) {
+  assert(!index.includes("<span>" + verb + "</span>"), verb + " verb door must not return to the hero");
 }
+assert(!index.includes("hero-symbol-door"), "hero verb door row removed");
 
 for (const legacy of ["symbol-oju","symbol-maya-speech","symbol-thoth","symbol-vitruvian-man","symbol-stargate","symbol-orion"]) {
   assert(!index.includes('data-symbol-id="' + legacy + '"'), "legacy futuristic portal must not remain in hero: " + legacy);

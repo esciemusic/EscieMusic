@@ -46,7 +46,7 @@ test("hero external links are icons only, labels stay at the bottom",()=>{
     assert.match(app,new RegExp(platform+": '<svg"),platform+" glyph");
   }
   // changed assets cache-busted so phones do not reuse labelled row code
-  assert.match(html,/app\.js\?v=routing1/);
+  assert.match(html,/app\.js\?v=doors1/);
   assert.match(html,/visual-language-reset\.css\?v=routing1/);
 });
 
@@ -62,7 +62,7 @@ test("metadata and noscript carry the same official signal",()=>{
   const html=read("index.html");
   assert.match(html,/og:locale:alternate" content="fr_CA"/);
   assert.match(html,/"contactPoint"/);
-  for(const url of ["instagram.com/officialescie","youtube.com/@esciemusic","tiktok.com/@esciemusic","audiomack.com/esciemgmt","soundcloud.com/escie-232784638"]){
+  for(const url of ["instagram.com/officialescie","audiomack.com/esciemgmt","soundcloud.com/escie-232784638"]){
     assert.ok(html.split(url).length>=3,url+" in sameAs + noscript");
   }
   assert.match(html,/<noscript>[\s\S]*Still in the lab/);

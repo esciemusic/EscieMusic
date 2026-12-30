@@ -64,12 +64,12 @@ test("A-Z Pass 1 locks the live shell to the eight-section model",()=>{
   const index=read("index.html");
   const visuals=read("data/visuals.js");
   const navigation=read("navigation.js");
-  assert.match(index,/id="now"[^>]*class="site-section now-section"/);
+  assert.match(index,/id="now"[^>]*class="site-section now-section door-held"/);
   assert.match(index,/id="art"[^>]*class="site-section art-section"/);
   assert.match(index,/id="world"[^>]*class="site-section world-section"/);
   assert.match(index,/id="trace"[^>]*class="site-section trace-section"/);
-  assert.match(index,/id="archives"[^>]*class="site-section archives-section"/);
-  assert.match(index,/id="investigation"[^>]*class="site-section investigation-section"/);
+  assert.match(index,/id="archives"[^>]*class="site-section archives-section door-held"/);
+  assert.match(index,/id="investigation"[^>]*class="site-section investigation-section door-held"/);
   assert.match(index,/id="glass-eye"[^>]*class="site-section glass-eye-section"/);
   assert.match(index,/id="escie"[^>]*class="site-section escie-section"/);
   assert.match(index,/class="escie-symbol-glyph"[^>]*viewBox="0 0 32 32"[^>]*focusable="false"[^>]*aria-hidden="true"><use href="\.\/assets\/escie-symbols\.svg#/);
@@ -109,7 +109,7 @@ test("A-Z Pass 4 locks standalone ESCIE identity metadata",()=>{
   assert.match(index,/name="description" content="ESCIE — rapper and artist from Montréal/);
   assert.match(index,/application\/ld\+json/);
   assert.match(index,/"@type": "Person"/);
-  assert.match(index,/"sameAs": \["https:\/\/www\.instagram\.com\/officialescie","https:\/\/www\.youtube\.com\/@esciemusic","https:\/\/www\.tiktok\.com\/@esciemusic","https:\/\/audiomack\.com\/esciemgmt","https:\/\/soundcloud\.com\/escie-232784638"\]/);
+  assert.match(index,/"sameAs": \["https:\/\/www\.instagram\.com\/officialescie","https:\/\/audiomack\.com\/esciemgmt","https:\/\/soundcloud\.com\/escie-232784638"\]/);
   assert.match(index,/name="theme-color" content="#050505"/);
   assert.match(emblem,/<title id="title">ESCIE<\/title>/);
   assert.match(emblem,/ESCIE claw E emblem/);
@@ -159,9 +159,9 @@ test("A-Z Pass 5 makes the World globe the first-contact doorway",()=>{
   assert.match(index,/aria-label="Three-dimensional globe representing THE WORLD"/);
   assert.match(index,/href="#world" aria-label="Open THE WORLD"/);
   assert.match(index,/href="#world-node=world-montreal"/);
-  assert.match(index,/href="#art\/music"/);
-  assert.match(index,/href="#archives"/);
-  assert.match(index,/href="#investigation"/);
+  assert.match(index,/href="#world-layer=places"/);
+  assert.match(index,/href="#trace"/);
+  assert.match(index,/href="#art"/);
   assert.match(index,/href="#glass-eye"/);
   assert.match(index,/entry-globe\.css/);
   assert.match(index,/entry-globe\.js/);
@@ -886,7 +886,7 @@ test("A-Z Pass 3 hero supporting copy preserves signal hierarchy",()=>{
   const aesthetic=read("aesthetic.css");
   const index=read("index.html");
   assert.match(index,/id="entry-tagline" class="hero-tagline"/);
-  assert.match(index,/id="entry-location" class="hero-location hero-location-link"/);
+  assert.match(index,/id="entry-location" class="hero-location"/);
   assert.ok(aesthetic.includes("#entry-container #entry-tagline{margin:clamp(20px,3vw,34px)"));
   assert.ok(aesthetic.includes("color:var(--escie-white)"));
   assert.ok(aesthetic.includes("#entry-container #entry-location{margin-top:clamp(12px,1.8vw,18px)"));
@@ -1120,7 +1120,7 @@ test("A-Z Pass 3 ESCIE field preserves the external signal without exposing priv
   const app=read("app.js");
   const about=read("data/about.js");
   assert.match(app,/normalizeEscieSocial/);
-  assert.match(app,/about-social/);
+  assert.doesNotMatch(app,/about-social/);
   assert.match(app,/EXTERNAL SIGNAL/);
   assert.match(about,/tagline:"ARS LONGA, VITA BREVIS\."/);
   assert.match(app,/ESCIE_RUNTIME\.brain\s*=\s*null/);

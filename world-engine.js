@@ -856,7 +856,7 @@ function homePlaceDetail(place){
  const live=placeIdentity(place);
  const roomCards=neighborhoods.map(function(place){
    return '<button type="button" class="world-room world-neighborhood-entry" data-node="'+esc(place.id)+'"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">NEIGHBORHOOD</span><strong>'+esc(title(place))+'</strong><p>'+esc(place.description||"A Montréal neighborhood in the World.")+'</p></div><span class="world-arrow" aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></span></button>';
- }).join("")+'<button type="button" class="world-room world-neighborhood-street" data-street-id="SAINTE_CATHERINE" data-street-district="DOWNTOWN"><span class="world-room-mark" aria-hidden="true"></span><div><span class="world-kicker">STREET</span><strong>SAINTE-CATHERINE</strong><p>A downtown street in Montréal.</p></div><span class="world-arrow" aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-external"></use></svg></span></button>';
+ }).join("");
  const publicRecords=records().filter(function(r){return r&&isPublicWorldRecord(r);});
  const people=publicRecords.filter(function(r){return /PERSON|PEOPLE/i.test(String(type(r)))}).length;
  const places=publicRecords.filter(function(r){return /PLACE|LOCATION|ROOM|BUILDING|STREET/i.test(String(type(r)))}).length;
@@ -1252,7 +1252,7 @@ function montrealRecord(){
 }
 function homeNeighborhoods(){
  const locations=coll("ESCIE_LOCATIONS",[]);
- return ["little-italy","parc-extension"].map(id=>locations.find(r=>r&&String(r.id||"")===id)).filter(r=>r&&String(r.visibility||"").toLowerCase()!=="withheld"&&r.public_disclosure!==false);
+ return ["little-italy","parc-extension","mile-end","rosemont"].map(id=>locations.find(r=>r&&String(r.id||"")===id)).filter(r=>r&&String(r.visibility||"").toLowerCase()!=="withheld"&&r.public_disclosure!==false);
 }
 const neighborhoodRooms={"parc-extension":["world-apartment","world-street-corner"],"little-italy":[]};
 const roomNeighborhood={"world-apartment":"parc-extension","world-street-corner":"parc-extension","world-parc-extension":"parc-extension"};
@@ -1335,7 +1335,7 @@ function worldLensContent(){
 }
 function outsideWorldMarkup(){
  if(!state.outsideOpen)return "";
- const homeIds=new Set(["montreal","world-montreal","little-italy","parc-extension","world-parc-extension","world-apartment","world-street-corner"]);
+ const homeIds=new Set(["montreal","world-montreal","little-italy","parc-extension","mile-end","rosemont","world-parc-extension","world-apartment","world-street-corner"]);
  const places=records().filter(function(r){
    const k=String(type(r)).toUpperCase(),id=String(r.id||"").toLowerCase(),name=title(r).toLowerCase();
    if(!["PLACE","LOCATION"].includes(k)||homeIds.has(id))return false;

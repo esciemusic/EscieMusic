@@ -16,9 +16,9 @@ const ESCIE_SOCIAL_HOSTS={
 const ESCIE_SOCIAL_PLATFORMS=Object.keys(ESCIE_SOCIAL_HOSTS);
 const ESCIE_SOCIAL=[
   {id:"instagram",label:"INSTAGRAM",platform:"instagram",url:"https://www.instagram.com/officialescie",status:"active"},
-  {id:"youtube",label:"YOUTUBE",platform:"youtube",url:"https://www.youtube.com/@esciemusic",status:"active"},
+  {id:"youtube",label:"YOUTUBE",platform:"youtube",url:"https://www.youtube.com/@esciemusic",status:"unconfigured"},
   {id:"spotify",label:"SPOTIFY",platform:"spotify",url:"",status:"unconfigured"},
-  {id:"tiktok",label:"TIKTOK",platform:"tiktok",url:"https://www.tiktok.com/@esciemusic",status:"active"},
+  {id:"tiktok",label:"TIKTOK",platform:"tiktok",url:"https://www.tiktok.com/@esciemusic",status:"unconfigured"},
   {id:"facebook",label:"FACEBOOK",platform:"facebook",url:"",status:"unconfigured"},
   {id:"x",label:"X",platform:"x",url:"",status:"unconfigured"},
   {id:"audiomack",label:"AUDIOMACK",platform:"audiomack",url:"https://audiomack.com/esciemgmt",status:"active"},
@@ -37,7 +37,7 @@ function normalizeEscieSocial(items){
       const allowed=ESCIE_SOCIAL_HOSTS[platform]||[];
       if(!["http:","https:"].includes(parsed.protocol)||!allowed.includes(host))return null;
       const status=String(item.status||"active").toLowerCase().trim();
-      if(status!=="active"&&status!=="unconfigured")return null;
+      if(status!=="active")return null; // held/unconfigured doors stay hidden until first post
       return {id:String(item.id||platform),label:String(item.label||platform).trim(),platform,url:parsed.href,status:"active"};
     }catch(error){return null;}
   }).filter(Boolean);
