@@ -51,6 +51,6 @@
 .entry-globe-point-selected{color:#e0aa3e;filter:drop-shadow(0 0 6px rgba(224,170,62,.8))}
 
 /* Visible phone labels on globe medallions: no hover-only mystery doors. */
-.entry-globe-point-label{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);font-family:var(--escie-font-signal,monospace);font-size:9px;letter-spacing:.14em;line-height:1.2;color:#f2efe9;background:rgba(5,5,8,.78);border:1px solid rgba(224,170,62,.45);border-radius:999px;padding:2px 6px;white-space:nowrap;pointer-events:none}
+.entry-globe-point-label{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);font-family:var(--escie-font-tiny,monospace);font-size:9px;letter-spacing:.14em;line-height:1.2;color:#f2efe9;background:rgba(5,5,8,.78);border:1px solid rgba(224,170,62,.45);border-radius:999px;padding:2px 6px;white-space:nowrap;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.entry-globe-point-label{transition:none}}
 .entry-globe-point::after{content:none}

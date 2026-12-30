@@ -1403,7 +1403,20 @@ function renderClothing(){
     const container = byId("footer-social");
     if (!container) return;
     renderSocialLinks("footer-social", "footer-social-link", true);
-    const copyButton = document.querySelector("[data-copy-booking]");
+    let copyButton = document.querySelector("[data-copy-booking]");
+    if (!copyButton) {
+      const booking = document.querySelector(".footer-booking");
+      if (booking) {
+        copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.className = "footer-booking-copy";
+        copyButton.setAttribute("data-copy-booking", "");
+        copyButton.setAttribute("aria-label", "Copy booking email");
+        copyButton.textContent = "COPY";
+        booking.appendChild(document.createTextNode(" "));
+        booking.appendChild(copyButton);
+      }
+    }
     if (copyButton && !copyButton.dataset.copyReady) {
       copyButton.dataset.copyReady = "1";
       copyButton.addEventListener("click", function () {

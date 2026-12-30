@@ -20,7 +20,7 @@ const portals = [
 for (const [id, glyph, route] of portals) {
   assert(symbolsSource.includes('id:"' + id + '"'));
   assert(!index.includes('data-symbol-id="' + id + '"'), id + " hero door removed");
-  assert(app.includes('"' + route.replace("#","") + '"') || app.includes("'" + route + "'"));
+  assert(app.includes('"' + route + '"'), id + " portal route remains available: " + route);
 }
 
 for (const retired of ["symbol-oju","symbol-maya-speech","symbol-thoth","symbol-vitruvian-man","symbol-stargate","symbol-orion"]) {

@@ -52,7 +52,7 @@ for (const [name, src] of [["index.html", index], ["entry-globe.css", css], ["en
 const medallionKeys = ["montreal", "music", "archives", "glass"];
 for (const key of medallionKeys) {
   assert(index.includes('data-globe-medallion="' + key + '"'), "medallion point " + key);
-  assert(medallions.includes(key + ':"data:image/webp;base64,"'), "embedded medallion " + key);
+  assert(medallions.includes(key + ':"data:image/webp;base64,'), "embedded medallion " + key);
 }
 assert.strictEqual((index.match(/entry-globe-point-medallion/g) || []).length, 4, "four medallion images");
 const payloads = medallionKeys.map(k => medallions.split(k + ':"data:image/webp;base64,')[1].slice(0, 200));

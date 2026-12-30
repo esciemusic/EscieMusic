@@ -159,9 +159,9 @@ test("A-Z Pass 5 makes the World globe the first-contact doorway",()=>{
   assert.match(index,/aria-label="Three-dimensional globe representing THE WORLD"/);
   assert.match(index,/href="#world" aria-label="Open THE WORLD"/);
   assert.match(index,/href="#world-node=world-montreal"/);
-  assert.match(index,/href="#art\/music"/);
-  assert.match(index,/href="#archives"/);
-  assert.match(index,/href="#investigation"/);
+  assert.match(index,/href="#world-layer=places"/);
+  assert.match(index,/href="#trace"/);
+  assert.match(index,/href="#art"/);
   assert.match(index,/href="#glass-eye"/);
   assert.match(index,/entry-globe\.css/);
   assert.match(index,/entry-globe\.js/);

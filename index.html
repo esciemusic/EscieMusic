@@ -270,7 +270,7 @@
     <p>THE SIGNAL REMAINS DISTORTED.</p>
     <div id="footer-social" class="footer-social" role="group" aria-label="External signal"></div>
     <nav class="footer-nav" aria-label="Footer"><a href="#escie">ABOUT ESCIE</a></nav>
-    <p class="footer-booking"><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a> <button type="button" class="footer-booking-copy" data-copy-booking aria-label="Copy booking email">COPY</button></p>
+    <p class="footer-booking"><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact">BOOKING / CONTACT — escie.mgmt@gmail.com</a></p>
   </footer>
 
   <script>
@@ -379,7 +379,7 @@
         var resolved=router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw;
         var target=document.getElementById(resolved);
         var notice=document.getElementById("door-notice");
-        if(!target){if(notice&&!/^(world-|art\/)/.test(raw))notice.hidden=false;return;}
+        if(!target){if(notice&&raw.indexOf("world-")!==0&&raw.indexOf("art/")!==0)notice.hidden=false;return;}
         if(notice)notice.hidden=true;
         openDeeperIfNeeded(target);
         var button=target.querySelector(".section-drop-trigger");
@@ -789,7 +789,7 @@
   <script src="entry-globe.js?v=doors1" defer></script>
 <script src="skyline-atmosphere.js?v=fates1" defer></script>
                     <script src="player-node.js?v=nohands1" defer></script>
-<script src="video-node.js?v=nohands1" defer></script>
+<script src="video-node.js?v=nohair1" defer></script>
 <script src="parent-skull.js?v=nohands1" defer></script>
 <script src="app.js?v=doors1" defer></script>
 <script src="performance-loader.js?v=fates1" defer></script>

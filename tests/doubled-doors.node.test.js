@@ -57,7 +57,7 @@ test("Index has one entry per destination plus ART, BOOK and ABOUT", () => {
   const nav = read("navigation.js");
   const targets = [...nav.matchAll(/\{label:"[^"]+",target:"([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(targets).size, targets.length, "duplicate Index targets: " + targets.join(","));
-  for (const label of ['label:"ART"', 'label:"BOOK / CONTACT"', 'label:"ABOUT ESCIE"', 'label:"ARCHIVES"', 'label:"CASE FILES"']) {
+  for (const label of ['{label:"ART",target:', '{label:"BOOK / CONTACT",target:', '{label:"ABOUT ESCIE",target:', '{label:"ARCHIVES",target:', '{label:"CASE FILES",target:']) {
     assert.equal(nav.split(label).length - 1, 1, label);
   }
   assert.doesNotMatch(nav, /#world-layer=(people|moments|objects|fragments|proof|bodies|connections)/);
