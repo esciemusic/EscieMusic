@@ -308,7 +308,7 @@
   function detectLanguage() {
     const state = getRuntimeState();
     let saved = state && state.language;
-    try { saved = localStorage.getItem("escie-language") || saved; } catch (error) {}
+    try { saved = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("escie-language") || saved; } catch (error) {}
     if (saved) {
       const normalizedSaved = normalizeLanguage(saved);
       if (["en", "fr", "es"].includes(normalizedSaved)) {
@@ -330,6 +330,7 @@
     }
 
     try { localStorage.setItem("escie-language", normalized); } catch (error) {}
+    try { const url = new URL(window.location.href); url.searchParams.set("lang", normalized); history.replaceState(null, "", url.pathname + url.search + url.hash); } catch (error) {}
 
     document.documentElement.lang = normalized;
     document.querySelectorAll("[data-language]").forEach(button => {
@@ -1302,7 +1303,7 @@ function renderClothing(){
             return '<article class="archive-record record-carousel-slide" role="button" tabindex="0" aria-hidden="' + (index === 0 ? 'false' : 'true') + '" aria-label="Open ' + escapeHTML(recordTitle(record)) + '" data-record-id="' + escapeHTML(recordId(record)) + '">' +
               '<div class="archive-record-index" aria-hidden="true">' + String(index + 1).padStart(2,"0") + '</div>' +
               '<div class="archive-record-body"><p class="eyebrow">' + escapeHTML(meta || "RECORD") + '</p>' +
-              '<h3>' + escapeHTML(recordTitle(record)) + '</h3>' +
+              '<h3 id="record-inspector-title">' + escapeHTML(recordTitle(record)) + '</h3>' +
               (record.description ? '<p>' + escapeHTML(record.description) + '</p>' : '') +
               '</div>' +
             '</article>';
@@ -1912,7 +1913,7 @@ function renderClothing(){
     const records = symbolTrail(symbolId);
     body.innerHTML =
       '<p class="eyebrow">RECURRING MOTIF</p>' +
-      '<h3>' + escapeHTML(symbol.name) + '</h3>' +
+      '<h3 id="record-inspector-title">' + escapeHTML(symbol.name) + '</h3>' +
       '<p>' + escapeHTML(symbol.motif || "Meaning intentionally left open.") + '</p>' +
       '<dl class="record-facts"><div><dt>STATUS</dt><dd>' + escapeHTML(symbol.status || "recurring") + '</dd></div>' +
       '<div><dt>SECTIONS</dt><dd>' + escapeHTML((symbol.placements || []).join(" / ") || "UNPLACED") + '</dd></div>' +
@@ -2172,6 +2173,18 @@ function renderClothing(){
       if (event.key === "Escape" && !modal.hidden) {
         event.preventDefault();
         closeRecordInspector();
+        return;
+      }
+      if (event.key === "Tab" && !modal.hidden) {
+        const focusable = Array.from(modal.querySelectorAll("a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])"))
+          .filter(el => el.offsetParent !== null || el === document.activeElement);
+        if (!focusable.length) { event.preventDefault(); return; }
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          event.preventDefault(); first.focus();
+        }
         return;
       }
 

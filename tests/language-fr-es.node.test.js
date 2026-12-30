@@ -102,3 +102,9 @@ test("date line follows the chosen language; options and globe labels translate"
   assert.equal(tr("HOME · MONTRÉAL", "fr"), "ACCUEIL · MONTRÉAL");
   assert.equal(tr("ANY CONNECTED NODE", "es"), "TODO LO CONECTADO");
 });
+
+test("world table ES parity and dynamic Glass Eye copy translate", () => {
+  for (const s of ["THE WORLD AS IT IS LIVED.","Explore the world. Follow what you find. Decide what you believe.","PLAY THE SIGNAL","COMMENT","THEORY","FINDING","MENTION"]) {
+    for (const l of ["fr","es"]) assert.notEqual(tr(s,l), s, `${l} missing: ${s}`);
+  }
+});

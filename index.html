@@ -6,6 +6,10 @@
   <meta name="description" content="ESCIE — rapper and artist from Montréal, Québec, Canada. A good person. I'm just not nice. The art speaks for itself.">
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="https://esciemusic.github.io/EscieMusic/">
+  <link rel="alternate" hreflang="en" href="https://esciemusic.github.io/EscieMusic/?lang=en">
+  <link rel="alternate" hreflang="fr" href="https://esciemusic.github.io/EscieMusic/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://esciemusic.github.io/EscieMusic/?lang=es">
+  <link rel="alternate" hreflang="x-default" href="https://esciemusic.github.io/EscieMusic/">
   <meta property="og:title" content="ESCIE — the Father / the Man / the Monster">
   <meta property="og:description" content="ESCIE — rapper and artist from Montréal, Québec, Canada. A good person. I'm just not nice. The art speaks for itself.">
   <meta property="og:type" content="website">
@@ -60,8 +64,8 @@
   <link rel="preload" as="style" href="page-rhythm.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="page-rhythm.css"></noscript>
   <link rel="stylesheet" href="hero-polish.css?v=doors1">
   <link rel="preload" as="style" href="glass-eye-polish.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="glass-eye-polish.css"></noscript>
-  <link rel="stylesheet" href="accessibility-performance.css">
   <link rel="stylesheet" href="visual-language-reset.css?v=skullabove1">
+  <link rel="stylesheet" href="accessibility-performance.css?v=a11y1">
 </head>
 
 <body id="top">
@@ -324,7 +328,7 @@
         });
       });
       var savedLanguage="";
-      try{savedLanguage=localStorage.getItem("escie-language")||"";}catch(error){}
+      try{savedLanguage=new URLSearchParams(window.location.search).get("lang")||localStorage.getItem("escie-language")||"";}catch(error){}
       var initialLanguage=(savedLanguage||state.language||navigator.language||"en").toLowerCase().slice(0,2);
       if(["en","fr","es"].indexOf(initialLanguage)<0)initialLanguage="en";
       state.language=initialLanguage;
@@ -390,7 +394,7 @@
             var header=document.querySelector(".site-header");
             var offset=(header?header.getBoundingClientRect().height:0)+12;
             var top=target.getBoundingClientRect().top+window.pageYOffset-offset;
-            window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+            window.scrollTo({top:Math.max(0,top),behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});
           });
         }
       }
@@ -404,8 +408,8 @@
         if(button&&!target.classList.contains("section-open"))button.click();
       }};
       var nav=document.getElementById("main-navigation");
-      if(nav&&!nav.dataset.accordionLinksReady){nav.dataset.accordionLinksReady="1";nav.addEventListener("click",function(event){var link=event.target.closest("a[href^='#']");if(!link)return;var raw=link.getAttribute("href").slice(1),router=window.ESCIE_UI_ROUTER,resolved=router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw,target=document.getElementById(resolved);if(!target)return;openDeeperIfNeeded(target);var b=target.querySelector(".section-drop-trigger");if(b){event.preventDefault();var wasOpen=target.classList.contains("section-open");if(!wasOpen)b.click();history.pushState(null,"",link.getAttribute("href"));window.dispatchEvent(new Event("hashchange"));window.requestAnimationFrame(function(){var header=document.querySelector(".site-header");var offset=(header?header.getBoundingClientRect().height:0)+12;var top=target.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:Math.max(0,top),behavior:"smooth"});});}});}
-      document.addEventListener("click",function(event){var link=event.target.closest("a[href^='#']");if(!link||nav&&nav.contains(link))return;var raw=link.getAttribute("href").slice(1),router=window.ESCIE_UI_ROUTER,resolved=router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw,target=document.getElementById(resolved);if(!target)return;var b=target.querySelector(".section-drop-trigger");if(b){event.preventDefault();if(!target.classList.contains("section-open"))b.click();history.pushState(null,"",link.getAttribute("href"));window.dispatchEvent(new Event("hashchange"));window.requestAnimationFrame(function(){var header=document.querySelector(".site-header");var offset=(header?header.getBoundingClientRect().height:0)+12;var top=target.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:Math.max(0,top),behavior:"smooth"});});}});
+      if(nav&&!nav.dataset.accordionLinksReady){nav.dataset.accordionLinksReady="1";nav.addEventListener("click",function(event){var link=event.target.closest("a[href^='#']");if(!link)return;var raw=link.getAttribute("href").slice(1),router=window.ESCIE_UI_ROUTER,resolved=router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw,target=document.getElementById(resolved);if(!target)return;openDeeperIfNeeded(target);var b=target.querySelector(".section-drop-trigger");if(b){event.preventDefault();var wasOpen=target.classList.contains("section-open");if(!wasOpen)b.click();history.pushState(null,"",link.getAttribute("href"));window.dispatchEvent(new Event("hashchange"));window.requestAnimationFrame(function(){var header=document.querySelector(".site-header");var offset=(header?header.getBoundingClientRect().height:0)+12;var top=target.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:Math.max(0,top),behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});});}});}
+      document.addEventListener("click",function(event){var link=event.target.closest("a[href^='#']");if(!link||nav&&nav.contains(link))return;var raw=link.getAttribute("href").slice(1),router=window.ESCIE_UI_ROUTER,resolved=router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw,target=document.getElementById(resolved);if(!target)return;var b=target.querySelector(".section-drop-trigger");if(b){event.preventDefault();if(!target.classList.contains("section-open"))b.click();history.pushState(null,"",link.getAttribute("href"));window.dispatchEvent(new Event("hashchange"));window.requestAnimationFrame(function(){var header=document.querySelector(".site-header");var offset=(header?header.getBoundingClientRect().height:0)+12;var top=target.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:Math.max(0,top),behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});});}});
       document.addEventListener("keydown",function(event){
         if(event.key!=="Escape")return;
         var openSection=sections.find(function(section){return section.classList.contains("section-open");});
