@@ -47,11 +47,20 @@
     "sameAs": ["https://www.instagram.com/officialescie","https://audiomack.com/esciemgmt","https://soundcloud.com/escie-232784638"]
   }
   </script>
+  <link rel="preload" as="script" href="world-engine.js?v=doors1">
+  <link rel="preload" as="script" href="language.js?v=doors1">
+  <link rel="preload" as="script" href="app.js?v=doors1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Orbitron:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-  <link rel="icon" href="./assets/escie-emblem.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/escie-emblem.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="./assets/escie-emblem.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ESCIE">
+  <meta property="og:image:secure_url" content="https://esciemusic.github.io/EscieMusic/assets/escie-emblem.svg">
   <title>ESCIE — the Father / the Man / the Monster</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="aesthetic.css">
@@ -116,7 +125,7 @@
             <div class="hero-skyline-map" role="group" aria-label="Montréal skyline doorway">
               <a class="hero-skyline-link" href="#world-node=world-montreal" aria-label="Explore Montréal" data-depth-door="deep">
                 <span class="hero-skyline" aria-hidden="true">
-  <img class="hero-skyline-layer hero-skyline-art" data-skyline-layer="night" alt="" aria-hidden="true" decoding="async">
+  <img class="hero-skyline-layer hero-skyline-art" data-skyline-layer="night" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
   <img class="hero-skyline-layer" data-skyline-layer="dusk" alt="" aria-hidden="true" decoding="async">
   <img class="hero-skyline-layer" data-skyline-layer="day" alt="" aria-hidden="true" decoding="async">
   <span class="hero-skyline-tint"></span>
@@ -786,17 +795,18 @@
   <script src="world-engine.js?v=doors1" defer></script>
   
   <script src="language.js?v=doors1" defer></script>
+  <script src="share-meta.js?v=share1" defer></script>
   <script src="narration.js" defer></script>
 
 
   <!-- Application -->
   <script src="entry-globe.js?v=doors1" defer></script>
-<script src="skyline-atmosphere.js?v=fates1" defer></script>
+<script src="skyline-atmosphere.js?v=perf1" defer></script>
                     <script src="player-node.js?v=nohands1" defer></script>
 <script src="video-node.js?v=nohair1" defer></script>
 <script src="parent-skull.js?v=nohands1" defer></script>
 <script src="app.js?v=doors1" defer></script>
-<script src="performance-loader.js?v=fates1" defer></script>
-<script src="realistic-icons.js" defer></script>
+<script src="performance-loader.js?v=perf1" defer></script>
+<script src="realistic-icons.js?v=perf1" defer></script>
 <div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div></body>
 </html>

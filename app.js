@@ -495,7 +495,8 @@
   // Empty WATCH/LISTEN landings keep one door out: follow the signal.
   function followDoorMarkup() {
     return '<p class="follow-door"><span>The first transmission lands here. Follow @officialescie until it does.</span> ' +
-      '<a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a></p>';
+      '<a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">INSTAGRAM</a> ' +
+      '<a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20notify%20me" data-notify-door>NOTIFY ME</a></p>';
   }
 
   function getInformationNodes() {
@@ -1421,13 +1422,13 @@ function renderClothing(){
     if (copyButton && !copyButton.dataset.copyReady) {
       copyButton.dataset.copyReady = "1";
       copyButton.addEventListener("click", function () {
-        const done = function () {
-          copyButton.textContent = "COPIED";
+        const done = function (ok) {
+          copyButton.textContent = ok ? "COPIED" : "COPY FAILED";
           window.setTimeout(function () { copyButton.textContent = "COPY"; }, 2000);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("escie.mgmt@gmail.com").then(done, done);
-        } else { done(); }
+          navigator.clipboard.writeText("escie.mgmt@gmail.com").then(function () { done(true); }, function () { done(false); });
+        } else { done(false); }
       });
     }
   }
@@ -1449,6 +1450,11 @@ function renderClothing(){
         '<p><span>PRINCIPLE</span>' + escapeHTML(
           about.principle || site.philosophy || "The art does not create the universe. The universe creates the art."
         ) + "</p>" +
+      '</div>' +
+      '<div class="press-door" data-press-door>' +
+        '<p><span>PRESS / BOOKING</span> ESCIE — Montréal rapper, FR/EN. A good person. I\'m just not nice.</p>' +
+        '<p><a href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20press%20%2F%20booking">escie.mgmt@gmail.com</a> · ' +
+        '<a href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">@officialescie</a></p>' +
       '</div>';
   }
 
