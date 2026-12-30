@@ -380,3 +380,11 @@ main > .site-section.door-held.section-collapsed{display:none !important}
 .footer-nav a{display:inline-flex;align-items:center;min-height:44px;color:#f2efe9;font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.08em}
 .footer-booking-copy{min-height:44px;min-width:44px;padding:0 12px;background:transparent;border:1px solid rgba(224,170,62,.55);border-radius:999px;color:#e0aa3e;font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.08em;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.follow-door a,.footer-booking-copy{transition:none}}
+
+/* Conversion pass: press door, skull child door out. */
+.press-door{margin-top:18px;text-align:center}
+.press-door p{margin:6px 0}
+.press-door span{color:#e0aa3e;letter-spacing:.12em}
+.press-door a{display:inline-flex;align-items:center;min-height:44px;color:#f2efe9}
+.skull-door-out{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#e0aa3e;font-family:var(--escie-font-signal);font-size:16px;letter-spacing:.06em;text-decoration:none}
+.video-node.closed .skull-door-out,.player-node.closed .skull-door-out{display:none}
