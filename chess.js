@@ -309,21 +309,8 @@
      pawn 9mm, rook 12ga slug, bishop .223, knight .45 hollow point,
      queen .30-06, king 8x68mm. Gold army vs navy-with-gold. */
   function pieceSVG(t,c){
-    var body=c==="w"?"url(#cg)":"url(#cn)", edge=c==="w"?"#7a5a14":"#d8b25c";
-    var skull='<circle cx="30" cy="52" r="5" fill="none" stroke="'+edge+'" stroke-width="1.4"/><circle cx="28" cy="51" r="1.1" fill="'+edge+'"/><circle cx="32" cy="51" r="1.1" fill="'+edge+'"/>';
-    var shapes={
-      p:'<path d="M22 70 L24 42 Q30 34 36 42 L38 70 Z"/>',
-      r:'<path d="M16 70 L17 34 Q17 28 23 28 L37 28 Q43 28 43 34 L44 70 Z"/><rect x="16" y="58" width="28" height="7" fill="'+edge+'" opacity=".55"/>',
-      b:'<path d="M25 70 L27 34 L30 12 L33 34 L35 70 Z"/>',
-      n:'<path d="M19 70 L20 40 Q20 26 30 26 Q40 26 40 40 L41 70 Z"/><ellipse cx="30" cy="32" rx="5" ry="3.4" fill="#0a1128" stroke="'+edge+'"/>',
-      q:'<path d="M24 72 L26 36 L28 20 L30 6 L32 20 L34 36 L36 72 Z"/>',
-      k:'<path d="M23 72 L25 34 L27 18 L30 2 L33 18 L35 34 L37 72 Z"/>'
-    };
-    return '<svg class="chess-piece-svg" viewBox="0 0 60 76" aria-hidden="true"><defs>'+
-      '<linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f3d27a"/><stop offset="1" stop-color="#a87e2c"/></linearGradient>'+
-      '<linearGradient id="cn" x1="0" x2="1"><stop offset="0" stop-color="#050a1c"/><stop offset=".5" stop-color="#27407a"/><stop offset="1" stop-color="#0a1736"/></linearGradient></defs>'+
-      '<g fill="'+body+'" stroke="'+edge+'" stroke-width="1.6">'+shapes[t]+'</g>'+
-      '<rect x="20" y="68" width="20" height="4" rx="2" fill="'+edge+'"/>'+skull+'</svg>';
+    var a=(window.ESCIE_CHESS_ASSETS||{})[c+t]||"";
+    return '<img class="chess-piece-img piece-'+t+' piece-'+c+'" src="'+a+'" alt="" aria-hidden="true" draggable="false">';
   }
   var STR = {
     en: { title: "THE BOARD", lede: "You made it to the end. Make your move.",
