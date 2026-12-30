@@ -386,5 +386,5 @@ main > .site-section.door-held.section-collapsed{display:none !important}
 .press-door p{margin:6px 0}
 .press-door span{color:#e0aa3e;letter-spacing:.12em}
 .press-door a{display:inline-flex;align-items:center;min-height:44px;color:#f2efe9}
-.skull-door-out{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#e0aa3e;font-family:var(--escie-font-signal);font-size:16px;letter-spacing:.06em;text-decoration:none}
+.skull-door-out{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#e0aa3e;font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.06em;text-decoration:none}
 .video-node.closed .skull-door-out,.player-node.closed .skull-door-out{display:none}
