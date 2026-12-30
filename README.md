@@ -49,7 +49,5 @@ workflow re-runs the release-facing contracts before deploying `main`.
 
 - Booking / contact: escie.mgmt@gmail.com
 - Instagram: https://www.instagram.com/officialescie
-- YouTube: https://www.youtube.com/@esciemusic
-- TikTok: https://www.tiktok.com/@esciemusic
 - Audiomack: https://audiomack.com/esciemgmt
 - SoundCloud: https://soundcloud.com/escie-232784638

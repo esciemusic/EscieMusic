@@ -10,7 +10,7 @@
   function approved(record){
     if(!record||!record.id)return false;
     const published=record.published===true||String(record.status||"").toLowerCase()==="published";
-    if(!published||BLOCKED_VISIBILITY.has(String(record.visibility||"").toLowerCase()))return false;
+    if(!published||String(record.visibility||"").toLowerCase()!=="public")return false; // fail-closed: absent/unknown visibility never crosses
     if(record.release_state!==undefined&&record.release_state!==null&&String(record.release_state).toUpperCase()!=="RELEASED")return false;
     if(record.release_status!==undefined&&record.release_status!==null&&String(record.release_status).toLowerCase()!=="released")return false;
     if(record.public_disclosure===false||record.approved===false)return false;

@@ -30,10 +30,11 @@ This repo is **EscieMusic**, the public exposure layer. Everything here is publi
   or track names, codenames, teasers, or lyrics in public copy, docs,
   tests, metadata, or player. Do not name it. Current public wording:
   "Still in the lab."
-- **Identity secret publicly.** Silhouettes / symbolic midnight blue
-  white-cashew bandana only in visuals; no identifiable person,
-  characters, or animal mascots. Never put him or a person in
-  site/section images.
+- **Identity secret publicly.** Silhouettes / symbolic midnight-blue
+  and gold bandana, always on the left side, only in visuals; no
+  identifiable person, characters, or animal mascots. Never put him
+  or a person in site/section images. (White cashew/paisley is
+  Amani's avatar print, not the ESCIE character's bandana.)
 - **Infrastructure stays; optional/not-ready functions stay hidden
   from the public** (e.g. clothing/merch). Hide presentation, preserve
   data/code/containers. No fake releases, no generic empty states.
@@ -41,8 +42,9 @@ This repo is **EscieMusic**, the public exposure layer. Everything here is publi
   Christian. Tiny approved landscape crosses only, never accumulating.
 - Privacy by default. Never ask him to paste SIN, date of birth, ID
   numbers/photos, passwords, tokens, or card details.
-- Visuals: dark, sinister, true-photo realistic; midnight blue
-  white-cashew bandana, gold, purple smoke, Montréal skyline; faded
+- Visuals: dark, sinister, true-photo realistic; midnight-blue and
+  gold bandana always on the left, gold, purple smoke, Montréal
+  skyline; faded
   blend, no hard edges; correct proportions; no text unless asked.
 - Interfaces: clean, uncluttered, hidden index navigation, preserve
   data containers, accessibility, responsive touch/keyboard.
