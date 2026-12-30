@@ -48,7 +48,7 @@
   }
   </script>
   <link rel="preload" as="script" href="world-engine.js?v=doors1">
-  <link rel="preload" as="script" href="language.js?v=doors1">
+  <link rel="preload" as="script" href="language.js?v=uxfix1">
   <link rel="preload" as="script" href="app.js?v=doors1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,17 +63,17 @@
   <meta property="og:image:secure_url" content="https://esciemusic.github.io/EscieMusic/assets/escie-emblem.svg">
   <title>ESCIE — the Father / the Man / the Monster</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="aesthetic.css">
+  <link rel="stylesheet" href="aesthetic.css?v=uxfix1">
   <link rel="stylesheet" href="typography.css">
   <link rel="stylesheet" href="entry-globe.css?v=doors1">
   <link rel="stylesheet" href="atmosphere.css?v=heroicons1">
   <link rel="stylesheet" href="ui-primitives.css">
   <link rel="preload" as="style" href="trace.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="trace.css"></noscript>
-  <link rel="stylesheet" href="header.css">
+  <link rel="stylesheet" href="header.css?v=uxfix1">
   <link rel="preload" as="style" href="page-rhythm.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="page-rhythm.css"></noscript>
   <link rel="stylesheet" href="hero-polish.css?v=doors1">
   <link rel="preload" as="style" href="glass-eye-polish.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="glass-eye-polish.css"></noscript>
-  <link rel="stylesheet" href="visual-language-reset.css?v=skullabove1">
+  <link rel="stylesheet" href="visual-language-reset.css?v=uxfix1">
   <link rel="stylesheet" href="accessibility-performance.css?v=a11y1">
 <link rel="preload" as="style" href="chess.css?v=slab20" onload="this.onload=null;this.rel='stylesheet'">
 </head>
@@ -367,10 +367,10 @@
       sections.forEach(function(section){
         if(section.dataset.accordionReady==="1")return;
         var heading=section.querySelector("h2"),inner=section.querySelector(".section-inner")||section,button=document.createElement("button");
-        var symbols={now:{glyph:"now",meaning:"THE PRESENT"},art:{glyph:"art",meaning:"CREATION"},world:{glyph:"world",meaning:"THE SHARED WORLD"},trace:{glyph:"web",meaning:"CONNECTION"},web:{glyph:"web",meaning:"CONNECTION"},archives:{glyph:"archives",meaning:"PRESERVED MEMORY"},investigation:{glyph:"case-files",meaning:"EXAMINATION"}, "glass-eye":{glyph:"aperture",meaning:"PERCEPTION"},escie:{glyph:"escie",meaning:"IDENTITY"}};
+        var symbols={now:{glyph:"now",meaning:"THE PRESENT",sub:"What is happening now."},art:{glyph:"art",meaning:"CREATION",sub:"Music, images and film."},world:{glyph:"world",meaning:"THE SHARED WORLD",sub:"Places and people around Montréal."},trace:{glyph:"web",meaning:"CONNECTION",sub:"Follow how things connect."},web:{glyph:"web",meaning:"CONNECTION",sub:"Follow how things connect."},archives:{glyph:"archives",meaning:"PRESERVED MEMORY",sub:"What was kept."},investigation:{glyph:"case-files",meaning:"EXAMINATION",sub:"Look into it."}, "glass-eye":{glyph:"aperture",meaning:"PERCEPTION",sub:"Look closer. Bring a finding."},escie:{glyph:"escie",meaning:"IDENTITY",sub:"Who ESCIE is."}};
         var symbol=symbols[section.id]||{glyph:"world",meaning:"THE WORLD"};
         button.type="button";button.className="section-drop-trigger";button.setAttribute("aria-controls",section.id+"-panel");button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","Open "+heading.textContent.trim()+" — "+symbol.meaning);
-        button.dataset.section=section.id;button.dataset.symbol=symbol.glyph;button.dataset.symbolMeaning=symbol.meaning;button.innerHTML='<span class="section-drop-index">'+String(Array.prototype.indexOf.call(sections,section)+1).padStart(2,"0")+'</span><span class="section-drop-title"></span><span class="section-drop-symbol"><svg class="escie-symbol-glyph symbol-'+symbol.glyph+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+symbol.glyph+'"></use></svg></span><span class="section-drop-meaning">'+symbol.meaning+'</span><span class="section-drop-state" aria-hidden="true">+</span>';button.querySelector(".section-drop-title").textContent=heading.textContent.trim();heading.hidden=true;
+        button.dataset.section=section.id;button.dataset.symbol=symbol.glyph;button.dataset.symbolMeaning=symbol.meaning;button.innerHTML='<span class="section-drop-heading"><span class="section-drop-title"></span><span class="section-drop-sub">'+(symbol.sub||"")+'</span></span><span class="section-drop-symbol"><svg class="escie-symbol-glyph symbol-'+symbol.glyph+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+symbol.glyph+'"></use></svg></span><span class="section-drop-state" aria-hidden="true">+</span>';button.querySelector(".section-drop-title").textContent=heading.textContent.trim();heading.hidden=true;
         var panel=document.createElement("div");panel.className="section-drop-panel";panel.id=section.id+"-panel";panel.setAttribute("role","region");panel.hidden=true;
         var content=document.createElement("div");content.className="section-drop-content";
         Array.from(inner.children).forEach(function(child){if(child!==heading)content.appendChild(child);});
@@ -804,7 +804,7 @@
   <script src="navigation.js?v=doors1" defer></script>
   <script src="world-engine.js?v=doors1" defer></script>
   
-  <script src="language.js?v=doors1" defer></script>
+  <script src="language.js?v=uxfix1" defer></script>
   <script src="share-meta.js?v=share1" defer></script>
   <script src="narration.js" defer></script>
 
@@ -814,7 +814,7 @@
 <script src="skyline-atmosphere.js?v=perf1" defer></script>
                     <script src="player-node.js?v=nohands1" defer></script>
 <script src="video-node.js?v=nohair1" defer></script>
-<script src="parent-skull.js?v=nohands1" defer></script>
+<script src="parent-skull.js?v=uxfix1" defer></script>
 <script src="app.js?v=doors1" defer></script>
 <script src="performance-loader.js?v=perf1" defer></script>
 <script src="realistic-icons.js?v=perf1" defer></script>

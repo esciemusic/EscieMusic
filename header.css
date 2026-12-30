@@ -34,3 +34,9 @@
 .index-navigation a{font-family:var(--escie-font-signal);font-size:clamp(18px,2vw,20px);letter-spacing:.04em;}
 @media(max-width:700px){.site-header{height:58px;padding-inline:10px;}.site-header::after{opacity:.5;}.site-preferences{gap:1px;padding:2px;}.preference-button{min-width:44px;min-height:44px;padding-inline:7px;}.theme-toggle{gap:0;padding-inline:8px;}.theme-toggle-label{display:none;}.index-trigger{padding-inline:6px;}.index-trigger-label{display:none;}.index-navigation{top:66px;right:10px;width:min(360px,calc(100vw - 20px));max-height:calc(100svh - 78px);}}
 @media(prefers-reduced-motion:reduce){.site-header,.site-header--quiet,.preference-button,.index-navigation{transition:none!important;}}
+
+/* UX fix 2026-12-30: the header globe duplicates the entry globe;
+   the trigger reads INDEX in plain text at every width. */
+.index-trigger-glyph{display:none}
+.index-trigger-label{display:inline-block;font-size:10px}
+@media(max-width:700px){.index-trigger-label{display:inline-block}}
