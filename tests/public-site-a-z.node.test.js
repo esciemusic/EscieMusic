@@ -64,12 +64,12 @@ test("A-Z Pass 1 locks the live shell to the eight-section model",()=>{
   const index=read("index.html");
   const visuals=read("data/visuals.js");
   const navigation=read("navigation.js");
-  assert.match(index,/id="now"[^>]*class="site-section now-section"/);
+  assert.match(index,/id="now"[^>]*class="site-section now-section door-held"/);
   assert.match(index,/id="art"[^>]*class="site-section art-section"/);
   assert.match(index,/id="world"[^>]*class="site-section world-section"/);
   assert.match(index,/id="trace"[^>]*class="site-section trace-section"/);
-  assert.match(index,/id="archives"[^>]*class="site-section archives-section"/);
-  assert.match(index,/id="investigation"[^>]*class="site-section investigation-section"/);
+  assert.match(index,/id="archives"[^>]*class="site-section archives-section door-held"/);
+  assert.match(index,/id="investigation"[^>]*class="site-section investigation-section door-held"/);
   assert.match(index,/id="glass-eye"[^>]*class="site-section glass-eye-section"/);
   assert.match(index,/id="escie"[^>]*class="site-section escie-section"/);
   assert.match(index,/class="escie-symbol-glyph"[^>]*viewBox="0 0 32 32"[^>]*focusable="false"[^>]*aria-hidden="true"><use href="\.\/assets\/escie-symbols\.svg#/);
