@@ -20,7 +20,7 @@
     p{margin:0;max-width:520px;line-height:1.6;color:rgba(242,239,233,.78);overflow-wrap:break-word}
     .code{font-family:"Orbitron",monospace;font-size:11px;letter-spacing:.32em;color:rgba(242,239,233,.55)}
     nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
-    a{color:#f2efe9;text-decoration:none;border:1px solid rgba(242,239,233,.35);padding:12px 18px;font-family:"Pirata One",Georgia,serif;font-size:17px;letter-spacing:.08em;max-width:100%}
+    a{color:#f2efe9;text-decoration:none;border:1px solid rgba(242,239,233,.35);padding:12px 18px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-family:"Pirata One",Georgia,serif;font-size:18px;letter-spacing:.08em;max-width:100%}
     a:hover{border-color:#4da3ff;color:#fff}
     a:focus-visible{outline:2px solid #4da3ff;outline-offset:4px}
   </style>
@@ -38,7 +38,7 @@
     </nav>
   </main>
 <script>
-(function(){var lang="en";try{lang=localStorage.getItem("escie-language")||lang;}catch(e){}
+(function(){var lang="en";try{lang=new URLSearchParams(window.location.search).get("lang")||localStorage.getItem("escie-language")||lang;}catch(e){} if(["en","fr","es"].indexOf(lang)<0)lang="en"; var ret0=document.querySelector("[data-404-return]"); if(ret0&&lang!=="en")ret0.href="/EscieMusic/?lang="+lang;
 var copy={fr:{line:"Cette porte n’est pas sur la carte. La page demandée n’existe pas ici — toujours dans le labo.",ret:"RETOURNER À ESCIE",nav:"Retour",title:"ESCIE — Page introuvable",booking:"RÉSERVATION"},es:{line:"Esta puerta no está en el mapa. La página que buscas no existe aquí — sigue en el laboratorio.",ret:"VOLVER A ESCIE",nav:"Volver",title:"ESCIE — Página no encontrada",booking:"RESERVAS"}};
 var c=copy[lang];if(!c)return;document.documentElement.lang=lang;document.title=c.title;
 var line=document.querySelector("[data-404-line]");if(line)line.textContent=c.line;

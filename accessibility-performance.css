@@ -40,3 +40,39 @@
     width:auto;
   }
 }
+
+/* A11Y + I18N + MOBILE FIT (2026-12-29)
+   This layer loads last so focus, tap and overflow floors win
+   without touching the locked visual language above it. */
+
+:focus-visible{
+  outline:2px solid var(--escie-ui-signal,var(--escie-atmo-blue-bright,#4da3ff));
+  outline-offset:3px;
+}
+
+html,body{overflow-x:clip}
+
+img,video,iframe{max-width:100%}
+
+@media(max-width:700px){
+  /* 390px fit: long words, emails and FR/ES lines wrap instead
+     of pushing a section sideways; grid/flex children may shrink. */
+  main *,footer *{min-width:0}
+  p,a,li,dd,dt,td,th,h2,h3,h4,span,button,label{
+    overflow-wrap:break-word;
+  }
+  /* Tap floor for controls no earlier layer named, and 16px form
+     text so iOS does not zoom the page on focus. */
+  button,input,select,textarea{min-height:44px}
+  input,select,textarea{font-size:max(16px,1em)}
+  input[type="checkbox"],input[type="radio"]{
+    min-width:44px;min-height:44px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-delay:0ms!important;
+    transition-delay:0ms!important;
+  }
+}
