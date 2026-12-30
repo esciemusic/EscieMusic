@@ -33,17 +33,23 @@
     img.src = map[id];
   }
 
-  function loadSet(file) {
-    if (loading[file]) return;
+  function loadSet(file, attempt) {
+    if (!attempt && loading[file]) return;
     loading[file] = true;
     var s = document.createElement("script");
-    s.src = file;
+    s.src = attempt ? file + "?r=1" : file;
     s.async = true;
     s.onload = function () {
       (pending[file] || []).forEach(function (entry) { apply(entry[0], entry[1]); });
       pending[file] = [];
     };
-    s.onerror = function () { loading[file] = false; };
+    s.onerror = function () {
+      s.remove();
+      // One retry: queued glyphs are already unobserved, so without
+      // it a transient failure kept flat glyphs for the whole visit.
+      if (!attempt) setTimeout(function () { loadSet(file, 1); }, 1200);
+      else loading[file] = false;
+    };
     document.head.appendChild(s);
   }
 
