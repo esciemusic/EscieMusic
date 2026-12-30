@@ -18,7 +18,8 @@
     ["#archives", "section-archives.js"],
     ["#investigation", "section-casefiles.js"],
     ["#glass-eye", "section-glasseye.js"],
-    ["#escie", "section-escie.js"]
+    ["#escie", "section-escie.js"],
+    ["#chess", "chess-assets.js?v=slab17", "chess.js?v=slab17"]
   ];
   var HIDDEN_DATA = ["data/clothing.js", "data/merch.js", "data/games.js"];
   var loaded = {};
@@ -101,25 +102,27 @@
   if (document.querySelector("#clothing-container,#merch-container,#merch-filters,#game-shop-container")) {
     loadHiddenData();
   }
+  function loadPair(pair){ if(pair[2]) load(pair[1],function(){load(pair[2]);}); else load(pair[1]); }
   var hash = window.location.hash || "";
   var worldDeepLink = hash === "#world" || hash.indexOf("#world-") === 0 || hash.indexOf("world-") !== -1;
   if (!("IntersectionObserver" in window)) {
-    MAP.forEach(function (pair) { load(pair[1]); });
+    MAP.forEach(loadPair);
     loadWorldCity();
     return;
   }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      load(entry.target.getAttribute("data-lazy-script"));
+      var pair=MAP.filter(function(x){return x[0]==="#"+entry.target.id;})[0];
+      if(pair) loadPair(pair); else load(entry.target.getAttribute("data-lazy-script"));
       if (entry.target.id === "world") loadWorldCity();
       io.unobserve(entry.target);
     });
   }, { rootMargin: "900px 0px" });
   MAP.forEach(function (pair) {
     var el = document.querySelector(pair[0]);
-    if (!el) { load(pair[1]); return; }
-    if (hash === pair[0] || hash.indexOf(pair[0] + "-") === 0) { load(pair[1]); return; }
+    if (!el) { loadPair(pair); return; }
+    if (hash === pair[0] || hash.indexOf(pair[0] + "-") === 0) { loadPair(pair); return; }
     el.setAttribute("data-lazy-script", pair[1]);
     io.observe(el);
   });

@@ -165,7 +165,7 @@ test("A-Z Pass 5 makes the World globe the first-contact doorway",()=>{
   assert.match(index,/href="#glass-eye"/);
   assert.match(index,/entry-globe\.css/);
   assert.match(index,/entry-globe\.js/);
-  assert.match(index,/section\.hidden=true;/);
+  assert.match(index,/section\.hidden=false;/); assert.match(index,/section-collapsed/);
   assert.doesNotMatch(index,/className="section-depth-gate"/);
   const globeRuntime=read("entry-globe.js");
   assert.match(globeRuntime,/IntersectionObserver/);
