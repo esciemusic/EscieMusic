@@ -115,3 +115,8 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-piece-img{height:auto;max-height:150%}
 .piece-p{width:60%}.piece-r{width:80%}.piece-n{width:72%}.piece-b{width:56%}.piece-q{width:60%}.piece-k{width:62%}
 .piece-b{filter:drop-shadow(0 6px 4px rgba(0,0,0,.72)) brightness(1.25)}
+
+/* scenery behind slab; difficulty adaptive only */
+.chess-slab{isolation:isolate}
+.chess-slab::before{z-index:4}.chess-slab::after{z-index:4}
+#chess-root{position:relative;padding:18px 10px;border-radius:12px;background:linear-gradient(rgba(5,8,20,.55),rgba(5,8,20,.78)),var(--chess-scenery,none) center/cover no-repeat}
