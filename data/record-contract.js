@@ -43,7 +43,7 @@ function normalizeEscieRecord(record,type){
   normalized.updated_at=record.updated_at||normalized.created_at;
   normalized.title=record.title||record.name||"UNTITLED";
   normalized.description=record.description||"";
-  normalized.visibility=record.visibility||"public";
+  normalized.visibility=record.visibility||"withheld"; // fail-closed: absent visibility is never public
   normalized.status=record.status||"development";
   normalized.published=record.published===true;
   normalized.visibility=String(normalized.visibility).toLowerCase();
@@ -71,7 +71,7 @@ function normalizeEscieRecord(record,type){
   normalized.provenance=record.provenance||null;
   normalized.game_id=record.game_id||null;
   normalized.game_version=record.game_version||null;
-  normalized.player_visible=record.player_visible!==false;
+  normalized.player_visible=record.player_visible===true; // fail-closed: explicit opt-in only
   normalized.canonical_write=record.canonical_write===true;
   normalized.people=Array.isArray(record.people)?record.people:[];
   normalized.locations=Array.isArray(record.locations)?record.locations:[];
@@ -95,7 +95,7 @@ function validateEscieRecord(record){
   if(!record.created_at) errors.push("missing created_at");
   if(!record.updated_at) errors.push("missing updated_at");
   if(!record.title||record.title==="UNTITLED") warnings.push("missing title");
-  if(!ESCIE_RECORD_CONTRACT.visibilities.includes(String(record.visibility||"public").toLowerCase())) warnings.push("unknown visibility: "+record.visibility);
+  if(!ESCIE_RECORD_CONTRACT.visibilities.includes(String(record.visibility||"").toLowerCase())) warnings.push("missing or unknown visibility (treated as withheld): "+record.visibility);
   if(!ESCIE_RECORD_CONTRACT.statuses.includes(String(record.status||"development").toLowerCase())) warnings.push("unknown status: "+record.status);
   if(record.release_status && !ESCIE_RECORD_CONTRACT.release_statuses.includes(String(record.release_status).toLowerCase())) errors.push("unknown release_status: "+record.release_status);
   if(record.release_mode && !ESCIE_RECORD_CONTRACT.release_modes.includes(String(record.release_mode).toLowerCase())) errors.push("unknown release_mode: "+record.release_mode);

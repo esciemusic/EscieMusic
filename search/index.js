@@ -31,7 +31,7 @@ const ESCIE_SEARCH_INDEX = {
       record.status === "published";
     const visibility = String(record.visibility || "").toLowerCase();
 
-    if (!published || ["private", "withheld", "limited"].includes(visibility)) {
+    if (!published || visibility !== "public") {
       return null;
     }
 

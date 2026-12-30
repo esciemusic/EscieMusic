@@ -199,13 +199,13 @@
   function publicRecord(id){
   const record=build().byId[id]||null;
   if(!record||!releaseVisible(record)) return null;
-  if(record.published===false) return null;
-  if(record.visibility==="private"||record.visibility==="withheld"||record.visibility==="limited") return null;
+  if(record.published!==true) return null;
+  if(String(record.visibility||"").toLowerCase()!=="public") return null;
   return record;
 }
 
 function allPublicRecords(){
-    return build().records.filter(record=>releaseVisible(record)&&record.published!==false&&record.visibility!=="private"&&record.visibility!=="withheld"&&record.visibility!=="limited");
+    return build().records.filter(record=>releaseVisible(record)&&record.published===true&&String(record.visibility||"").toLowerCase()==="public");
   }
 
   function releaseVisible(record){

@@ -136,3 +136,28 @@ Public work should feel discovered rather than assigned as a puzzle. Do not manu
 ### November 22, 2026
 
 The first discovery sequence is a Case File output. D01–D12 are finished artifacts mapped into ART, THE WORLD and GLASS EYE, with NOW optionally surfacing the current artifact. The campaign remains manually published while Central connections are not operational. The sealed-release gate remains closed until explicit artist approval.
+
+## Visibility vocabularies (fail-closed map)
+
+Three existing vocabularies describe whether a record may appear
+publicly. No fourth vocabulary is added; this section maps them.
+
+| System | Public value | Non-public values | Absent/unknown |
+| --- | --- | --- | --- |
+| Record contract (`data/record-contract.js`, `record.js`) | `visibility: "public"` | `private`, `withheld`, `limited` | treated as `withheld` |
+| Trace contract (`data/trace-contract.js`) | `PUBLIC` + `RELEASED` | `PRIVATE`, `INTERNAL`; `LOCKED`, `READY` | `PRIVATE` + `LOCKED` |
+| Central projection (`data/public-live.js`) | `visibility=PUBLIC`, `publication_state=PUBLISHED`, `release_state=RELEASED` | anything else | treated as `WITHHELD` |
+
+Rules that hold across all three:
+
+- Public requires an explicit public value. A missing, empty, or
+  unrecognized visibility is never public.
+- Public also requires explicit publication (`published: true` or
+  `publication_state: PUBLISHED`) and, where release fields exist, an
+  explicit released state.
+- `player_visible` and `public_disclosure` are explicit opt-ins;
+  absent means false.
+- Hidden presentation is not privacy: until the Pages publish
+  allowlist lands, everything committed to this public repository is
+  URL-reachable. No campaign, phase, or future-release data belongs
+  here, even hidden.

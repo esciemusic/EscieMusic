@@ -288,12 +288,12 @@ const ESCIE_RECORD = {
 
         visibility:
           data.visibility ||
-          ESCIE_RECORD.VISIBILITY.PUBLIC,
+          ESCIE_RECORD.VISIBILITY.WITHHELD,
 
         public_disclosure:
           data.public_disclosure !== undefined
             ? data.public_disclosure
-            : true
+            : false
 
       },
 
@@ -762,21 +762,14 @@ const ESCIE_RECORD = {
       record.disclosure?.public_disclosure;
 
 
-    if (visibility === ESCIE_RECORD.VISIBILITY.PRIVATE) {
+    if (visibility !== ESCIE_RECORD.VISIBILITY.PUBLIC) {
 
       return false;
 
     }
 
 
-    if (visibility === ESCIE_RECORD.VISIBILITY.WITHHELD) {
-
-      return false;
-
-    }
-
-
-    if (disclosure === false) {
+    if (disclosure !== true) {
 
       return false;
 

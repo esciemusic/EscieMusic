@@ -37,7 +37,7 @@
       title:String(row.title||"UNTITLED"),
       description:String(row.description||""),
       status:String(row.status||"active").toLowerCase(),
-      visibility:String(row.visibility||"PUBLIC").toLowerCase(),
+      visibility:String(row.visibility||"WITHHELD").toLowerCase(),
       published:String(row.publication_state||"")=="PUBLISHED",
       publication_state:String(row.publication_state||"").toUpperCase(),
       release_state:String(row.release_state||"").toUpperCase(),
