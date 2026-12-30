@@ -319,7 +319,7 @@
       checkmateHouse: "Checkmate. The house takes it.",
       stalemate: "Stalemate. Nobody moves.", draw: "Draw. The board rests.",
       newGame: "NEW GAME", undo: "UNDO", level: "LEVEL", adaptive:"ADAPTIVE", flip:"FLIP BOARD", tilt:"3D / FLAT",
-      easy: "STREET", medium: "CITY", hard: "HOUSE",
+      easy: "STREET", medium: "CITY", hard: "HOUSE", scenery: "SCENERY",
       side: "PLAY AS", white: "GOLD", black: "NAVY",
       promote: "Promote to", boardLabel: "Chess board",
       piece: { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" },
@@ -331,7 +331,7 @@
       checkmateHouse: "Échec et mat. La maison l'emporte.",
       stalemate: "Pat. Personne ne bouge.", draw: "Nulle. L'échiquier se repose.",
       newGame: "NOUVELLE PARTIE", undo: "ANNULER", level: "NIVEAU", adaptive:"ADAPTATIF", flip:"RETOURNER", tilt:"3D / PLAT",
-      easy: "RUE", medium: "VILLE", hard: "MAISON",
+      easy: "RUE", medium: "VILLE", hard: "MAISON", scenery: "DÉCOR",
       side: "JOUER", white: "OR", black: "MARINE",
       promote: "Promouvoir en", boardLabel: "Échiquier",
       piece: { k: "roi", q: "dame", r: "tour", b: "fou", n: "cavalier", p: "pion" },
@@ -343,7 +343,7 @@
       checkmateHouse: "Jaque mate. La casa se lo lleva.",
       stalemate: "Ahogado. Nadie se mueve.", draw: "Tablas. El tablero descansa.",
       newGame: "NUEVA PARTIDA", undo: "DESHACER", level: "NIVEL", adaptive:"ADAPTATIVO", flip:"GIRAR", tilt:"3D / PLANO",
-      easy: "CALLE", medium: "CIUDAD", hard: "CASA",
+      easy: "CALLE", medium: "CIUDAD", hard: "CASA", scenery: "ESCENA",
       side: "JUGAR COMO", white: "ORO", black: "AZUL",
       promote: "Coronar como", boardLabel: "Tablero de ajedrez",
       piece: { k: "rey", q: "dama", r: "torre", b: "alfil", n: "caballo", p: "peón" },
@@ -362,7 +362,7 @@
     root.dataset.ready = "1";
 
     var state = startState(), history = [], log = [];
-    var player = "w", depth = 2, adaptive = true, tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null;
+    var player = "w", depth = 2, adaptive = true, scenery = "street", tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null;
 
     root.innerHTML =
       '<p class="chess-status" id="chess-status" role="status" aria-live="polite"></p>' +
@@ -373,7 +373,7 @@
         '<button type="button" class="chess-btn" id="chess-undo"></button>' + '<button type="button" class="chess-btn" id="chess-flip"></button>' + '<button type="button" class="chess-btn" id="chess-tilt" aria-pressed="true"></button>' +
         '<label class="chess-field"><span id="chess-level-label"></span>' +
           '<select id="chess-level" class="chess-select">' +
-            '<option value="0" selected></option><option value="1"></option><option value="2"></option><option value="3"></option>' +
+            '<option value="street" selected></option><option value="city"></option><option value="house"></option>' +
           '</select></label>' +
         '<label class="chess-field"><span id="chess-side-label"></span>' +
           '<select id="chess-side" class="chess-select">' +
@@ -425,14 +425,14 @@
       root.querySelector("#chess-new").textContent = s.newGame;
       root.querySelector("#chess-undo").textContent = s.undo; root.querySelector("#chess-flip").textContent = s.flip; root.querySelector("#chess-tilt").textContent = s.tilt;
       root.querySelector("#chess-undo").disabled = busy || history.length === 0;
-      root.querySelector("#chess-level-label").textContent = s.level;
+      root.querySelector("#chess-level-label").textContent = s.scenery;
       root.querySelector("#chess-side-label").textContent = s.side;
       var lvl = root.querySelector("#chess-level");
-      lvl.options[0].textContent = s.adaptive; lvl.options[1].textContent = s.easy; lvl.options[2].textContent = s.medium; lvl.options[3].textContent = s.hard;
+      lvl.options[0].textContent = s.easy; lvl.options[1].textContent = s.medium; lvl.options[2].textContent = s.hard;
       var side = root.querySelector("#chess-side");
       side.options[0].textContent = s.white; side.options[1].textContent = s.black;
       movesEl.setAttribute("aria-label", s.moves);
-      statusEl.textContent = statusText();
+      statusEl.textContent = statusText() + (log.length ? "  " + log[log.length-1] : "");
 
       var targetSet = {};
       targets.forEach(function (m) { targetSet[m.to] = m; });
@@ -466,7 +466,11 @@
 
     function doMove(m) {
       history.push({ state: state, move: m });
-      log.push(notation(state, m));
+      var mp = state.board[m.from], s2 = t();
+      var colourName = mp.c === "w" ? s2.white : s2.black;
+      var pieceName = s2.piece[m.promotion || mp.t];
+      pieceName = pieceName.charAt(0).toUpperCase() + pieceName.slice(1);
+      log.push(colourName + " \u2014 " + pieceName + " \u2014 to " + nameOf(m.to));
       state = applyMove(state, m);
       selected = -1; targets = []; pendingPromo = null; promoEl.hidden = true;
       render();
@@ -525,7 +529,10 @@
       for (var i = 0; i < steps; i++) { state = history.pop().state; log.pop(); }
       selected = -1; targets = []; render();
     });
-    root.querySelector("#chess-level").addEventListener("change", function (e) { var v=+e.target.value; adaptive = v===0; if(!adaptive) depth=v; else loadAdaptive(); });
+    function applyScenery(){ var slab=root; var a=(window.ESCIE_CHESS_ASSETS||{})["scenery-"+scenery]; if(slab&&a) slab.style.setProperty("--chess-scenery","url("+a+")"); try{localStorage.setItem("escie-chess-scenery",scenery);}catch(e){} }
+    try{ var savedScenery=localStorage.getItem("escie-chess-scenery"); if(savedScenery==="street"||savedScenery==="city"||savedScenery==="house") scenery=savedScenery; }catch(e){}
+    root.querySelector("#chess-level").value=scenery; applyScenery();
+    root.querySelector("#chess-level").addEventListener("change", function (e) { scenery=e.target.value; applyScenery(); });
     root.querySelector("#chess-flip").addEventListener("click", function(){ player = opp(player); var sel=root.querySelector("#chess-side"); sel.value=player; newGame(); });
     root.querySelector("#chess-tilt").addEventListener("click", function(e){ tilt=!tilt; root.querySelector("#chess-slab").classList.toggle("is-tilt",tilt); e.currentTarget.setAttribute("aria-pressed", tilt?"true":"false"); });
     root.querySelector("#chess-side").addEventListener("change", function (e) { player = e.target.value; newGame(); });
