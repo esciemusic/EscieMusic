@@ -371,9 +371,13 @@
       '<div class="chess-controls">' +
         '<button type="button" class="chess-btn" id="chess-new"></button>' +
         '<button type="button" class="chess-btn" id="chess-undo"></button>' + '<button type="button" class="chess-btn" id="chess-flip"></button>' + '<button type="button" class="chess-btn" id="chess-tilt" aria-pressed="true"></button>' +
+        '<label class="chess-field"><span id="chess-scenery-label"></span>' +
+          '<select id="chess-scenery" class="chess-select">' +
+            '<option value="street"></option><option value="city" selected></option><option value="house"></option>' +
+          '</select></label>' +
         '<label class="chess-field"><span id="chess-level-label"></span>' +
           '<select id="chess-level" class="chess-select">' +
-            '<option value="street" selected></option><option value="city"></option><option value="house"></option>' +
+            '<option value="1">I</option><option value="2" selected>II</option><option value="3">III</option>' +
           '</select></label>' +
         '<label class="chess-field"><span id="chess-side-label"></span>' +
           '<select id="chess-side" class="chess-select">' +
@@ -426,10 +430,10 @@
       root.querySelector("#chess-new").textContent = s.newGame;
       root.querySelector("#chess-undo").textContent = s.undo; root.querySelector("#chess-flip").textContent = s.flip; root.querySelector("#chess-tilt").textContent = s.tilt;
       root.querySelector("#chess-undo").disabled = busy || history.length === 0;
-      root.querySelector("#chess-level-label").textContent = s.scenery;
+      root.querySelector("#chess-scenery-label").textContent = s.scenery; root.querySelector("#chess-level-label").textContent = s.level;
       root.querySelector("#chess-side-label").textContent = s.side;
-      var lvl = root.querySelector("#chess-level");
-      lvl.options[0].textContent = s.easy; lvl.options[1].textContent = s.medium; lvl.options[2].textContent = s.hard;
+      var scn = root.querySelector("#chess-scenery");
+      scn.options[0].textContent = s.easy; scn.options[1].textContent = s.medium; scn.options[2].textContent = s.hard;
       var side = root.querySelector("#chess-side");
       side.options[0].textContent = s.white; side.options[1].textContent = s.black;
       movesEl.setAttribute("aria-label", s.moves);
@@ -540,8 +544,11 @@
     });
     function applyScenery(){ var slab=root; var a=(window.ESCIE_CHESS_ASSETS||{})["scenery-"+scenery]; if(slab&&a) slab.style.setProperty("--chess-scenery","url("+a+")"); try{localStorage.setItem("escie-chess-scenery",scenery);}catch(e){} }
     try{ var savedScenery=localStorage.getItem("escie-chess-scenery"); if(savedScenery==="street"||savedScenery==="city"||savedScenery==="house") scenery=savedScenery; }catch(e){}
-    root.querySelector("#chess-level").value=scenery; applyScenery();
-    root.querySelector("#chess-level").addEventListener("change", function (e) { scenery=e.target.value; applyScenery(); });
+    root.querySelector("#chess-scenery").value=scenery; applyScenery();
+    root.querySelector("#chess-scenery").addEventListener("change", function (e) { scenery=e.target.value; applyScenery(); /* scenery never affects CPU strength */ });
+    /* Level sets starting strength only; adaptation continues after every rated game regardless. */
+    var levelSel=root.querySelector("#chess-level"); levelSel.value=String(depth);
+    levelSel.addEventListener("change", function (e) { depth=Math.max(1,Math.min(3,+e.target.value||2)); saveAdaptive(); newGame(); });
     root.querySelector("#chess-flip").addEventListener("click", function(){ player = opp(player); var sel=root.querySelector("#chess-side"); sel.value=player; newGame(); });
     root.querySelector("#chess-tilt").addEventListener("click", function(e){ tilt=!tilt; root.querySelector("#chess-slab").classList.toggle("is-tilt",tilt); e.currentTarget.setAttribute("aria-pressed", tilt?"true":"false"); });
     root.querySelector("#chess-side").addEventListener("change", function (e) { player = e.target.value; newGame(); });

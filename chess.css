@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap");
 /* ESCIE chess — navy/gold board at the foot of the page.
    Loaded async (preload pattern) so it never blocks the hero. */
 .chess-section { padding: 56px 8px calc(96px + env(safe-area-inset-bottom)); text-align: center; }
