@@ -8,7 +8,7 @@ function assert(c,m){if(!c)throw new Error(m)}
 assert(!/\\nfunction/.test(src),"world-engine contains an escaped newline regression");
 assert(/function pathContext\(\)/.test(src),"world-engine missing pathContext");
 assert(/function investigationSummary\(\)/.test(src),"world-engine missing investigationSummary");
-assert(/SEE · HEAR · FOLLOW · MISS · RETURN/.test(src),"Glass Eye audience-eye descriptor missing");
+assert(/Look closer. Tell ESCIE what you noticed./.test(src),"Glass Eye audience-eye descriptor missing");
 assert(/Places connected to where you are\./.test(src),"Glass Eye discovery surface must use plain wording");
 assert(/WANDER/.test(src),"Glass Eye wandering surface missing");
 assert(!/\beval\s*\(|new Function\s*\(/.test(src),"dynamic code execution is forbidden");

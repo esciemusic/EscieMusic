@@ -11,12 +11,12 @@ test("ESCIE identity remains the artist endpoint",()=>{
   const app=read("app.js");
   const about=read("data/about.js");
   assert.match(index,/id="escie" class="site-section escie-section"/);
-  assert.match(index,/ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\./);
+  assert.match(index,/ESCIE — Montréal rapper and artist\./);
   assert.match(app,/function renderAbout\(\)/);
-  assert.match(app,/ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\./);
+  assert.match(app,/ESCIE — Montréal rapper and artist\./);
   assert.match(about,/role:\["the Father","the Man","the Monster"\]/);
-  assert.match(about,/description:"ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\."/);
-  assert.match(about,/ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\./);
+  assert.match(about,/description:"ESCIE — Montréal rapper and artist\."/);
+  assert.match(about,/ESCIE — Montréal rapper and artist\./);
 });
 
 test("ESCIE identity does not expose sealed unreleased material",()=>{
@@ -32,8 +32,8 @@ test("ESCIE Pass 3 preserves the final public boundary",()=>{
   const app=read("app.js");
   const about=read("data/about.js");
   const css=read("style.css");
-  assert.match(index,/ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\./);
-  assert.match(app,/ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\./);
+  assert.match(index,/ESCIE — Montréal rapper and artist\./);
+  assert.match(app,/ESCIE — Montréal rapper and artist\./);
   assert.match(about,/role:\["the Father","the Man","the Monster"\]/);
   assert.match(css,/\.escie-section \.about-lead/);
   assert.match(css,/@media\(max-width:640px\)/);
