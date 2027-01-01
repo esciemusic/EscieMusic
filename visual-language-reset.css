@@ -806,3 +806,31 @@ body.parent-skull-open .parent-skull-art{opacity:.95}
   text-shadow:0 1px 6px rgba(0,0,0,.9);
 }
 body.parent-skull-open .parent-skull-hint{opacity:0}
+
+/* Approved drops (locked 2026-12-31): skulls reveal platform players.
+   LISTEN = Audiomack embed in the audio skull, WATCH = YouTube embed
+   in the video skull mouth. Phone-first, no horizontal overflow. */
+.player-node.has-drop:not(.closed){width:min(340px,calc(100vw - 24px))}
+.drop-panel{margin:10px auto 4px;width:100%;max-width:340px;text-align:center}
+.drop-panel[hidden]{display:none}
+.drop-kicker{margin:0 0 6px;color:#f0c35c;font:700 12px/1.2 var(--escie-font-tiny,Orbitron,sans-serif);letter-spacing:.3em;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.drop-cover{display:block;width:96px;height:96px;object-fit:cover;margin:0 auto 8px;border:1px solid rgba(240,195,92,.55)}
+.drop-cover[hidden]{display:none}
+.drop-meta{margin:0 0 8px;color:#f7ead0;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.drop-meta .drop-date{color:#d8b978;font-size:12px;letter-spacing:.12em}
+.drop-embed{display:block;width:100%;border:0;background:#02030a}
+.drop-embed-audio{height:252px;max-height:60dvh}
+.drop-embed-video{position:absolute;inset:0;height:100%}
+.drop-embed[hidden]{display:none}
+.drop-links{margin:8px 0 0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.drop-count{color:#d8b978;font-size:11px;letter-spacing:.18em}
+.drop-count[hidden]{display:none}
+.drop-spotify{color:#f0c35c;font-size:11px;font-weight:700;letter-spacing:.24em;text-decoration:none;padding:10px 4px}
+.drop-spotify[hidden]{display:none}
+.video-title .drop-count{display:block;margin-top:4px}
+.video-title .drop-spotify{pointer-events:auto}
+.music-card-cover{display:block;width:120px;height:120px;object-fit:cover;margin:10px 0;border:1px solid rgba(240,195,92,.45)}
+
+.video-node.has-drop .video-title{background:rgba(2,3,10,.78);padding:6px 8px 10px}
+.drop-panel{background:rgba(2,3,10,.88);padding:10px 8px;box-shadow:0 0 0 1px rgba(240,195,92,.35)}
+.player-node.has-drop .player-tracks{background:rgba(2,3,10,.72)}

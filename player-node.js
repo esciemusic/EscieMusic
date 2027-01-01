@@ -5,13 +5,18 @@
    text, teeth progress. Eye sockets are visual only (moving sky).
    Video keeps the same original colours bottom-left (video-node.js);
    the AUDIO / VIDEO labels tell them apart.
-   Still-in-the-lab state until audio exists; add audio URLs to TRACKS
-   when recorded and play becomes real. */
+   Still-in-the-lab state until an approved drop exists. LISTEN is the
+   Audiomack embed, revealed by this skull only from the approved
+   projection (drop-projection.js): title/cover/date/Audiomack ID/
+   YouTube ID/Spotify link/approval, nothing else. Counts come from
+   Audiomack or stay hidden — never invented. */
 (function(){
 "use strict";
-var TRACKS=[
- {title:"Still in the lab",src:""}
-];
+var DROPS=(window.ESCIE_DROP_PROJECTION?window.ESCIE_DROP_PROJECTION.currentDrops():[])
+ .filter(function(d){return !!d.audiomack_id;});
+var TRACKS=DROPS.length?DROPS.map(function(d){return {title:d.title,src:"",drop:d};})
+ :[{title:"Still in the lab",src:""}];
+function escDrop(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
 var ICON={
  prev:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h3v18H7zM26 7L14 16l12 9z" fill="#e0aa3e"/></svg>',
  next:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M22 7h3v18h-3zM6 7l12 9L6 25z" fill="#e0aa3e"/></svg>',
@@ -36,7 +41,7 @@ function build(){
  if(document.querySelector(".player-node"))return;
  var audio=new Audio(); var cur=0;
  var el=document.createElement("div"); el.className="player-node closed"; el.setAttribute("role","region"); el.setAttribute("aria-label","ESCIE player");
- var rows=TRACKS.map(function(t,i){return '<button type="button" class="player-track'+(i===0?" current":"")+'" data-track="'+i+'" aria-current="'+(i===0?"true":"false")+'"><span>0'+(i+1)+'</span>'+t.title+'</button>';}).join("");
+ var rows=TRACKS.map(function(t,i){return '<button type="button" class="player-track'+(i===0?" current":"")+'" data-track="'+i+'" aria-current="'+(i===0?"true":"false")+'"><span>0'+(i+1)+'</span>'+escDrop(t.title)+'</button>';}).join("");
  el.innerHTML=
   '<button type="button" class="player-skull-btn" aria-label="Expand player — drag to move" aria-expanded="false" aria-controls="player-body">'+
    '<span class="player-wisp" aria-hidden="true"></span>'+'<span class="player-label" aria-hidden="true">AUDIO</span>'+
@@ -55,9 +60,18 @@ function build(){
     '<button type="button" class="player-toggle" data-a="minimize" aria-label="Minimize player">'+ICON.collapse+'</button>'+
    '</div>'+
    '<div class="player-tracks" role="list" aria-label="Track list">'+rows+'</div>'+
+   '<div class="drop-panel" hidden>'+
+    '<p class="drop-kicker">LISTEN</p>'+
+    '<img class="drop-cover" alt="" hidden>'+
+    '<p class="drop-meta"><b class="drop-title"></b> <span class="drop-date"></span></p>'+
+    '<iframe class="drop-embed drop-embed-audio" title="LISTEN on Audiomack" loading="lazy" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>'+
+    '<p class="drop-links"><span class="drop-count" hidden></span>'+
+    '<a class="drop-spotify" target="_blank" rel="noopener noreferrer" hidden>SPOTIFY</a></p>'+
+   '</div>'+
    '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">STILL IN THE LAB</span></div>'+
    '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
+ if(DROPS.length)el.classList.add("has-drop");
  document.body.appendChild(el);
  /* Lazy skull image: embedded WebP loads only when the player builds. */
  var img=el.querySelector(".player-skull");
@@ -83,9 +97,9 @@ function build(){
    skullBtn.setAttribute("aria-label",open?"Player expanded — drag to move":"Expand player — drag to move");
    var body=el.querySelector(".player-body");body.setAttribute("aria-hidden",open?"false":"true");if("inert" in body)body.inert=!open;
    if(open){
-     var w=Math.min(240,window.innerWidth-24);
+     var w=Math.min(el.classList.contains("has-drop")?340:240,window.innerWidth-24);
      el.style.width=w+"px";
-     var c=clamp(pos.x,pos.y,w,380);
+     var c=clamp(pos.x,pos.y,w,el.classList.contains("has-drop")?Math.min(800,window.innerHeight-16):380);
      el.style.left=c.x+"px";el.style.top=c.y+"px";
    }else{el.style.width="";place();}
  }
@@ -98,9 +112,32 @@ function build(){
    playBtn.setAttribute("aria-pressed",on?"true":"false");
    el.classList.toggle("playing",on);
  }
+ var dropPanel=el.querySelector(".drop-panel"),dropFrame=el.querySelector(".drop-embed-audio"),
+     dropCount=el.querySelector(".drop-count");
+ function showDrop(drop){
+   var url=window.ESCIE_DROP_PROJECTION?window.ESCIE_DROP_PROJECTION.audiomackEmbedUrl(drop):"";
+   if(!url){state.textContent="STILL IN THE LAB";setPlaying(false);return;}
+   audio.pause();setPlaying(false);
+   dropPanel.hidden=false;
+   el.querySelector(".drop-title").textContent=drop.title;
+   el.querySelector(".drop-date").textContent=drop.date;
+   var cover=el.querySelector(".drop-cover");
+   if(drop.cover){cover.src=drop.cover;cover.alt=drop.title+" cover";cover.hidden=false;}else{cover.removeAttribute("src");cover.hidden=true;}
+   var spotify=el.querySelector(".drop-spotify");
+   if(drop.spotify_url){spotify.href=drop.spotify_url;spotify.hidden=false;}else{spotify.removeAttribute("href");spotify.hidden=true;}
+   /* Platform count only; hidden until Audiomack itself returns one. */
+   dropCount.hidden=true;dropCount.textContent="";
+   if(window.ESCIE_DROP_PROJECTION)window.ESCIE_DROP_PROJECTION.fetchCount(drop,"audiomack").then(function(count){
+     var label=window.ESCIE_DROP_PROJECTION.formatCount(count);
+     if(label&&TRACKS[cur]&&TRACKS[cur].drop===drop){dropCount.textContent=label+" PLAYS ON AUDIOMACK";dropCount.hidden=false;}
+   });
+   if(dropFrame.dataset.src!==url){dropFrame.dataset.src=url;dropFrame.src=url;}
+   state.textContent="LISTEN — "+drop.title.toUpperCase();
+ }
  function play(i){
    cur=(i+TRACKS.length)%TRACKS.length;
    el.querySelectorAll(".player-track").forEach(function(r,j){r.classList.toggle("current",j===cur);r.setAttribute("aria-current",j===cur?"true":"false");});
+   if(TRACKS[cur].drop){showDrop(TRACKS[cur].drop);return;}
    if(!TRACKS[cur].src){state.textContent=TRACKS[cur].title.toUpperCase();setPlaying(false);return;}
    if(audio.dataset.i===String(cur)&&!audio.paused){audio.pause();setPlaying(false);return;}
    audio.dataset.i=String(cur);audio.src=TRACKS[cur].src;var attempt=audio.play();if(attempt&&attempt.catch)attempt.catch(function(){setPlaying(false);});setPlaying(true);state.textContent=TRACKS[cur].title.toUpperCase();
@@ -163,6 +200,12 @@ function build(){
   },
   load:function(track){
    if(!track)return false;
+   var drop=window.ESCIE_DROP_PROJECTION?window.ESCIE_DROP_PROJECTION.normalizeDrop(track):null;
+   if(drop&&drop.audiomack_id){
+     var di=TRACKS.findIndex(function(t){return t.drop&&t.drop.audiomack_id===drop.audiomack_id;});
+     if(di<0){TRACKS.push({title:drop.title,src:"",drop:drop});di=TRACKS.length-1;}
+     el.classList.add("has-drop");setExpanded(true);play(di);return true;
+   }
    var src=String(track.src||track.url||"");
    var i=TRACKS.findIndex(function(t){return t.src&&t.src===src;});
    if(i<0){TRACKS.push({title:String(track.title||"Still in the lab"),src:src});i=TRACKS.length-1;}
@@ -170,6 +213,7 @@ function build(){
    return !!src;
   },
   play:function(){
+   if(TRACKS[cur]&&TRACKS[cur].drop){showDrop(TRACKS[cur].drop);return true;}
    if(!TRACKS[cur]||!TRACKS[cur].src){state.textContent=TRACKS[cur]?TRACKS[cur].title.toUpperCase():"STILL IN THE LAB";setPlaying(false);return false;}
    if(audio.dataset.i!==String(cur)||!audio.src){play(cur);return true;}
    if(audio.paused){var attempt=audio.play();if(attempt&&attempt.catch)attempt.catch(function(){setPlaying(false);});setPlaying(true);}

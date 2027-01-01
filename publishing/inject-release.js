@@ -8,6 +8,14 @@
  * queue record (notes, lyrics, internal ids, unreleased metadata riding
  * along on a released track) is stripped, never published verbatim.
  * Adding a public field is a deliberate change to the allowlist below.
+ *
+ * Drop projection (locked 2026-12-31): Central holds only title / cover /
+ * date / Audiomack ID / YouTube ID / Spotify link / approval. A released
+ * record contributes a public drop only when approval is explicit, the
+ * date is not in the future, and at least one platform ID is well-formed.
+ * Audiomack embed = LISTEN, YouTube embed = WATCH; counts are never
+ * stored or emitted here — they come from the platforms or stay hidden.
+ * Schema: DROP_INFRA.md. Browser gate: drop-projection.js (same rules).
  */
 const fs=require("fs");
 const raw=process.env.ESCIE_RELEASE_QUEUE_JSON||"";
@@ -90,6 +98,37 @@ function publicMedia(value){
   }).filter(Boolean);
   return media.length?media:undefined;
 }
+/* Approved-drop projection: mirror of drop-projection.js normalizeDrop.
+   Fail-closed: unapproved, future-dated, or ID-less drops emit nothing. */
+function publicDrop(track){
+  if(!(track.approval===true||track.approval==="approved")) return undefined;
+  const title=publicString(track.title);
+  const date=publicString(track.date||track.release_date);
+  if(!title||!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)) return undefined;
+  if(date>new Date().toISOString().slice(0,10)) return undefined;
+  let audiomackId=publicString(track.audiomack_id||track.audiomackId)||"";
+  let youtubeId=publicString(track.youtube_id||track.youtubeId)||"";
+  if(audiomackId&&!/^[a-z0-9][a-z0-9_-]*\/[a-z0-9][a-z0-9_-]*$/i.test(audiomackId)) audiomackId="";
+  if(youtubeId&&!/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) youtubeId="";
+  if(!audiomackId&&!youtubeId) return undefined;
+  const drop={title,date,approval:true};
+  const coverRaw=publicString(track.cover||track.cover_url);
+  if(coverRaw){
+    const cover=coverRaw.startsWith("/")&&!coverRaw.startsWith("//")?coverRaw:(()=>{try{const u=new URL(coverRaw);return u.protocol==="https:"?u.href:undefined;}catch(error){return undefined;}})();
+    if(cover) drop.cover=cover;
+  }
+  if(audiomackId) drop.audiomack_id=audiomackId.toLowerCase();
+  if(youtubeId) drop.youtube_id=youtubeId;
+  const spotifyRaw=publicString(track.spotify_url||track.spotify);
+  if(spotifyRaw){
+    try{
+      const u=new URL(spotifyRaw);
+      if(u.protocol==="https:"&&u.hostname==="open.spotify.com"&&/^\/(track|album|playlist|artist)\/[A-Za-z0-9]+/.test(u.pathname)) drop.spotify_url=u.href;
+    }catch(error){/* invalid Spotify link is dropped, never emitted */}
+  }
+  return drop;
+}
+
 function publicTrack(track){
   const out={
     id:String(track.id),
@@ -113,6 +152,8 @@ function publicTrack(track){
   });
   const media=publicMedia(track.media);
   if(media) out.media=media;
+  const drop=publicDrop(track);
+  if(drop) Object.assign(out,drop);
   return out;
 }
 
@@ -127,8 +168,8 @@ released.forEach(track=>{
 });
 const relationships=released.map(track=>({id:"rel-"+track.project+"-contains-"+track.id.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,""),from:track.project,type:"contains",to:track.id,status:"active",confidence:"verified",canonical_status:"canonical",visibility:"public",public_disclosure:true}));
 const payload="/* GENERATED — public released subset only. */\n"+
-"const ESCIE_RELEASE_RUNTIME="+JSON.stringify({music:released.map(publicTrack),relationships,projectStructures,projects})+";\n"+
+"const ESCIE_RELEASE_RUNTIME="+JSON.stringify({music:released.map(publicTrack),drops:released.map(publicDrop).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)),relationships,projectStructures,projects})+";\n"+
 "if(typeof window!==\"undefined\")window.ESCIE_RELEASE_RUNTIME=ESCIE_RELEASE_RUNTIME;\n"+
 "if(typeof module!==\"undefined\"&&module.exports)module.exports=ESCIE_RELEASE_RUNTIME;\n";
 fs.writeFileSync(output,payload,{encoding:"utf8"});
-console.log("Release injector: "+released.length+" transmitted record(s) emitted.");
+console.log("Release injector: "+released.length+" transmitted record(s), "+released.map(publicDrop).filter(Boolean).length+" approved drop(s) emitted.");
