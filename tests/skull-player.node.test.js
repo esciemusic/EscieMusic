@@ -72,8 +72,8 @@ for (const [name, src] of [["player-node.js", player], ["player-skull.js", skull
 // mouth screen, fullscreen is the video itself with no skull.
 const video = fs.readFileSync(path.join(root, "video-node.js"), "utf8");
 const videoSkull = fs.readFileSync(path.join(root, "video-skull.js"), "utf8");
-assert(index.includes('<script src="video-node.js?v=retest1" defer></script>'), "video node loads cache-busted, phone cannot reuse pre-accessory node");
-assert(index.includes('<script src="player-node.js?v=retest1" defer></script>'), "audio node loads cache-busted, phone cannot reuse stale node");
+assert(index.includes('<script src="video-node.js?v=retest2" defer></script>'), "video node loads cache-busted, phone cannot reuse pre-accessory node");
+assert(index.includes('<script src="player-node.js?v=retest2" defer></script>'), "audio node loads cache-busted, phone cannot reuse stale node");
 assert(!index.includes('<script src="player-node.js" defer>') && !index.includes('<script src="video-node.js" defer>'), "no unversioned skull node scripts remain");
 assert(!index.includes("video-skull.js"), "video skull images must not load in first paint");
 assert(video.includes('s.src="video-skull.js?v=nohair1"'), "video node lazy-loads skull images, cache-busted");
@@ -129,7 +129,7 @@ assert(appSrc.includes("skulls-scrolling") && appSrc.includes("skulls-idle"), "s
 // video see-no-evil + audio hear-no-evil, same skull, labels kept.
 const parent = fs.readFileSync(path.join(root, "parent-skull.js"), "utf8");
 const parentArt = fs.readFileSync(path.join(root, "parent-skull-art.js"), "utf8");
-assert(index.includes('<script src="parent-skull.js?v=retest1" defer></script>'), "parent skull loads, cache-busted");
+assert(index.includes('<script src="parent-skull.js?v=retest2" defer></script>'), "parent skull loads, cache-busted");
 assert(!index.includes("parent-skull-art.js"), "parent art lazy, not first paint");
 assert(parent.includes('s.src="parent-skull-art.js?v=nohands1"'), "parent lazy-loads speak art, cache-busted");
 assert(parentArt.includes("ESCIE_SKULL_PARENT"), "speak-no-evil art embedded");
@@ -162,7 +162,7 @@ assert(reset.includes("body.parent-skull-open .player-node.closed .player-skull-
 assert(reset.includes("body.parent-skull-open .video-node.closed .video-skullart"), "open video solid, shades read");
 assert(reset.includes("body:not(.parent-skull-open) .video-node.closed"), "children contained at rest");
 assert(parent.includes("escie-parent-skull-pos-v2"), "fresh family position, old big offset dropped");
-assert(index.includes("visual-language-reset.css?v=retest1"), "skull CSS cache-busted for phones");
+assert(index.includes("visual-language-reset.css?v=retest2"), "skull CSS cache-busted for phones");
 console.log("skull family phone-fix guards pass");
 
 // Skull-moon background phone fix guards
@@ -216,6 +216,6 @@ console.log("skull-nohands guards pass");
 // Hair removed from video skull (cuhz 2026-12-29), shades remain.
 assert(videoSkull.includes("no hair"), "video skull has no hair");
 assert(!videoSkull.includes("black locs"), "video skull drops locs");
-assert(index.includes('<script src="video-node.js?v=retest1" defer></script>'), "video node cache-busted nohair1");
+assert(index.includes('<script src="video-node.js?v=retest2" defer></script>'), "video node cache-busted nohair1");
 assert(video.includes('s.src="video-skull.js?v=nohair1"'), "video art cache-busted nohair1");
 console.log("skull-nohair guards pass");
