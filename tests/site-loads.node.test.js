@@ -26,7 +26,7 @@ assert(games.includes("public_link:null"), "playable game must remain unlinked u
 const merch=fs.readFileSync("data/merch.js","utf8");
 const sealedMerch=["YmFtLXRlZS1ibHVl","YmFtLXBvc3Rlcg==","QkFNIC8gQlkgQU5ZIE1FQU5TIFRFRQ=="].map(s=>Buffer.from(s,"base64").toString("utf8")); // sealed names encoded so this file does not print them
 assert(sealedMerch.every(s=>!merch.includes(s)),"sealed-release merchandise must not be exposed in public merch metadata");
-assert(html.includes("SEE · HEAR · FOLLOW · MISS · RETURN"),"Glass Eye must retain the confirmed audience-eye descriptor");
+assert(html.includes("Look closer. Tell ESCIE what you noticed."),"Glass Eye must retain the confirmed audience-eye descriptor");
 assert(html.includes('data/glass-eye-participation.js'),"Glass Eye participation bridge must load");
 assert(fs.readFileSync("data/locations.js","utf8").includes('id:"montreal"'),"World must retain Montréal as the geographic anchor");
 assert(fs.readFileSync("data/merch.js","utf8").includes("HEART ON MY SLEEVE"),"merch layer must use HEART ON MY SLEEVE");

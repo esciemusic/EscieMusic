@@ -10,7 +10,7 @@ test("every section is labelled by its heading and has a lede or threshold",()=>
   for(const id of ["entry","now","art","world","trace","archives","investigation","glass-eye","escie"]){
     assert.match(html,new RegExp(`<section id="${id}" class="[^"]*" aria-labelledby="${id==="investigation"?"investigation":id}-heading"`),id);
   }
-  assert.match(html,/PEOPLE, PLACES AND MOMENTS — MONTRÉAL FIRST/);
+  assert.match(html,/Montréal places in the music\. Start in Parc-Extension/);
 });
 
 test("hero external signal container exists for the social registry renderer",()=>{
@@ -46,7 +46,7 @@ test("hero external links are icons only, labels stay at the bottom",()=>{
     assert.match(app,new RegExp(platform+": '<svg"),platform+" glyph");
   }
   // changed assets cache-busted so phones do not reuse labelled row code
-  assert.match(html,/app\.js\?v=retest2/);
+  assert.match(html,/app\.js\?v=plain1/);
   assert.match(html,/visual-language-reset\.css\?v=retest2/);
 });
 
@@ -73,7 +73,7 @@ test("player toggle state and translations stay consistent",()=>{
   assert.match(player,/aria-expanded/);
   assert.match(player,/aria-live="polite"/);
   const language=read("language.js");
-  for(const key of ["Expand player","Collapse player","Choose track","PEOPLE, PLACES AND MOMENTS"]){
+  for(const key of ["Expand player","Collapse player","Choose track","Montréal places in the music. Start in Parc-Extension."]){
     assert.ok(language.split(key).length>=4,key+" en/fr/es");
   }
 });

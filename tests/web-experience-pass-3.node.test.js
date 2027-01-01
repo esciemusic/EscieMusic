@@ -10,7 +10,7 @@ const participation=fs.readFileSync(path.join(root,"data","glass-eye-participati
 
 test("Experience Pass 3 keeps the Glass Eye journey complete",()=>{
   [
-    "SEE · HEAR · FOLLOW · MISS · RETURN",
+    "Look closer. Tell ESCIE what you noticed.",
     "YOU LOOKED",
     "YOU LISTENED",
     "YOU FOLLOWED",

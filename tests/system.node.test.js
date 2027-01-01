@@ -299,7 +299,7 @@ const nodesRuntime=fs.readFileSync("data/nodes.js","utf8");
 assert(!nodesRuntime.includes("ARTIST / AUTHOR"),"identity node must not expose artist/author framing");
 assert(nodesRuntime.includes('label:"ESCIE"'),"identity node must use ESCIE framing");
 assert(nodesRuntime.includes('role:"THE FATHER / THE MAN / THE MONSTER"'),"identity node must use Father / Man / Monster framing");
-assert(nodesRuntime.includes('description:"ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF."'),"identity node must use the confirmed ESCIE statement");
+assert(nodesRuntime.includes('description:"ESCIE — Montréal rapper and artist."'),"identity node must use the confirmed ESCIE statement");
 const clothingRuntime=fs.readFileSync("data/clothing.js","utf8");assert(clothingRuntime.includes("production_packet"),"clothing records need production packets");assert(clothingRuntime.includes('approval_gate:"HUMAN"'),"clothing production must remain human-gated");assert(clothingRuntime.includes('quantity_decision:"POST-SAMPLE"'),"clothing quantities must wait until after sample approval");
 assert(clothingRuntime.includes("ESCIE_CLOTHING_AUDIT"),"clothing production audit contract missing");assert(clothingRuntime.includes('p.approval_gate!=="HUMAN"'),"clothing audit must enforce human approval");
 
@@ -338,7 +338,7 @@ assert(glassMemoryRuntime.includes("CLEAR MY MEMORY"),"Glass Eye memory must pro
 assert(glassMemoryRuntime.includes("LOCAL / PRIVATE / NON-CANONICAL"),"Glass Eye memory must disclose its local non-canonical status");
 assert(fs.readFileSync("index.html","utf8").includes('id="glass-eye-container"'),"public site must expose Glass Eye surface");
 const glassAppRuntime=fs.readFileSync("app.js","utf8");
-assert(glassAppRuntime.includes("SEE · HEAR · FOLLOW · MISS · RETURN"),"Glass Eye must retain its audience-facing core function");
+assert(glassAppRuntime.includes("Look closer. Tell ESCIE what you noticed."),"Glass Eye must retain its audience-facing core function");
 assert(glassAppRuntime.includes("data-glass-eye-action"),"Glass Eye must expose audience interaction controls");
 assert(glassAppRuntime.includes("YOUR SIDE OF THE SCREEN"),"Glass Eye must remain the audience side of the screen");
 assert(glassAppRuntime.includes('const stageIndex={see:0,hear:1,follow:2,miss:3,return:4}[stage]'),"Glass Eye sequence must derive its active stage from local visitor state");

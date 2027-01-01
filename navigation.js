@@ -40,41 +40,39 @@ const ESCIE_INDEX=[
   {
     id:"world",
     label:"THE WORLD",
-    description:"The shared place where people, places, moments, objects, and art meet.",
+    description:"Montréal places in the music. Start in Parc-Extension.",
     entries:[
-      {label:"MONTRÉAL",target:"#world-node=world-montreal",description:"HOME / THE PLACE WHERE THE WORLD IS HERE.",symbol:"montreal-mark"},
-      {label:"PLACES",target:"#world-layer=places",description:"Places with memory, presence, and connection.",symbol:"place"}
+      {label:"MONTRÉAL",target:"#world-node=world-montreal",description:"Snow, métro stairs, French and English.",symbol:"montreal-mark"},
+      {label:"PLACES",target:"#world-layer=places",description:"Neighbourhoods, corners, and rooms.",symbol:"place"}
     ]
   },
   {
     id:"art",
     label:"ART",
-    description:"Different forms of the same life.",
+    description:"Songs, images and film.",
     entries:[
-      {label:"ART",target:"#art",description:"Where life becomes the medium.",symbol:"art"},
-      {label:"MUSIC",target:"#art/music",description:"Sound, tracks, and musical work.",symbol:"music"},
-      {label:"WORDS",target:"#art/words",description:"Writing, poetry, and language.",symbol:"words"},
-      {label:"VISUAL",target:"#art/visual",description:"Drawings, painting, photography, and film.",symbol:"visual"},
-      {label:"PROJECTS",target:"#art/projects",description:"Larger bodies of work.",symbol:"project"}
+      {label:"ART",target:"#art",description:"Nothing out yet — still in the lab.",symbol:"art"},
+      {label:"MUSIC",target:"#art/music",description:"Songs and recordings.",symbol:"music"},
+      {label:"WORDS",target:"#art/words",description:"Writing and lyrics.",symbol:"words"},
+      {label:"VISUAL",target:"#art/visual",description:"Images and film.",symbol:"visual"},
+      {label:"PROJECTS",target:"#art/projects",description:"Projects and collaborations.",symbol:"project"}
     ]
   },
   {
     id:"trace",
     label:"TRACE",
-    description:"The thread you build by moving through what you find.",
+    description:"See how a place, a person, or a song connects.",
     entries:[
-      {label:"TRACE",target:"#trace",description:"Your path through the World.",symbol:"trace"},
-      {label:"GLASS EYE",target:"#glass-eye",description:"The screen as an active point of contact.",symbol:"aperture"},
-      {label:"ARCHIVES",target:"#archives",description:"What has been preserved.",symbol:"archives"},
-      {label:"CASE FILES",target:"#investigation",description:"Questions, evidence, and records that may not resolve cleanly.",symbol:"case-files"}
+      {label:"TRACE",target:"#trace",description:"Follow the connections.",symbol:"trace"},
+      {label:"GLASS EYE",target:"#glass-eye",description:"Look closer. Tell ESCIE what you noticed.",symbol:"aperture"},
     ]
   },
   {
     id:"escie",
     label:"ESCIE",
-    description:"ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.",
+    description:"ESCIE — Montréal rapper and artist.",
     entries:[
-      {label:"ABOUT ESCIE",target:"#escie",description:"ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.",symbol:"escie"},
+      {label:"ABOUT ESCIE",target:"#escie",description:"ESCIE — Montréal rapper and artist.",symbol:"escie"},
       {label:"BOOK / CONTACT",target:"mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact",description:"escie.mgmt@gmail.com",symbol:"connection"}
     ]
   }

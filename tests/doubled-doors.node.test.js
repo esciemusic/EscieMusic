@@ -57,9 +57,10 @@ test("Index has one entry per destination plus ART, BOOK and ABOUT", () => {
   const nav = read("navigation.js");
   const targets = [...nav.matchAll(/\{label:"[^"]+",target:"([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(targets).size, targets.length, "duplicate Index targets: " + targets.join(","));
-  for (const label of ['{label:"ART",target:', '{label:"BOOK / CONTACT",target:', '{label:"ABOUT ESCIE",target:', '{label:"ARCHIVES",target:', '{label:"CASE FILES",target:']) {
+  for (const label of ['{label:"ART",target:', '{label:"BOOK / CONTACT",target:', '{label:"ABOUT ESCIE",target:', ]) {
     assert.equal(nav.split(label).length - 1, 1, label);
   }
+  assert.doesNotMatch(nav, /label:"(ARCHIVES|CASE FILES)"/);
   assert.doesNotMatch(nav, /#world-layer=(people|moments|objects|fragments|proof|bodies|connections)/);
 });
 
@@ -78,8 +79,8 @@ test("404 and unknown hash offer a way home and booking", () => {
 test("changed loading chain carries the doors1 marker", () => {
   const index = read("index.html");
   for (const asset of ["entry-globe.css?v=retest2", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
-    "navigation.js?v=doors1", "world-engine.js?v=retest2", "language.js?v=retest2",
-    "entry-globe.js?v=doors1", "app.js?v=retest2"]) {
+    "navigation.js?v=plain1", "world-engine.js?v=plain1", "language.js?v=plain1",
+    "entry-globe.js?v=doors1", "app.js?v=plain1"]) {
     assert.ok(index.includes(asset), asset);
   }
 });

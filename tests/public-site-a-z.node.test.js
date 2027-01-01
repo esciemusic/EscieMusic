@@ -19,7 +19,7 @@ test("public registries and identity stay aligned",()=>{
   const language=read("language.js");
   assert.doesNotMatch(site,/ESCIE IS THE ARTIST\. THE WORK SPEAKS FROM HERE\./);
   assert.match(nodes,/role:"THE FATHER \/ THE MAN \/ THE MONSTER"/);
-  assert.match(nodes,/description:"ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\."/);
+  assert.match(nodes,/description:"ESCIE — Montréal rapper and artist\."/);
   assert.match(symbols,/placements:\["archives","investigation"\]/);
   assert.match(symbols,/name:"KEY"[\s\S]*placements:\["trace"\]/);
   assert.doesNotMatch(language,/ESCIE IS THE ARTIST\. THE WORK SPEAKS FROM HERE\./);
@@ -458,8 +458,8 @@ test("A-Z Pass 3 NOW hands off to ART as a creative threshold, not a portfolio C
   const nowIndex=html.indexOf('<section id="now"');
   const artIndex=html.indexOf('<section id="art"');
   assert.ok(nowIndex>=0 && artIndex>nowIndex,"ART must follow NOW in the public sequence");
-  assert.match(html,/id="art"[^>]*>[\s\S]*class="art-threshold">WHERE LIFE BECOMES THE MEDIUM\.<\/p>/);
-  assert.match(html,/class="art-threshold">WHERE LIFE BECOMES THE MEDIUM\.<\/p>[\s\S]*class="section-lede">BROAD STROKES AND FINE LINES/);
+  assert.match(html,/id="art"[^>]*>[\s\S]*class="art-threshold">SONGS, IMAGES AND FILM\.<\/p>/);
+  assert.match(html,/class="art-threshold">SONGS, IMAGES AND FILM\.<\/p>[\s\S]*class="section-lede">Nothing out yet/);
   assert.match(style,/\.art-threshold\s*\{[\s\S]*?max-width:\s*680px;[\s\S]*?font-size:\s*10px;[\s\S]*?letter-spacing:\s*0\.24em/);
   assert.doesNotMatch(html,/ENTER THE WORLD[^<]*<[^>]*art|VIEW ART|OPEN ART/i);
 });
@@ -1043,7 +1043,7 @@ test("A-Z Pass 3 GLASS EYE stays personal, local-first, and does not add a secon
   assert.match(app,/YOUR MEMORY/);
   assert.match(app,/LOCAL · PRIVATE · NON-CANONICAL/);
   assert.match(app,/NO CENTRAL HISTORY/);
-  assert.match(app,/SEE · HEAR · FOLLOW · MISS · RETURN/);
+  assert.match(app,/Look closer. Tell ESCIE what you noticed./);
   assert.doesNotMatch(app,/glass-language/);
   assert.doesNotMatch(index,/glass-language/);
 });
@@ -1105,13 +1105,13 @@ test("A-Z Pass 3 ESCIE identity field is canonical, restrained, and complete",()
   const index=read("index.html");
   assert.match(app,/function renderAbout\(\)/);
   assert.match(app,/THE FATHER · THE MAN · THE MONSTER/);
-  assert.match(app,/ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\./);
+  assert.match(app,/ESCIE — Montréal rapper and artist\./);
   assert.match(app,/The art does not create the universe\. The universe creates the art\./);
   assert.match(about,/role:\["the Father","the Man","the Monster"\]/);
-  assert.match(about,/description:"ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\."/);
-  assert.match(about,/principle:"The art does not create the universe\. The universe creates the art\."/);
+  assert.match(about,/description:"ESCIE — Montréal rapper and artist\."/);
+  assert.match(about,/principle:"A good person. I'm just not nice."/);
   assert.match(index,/id="escie"/);
-  assert.match(index,/ESCIE THE ARTIST\. THE ART SPEAKS FOR ITSELF\./);
+  assert.match(index,/ESCIE — Montréal rapper and artist\./);
   assert.doesNotMatch(index,/S\.C\./);
   assert.doesNotMatch(index,/REAL\s*\/|MEMORY\s*\/|DRAMATIZED|FICTIONALIZED|MYTH/);
 });
@@ -1122,7 +1122,7 @@ test("A-Z Pass 3 ESCIE field preserves the external signal without exposing priv
   assert.match(app,/normalizeEscieSocial/);
   assert.doesNotMatch(app,/about-social/);
   assert.match(app,/EXTERNAL SIGNAL/);
-  assert.match(about,/tagline:"ARS LONGA, VITA BREVIS\."/);
+  assert.match(about,/tagline:"Montréal, after dark\."/);
   assert.match(app,/ESCIE_RUNTIME\.brain\s*=\s*null/);
   assert.doesNotMatch(app,/window\.ESCIE_(SOURCE|PROVENANCE|HISTORY)\s*=/);
 });
@@ -1145,7 +1145,7 @@ test("A-Z Pass 3 public footer stays minimal, navigationally safe, and consisten
   const style=read("style.css");
   assert.match(index,/class="site-footer"/);
   assert.match(index,/<p>ESCIE<\/p>/);
-  assert.match(index,/THE SIGNAL REMAINS DISTORTED\./);
+  assert.match(index,/Montréal, after dark\./);
   assert.match(index,/id="footer-social"/);
   assert.match(app,/function renderFooterSocial\(\)/);
   assert.match(app,/renderSocialLinks\(\s*"footer-social",\s*"footer-social-link",\s*true\s*\)/);

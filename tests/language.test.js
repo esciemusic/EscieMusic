@@ -20,8 +20,8 @@
       assert(engine.translate("A GOOD PERSON. I'M JUST NOT NICE.","es")==="UNA BUENA PERSONA. SIMPLEMENTE NO SOY AMABLE.","Spanish hero tagline must resolve");
       assert(engine.translate("MONTRÉAL, QUÉBEC, CANADA","fr")==="MONTRÉAL, QUÉBEC, CANADA","French hero location must remain canonical");
       assert(engine.translate("MONTRÉAL, QUÉBEC, CANADA","es")==="MONTRÉAL, QUÉBEC, CANADÁ","Spanish hero location must resolve");
-      assert(engine.translate("ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.","fr")==="ESCIE EST L’ARTISTE. L’ART PARLE DE LUI-MÊME.","French artist statement must preserve intended meaning");
-      assert(engine.translate("ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.","es")==="ESCIE ES EL ARTISTA. EL ARTE HABLA POR SÍ MISMO.","Spanish artist statement must preserve intended meaning");
+      assert(engine.translate("ESCIE — Montréal rapper and artist.","fr")==="ESCIE — rappeur et artiste de Montréal.","French artist statement must preserve intended meaning");
+      assert(engine.translate("ESCIE — Montréal rapper and artist.","es")==="ESCIE — rapero y artista de Montréal.","Spanish artist statement must preserve intended meaning");
       assert(engine.translate("MY WORLD","fr")==="MON MONDE","French World Home label must resolve");
       assert(engine.translate("MY WORLD","es")==="MI MUNDO","Spanish World Home label must resolve");
       assert(engine.translate("Montréal is home. Everything else is still the world.","fr")==="Montréal est chez nous. Tout le reste fait toujours partie du monde.","French World Home copy must resolve");

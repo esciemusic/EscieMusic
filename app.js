@@ -1502,7 +1502,7 @@ function renderClothing(){
     const esc=v=>escapeHTML(v==null?"":v);
     const t={
       side:"THIS IS YOUR SIDE OF THE SCREEN.",
-      core:"SEE · HEAR · FOLLOW · MISS · RETURN",
+      core:"Look closer. Tell ESCIE what you noticed.",
       body:"What you notice, hear and follow belongs to your journey here.",
       see:"SEE WHAT I SAW",
       follow:"FOLLOW MY THREAD",
@@ -1512,7 +1512,7 @@ function renderClothing(){
       local:"LOCAL MEMORY / NON-CANONICAL",
       memory:"YOUR MEMORY",
       private:"LOCAL · PRIVATE · NON-CANONICAL",
-      last:"LAST SIGNAL",
+      last:"LAST PLACE",
       recent:"RECENT PATH",
       footer:["YOUR PATH","YOUR MEMORY","NO CANON","NO CENTRAL HISTORY"],
       infoMsg:"The Glass Eye is the audience eye: a place to look through the screen, follow what catches you, and leave with your own path."
@@ -1744,7 +1744,7 @@ function renderClothing(){
     const base = registry && typeof registry.records === "function"
       ? normalizeCollection(registry.records())
       : [
-          { id: "escie", type: "identity", title: "ESCIE", description: "ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.", status: "active", published: true, visibility: "public" },
+          { id: "escie", type: "identity", title: "ESCIE", description: "ESCIE — Montréal rapper and artist.", status: "active", published: true, visibility: "public" },
           ...normalizeCollection(getMusic()),
           ...normalizeCollection(getProjects()),
           ...normalizeCollection(getArchive()),
@@ -2283,7 +2283,7 @@ function renderClothing(){
     const records = (registry && typeof registry.records === "function"
       ? registry.records()
       : [
-          { id: "escie", type: "identity", title: "ESCIE", description: "ESCIE THE ARTIST. THE ART SPEAKS FOR ITSELF.", status: "active", published: true, visibility: "public" },
+          { id: "escie", type: "identity", title: "ESCIE", description: "ESCIE — Montréal rapper and artist.", status: "active", published: true, visibility: "public" },
           ...normalizeCollection(getMusic()),
           ...normalizeCollection(getProjects()),
           ...normalizeCollection(getArchive()),
