@@ -77,6 +77,6 @@ test("World runtime is no longer expressed as tab navigation",()=>{
   assert.doesNotMatch(navigation,/#world-tab=/);
   // WORLD is held: no public Index door into it, infra stays in the engine.
   assert.doesNotMatch(navigation,/#world-layer=/);
-  assert.match(navigation,/id:"world"[^}]*primary:false,public:true/);
+  assert.match(navigation,/id:"world"[^}]*primary:false,public:false/);
   assert.match(navigation,/id:"trace"[^}]*primary:false,public:false/);
 });

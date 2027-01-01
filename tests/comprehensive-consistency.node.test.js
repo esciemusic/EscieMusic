@@ -18,7 +18,7 @@ test("every section is labelled by its heading and has a lede or threshold",()=>
   for(const id of ["entry","art","escie"]){
     assert.doesNotMatch(html,new RegExp(`<section id="${id}"[^>]*\\bhidden\\b`),id+" must stay visible");
   }
-  assert.match(html,/Born in Little Italy\. Raised in Parc-Extension/);
+  assert.match(html,/Montréal places in the music/);
 });
 
 test("hero external signal container exists for the social registry renderer",()=>{
@@ -81,7 +81,7 @@ test("player toggle state and translations stay consistent",()=>{
   assert.match(player,/aria-expanded/);
   assert.match(player,/aria-live="polite"/);
   const language=read("language.js");
-  for(const key of ["Expand player","Collapse player","Choose track","Born in Little Italy. Raised in Parc-Extension."]){
+  for(const key of ["Expand player","Collapse player","Choose track","Montréal places in the music."]){
     assert.ok(language.split(key).length>=4,key+" en/fr/es");
   }
 });
