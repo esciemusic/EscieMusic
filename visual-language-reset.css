@@ -965,3 +965,10 @@ body.parent-skull-open .player-label,body.parent-skull-open .video-label{max-wid
 html[data-theme="light"] .entry-section #entry-tagline,html[data-theme="light"] .hero-tagline{color:#17171a!important}
 html[data-theme="light"] .section-lede,html[data-theme="light"] .art-category-note{color:rgba(23,23,26,.86)!important}
 html[data-theme="light"] .hero-scroll-cue{color:#26262b!important}
+
+/* Fix8 2027-01-01: hero clip correct axis. .entry-section is flex ROW:
+   vertical placement is align-items, justify-content is horizontal.
+   Fix6 moved justify-content (wrong axis) and cut padding-top. */
+.entry-section{align-items:flex-start!important;justify-content:center!important;padding-top:calc(clamp(64px,8vw,80px) + 56px)!important}
+.entry-section #entry-container h1{line-height:.98!important;padding-top:.1em;overflow:visible}
+@media(max-width:700px){.entry-section{padding-top:calc(64px + 44px)!important}}
