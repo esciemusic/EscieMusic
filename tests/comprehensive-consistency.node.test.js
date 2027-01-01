@@ -7,18 +7,18 @@ const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 
 test("every section is labelled by its heading and has a lede or threshold",()=>{
   const html=read("index.html");
-  for(const id of ["entry","now","art","world","trace","archives","investigation","glass-eye","escie"]){
+  for(const id of ["entry","now","art","trace","archives","investigation","glass-eye","escie"]){
     assert.match(html,new RegExp(`<section id="${id}" class="[^"]*"[^>]*aria-labelledby="${id}-heading"`),id);
   }
   // Empty surfaces are held hidden until they have something to show;
   // their sections, headings and ledes stay as infra.
-  for(const id of ["world","trace","archives","investigation","glass-eye"]){
+  for(const id of ["trace","archives","investigation","glass-eye"]){
     assert.match(html,new RegExp(`<section id="${id}" class="[^"]*door-held" hidden aria-hidden="true"`),id+" must stay held hidden");
   }
   for(const id of ["entry","art","escie"]){
     assert.doesNotMatch(html,new RegExp(`<section id="${id}"[^>]*\\bhidden\\b`),id+" must stay visible");
   }
-  assert.match(html,/Montréal places in the music\. Start in Parc-Extension/);
+  assert.match(html,/Born in Little Italy\. Raised in Parc-Extension/);
 });
 
 test("hero external signal container exists for the social registry renderer",()=>{
@@ -54,7 +54,7 @@ test("hero external links are icons only, labels stay at the bottom",()=>{
     assert.match(app,new RegExp(platform+": '<svg"),platform+" glyph");
   }
   // changed assets cache-busted so phones do not reuse labelled row code
-  assert.match(html,/app\.js\?v=plain1/);
+  assert.match(html,/app\.js\?v=world1/);
   assert.match(html,/visual-language-reset\.css\?v=retest2/);
 });
 
@@ -81,7 +81,7 @@ test("player toggle state and translations stay consistent",()=>{
   assert.match(player,/aria-expanded/);
   assert.match(player,/aria-live="polite"/);
   const language=read("language.js");
-  for(const key of ["Expand player","Collapse player","Choose track","Montréal places in the music. Start in Parc-Extension."]){
+  for(const key of ["Expand player","Collapse player","Choose track","Born in Little Italy. Raised in Parc-Extension."]){
     assert.ok(language.split(key).length>=4,key+" en/fr/es");
   }
 });

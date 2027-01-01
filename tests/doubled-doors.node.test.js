@@ -44,7 +44,7 @@ test("held globe medallions keep their room routes as infra", () => {
 test("held rooms stay Index-only until a first record", () => {
   const index = read("index.html");
   const app = read("app.js");
-  for (const id of ["now", "world", "trace", "archives", "investigation", "glass-eye"]) {
+  for (const id of ["now", "trace", "archives", "investigation", "glass-eye"]) {
     assert.match(index, new RegExp('id="' + id + '" class="[^"]*door-held"'));
   }
   assert.match(app, /classList\.toggle\("door-held", !active\)/);
@@ -94,9 +94,9 @@ test("404 and unknown hash offer a way home and booking", () => {
 
 test("changed loading chain carries the doors1 marker", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=hide1", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
-    "navigation.js?v=hide1", "world-engine.js?v=plain1", "language.js?v=hide1",
-    "entry-globe.js?v=doors1", "app.js?v=plain1"]) {
+  for (const asset of ["entry-globe.css?v=world1", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
+    "navigation.js?v=world1", "world-engine.js?v=world1", "language.js?v=world1",
+    "entry-globe.js?v=doors1", "app.js?v=world1"]) {
     assert.ok(index.includes(asset), asset);
   }
 });

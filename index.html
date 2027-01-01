@@ -47,9 +47,9 @@
     "sameAs": ["https://www.instagram.com/officialescie","https://audiomack.com/esciemgmt","https://soundcloud.com/escie-232784638"]
   }
   </script>
-  <link rel="preload" as="script" href="world-engine.js?v=plain1">
-  <link rel="preload" as="script" href="language.js?v=hide1">
-  <link rel="preload" as="script" href="app.js?v=plain1">
+  <link rel="preload" as="script" href="world-engine.js?v=world1">
+  <link rel="preload" as="script" href="language.js?v=world1">
+  <link rel="preload" as="script" href="app.js?v=world1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Orbitron:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -62,10 +62,10 @@
   <meta name="apple-mobile-web-app-title" content="ESCIE">
   <meta property="og:image:secure_url" content="https://esciemusic.github.io/EscieMusic/assets/escie-emblem.svg">
   <title>ESCIE — the Father / the Man / the Monster</title>
-  <link rel="stylesheet" href="style.css?v=hide1">
+  <link rel="stylesheet" href="style.css?v=world1">
   <link rel="stylesheet" href="aesthetic.css?v=tabs1">
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="entry-globe.css?v=hide1">
+  <link rel="stylesheet" href="entry-globe.css?v=world1">
   <link rel="stylesheet" href="atmosphere.css?v=heroicons1">
   <link rel="stylesheet" href="ui-primitives.css">
   <link rel="preload" as="style" href="trace.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="trace.css"></noscript>
@@ -213,7 +213,7 @@
       </div>
     </section>
 
-    <section id="world" class="site-section world-section door-held" hidden aria-hidden="true" aria-labelledby="world-heading"><div class="section-inner"><div class="section-visual section-visual-world" data-visual-section="world" aria-hidden="true"><span class="visual-map-grid"></span><span class="visual-montreal-mark" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#montreal-mark"></use></svg></span><span class="visual-route-line"></span><span class="visual-location-dot"></span></div><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Montréal places in the music. Start in Parc-Extension.</p><div id="world-container" class="content-container"></div></div></section>
+    <section id="world" class="site-section world-section" aria-labelledby="world-heading"><div class="section-inner"><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Born in Little Italy. Raised in Parc-Extension.</p><div class="world-carousel" aria-label="Montréal neighbourhoods"><article class="world-slide" data-place="little-italy"><img data-place-img="place-little-italy.js" data-place-key="little-italy" alt="Little Italy arch at night"><p class="world-slide-kicker">CHILDHOOD</p><h3>LITTLE ITALY</h3><p class="world-slide-line">It birthed me. I spent my childhood there</p><p>Saint-Laurent under the arch, Jean-Talon market crates, espresso cups and bakery boxes on the walk home.</p></article><article class="world-slide" data-place="parc-extension"><img data-place-img="street-hutchison.js" data-place-key="street-hutchison" alt="Hutchison Street walk-ups and spiral staircases at night"><p class="world-slide-kicker">TEEN YEARS</p><h3>PARC-EXTENSION</h3><p class="world-slide-line">The gritty streets of PX raised me. I spent most of my teen years there.</p><p>Hutchison and Jean-Talon, walk-ups and spiral stairs, many languages on one winter block.</p></article></div><p class="world-swipe-hint">Swipe — more Montréal places unlock as their content lands.</p><div id="world-container" class="content-container" hidden aria-hidden="true"></div></div></section>
 
     <section id="trace" class="site-section trace-section door-held" hidden aria-hidden="true" aria-labelledby="trace-heading">
       <div class="section-inner">
@@ -373,11 +373,11 @@
           window.scrollTo({top:Math.max(0,top),behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});
         });
       }
-      var sections=[].slice.call(document.querySelectorAll("main > section")).filter(function(section){return (section.id==="art"||section.id==="escie")&&section.querySelector("h2");});
+      var sections=[].slice.call(document.querySelectorAll("main > section")).filter(function(section){return (section.id==="art"||section.id==="world"||section.id==="escie")&&section.querySelector("h2");});
       sections.forEach(function(section){
         if(section.dataset.accordionReady==="1")return;
         var heading=section.querySelector("h2"),inner=section.querySelector(".section-inner")||section,button=document.createElement("button");
-        var symbols={now:{glyph:"now",meaning:"THE PRESENT",sub:"What is happening now."},art:{glyph:"art",meaning:"CREATION",sub:"Music, images and film."},world:{glyph:"world",meaning:"THE SHARED WORLD",sub:"Places and people around Montréal."},trace:{glyph:"web",meaning:"CONNECTION",sub:"Follow how things connect."},web:{glyph:"web",meaning:"CONNECTION",sub:"Follow how things connect."},archives:{glyph:"archives",meaning:"PRESERVED MEMORY",sub:"What was kept."},investigation:{glyph:"case-files",meaning:"EXAMINATION",sub:"Look into it."}, "glass-eye":{glyph:"aperture",meaning:"PERCEPTION",sub:"Look closer. Bring a finding."},escie:{glyph:"escie",meaning:"IDENTITY",sub:"Who ESCIE is."}};
+        var symbols={now:{glyph:"now",meaning:"THE PRESENT",sub:"What is happening now."},art:{glyph:"art",meaning:"CREATION",sub:"Music, images and film."},world:{glyph:"world",meaning:"THE SHARED WORLD",sub:"Born in Little Italy. Raised in Parc-Extension."},trace:{glyph:"web",meaning:"CONNECTION",sub:"Follow how things connect."},web:{glyph:"web",meaning:"CONNECTION",sub:"Follow how things connect."},archives:{glyph:"archives",meaning:"PRESERVED MEMORY",sub:"What was kept."},investigation:{glyph:"case-files",meaning:"EXAMINATION",sub:"Look into it."}, "glass-eye":{glyph:"aperture",meaning:"PERCEPTION",sub:"Look closer. Bring a finding."},escie:{glyph:"escie",meaning:"IDENTITY",sub:"Who ESCIE is."}};
         var symbol=symbols[section.id]||{glyph:"world",meaning:"THE WORLD"};
         button.type="button";button.className="section-drop-trigger";button.setAttribute("aria-controls",section.id+"-panel");button.setAttribute("aria-expanded","false");button.setAttribute("aria-label","Open "+heading.textContent.trim()+" — "+symbol.meaning);
         button.dataset.section=section.id;button.dataset.symbol=symbol.glyph;button.dataset.symbolMeaning=symbol.meaning;button.innerHTML='<span class="section-drop-heading"><span class="section-drop-title"></span><span class="section-drop-sub">'+(symbol.sub||"")+'</span></span><span class="section-drop-symbol"><svg class="escie-symbol-glyph symbol-'+symbol.glyph+'" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#'+symbol.glyph+'"></use></svg></span><span class="section-drop-state" aria-hidden="true">+</span>';button.querySelector(".section-drop-title").textContent=heading.textContent.trim();heading.hidden=true;
@@ -785,12 +785,12 @@
   <script src="data/public-sections.js" defer></script>
   <script src="data/public-publishing.js" defer></script>
   <script src="data/social.js?v=doors1" defer></script>
-  <script src="data/about.js?v=plain1" defer></script>
+  <script src="data/about.js?v=world1" defer></script>
   <script src="data/projects.js" defer></script>
   <script src="data/music.js" defer></script>
   <script src="data/art.js" defer></script>
   <script src="data/people.js" defer></script>
-  <script src="data/locations.js?v=plain1" defer></script>
+  <script src="data/locations.js?v=world1" defer></script>
   <script src="data/moments.js" defer></script>
   <script src="data/objects.js" defer></script>
   <script src="data/fragments.js" defer></script>
@@ -807,7 +807,7 @@
   <script src="data/glass-eye-participation.js" defer></script>
   <script src="data/symbols.js" defer></script>
   <script src="data/visuals.js" defer></script>
-  <script src="data/nodes.js?v=plain1" defer></script>
+  <script src="data/nodes.js?v=world1" defer></script>
   <script src="data/release-runtime.js" defer></script>
   <script src="data/registry.js?v=routing1" defer></script>
   <script src="data/now.js" defer></script>
@@ -817,10 +817,10 @@
   <script src="data/world-live.js" defer></script>
 
   <!-- Public navigation / language / narration -->
-  <script src="navigation.js?v=hide1" defer></script>
-  <script src="world-engine.js?v=plain1" defer></script>
+  <script src="navigation.js?v=world1" defer></script>
+  <script src="world-engine.js?v=world1" defer></script>
   
-  <script src="language.js?v=hide1" defer></script>
+  <script src="language.js?v=world1" defer></script>
   <script src="share-meta.js?v=share1" defer></script>
   <script src="narration.js" defer></script>
 
@@ -832,8 +832,8 @@
                     <script src="player-node.js?v=retest2" defer></script>
 <script src="video-node.js?v=retest2" defer></script>
 <script src="parent-skull.js?v=retest2" defer></script>
-<script src="app.js?v=plain1" defer></script>
+<script src="app.js?v=world1" defer></script>
 <script src="performance-loader.js?v=perf1" defer></script>
 <script src="realistic-icons.js?v=perf1" defer></script>
-<div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div></body>
+<div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div><script>(function(){var done={};function load(img){var f=img.dataset.placeImg,k=img.dataset.placeKey;if(done[f])return;done[f]=1;var sc=document.createElement("script");sc.src=f;sc.onload=function(){var src=(window.ESCIE_PLACE_IMAGES||{})[k];if(src)img.src=src;};document.head.appendChild(sc);}var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load(e.target);});},{rootMargin:"200px"}):null;document.querySelectorAll("[data-place-img]").forEach(function(img){if(io)io.observe(img);else load(img);});})();</script></body>
 </html>

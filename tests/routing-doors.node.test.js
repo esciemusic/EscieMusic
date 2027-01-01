@@ -47,7 +47,7 @@ test("empty world layers get no door; deeper field hides when empty", () => {
   // WORLD is held: the Index carries no door into it at all, while the
   // layer infra above stays ready in the engine.
   assert.doesNotMatch(read("navigation.js"), /#world-layer=/);
-  assert.match(read("navigation.js"), /id:"world"[^}]*primary:false,public:false/);
+  assert.match(read("navigation.js"), /id:"world"[^}]*primary:false,public:true/);
 });
 
 test("closing the open section returns to the contents list, never zero-visible", () => {
@@ -90,7 +90,7 @@ test("neighbourhoods are not archive records or case files", () => {
 
 test("changed chain is cache-busted", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=hide1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=hide1", "world-engine.js?v=plain1", "language.js?v=hide1", "entry-globe.js?v=doors1", "app.js?v=plain1"]) {
+  for (const asset of ["entry-globe.css?v=world1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=world1", "world-engine.js?v=world1", "language.js?v=world1", "entry-globe.js?v=doors1", "app.js?v=world1"]) {
     assert.ok(index.includes(asset), asset + " must be cache-busted");
   }
 });
