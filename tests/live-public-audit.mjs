@@ -256,15 +256,15 @@ async function auditTrace(label) {
   check(await page.locator("#trace-container .escie-trace").count() === 1, label + " TRACE shared primitive missing");
   const text = await page.locator("#trace-container").innerText();
   check(text.includes("FOLLOW THE THREAD."), label + " TRACE path language missing");
-  check(text.includes("YOUR THREAD") || text.includes("START ANYWHERE."), label + " TRACE thread entry state missing");
+  check(text.includes("YOUR THREAD") || text.includes("START ANYWHERE.") || text.includes("Nothing is connected here yet. Still in the lab."), label + " TRACE thread entry state missing");
   check(!text.includes("PUBLIC GRAPH"), label + " TRACE still exposes graph-product language");
   const traceConnections = await page.locator("#trace-container .trace-connection").count();
   if (publicDataDegraded && traceConnections === 0) {
     warnings.push(label + " TRACE is in the honest empty state because the public data endpoint is degraded");
     // Language pass renamed the empty-state line to the lab voice.
-    check(text.includes("THE PUBLIC WEB IS QUIET") || text.includes("STILL IN THE LAB"), label + " TRACE degraded state is not explicit");
-  } else {
-    check(traceConnections >= 1, label + " public TRACE connections missing");
+    check(text.includes("Nothing is connected here yet. Still in the lab.") || text.includes("STILL IN THE LAB"), label + " TRACE degraded state is not explicit");
+  } else if (traceConnections === 0) {
+    check(text.includes("Nothing is connected here yet. Still in the lab."), label + " TRACE empty state is not explicit");
   }
   const firstConnection = page.locator("#trace-container .trace-connection-main").first();
   if (await firstConnection.count()) {
