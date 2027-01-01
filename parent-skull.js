@@ -6,9 +6,9 @@
    one uniform scale, true aspect) revealing the two children
    above it, video top-left and audio top-right;
    tap a child and it expands as before; minimize/close returns to
-   the open pair; tap the parent again, tap outside, press Escape,
-   or leave it alone and they go back inside. Drag the parent to
-   move the whole family. */
+   the open pair; tap the parent again, tap outside, or press Escape
+   and they go back inside. They never fold on a timer. Drag the
+   parent to move the whole family. */
 (function(){
 "use strict";
 function build(){
@@ -34,11 +34,11 @@ function build(){
     CSS places the children from these two variables. */
  var KEY="escie-parent-skull-pos-v2",pos=null,open=false,preOpenPos=null,draggedOpen=false;
  try{pos=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}
- /* Grown parent is 4.6x from its bottom-right corner (~202x221)
-    with the 68px children above its top corners, so while open
-    the family needs room up (children clear the crown) and to
-    the left (video at the top-left corner stays on screen). */
- function clamp(x,y){var minX=open?166:58,minY=open?252:72;return{
+ /* Grown parent is 3.8x from its bottom-right corner (~167x182)
+    with the 62px children above its top corners, so while open
+    the family needs room up (children clear the crown and the
+    top bar) and to the left (video stays on screen). */
+ function clamp(x,y){var minX=open?134:58,minY=open?276:72;return{
   x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-52)),
   y:Math.min(Math.max(minY,y),Math.max(minY,window.innerHeight-76))};}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")
@@ -48,7 +48,6 @@ function build(){
   document.documentElement.style.setProperty("--skull-parent-y",c.y+"px");}
  place();
  window.addEventListener("resize",place);
- var closeTimer=null;
  function expanded(){return !audio.classList.contains("closed")||video.classList.contains("expanded");}
  function syncInert(){
   [audio,video].forEach(function(n){
@@ -56,10 +55,6 @@ function build(){
    if("inert" in n)n.inert=hide;
    if(hide)n.setAttribute("aria-hidden","true");else n.removeAttribute("aria-hidden");
   });
- }
- function armAutoClose(){
-  clearTimeout(closeTimer);
-  if(open)closeTimer=setTimeout(function(){if(!expanded())setOpen(false);},6000);
  }
  function setOpen(on){
   if(on&&!open){preOpenPos={x:pos.x,y:pos.y};draggedOpen=false;}
@@ -69,7 +64,7 @@ function build(){
   document.body.classList.toggle("parent-skull-open",on);
   el.setAttribute("aria-expanded",on?"true":"false");
   el.setAttribute("aria-label",on?"Hide audio and video players":"Open audio and video players");
-  syncInert();armAutoClose();
+  syncInert();
  }
  setOpen(false);
  /* Child expands: family folds away. Child collapses back: the
@@ -117,7 +112,7 @@ function build(){
  });
  document.addEventListener("pointerdown",function(e){
   if(!open||expanded())return;
-  if(e.target.closest(".parent-skull,.player-node,.video-node")){armAutoClose();return;}
+  if(e.target.closest(".parent-skull,.player-node,.video-node"))return;
   setOpen(false);
  },true);
  document.addEventListener("keydown",function(e){

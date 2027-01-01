@@ -47,9 +47,9 @@
     "sameAs": ["https://www.instagram.com/officialescie","https://audiomack.com/esciemgmt","https://soundcloud.com/escie-232784638"]
   }
   </script>
-  <link rel="preload" as="script" href="world-engine.js?v=doors1">
-  <link rel="preload" as="script" href="language.js?v=uxfix1">
-  <link rel="preload" as="script" href="app.js?v=drop1">
+  <link rel="preload" as="script" href="world-engine.js?v=browserfix1">
+  <link rel="preload" as="script" href="language.js?v=browserfix1">
+  <link rel="preload" as="script" href="app.js?v=browserfix1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Orbitron:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -65,7 +65,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="aesthetic.css?v=tabs1">
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="entry-globe.css?v=doors1">
+  <link rel="stylesheet" href="entry-globe.css?v=browserfix1">
   <link rel="stylesheet" href="atmosphere.css?v=heroicons1">
   <link rel="stylesheet" href="ui-primitives.css">
   <link rel="preload" as="style" href="trace.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="trace.css"></noscript>
@@ -73,7 +73,7 @@
   <link rel="preload" as="style" href="page-rhythm.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="page-rhythm.css"></noscript>
   <link rel="stylesheet" href="hero-polish.css?v=doors1">
   <link rel="preload" as="style" href="glass-eye-polish.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="glass-eye-polish.css"></noscript>
-  <link rel="stylesheet" href="visual-language-reset.css?v=drop1">
+  <link rel="stylesheet" href="visual-language-reset.css?v=browserfix1">
   <link rel="stylesheet" href="accessibility-performance.css?v=a11y1">
 <link rel="preload" as="style" href="chess.css?v=slab22" onload="this.onload=null;this.rel='stylesheet'">
 </head>
@@ -363,6 +363,16 @@
     initPreferences();
     try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(error){}
     function initSectionAccordion(){
+      var suppressAccordionScroll=false;
+      function scrollSectionIntoPlace(section){
+        if(!section||suppressAccordionScroll)return;
+        window.requestAnimationFrame(function(){
+          var header=document.querySelector(".site-header");
+          var offset=(header?header.getBoundingClientRect().height:0)+12;
+          var top=section.getBoundingClientRect().top+window.pageYOffset-offset;
+          window.scrollTo({top:Math.max(0,top),behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});
+        });
+      }
       var sections=[].slice.call(document.querySelectorAll("main > section")).filter(function(section){return section.id!=="entry"&&section.querySelector("h2");});
       sections.forEach(function(section){
         if(section.dataset.accordionReady==="1")return;
@@ -389,7 +399,7 @@
             }
           });
         }
-        button.addEventListener("click",function(){setOpen(!section.classList.contains("section-open"));});
+        button.addEventListener("click",function(){setOpen(!section.classList.contains("section-open"));scrollSectionIntoPlace(section);});
       });
       function openDeeperIfNeeded(target){
         if(!target)return;
@@ -407,7 +417,9 @@
         openDeeperIfNeeded(target);
         var button=target.querySelector(".section-drop-trigger");
         if(button&&!target.classList.contains("section-open")){
+          suppressAccordionScroll=!shouldScroll;
           button.click();
+          suppressAccordionScroll=false;
         }else if(shouldScroll&&target.classList.contains("section-open")){
           window.requestAnimationFrame(function(){
             var header=document.querySelector(".site-header");
@@ -417,14 +429,18 @@
           });
         }
       }
-      window.ESCIE_SECTION_ACCORDION={open:function(id){
+      window.ESCIE_SECTION_ACCORDION={open:function(id,shouldScroll){
         var raw=String(id||"").replace(/^#/,"");
         var router=window.ESCIE_UI_ROUTER;
         var resolved=router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw;
         var target=document.getElementById(resolved);
         openDeeperIfNeeded(target);
         var button=target&&target.querySelector(".section-drop-trigger");
-        if(button&&!target.classList.contains("section-open"))button.click();
+        if(button&&!target.classList.contains("section-open")){
+          suppressAccordionScroll=shouldScroll===false;
+          button.click();
+          suppressAccordionScroll=false;
+        }else if(shouldScroll&&target){scrollSectionIntoPlace(target);}
       }};
       var nav=document.getElementById("main-navigation");
       if(nav&&!nav.dataset.accordionLinksReady){nav.dataset.accordionLinksReady="1";nav.addEventListener("click",function(event){var link=event.target.closest("a[href^='#']");if(!link)return;var raw=link.getAttribute("href").slice(1),router=window.ESCIE_UI_ROUTER,resolved=router&&typeof router.resolve==="function"?(router.resolve(raw)||raw):raw,target=document.getElementById(resolved);if(!target)return;openDeeperIfNeeded(target);var b=target.querySelector(".section-drop-trigger");if(b){event.preventDefault();var wasOpen=target.classList.contains("section-open");if(!wasOpen)b.click();history.pushState(null,"",link.getAttribute("href"));window.dispatchEvent(new Event("hashchange"));window.requestAnimationFrame(function(){var header=document.querySelector(".site-header");var offset=(header?header.getBoundingClientRect().height:0)+12;var top=target.getBoundingClientRect().top+window.pageYOffset-offset;window.scrollTo({top:Math.max(0,top),behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});});}});}
@@ -802,9 +818,9 @@
 
   <!-- Public navigation / language / narration -->
   <script src="navigation.js?v=doors1" defer></script>
-  <script src="world-engine.js?v=doors1" defer></script>
+  <script src="world-engine.js?v=browserfix1" defer></script>
   
-  <script src="language.js?v=uxfix1" defer></script>
+  <script src="language.js?v=browserfix1" defer></script>
   <script src="share-meta.js?v=share1" defer></script>
   <script src="narration.js" defer></script>
 
@@ -815,8 +831,8 @@
                     <script src="drop-projection.js?v=drop1" defer></script>
                     <script src="player-node.js?v=drop1" defer></script>
 <script src="video-node.js?v=drop1" defer></script>
-<script src="parent-skull.js?v=uxfix1" defer></script>
-<script src="app.js?v=drop1" defer></script>
+<script src="parent-skull.js?v=browserfix1" defer></script>
+<script src="app.js?v=browserfix1" defer></script>
 <script src="performance-loader.js?v=perf1" defer></script>
 <script src="realistic-icons.js?v=perf1" defer></script>
 <div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div></body>

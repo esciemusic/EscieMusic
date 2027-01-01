@@ -930,7 +930,8 @@
     const visible = projects.filter(isPublic);
 
     if (!visible.length) {
-      renderEmpty(container, filteredWork.length ? "THE WORK IS BEING PREPARED." : "NO PUBLIC WORK MATCHES THIS TRACE.", filteredWork.length ? "work-quiet" : "filter-quiet");
+      renderEmpty(container, "STILL IN THE LAB.", "work-quiet");
+      container.innerHTML += followDoorMarkup();
       return;
     }
 
@@ -1056,7 +1057,7 @@
 
     const recordResults=visibleRecords.filter(r=>!state.record||recordId(r)===state.record).slice(0,10).map(r=>{
       const links=all.filter(link=>link.from===recordId(r)||link.to===recordId(r));
-      return '<button type="button" class="trace-record-result" data-record-id="'+escapeHTML(recordId(r))+'"><strong>'+escapeHTML(recordTitle(r))+'</strong><span>'+escapeHTML(r.type||"record")+' · '+(links.length?links.length+" CONNECTION"+(links.length===1?"":"S"):"NO CONNECTIONS YET")+'</span></button>';
+      return '<button type="button" class="trace-record-result" data-record-id="'+escapeHTML(recordId(r))+'"><strong>'+escapeHTML(recordTitle(r))+'</strong><span>'+escapeHTML(r.type||"record")+' · '+(links.length?"Connected.":"Not connected yet.")+'</span></button>';
     }).join("");
 
     const trailIds=Array.isArray(ESCIE_RUNTIME.traceTrail)?ESCIE_RUNTIME.traceTrail:[];
@@ -1077,7 +1078,7 @@
         }).join("")+'</div></div>'
       : "";
     const networkMap=selected
-      ? '<div class="trace-thread-map"><div class="trace-thread-map-head"><div><span class="eyebrow">THREAD MAP</span><h4>'+escapeHTML(recordTitle(selected))+'</h4></div><span>'+selectedLinks.length+' DIRECT '+(selectedLinks.length===1?"CONNECTION":"CONNECTIONS")+'</span></div>'+
+      ? '<div class="trace-thread-map"><div class="trace-thread-map-head"><div><span class="eyebrow">THREAD MAP</span><h4>'+escapeHTML(recordTitle(selected))+'</h4></div><span>'+(selectedLinks.length?"Connected.":"Not connected yet.")+'</span></div>'+
         '<div class="trace-hub-summary"><span>CONNECTED BY</span><strong>'+escapeHTML(selectedConnectionTypes.join(" · ")||"PUBLIC RELATIONSHIPS")+'</strong></div>'+
         '<div class="trace-thread-map-grid">'+
         '<button type="button" class="trace-thread-node trace-thread-node-current" data-record-id="'+escapeHTML(recordId(selected))+'"><strong>'+escapeHTML(recordTitle(selected))+'</strong><small>STARTING NODE</small></button>'+
@@ -1122,6 +1123,14 @@
     const clear=state.search||state.record||state.type
       ? '<button type="button" class="trace-filter-clear" data-trace-filter-clear>CLEAR THREAD</button>' : "";
 
+    if (!all.length) {
+      container.innerHTML =
+        '<div class="trace-experience escie-trace trace-identity-field" data-trace-identity="montreal-signal">'+motifMarkup("trace")+
+        '<div class="trace-experience-head"><p class="eyebrow">TRACE</p><h3>FOLLOW THE THREAD.</h3><p>Nothing is connected here yet. Still in the lab.</p></div>'+
+        '<div class="trace-empty-state"><p>A finding can enter through Glass Eye and become a thread only after it earns a place in the record.</p><button type="button" class="trace-participate-link" data-trace-participate>BRING A FINDING THROUGH GLASS EYE</button></div>'+
+        '</div>';
+      return;
+    }
     container.innerHTML=
       '<div class="trace-experience escie-trace trace-identity-field" data-trace-identity="montreal-signal">'+motifMarkup("trace")+
       '<div class="trace-signal-grid" aria-hidden="true"></div><div class="trace-montreal-trace" aria-hidden="true">MONTRÉAL / SIGNAL FIELD / HERE</div>'+
@@ -1129,12 +1138,12 @@
       '<div class="trace-discovery-tools">'+
         '<label>FIND A THREAD<input type="search" data-trace-search value="'+escapeHTML(state.search||"")+'" placeholder="People, places, moments, fragments…"></label>'+
         '<div class="trace-discovery-selects"><label>START HERE<select data-trace-filter="record"><option value="">ANY CONNECTED NODE</option>'+nodeOptions+'</select></label><label>CONNECTION<select data-trace-filter="type"><option value="">ALL CONNECTIONS</option>'+typeOptions+'</select></label></div>'+
-        '<div class="trace-discovery-actions"><p class="trace-discovery-count">'+escapeHTML(String(relationships.length))+' CONNECTION'+(relationships.length===1?"":"S")+' · '+escapeHTML(String(connectedIds.size))+' NODES</p>'+clear+'</div>'+
+        '<div class="trace-discovery-actions">'+clear+'</div>'+
       '</div>'+
       '<div class="trace-record-results">'+recordResults+'</div>'+
       trailMarkup+
       networkMap+
-      (list?'<div class="trace-connection-field"><div class="trace-field-label"><span>PUBLIC CONNECTIONS</span><span>'+relationships.length+'</span></div>'+list+'</div>':'<div class="trace-empty-state"><p class="eyebrow">THE PUBLIC WEB IS QUIET</p><h3>NO PUBLIC THREADS HAVE BEEN ESTABLISHED HERE YET.</h3><p>The system stays honest when a connection does not exist. Public findings can enter through Glass Eye and become a thread only after they earn a place in the record.</p><button type="button" class="trace-participate-link" data-trace-participate>BRING A FINDING THROUGH GLASS EYE</button></div>')+
+      (list?'<div class="trace-connection-field"><div class="trace-field-label"><span>PUBLIC CONNECTIONS</span></div>'+list+'</div>':'<div class="trace-empty-state"><p>Nothing is connected here yet. Still in the lab.</p><button type="button" class="trace-participate-link" data-trace-participate>BRING A FINDING THROUGH GLASS EYE</button></div>')+
       '<p class="trace-governing-principle">EVERYTHING CAN CONNECT. NOTHING CONNECTS WITHOUT A REASON.</p>'+
       '</div>';
   }
