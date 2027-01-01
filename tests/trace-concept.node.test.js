@@ -7,7 +7,7 @@ const read=name=>fs.readFileSync(path.join(root,name),"utf8");
 const index=read("index.html");
 const app=read("app.js");
 
-assert.match(index,/id="trace" class="site-section trace-section"/);
+assert.match(index,/id="trace" class="site-section trace-section door-held" hidden aria-hidden="true"/,"TRACE held hidden, section infra preserved");
 assert.match(index,/trace\.css/,"TRACE must have a dedicated presentation layer");
 assert.match(app,/trace-experience[^"]*escie-trace/,"TRACE must use the shared ESCIE trace primitive");
 assert.match(app,/YOUR THREAD/,"TRACE must frame visitor movement as a thread");

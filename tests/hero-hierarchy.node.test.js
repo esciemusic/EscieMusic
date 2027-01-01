@@ -10,7 +10,7 @@ assert(index.includes('href="hero-polish.css?v=doors1"'), "index must load the c
 assert(css.includes(".entry-section .entry-inner h1"), "hero identity must have an explicit hierarchy rule");
 assert(css.includes(".entry-section .hero-tagline"), "hero tagline must have an explicit hierarchy rule");
 assert(css.includes(".entry-section .hero-location"), "hero location must have an explicit hierarchy rule");
-assert(css.includes(".entry-section .entry-world-globe"), "globe must remain the primary spatial visual");
+assert(css.includes(".entry-section .entry-world-globe"), "held globe infra must keep its hero hierarchy rule");
 assert(!index.includes("hero-symbol-door"), "competing hero verb doors removed");
 assert(css.includes("min-height:44px"), "hero doors must preserve reachable touch targets");
 assert(css.includes("prefers-reduced-motion"), "hero polish must respect reduced motion");
@@ -27,7 +27,8 @@ assert(css.includes("object-position:57% bottom"), "skyline crop must hold downt
 assert(css.includes("#000 38%") && css.includes("#000 66%") && css.includes("#000 14%"), "skyline mask must melt top/bottom/sides (38/66/14)");
 assert(css.includes("mask-composite:intersect"), "skyline mask must intersect vertical and side fades");
 assert(css.includes(".entry-section .hero-skyline-map{width:min(100%,1040px);max-width:100%}"), "skyline map must not overflow its padded container");
-assert(index.includes('class="hero-skyline-link" href="#world-node=world-montreal" aria-label="Explore Montréal"'), "full skyline band must tap through to Montréal");
+assert(index.includes('class="hero-skyline-link" href="#art" aria-label="Explore Montréal"'), "full skyline band must tap through to ART while WORLD is held");
+assert(index.includes('class="entry-world-globe" hidden aria-hidden="true"'), "globe held hidden with the WORLD");
 assert(index.indexOf("hero-skyline-map") < index.indexOf("hero-fates"), "skyline band sits above the Fate tabs");
 assert(index.indexOf("hero-fates") < index.indexOf('id="entry-social"'), "Fate tabs sit above the icons-only social row");
 
@@ -56,7 +57,7 @@ assert(loader.includes('load("assets/fates/hero-fates.js?v=fates1")'), "Fate pay
 assert(!index.includes("hero-fates.js"), "Fate payload must not block first paint from index");
 
 // Cache-bust chain + translations for the new hero copy.
-assert(index.includes('src="language.js?v=plain1"'), "language.js cache-busted with the hero chain");
+assert(index.includes('src="language.js?v=hide1"'), "language.js cache-busted with the hero chain");
 assert(index.includes('src="performance-loader.js?v=perf1"'), "performance-loader cache-busted with the hero chain");
 assert(index.includes('src="skyline-atmosphere.js?v=perf1"'), "skyline atmosphere cache-busted with the hero chain");
 for (const copy of ['"WATCH":"REGARDER"', '"BOOKING":"RÉSERVER"', '"WATCH":"MIRAR"', '"BOOKING":"RESERVAR"',

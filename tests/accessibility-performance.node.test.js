@@ -17,9 +17,14 @@ assert(visuals.includes('loading="lazy"'),"visual media must remain lazy loaded"
 assert(!index.includes('aria-hidden="false"'),"focusable links must not carry redundant aria-hidden=false");
 assert(index.includes('data-language="fr" lang="fr"') && index.includes('data-language="es" lang="es"') && index.includes('data-language="en" lang="en"'),"language options must declare their language for assistive tech");
 assert((index.match(/data-skyline-layer="(?:night|dusk|day)" alt="" aria-hidden="true" decoding="async"/g)||[]).length===3,"hero skyline layers must decode asynchronously");
-for(const labelled of ["hero-skyline-map","entry-world-globe","record-filters","art-carousel","footer-social"]){
+for(const labelled of ["hero-skyline-map","record-filters","art-carousel","footer-social"]){
   assert(new RegExp('class="[^"]*'+labelled+'[^"]*" role="group" aria-label=').test(index),labelled+" label must sit on a group role, not a generic div");
 }
+// WORLD is held: the globe stays in the DOM as infra but hidden from
+// sight, assistive tech and the tab order, and its grid display must
+// not override [hidden].
+assert(/class="entry-world-globe" hidden aria-hidden="true" role="group" aria-label="The World"/.test(index),"held globe must stay hidden with its group label intact");
+assert(fs.readFileSync(path.join(root,"entry-globe.css"),"utf8").includes(".entry-world-globe[hidden]{display:none!important}"),"held globe grid display must not override [hidden]");
 
 // Unknown paths must land on a branded, accessible doorway back home, and
 // must never become an indexable surface of their own.
@@ -60,7 +65,7 @@ for(const sel of [".glass-submit",".world-trace-back",".merch-filter",".section-
 }
 assert(/min-height:44px/.test(reset),"tap-target floor must be 44px");
 assert(globeJs.includes("el.tabIndex=visible?0:-1")&&globeJs.includes('el.style.pointerEvents=visible?"auto":"none"'),"globe back-side points must leave the tab order and tap path");
-assert(/\.entry-globe-enter\{[^}]*pointer-events:auto/.test(globeCss)&&!/\.entry-globe-enter\{[^}]*pointer-events:none/.test(globeCss),"globe centre link must take the tap into THE WORLD");
+assert(/\.entry-globe-enter\{[^}]*pointer-events:auto/.test(globeCss)&&!/\.entry-globe-enter\{[^}]*pointer-events:none/.test(globeCss),"held globe centre link infra must stay tap-ready for when WORLD returns");
 assert(!/\.hero-path\{[^}]*font-size:10px/.test(reset),"hero paths must not render Pirata at 10px");
 assert(reset.includes(".hero-path")&&/font-size:18px/.test(reset),"Pirata floor is 18px");
 for(const css of [style,aesthetic,reset,atmosphere,header,globeCss,typography]){

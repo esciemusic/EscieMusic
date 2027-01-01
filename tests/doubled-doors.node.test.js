@@ -10,14 +10,30 @@ const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 test("hero has Fates, skyline and icons only", () => {
   const index = read("index.html");
   assert.doesNotMatch(index, /hero-symbol-door/);
-  assert.match(index, /class="hero-skyline-link" href="#world-node=world-montreal"/);
+  // WORLD is held, so the visible skyline and scroll cue land on ART,
+  // never on a held room; the globe infra stays hidden in the hero.
+  assert.match(index, /class="hero-skyline-link" href="#art"/);
+  assert.doesNotMatch(index, /href="#world-node=/);
   assert.match(index, /<p id="entry-location" class="hero-location">/);
-  assert.match(index, /class="hero-scroll-cue" href="#world"/);
+  assert.match(index, /class="hero-scroll-cue" href="#art" aria-label="Scroll to ART"/);
+  assert.match(index, /class="entry-world-globe" hidden aria-hidden="true"/);
   assert.match(index, /id="hero-now-node"[^>]*hidden/);
+  // WORDS and PROJECTS are held: tabs and slides hidden, the carousel
+  // only cycles the visible MUSIC/VISUAL pair, and tab display must
+  // not override [hidden].
+  for (const held of ["words", "projects"]) {
+    assert.match(index, new RegExp('id="art-tab-' + held + '"[^>]*hidden aria-hidden="true"'), held + " tab held");
+    assert.match(index, new RegExp('id="art-slide-' + held + '"[^>]*hidden aria-hidden="true"'), held + " slide held");
+  }
+  assert.match(index, /art-carousel-slide"\)\)\.filter\(function\(slide\)\{return slide\.getAttribute\("aria-hidden"\)!=="true";\}\)/);
+  assert.match(index, /art-carousel-tab"\)\)\.filter\(function\(tab\)\{return tab\.getAttribute\("aria-hidden"\)!=="true";\}\)/);
+  assert.match(index, /#art\/\(music\|visual\)\$/);
+  assert.match(read("style.css"), /\.art-carousel-tab\[hidden\]\{display:none;\}/);
 });
 
-test("globe medallions point at populated rooms with visible labels", () => {
+test("held globe medallions keep their room routes as infra", () => {
   const index = read("index.html");
+  assert.match(index, /class="entry-world-globe" hidden aria-hidden="true"/);
   for (const href of ['href="#world-layer=places"', 'href="#trace"', 'href="#art"', 'href="#glass-eye"']) {
     assert.ok(index.includes(href), href);
   }
@@ -28,7 +44,7 @@ test("globe medallions point at populated rooms with visible labels", () => {
 test("held rooms stay Index-only until a first record", () => {
   const index = read("index.html");
   const app = read("app.js");
-  for (const id of ["now", "archives", "investigation"]) {
+  for (const id of ["now", "world", "trace", "archives", "investigation", "glass-eye"]) {
     assert.match(index, new RegExp('id="' + id + '" class="[^"]*door-held"'));
   }
   assert.match(app, /classList\.toggle\("door-held", !active\)/);
@@ -78,8 +94,8 @@ test("404 and unknown hash offer a way home and booking", () => {
 
 test("changed loading chain carries the doors1 marker", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=retest2", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
-    "navigation.js?v=plain1", "world-engine.js?v=plain1", "language.js?v=plain1",
+  for (const asset of ["entry-globe.css?v=hide1", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
+    "navigation.js?v=hide1", "world-engine.js?v=plain1", "language.js?v=hide1",
     "entry-globe.js?v=doors1", "app.js?v=plain1"]) {
     assert.ok(index.includes(asset), asset);
   }

@@ -8,7 +8,15 @@ const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 test("every section is labelled by its heading and has a lede or threshold",()=>{
   const html=read("index.html");
   for(const id of ["entry","now","art","world","trace","archives","investigation","glass-eye","escie"]){
-    assert.match(html,new RegExp(`<section id="${id}" class="[^"]*" aria-labelledby="${id==="investigation"?"investigation":id}-heading"`),id);
+    assert.match(html,new RegExp(`<section id="${id}" class="[^"]*"[^>]*aria-labelledby="${id}-heading"`),id);
+  }
+  // Empty surfaces are held hidden until they have something to show;
+  // their sections, headings and ledes stay as infra.
+  for(const id of ["world","trace","archives","investigation","glass-eye"]){
+    assert.match(html,new RegExp(`<section id="${id}" class="[^"]*door-held" hidden aria-hidden="true"`),id+" must stay held hidden");
+  }
+  for(const id of ["entry","art","escie"]){
+    assert.doesNotMatch(html,new RegExp(`<section id="${id}"[^>]*\\bhidden\\b`),id+" must stay visible");
   }
   assert.match(html,/Montréal places in the music\. Start in Parc-Extension/);
 });
