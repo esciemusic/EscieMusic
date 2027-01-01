@@ -1,6 +1,6 @@
 const ESCIE_NAVIGATION=[
 {id:"home",label:"HOME",target:"#entry",primary:true,order:1,symbol:"escie",symbolMeaning:"Home",symbolPurpose:"Return to the surface"},
-{id:"world",label:"THE WORLD",target:"#world",primary:false,public:false,order:2,symbol:"world",symbolMeaning:"The shared world",symbolPurpose:"Enter the World"},
+{id:"world",label:"THE WORLD",target:"#world",primary:false,public:true,order:2,symbol:"world",symbolMeaning:"The shared world",symbolPurpose:"Enter the World"},
 {id:"trace",label:"TRACE",target:"#trace",primary:false,public:false,order:3,symbol:"web",symbolMeaning:"Connections",symbolPurpose:"Follow the thread"}
 ];
 
@@ -37,6 +37,7 @@ if(typeof module!=="undefined"&&module.exports){
  * into a conventional menu.
  */
 const ESCIE_INDEX=[
+  {id:"world",label:"THE WORLD",description:"Born in Little Italy. Raised in Parc-Extension.",entries:[{label:"THE WORLD",target:"#world",description:"Born in Little Italy. Raised in Parc-Extension.",symbol:"world"}]},
   {
     id:"art",
     label:"ART",

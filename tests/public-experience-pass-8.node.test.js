@@ -38,6 +38,6 @@ test("Public Experience Pass 8 keeps HOME primary with WORLD and TRACE held",()=
   const nav=read("navigation.js");
   assert.match(nav,/order:\["home"\]/);
   assert.match(nav,/id:"home".*primary:true.*order:1/);
-  assert.match(nav,/id:"world".*primary:false,public:false.*order:2/);
+  assert.match(nav,/id:"world".*primary:false,public:true.*order:2/);
   assert.match(nav,/id:"trace".*primary:false,public:false.*order:3/);
 });

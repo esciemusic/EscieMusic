@@ -2770,3 +2770,12 @@ body.inspector-open{overflow:hidden}
 .nested-drop-index .escie-arrow,.index-map-arrow .escie-arrow{width:28px;height:28px}
 .world-go-back .escie-arrow,.world-home-return .escie-arrow,.world-object-return .escie-arrow{width:28px;height:28px;margin-right:.35rem}
 @media(prefers-reduced-motion:reduce){.escie-arrow{transition:none}}
+
+/* WORLD carousel unlock */
+.world-carousel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem 0 1rem;-webkit-overflow-scrolling:touch}
+.world-slide{flex:0 0 86%;scroll-snap-align:start;background:#0b1020;color:#f3ead8;border:1px solid #c9a22755;border-radius:18px;overflow:hidden}
+.world-slide img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#111}
+.world-slide h3,.world-slide p{margin:.6rem 1rem}
+.world-slide-line{font-size:1.25rem;line-height:1.35;color:#e8c766}
+.world-slide-kicker{letter-spacing:.18em;font-size:.75rem;color:#9db4ff}
+.world-swipe-hint{opacity:.75}
