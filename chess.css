@@ -276,3 +276,22 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-board .chess-piece-wrap.piece-b .chess-piece-img{height:calc(var(--chess-sq)*1.3)!important}
 .chess-board .chess-piece-wrap.piece-q .chess-piece-img{height:calc(var(--chess-sq)*1.42)!important}
 .chess-board .chess-piece-wrap.piece-k .chess-piece-img{height:calc(var(--chess-sq)*1.52)!important}
+/* slab21 piece sizes: v6 hierarchy — gods are tall statues, pawns small bullets.
+   Perspective row scale: far ranks smaller, near ranks larger, like v6 preview. */
+.chess-slab{margin-top:min(9vw,52px)}
+.chess-board .chess-sq{--row:1}
+.chess-board .chess-sq:nth-child(-n+8){--row:.80}
+.chess-board .chess-sq:nth-child(n+9):nth-child(-n+16){--row:.86}
+.chess-board .chess-sq:nth-child(n+17):nth-child(-n+24){--row:.92}
+.chess-board .chess-sq:nth-child(n+25):nth-child(-n+32){--row:.97}
+.chess-board .chess-sq:nth-child(n+33):nth-child(-n+40){--row:1.02}
+.chess-board .chess-sq:nth-child(n+41):nth-child(-n+48){--row:1.07}
+.chess-board .chess-sq:nth-child(n+49):nth-child(-n+56){--row:1.12}
+.chess-board .chess-sq:nth-child(n+57){--row:1.18}
+.chess-board .chess-piece-wrap.piece-p{--h:.74}
+.chess-board .chess-piece-wrap.piece-n{--h:1.72}
+.chess-board .chess-piece-wrap.piece-r{--h:1.78}
+.chess-board .chess-piece-wrap.piece-b{--h:1.92}
+.chess-board .chess-piece-wrap.piece-q{--h:2.05}
+.chess-board .chess-piece-wrap.piece-k{--h:2.18}
+.chess-board .chess-piece-wrap .chess-piece-img{height:calc(var(--chess-sq)*var(--h)*var(--row))!important;max-width:96%!important}
