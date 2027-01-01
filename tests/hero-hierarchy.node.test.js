@@ -27,7 +27,7 @@ assert(css.includes("object-position:57% bottom"), "skyline crop must hold downt
 assert(css.includes("#000 38%") && css.includes("#000 66%") && css.includes("#000 14%"), "skyline mask must melt top/bottom/sides (38/66/14)");
 assert(css.includes("mask-composite:intersect"), "skyline mask must intersect vertical and side fades");
 assert(css.includes(".entry-section .hero-skyline-map{width:min(100%,1040px);max-width:100%}"), "skyline map must not overflow its padded container");
-assert(index.includes('class="hero-skyline-link" href="#art" aria-label="Explore Montréal"'), "full skyline band must tap through to ART while WORLD is held");
+assert(index.includes('class="hero-skyline-link" href="#escie" aria-label="ESCIE — Montréal"'), "full skyline band must tap through to ART while WORLD is held");
 assert(index.includes('class="entry-world-globe" hidden aria-hidden="true"'), "globe held hidden with the WORLD");
 assert(index.indexOf("hero-skyline-map") < index.indexOf("hero-fates"), "skyline band sits above the Fate tabs");
 assert(index.indexOf("hero-fates") < index.indexOf('id="entry-social"'), "Fate tabs sit above the icons-only social row");

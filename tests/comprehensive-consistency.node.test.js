@@ -55,7 +55,7 @@ test("hero external links are icons only, labels stay at the bottom",()=>{
   }
   // changed assets cache-busted so phones do not reuse labelled row code
   assert.match(html,/app\.js\?v=world1/);
-  assert.match(html,/visual-language-reset\.css\?v=fix6/);
+  assert.match(html,/visual-language-reset\.css\?v=fix7/);
 });
 
 test("art carousel controls are real buttons",()=>{
