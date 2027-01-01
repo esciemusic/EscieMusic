@@ -930,7 +930,7 @@ test("A-Z Pass 3 THE WEB connection expansion stays local and links back into pu
 
 test("A-Z Pass 3 TRACE empty state preserves the Glass Eye participation doorway",()=>{
   const app=read("app.js");
-  assert.match(app,/THE PUBLIC WEB IS QUIET/);
+  assert.match(app,/Nothing is connected here yet\. Still in the lab\./);
   assert.match(app,/data-trace-participate/);
   assert.match(app,/const glass=byId\("glass-eye"\)/);
 });

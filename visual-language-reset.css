@@ -834,3 +834,63 @@ body.parent-skull-open .parent-skull-hint{opacity:0}
 .video-node.has-drop .video-title{background:rgba(2,3,10,.78);padding:6px 8px 10px}
 .drop-panel{background:rgba(2,3,10,.88);padding:10px 8px;box-shadow:0 0 0 1px rgba(240,195,92,.35)}
 .player-node.has-drop .player-tracks{background:rgba(2,3,10,.72)}
+
+/* Browser fixes (2026-12-31): place-keeping, skull family, index,
+   top bar, and the LISTEN/WATCH payoff in the first viewport. */
+/* Fixed top bar never sits on a section heading after a jump. */
+html{scroll-padding-top:82px}
+main>.site-section,.chess-section{scroll-margin-top:82px}
+@media(max-width:700px){
+  html{scroll-padding-top:72px}
+  main>.site-section,.chess-section{scroll-margin-top:72px}
+  .site-header{background:rgba(5,5,5,.96)!important}
+  html[data-theme="light"] .site-header{background:rgba(240,237,228,.96)!important}
+}
+/* Index children stay hidden until their parent is opened.
+   The grid display on .index-map-links was overriding [hidden]. */
+.index-map-links[hidden],.index-map-description[hidden]{display:none!important}
+.index-navigation{z-index:300}
+/* Skull family: below the top bar and index, never over CASE FILES,
+   smaller grown parent, clear hint pill that leaves when open. */
+.parent-skull{z-index:95}
+body.parent-skull-open .player-node.closed,
+body.parent-skull-open .video-node.closed{z-index:96}
+body.parent-skull-open .parent-skull{transform:scale(3.8)}
+body.parent-skull-open .player-node.closed,
+body.parent-skull-open .video-node.closed{width:62px}
+body.parent-skull-open .player-node.closed .player-skull-btn{height:68px}
+body:has(.parent-skull) .video-node.closed{
+  left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 129px)!important;
+  top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 206px)!important}
+body:has(.parent-skull) .player-node.closed{
+  left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 13px)!important;
+  top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 206px)!important}
+body.parent-skull-open .player-label,
+body.parent-skull-open .video-label{font-size:11px;padding:2px 7px}
+.parent-skull-hint{
+  right:calc(100% + 8px);padding:5px 8px;border-radius:999px;
+  background:rgba(3,5,14,.82);border:1px solid rgba(240,195,92,.45);
+  opacity:.92}
+body.parent-skull-open .parent-skull-hint{opacity:0;visibility:hidden}
+body.menu-open .parent-skull,
+body.menu-open .player-node.closed,
+body.menu-open .video-node.closed{
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* LISTEN/WATCH payoff: the empty room and NOTIFY ME read in the
+   first phone viewport after the door, image kept but shorter. */
+.art-section #work-filters:empty{display:none}
+.follow-door a{
+  display:inline-flex;align-items:center;min-height:44px;
+  padding:8px 14px;margin:6px 4px 0;border:1px solid rgba(240,195,92,.6);
+  border-radius:999px;text-decoration:none}
+@media(max-width:700px){
+  #art.section-open .section-visual-art{height:84px!important;margin-bottom:8px}
+  #art .art-threshold{margin:4px 0 2px}
+  #art .section-lede{margin:2px 0 8px}
+  .art-carousel-nav{display:flex;width:100%}
+  .art-carousel-tab{flex:1 1 0;justify-content:center;padding-inline:1px;font-size:13px;letter-spacing:0}
+  .art-tab-image{height:108px;aspect-ratio:auto;margin-bottom:10px}
+  .art-carousel-slide h3{margin:4px 0 2px}
+  .art-category-note{margin:0 0 8px}
+  .art-carousel-slide .empty-state{min-height:0;padding:14px 10px}
+}

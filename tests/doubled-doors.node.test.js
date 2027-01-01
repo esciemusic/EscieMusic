@@ -77,9 +77,9 @@ test("404 and unknown hash offer a way home and booking", () => {
 
 test("changed loading chain carries the doors1 marker", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=doors1", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
-    "navigation.js?v=doors1", "world-engine.js?v=doors1", "language.js?v=uxfix1",
-    "entry-globe.js?v=doors1", "app.js?v=drop1"]) {
+  for (const asset of ["entry-globe.css?v=browserfix1", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
+    "navigation.js?v=doors1", "world-engine.js?v=browserfix1", "language.js?v=browserfix1",
+    "entry-globe.js?v=doors1", "app.js?v=browserfix1"]) {
     assert.ok(index.includes(asset), asset);
   }
 });
