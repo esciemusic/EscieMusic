@@ -1,0 +1,53 @@
+/* Full preview mode styles. Every rule is scoped to the local-only
+   preview state (html[data-preview="full"] / .preview-* elements that
+   preview-mode.js only creates on localhost / file:), so the public
+   page renders exactly as before. */
+
+html[data-preview="full"] body { padding-top: 52px; }
+html[data-preview="full"] .site-header { top: 52px; }
+
+.preview-banner {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 9999;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 16px;
+  background: #e0aa3e;
+  color: #120a02;
+  font: 600 13px/1.35 "IBM Plex Mono", monospace;
+  letter-spacing: .04em;
+}
+.preview-banner strong { letter-spacing: .14em; }
+.preview-banner a { color: #120a02; text-decoration: underline; margin-left: auto; }
+
+.preview-fixture {
+  border: 1px dashed rgba(224, 170, 62, .65);
+  padding: 18px;
+  margin: 18px 0;
+  max-width: 720px;
+}
+.preview-fixture-kicker {
+  color: #e0aa3e;
+  font: 600 11px/1.4 "IBM Plex Mono", monospace;
+  letter-spacing: .14em;
+  margin: 0 0 8px;
+}
+.preview-fixture-img,
+.preview-fixture-video {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 12px 0;
+}
+.preview-fixture audio { display: block; width: 100%; max-width: 560px; margin-top: 12px; }
+
+@media (max-width: 520px) {
+  html[data-preview="full"] body { padding-top: 74px; }
+  html[data-preview="full"] .site-header { top: 74px; }
+  .preview-banner { font-size: 12px; }
+  .preview-fixture { padding: 14px; }
+}
