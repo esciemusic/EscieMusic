@@ -43,10 +43,11 @@ test("public section IDs remain canonical",()=>{
   for(const id of ["now","art","world","trace","archives","investigation","glass-eye","escie"]){
     assert.match(sections,new RegExp('id:"'+id+'"'));
   }
-  assert.match(nav,/order:\["home","world","trace"\]/);
-  assert.match(nav,/id:"home"/);
-  assert.match(nav,/id:"world"/);
-  assert.match(nav,/id:"trace"/);
+  // IDs stay canonical as infra; only HOME is public, WORLD/TRACE held.
+  assert.match(nav,/order:\["home"\]/);
+  assert.match(nav,/id:"home"[^}]*primary:true/);
+  assert.match(nav,/id:"world"[^}]*primary:false,public:false/);
+  assert.match(nav,/id:"trace"[^}]*primary:false,public:false/);
 });
 
 test("public shell keeps the sealed release boundary",()=>{
@@ -60,17 +61,17 @@ test("public shell keeps the sealed release boundary",()=>{
 });
 
 
-test("A-Z Pass 1 locks the live shell to the eight-section model",()=>{
+test("A-Z Pass 1 locks the live shell to the eight-section model with empty rooms held",()=>{
   const index=read("index.html");
   const visuals=read("data/visuals.js");
   const navigation=read("navigation.js");
   assert.match(index,/id="now"[^>]*class="site-section now-section door-held"/);
   assert.match(index,/id="art"[^>]*class="site-section art-section"/);
-  assert.match(index,/id="world"[^>]*class="site-section world-section"/);
-  assert.match(index,/id="trace"[^>]*class="site-section trace-section"/);
-  assert.match(index,/id="archives"[^>]*class="site-section archives-section door-held"/);
-  assert.match(index,/id="investigation"[^>]*class="site-section investigation-section door-held"/);
-  assert.match(index,/id="glass-eye"[^>]*class="site-section glass-eye-section"/);
+  assert.match(index,/id="world"[^>]*class="site-section world-section door-held" hidden aria-hidden="true"/);
+  assert.match(index,/id="trace"[^>]*class="site-section trace-section door-held" hidden aria-hidden="true"/);
+  assert.match(index,/id="archives"[^>]*class="site-section archives-section door-held" hidden aria-hidden="true"/);
+  assert.match(index,/id="investigation"[^>]*class="site-section investigation-section door-held" hidden aria-hidden="true"/);
+  assert.match(index,/id="glass-eye"[^>]*class="site-section glass-eye-section door-held" hidden aria-hidden="true"/);
   assert.match(index,/id="escie"[^>]*class="site-section escie-section"/);
   assert.match(index,/class="escie-symbol-glyph"[^>]*viewBox="0 0 32 32"[^>]*focusable="false"[^>]*aria-hidden="true"><use href="\.\/assets\/escie-symbols\.svg#/);
   assert.doesNotMatch(index,/data-visual-section="work"/);
@@ -82,10 +83,10 @@ test("A-Z Pass 1 locks the live shell to the eight-section model",()=>{
   assert.doesNotMatch(visuals,/section:"work"/);
   assert.doesNotMatch(visuals,/section:"the-web"/);
   assert.doesNotMatch(visuals,/section:"archive"/);
-  assert.match(navigation,/order:\["home","world","trace"\]/);
+  assert.match(navigation,/order:\["home"\]/);
   assert.match(navigation,/id:"home".*target:"#entry".*primary:true.*order:1/);
-  assert.match(navigation,/id:"world".*target:"#world".*primary:true.*order:2/);
-  assert.match(navigation,/id:"trace".*target:"#trace".*primary:true.*order:3/);
+  assert.match(navigation,/id:"world".*target:"#world".*primary:false,public:false.*order:2/);
+  assert.match(navigation,/id:"trace".*target:"#trace".*primary:false,public:false.*order:3/);
 });
 
 
@@ -123,10 +124,10 @@ test("A-Z Pass 3 public index follows visitor priority and restrained palette",(
   const nodes=read("data/nodes.js");
   const aesthetic=read("aesthetic.css");
   const language=read("language.js");
-  assert.match(navigation,/order:\["home","world","trace"\]/);
+  assert.match(navigation,/order:\["home"\]/);
   assert.match(navigation,/id:"home".*primary:true.*order:1/);
-  assert.match(navigation,/id:"world".*primary:true.*order:2/);
-  assert.match(navigation,/id:"trace".*primary:true.*order:3/);
+  assert.match(navigation,/id:"world".*primary:false,public:false.*order:2/);
+  assert.match(navigation,/id:"trace".*primary:false,public:false.*order:3/);
   assert.match(nodes,/id:"node-glass-eye"[\s\S]*?order:4/);
   assert.match(nodes,/id:"node-trace"[\s\S]*?order:5/);
   assert.match(nodes,/id:"node-archives"[\s\S]*?order:6/);
@@ -153,12 +154,13 @@ test("A-Z Pass 1 keeps runtime motif and section labels on canonical IDs",()=>{
   assert.match(app,/archives:"THE ARCHIVES"/);
 });
 
-test("A-Z Pass 5 makes the World globe the first-contact doorway",()=>{
+test("A-Z Pass 5 holds the World globe hidden with its infra intact",()=>{
   const index=read("index.html");
-  assert.match(index,/class="entry-world-globe"/);
+  assert.match(index,/class="entry-world-globe" hidden aria-hidden="true"/);
   assert.match(index,/aria-label="Three-dimensional globe representing THE WORLD"/);
   assert.match(index,/href="#world" aria-label="Open THE WORLD"/);
-  assert.match(index,/href="#world-node=world-montreal"/);
+  assert.doesNotMatch(index,/href="#world-node=/);
+  assert.match(index,/class="hero-skyline-link" href="#art"/);
   assert.match(index,/href="#world-layer=places"/);
   assert.match(index,/href="#trace"/);
   assert.match(index,/href="#art"/);
@@ -205,11 +207,13 @@ test("A-Z Pass 1 restores saved language preference on boot",()=>{
   assert.match(index,/document\.documentElement\.lang=initialLanguage/);
 });
 
-test("A-Z Pass 1 preserves the approved public experience surfaces",()=>{
+test("A-Z Pass 1 preserves the held experience surfaces as infra",()=>{
   const app=read("app.js");
   const nav=read("navigation.js");
   const sections=read("data/public-sections.js");
-  assert.match(nav,/order:\["home","world","trace"\]/);
+  assert.match(nav,/order:\["home"\]/);
+  assert.match(nav,/id:"world"[^}]*primary:false,public:false/);
+  assert.match(nav,/id:"trace"[^}]*primary:false,public:false/);
   for(const id of ["now","art","world","trace","archives","investigation","glass-eye","escie"]){
     assert.match(sections,new RegExp('id:"'+id+'"'));
   }
@@ -489,7 +493,7 @@ test("A-Z Pass 3 hero vertical hierarchy keeps identity primary without runtime 
   assert.doesNotMatch(index,/id="entry-state"/);
   assert.doesNotMatch(aesthetic,/\.entry-state\{/);
    assert.match(index,/<h1 id="entry-heading"><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio"[^>]*>ESCIE<\/a><\/h1>\s*<p id="entry-tagline"/);
-  assert.match(index,/class="hero-skyline-link" href="#world-node=world-montreal" aria-label="Explore Montréal"/);
+  assert.match(index,/class="hero-skyline-link" href="#art" aria-label="Explore Montréal"/);
   assert.match(index,/hero-identity-link[^>]*data-depth-door="surface"/);
   assert.match(index,/hero-skyline-link[^>]*data-depth-door="deep"/);
   assert.match(read("world-engine.js"),/data-depth/);
@@ -1333,11 +1337,13 @@ test("A-Z Pass 4 preference controls use the canonical theme glyph",()=>{
 });
 
 
-test("A-Z World home architecture uses Montréal as home and direct room routes",()=>{
+test("A-Z World home architecture keeps Montréal home infra while WORLD is held",()=>{
    const index=read("index.html");
    const engine=read("world-engine.js");
    const app=read("app.js");
-   assert.match(index,/href="#world-node=world-montreal"/);
+   assert.doesNotMatch(index,/href="#world-node=/);
+   assert.match(index,/id="world"[^>]*class="site-section world-section door-held" hidden aria-hidden="true"/);
+   assert.match(index,/class="hero-skyline-link" href="#art"/);
    assert.match(engine,/function worldHome\(\)/);
    assert.match(engine,/parc-extension/);
    assert.match(engine,/Montréal is home\. Everything else is still the world\./);
@@ -1553,7 +1559,7 @@ test("A-Z Pass 17 removes legacy Web CSS and DOM vocabulary from the public Trac
   assert.doesNotMatch(aesthetic,/\bweb-[a-z0-9-]+\b/);
   assert.doesNotMatch(index,/class="[^"]*\bweb-[a-z0-9-]+/);
   assert.doesNotMatch(index,/data-web-[a-z0-9-]+/);
-  assert.match(index,/id="trace"[^>]*class="site-section trace-section"/);
+  assert.match(index,/id="trace"[^>]*class="site-section trace-section door-held" hidden aria-hidden="true"/);
   assert.match(app,/byId\("trace-container"\)/);
 });
 
@@ -1566,12 +1572,12 @@ test("A-Z Pass 18 makes Trace the canonical public route while preserving legacy
   const symbols=read("data/symbols.js");
   const router=read("ui/router.js");
   const index=read("index.html");
-  assert.match(navigation,/id:"trace",label:"TRACE",target:"#trace"/);
+  assert.match(navigation,/id:"trace",label:"TRACE",target:"#trace",primary:false,public:false/);
   assert.match(nodes,/id:"node-trace"[\s\S]*target:"#trace"[\s\S]*section:"trace"/);
   assert.match(sections,/id:"trace"[\s\S]*role:"connection_surface"/);
   assert.match(symbols,/placements:\["world","trace"\]/);
   assert.match(app,/#trace/);
-  assert.match(index,/id="trace"[^>]*class="site-section trace-section"/);
+  assert.match(index,/id="trace"[^>]*class="site-section trace-section door-held" hidden aria-hidden="true"/);
   assert.match(router,/aliases\s*=\s*\{[^}]*web:\s*"trace"/);
 });
 

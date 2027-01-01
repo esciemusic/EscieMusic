@@ -19,12 +19,12 @@ test("globe centre and its label both open THE WORLD by tap", () => {
   assert.match(css, /\.entry-globe-point\{[^}]*z-index:6/);
 });
 
-test("skyline door uses a real record id (Fates: Montréal)", () => {
+test("skyline door lands on ART while WORLD is held", () => {
   const index = read("index.html");
-  // Fates (#133) made the full skyline band tap through to Montréal,
-  // superseding this branch's Parc-Extension fix of the same dead id.
-  assert.match(index, /class="hero-skyline-link" href="#world-node=world-montreal"/);
-  assert.doesNotMatch(index, /world-node=world-parc-extension/);
+  // The full skyline band stays the hero door, but WORLD is held, so it
+  // lands on the visible ART room; the Montréal record infra remains.
+  assert.match(index, /class="hero-skyline-link" href="#art"/);
+  assert.doesNotMatch(index, /href="#world-node=/);
   assert.match(read("world-engine.js"), /"world-montreal":/);
 });
 
@@ -44,9 +44,10 @@ test("empty world layers get no door; deeper field hides when empty", () => {
   assert.match(world, /visibleDeeper\.length\?'<button type="button" class="world-index-toggle"/);
   assert.doesNotMatch(world, /primary\.map\(function\(t\)\{return door\(t,false\)/);
   assert.doesNotMatch(world, /deeper\.map\(function\(t\)\{return door\(t,true\)/);
-  // Index carries one populated Places door, not empty-layer duplicates.
-  assert.match(read("navigation.js"), /#world-layer=places/);
-  assert.doesNotMatch(read("navigation.js"), /#world-layer=people/);
+  // WORLD is held: the Index carries no door into it at all, while the
+  // layer infra above stays ready in the engine.
+  assert.doesNotMatch(read("navigation.js"), /#world-layer=/);
+  assert.match(read("navigation.js"), /id:"world"[^}]*primary:false,public:false/);
 });
 
 test("closing the open section returns to the contents list, never zero-visible", () => {
@@ -89,7 +90,7 @@ test("neighbourhoods are not archive records or case files", () => {
 
 test("changed chain is cache-busted", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=retest2", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=plain1", "world-engine.js?v=plain1", "language.js?v=plain1", "entry-globe.js?v=doors1", "app.js?v=plain1"]) {
+  for (const asset of ["entry-globe.css?v=hide1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=hide1", "world-engine.js?v=plain1", "language.js?v=hide1", "entry-globe.js?v=doors1", "app.js?v=plain1"]) {
     assert.ok(index.includes(asset), asset + " must be cache-busted");
   }
 });

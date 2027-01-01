@@ -48,7 +48,7 @@
   }
   </script>
   <link rel="preload" as="script" href="world-engine.js?v=plain1">
-  <link rel="preload" as="script" href="language.js?v=plain1">
+  <link rel="preload" as="script" href="language.js?v=hide1">
   <link rel="preload" as="script" href="app.js?v=plain1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,10 +62,10 @@
   <meta name="apple-mobile-web-app-title" content="ESCIE">
   <meta property="og:image:secure_url" content="https://esciemusic.github.io/EscieMusic/assets/escie-emblem.svg">
   <title>ESCIE — the Father / the Man / the Monster</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=hide1">
   <link rel="stylesheet" href="aesthetic.css?v=tabs1">
   <link rel="stylesheet" href="typography.css">
-  <link rel="stylesheet" href="entry-globe.css?v=retest2">
+  <link rel="stylesheet" href="entry-globe.css?v=hide1">
   <link rel="stylesheet" href="atmosphere.css?v=heroicons1">
   <link rel="stylesheet" href="ui-primitives.css">
   <link rel="preload" as="style" href="trace.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="trace.css"></noscript>
@@ -124,7 +124,7 @@
             <p class="hero-identity-line">RAPPER · ARTIST · MONTRÉAL</p>
             <p id="door-notice" class="door-notice" role="status" hidden><span>That door isn't on the map. You are home.</span> <a href="#entry">RETURN TO ESCIE</a></p>
             <div class="hero-skyline-map" role="group" aria-label="Montréal skyline doorway">
-              <a class="hero-skyline-link" href="#world-node=world-montreal" aria-label="Explore Montréal" data-depth-door="deep">
+              <a class="hero-skyline-link" href="#art" aria-label="Explore Montréal" data-depth-door="deep">
                 <span class="hero-skyline" aria-hidden="true">
   <img class="hero-skyline-layer hero-skyline-art" data-skyline-layer="night" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
   <img class="hero-skyline-layer" data-skyline-layer="dusk" alt="" aria-hidden="true" decoding="async">
@@ -141,8 +141,8 @@
               <a class="hero-path hero-fate" href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact" aria-label="Booking"><img data-fate="booking" alt="" aria-hidden="true" width="266" height="428" loading="lazy" decoding="async"><span class="hero-fate-label">BOOKING</span></a>
             </nav>
             <div id="entry-social" class="entry-social" role="group" aria-label="External signal"></div>
-            <a class="hero-scroll-cue" href="#world" aria-label="Scroll to THE WORLD"><span>SCROLL</span><span aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-down"></use></svg></span></a>
-            <div class="entry-world-globe" role="group" aria-label="The World">
+            <a class="hero-scroll-cue" href="#art" aria-label="Scroll to ART"><span>SCROLL</span><span aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-down"></use></svg></span></a>
+            <div class="entry-world-globe" hidden aria-hidden="true" role="group" aria-label="The World">
               <div class="world-globe" tabindex="0" role="group" aria-label="Three-dimensional globe representing THE WORLD">
                 <span class="entry-globe-sphere" aria-hidden="true"></span>
                 <span class="entry-globe-meridian" aria-hidden="true"></span>
@@ -191,21 +191,21 @@
           <div id="art-forms" class="art-carousel" role="group" aria-label="Creative forms">
             <div class="art-carousel-nav" role="tablist" aria-label="Art categories">
               <button type="button" tabindex="0" class="art-carousel-tab is-active" role="tab" aria-selected="true" aria-controls="art-slide-music" id="art-tab-music" data-art-target="music">MUSIC</button>
-              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-words" id="art-tab-words" data-art-target="words">WORDS</button>
+              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-words" id="art-tab-words" data-art-target="words" hidden aria-hidden="true">WORDS</button>
               <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-visual" id="art-tab-visual" data-art-target="visual">VISUAL</button>
-              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-projects" id="art-tab-projects" data-art-target="projects">PROJECTS</button>
+              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-projects" id="art-tab-projects" data-art-target="projects" hidden aria-hidden="true">PROJECTS</button>
             </div>
             <div class="art-carousel-viewport" aria-live="polite" tabindex="0">
               <div class="art-carousel-track">
                 <article id="art-slide-music" class="art-category art-carousel-slide is-active" data-art-category="music" role="tabpanel" aria-labelledby="art-tab-music"><figure class="art-tab-image" data-art-image="music" data-art-image-file="art-music.js"><img alt="Empty recording corner at night, microphone waiting" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>MUSIC</h3><p class="art-category-note">SONGS · RECORDINGS · PERFORMANCE</p><div id="music-container" class="content-container"></div></article>
-                <article id="art-slide-words" class="art-category art-carousel-slide" data-art-category="words" role="tabpanel" aria-labelledby="art-tab-words" hidden><figure class="art-tab-image" data-art-image="words" data-art-image-file="art-words.js"><img alt="Notebook on a gold chess table in a snowy alley at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>WORDS</h3><p class="art-category-note">POETRY · WRITING · LYRICS</p><div id="words-container" class="content-container"></div></article>
+                <article id="art-slide-words" class="art-category art-carousel-slide" data-art-category="words" role="tabpanel" aria-labelledby="art-tab-words" hidden aria-hidden="true"><figure class="art-tab-image" data-art-image="words" data-art-image-file="art-words.js"><img alt="Notebook on a gold chess table in a snowy alley at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>WORDS</h3><p class="art-category-note">POETRY · WRITING · LYRICS</p><div id="words-container" class="content-container"></div></article>
                 <article id="art-slide-visual" class="art-category art-carousel-slide" data-art-category="visual" role="tabpanel" aria-labelledby="art-tab-visual" hidden><figure class="art-tab-image" data-art-image="visual" data-art-image-file="art-visual.js"><img alt="Graffiti piece on a concrete alley wall at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>VISUAL</h3><p class="art-category-note">DRAWING · PAINTING · PHOTOGRAPHY · FILM · IMAGE</p><div id="visual-container" class="content-container"></div></article>
-                <article id="art-slide-projects" class="art-category art-carousel-slide" data-art-category="projects" role="tabpanel" aria-labelledby="art-tab-projects" hidden><figure class="art-tab-image" data-art-image="projects" data-art-image-file="art-projects.js"><img alt="Apartment hallway planning board at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>PROJECTS</h3><p class="art-category-note">BODIES OF WORK · COLLABORATIONS · CROSS-MEDIUM WORK</p><div id="projects-container" class="content-container"></div></article>
+                <article id="art-slide-projects" class="art-category art-carousel-slide" data-art-category="projects" role="tabpanel" aria-labelledby="art-tab-projects" hidden aria-hidden="true"><figure class="art-tab-image" data-art-image="projects" data-art-image-file="art-projects.js"><img alt="Apartment hallway planning board at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>PROJECTS</h3><p class="art-category-note">BODIES OF WORK · COLLABORATIONS · CROSS-MEDIUM WORK</p><div id="projects-container" class="content-container"></div></article>
               </div>
             </div>
             <div class="art-carousel-controls">
               <button type="button" class="art-carousel-arrow" data-art-prev aria-label="Previous art category"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-left"></use></svg></button>
-              <span class="art-carousel-position" aria-hidden="true">01 / 04</span>
+              <span class="art-carousel-position" aria-hidden="true">01 / 02</span>
               <button type="button" class="art-carousel-arrow" data-art-next aria-label="Next art category"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-right"></use></svg></button>
             </div>
           </div>
@@ -213,9 +213,9 @@
       </div>
     </section>
 
-    <section id="world" class="site-section world-section" aria-labelledby="world-heading"><div class="section-inner"><div class="section-visual section-visual-world" data-visual-section="world" aria-hidden="true"><span class="visual-map-grid"></span><span class="visual-montreal-mark" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#montreal-mark"></use></svg></span><span class="visual-route-line"></span><span class="visual-location-dot"></span></div><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Montréal places in the music. Start in Parc-Extension.</p><div id="world-container" class="content-container"></div></div></section>
+    <section id="world" class="site-section world-section door-held" hidden aria-hidden="true" aria-labelledby="world-heading"><div class="section-inner"><div class="section-visual section-visual-world" data-visual-section="world" aria-hidden="true"><span class="visual-map-grid"></span><span class="visual-montreal-mark" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#montreal-mark"></use></svg></span><span class="visual-route-line"></span><span class="visual-location-dot"></span></div><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Montréal places in the music. Start in Parc-Extension.</p><div id="world-container" class="content-container"></div></div></section>
 
-    <section id="trace" class="site-section trace-section" aria-labelledby="trace-heading">
+    <section id="trace" class="site-section trace-section door-held" hidden aria-hidden="true" aria-labelledby="trace-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-web" data-visual-section="web" aria-hidden="true"><span class="visual-key"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#key"></use></svg></span><span class="visual-node n1"></span><span class="visual-node n2"></span><span class="visual-node n3"></span><span class="visual-wire w1"></span><span class="visual-wire w2"></span><span class="visual-wire w3"></span></div>
         <h2 id="trace-heading">TRACE</h2>
@@ -224,7 +224,7 @@
       </div>
     </section>
 
-    <section id="archives" class="site-section archives-section door-held" aria-labelledby="archives-heading">
+    <section id="archives" class="site-section archives-section door-held" hidden aria-hidden="true" aria-labelledby="archives-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-archives" data-visual-section="archives" aria-hidden="true"><span class="visual-tape"></span><span class="visual-shoe"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#child-shoe"></use></svg></span><span class="visual-chair"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#empty-chair"></use></svg></span><span class="visual-date"></span></div>
         <h2 id="archives-heading">THE ARCHIVES</h2>
@@ -233,7 +233,7 @@
       </div>
     </section>
 
-    <section id="investigation" class="site-section investigation-section door-held" aria-labelledby="investigation-heading">
+    <section id="investigation" class="site-section investigation-section door-held" hidden aria-hidden="true" aria-labelledby="investigation-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-investigation" data-visual-section="investigation" aria-hidden="true"><span class="visual-lens" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#case-files"></use></svg></span><span class="visual-cross"></span><span class="visual-evidence e1"></span><span class="visual-evidence e2"></span></div>
         <h2 id="investigation-heading">THE CASE FILES</h2>
@@ -242,7 +242,7 @@
       </div>
     </section>
 
-    <section id="glass-eye" class="site-section glass-eye-section" aria-labelledby="glass-eye-heading">
+    <section id="glass-eye" class="site-section glass-eye-section door-held" hidden aria-hidden="true" aria-labelledby="glass-eye-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-glass-eye" data-visual-section="glass-eye" aria-hidden="true"><span class="visual-eye-ring" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#aperture"></use></svg></span><span class="visual-eye-dot"></span><span class="visual-glass-scan"></span></div>
         <h2 id="glass-eye-heading">GLASS EYE</h2>
@@ -373,7 +373,7 @@
           window.scrollTo({top:Math.max(0,top),behavior:(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});
         });
       }
-      var sections=[].slice.call(document.querySelectorAll("main > section")).filter(function(section){return section.id!=="entry"&&section.querySelector("h2");});
+      var sections=[].slice.call(document.querySelectorAll("main > section")).filter(function(section){return (section.id==="art"||section.id==="escie")&&section.querySelector("h2");});
       sections.forEach(function(section){
         if(section.dataset.accordionReady==="1")return;
         var heading=section.querySelector("h2"),inner=section.querySelector(".section-inner")||section,button=document.createElement("button");
@@ -613,8 +613,8 @@
     function initArtCarousel(){
       var carousel=document.getElementById("art-forms");
       if(!carousel||carousel.dataset.ready==="1")return;
-      var slides=[].slice.call(carousel.querySelectorAll(".art-carousel-slide"));
-      var tabs=[].slice.call(carousel.querySelectorAll(".art-carousel-tab"));
+      var slides=[].slice.call(carousel.querySelectorAll(".art-carousel-slide")).filter(function(slide){return slide.getAttribute("aria-hidden")!=="true";});
+      var tabs=[].slice.call(carousel.querySelectorAll(".art-carousel-tab")).filter(function(tab){return tab.getAttribute("aria-hidden")!=="true";});
       var position=carousel.querySelector(".art-carousel-position");
       var prev=carousel.querySelector("[data-art-prev]");
       var next=carousel.querySelector("[data-art-next]");
@@ -656,7 +656,7 @@
       }
 
       function readCategory(){
-        var match=(window.location.hash||"").match(new RegExp("^#art/(music|words|visual|projects)$","i"));
+        var match=(window.location.hash||"").match(new RegExp("^#art/(music|visual)$","i"));
         return match?match[1].toLowerCase():null;
       }
       function writeCategory(category){
@@ -817,10 +817,10 @@
   <script src="data/world-live.js" defer></script>
 
   <!-- Public navigation / language / narration -->
-  <script src="navigation.js?v=plain1" defer></script>
+  <script src="navigation.js?v=hide1" defer></script>
   <script src="world-engine.js?v=plain1" defer></script>
   
-  <script src="language.js?v=plain1" defer></script>
+  <script src="language.js?v=hide1" defer></script>
   <script src="share-meta.js?v=share1" defer></script>
   <script src="narration.js" defer></script>
 

@@ -1,11 +1,11 @@
 const ESCIE_NAVIGATION=[
 {id:"home",label:"HOME",target:"#entry",primary:true,order:1,symbol:"escie",symbolMeaning:"Home",symbolPurpose:"Return to the surface"},
-{id:"world",label:"THE WORLD",target:"#world",primary:true,order:2,symbol:"world",symbolMeaning:"The shared world",symbolPurpose:"Enter the World"},
-{id:"trace",label:"TRACE",target:"#trace",primary:true,order:3,symbol:"web",symbolMeaning:"Connections",symbolPurpose:"Follow the thread"}
+{id:"world",label:"THE WORLD",target:"#world",primary:false,public:false,order:2,symbol:"world",symbolMeaning:"The shared world",symbolPurpose:"Enter the World"},
+{id:"trace",label:"TRACE",target:"#trace",primary:false,public:false,order:3,symbol:"web",symbolMeaning:"Connections",symbolPurpose:"Follow the thread"}
 ];
 
 const ESCIE_NAVIGATION_CONTRACT={
-  order:["home","world","trace"],
+  order:["home"],
   validate:function(items){
     const list=Array.isArray(items)?items:[];
     const errors=[];
@@ -38,33 +38,13 @@ if(typeof module!=="undefined"&&module.exports){
  */
 const ESCIE_INDEX=[
   {
-    id:"world",
-    label:"THE WORLD",
-    description:"Montréal places in the music. Start in Parc-Extension.",
-    entries:[
-      {label:"MONTRÉAL",target:"#world-node=world-montreal",description:"Snow, métro stairs, French and English.",symbol:"montreal-mark"},
-      {label:"PLACES",target:"#world-layer=places",description:"Neighbourhoods, corners, and rooms.",symbol:"place"}
-    ]
-  },
-  {
     id:"art",
     label:"ART",
     description:"Songs, images and film.",
     entries:[
       {label:"ART",target:"#art",description:"Nothing out yet — still in the lab.",symbol:"art"},
       {label:"MUSIC",target:"#art/music",description:"Songs and recordings.",symbol:"music"},
-      {label:"WORDS",target:"#art/words",description:"Writing and lyrics.",symbol:"words"},
-      {label:"VISUAL",target:"#art/visual",description:"Images and film.",symbol:"visual"},
-      {label:"PROJECTS",target:"#art/projects",description:"Projects and collaborations.",symbol:"project"}
-    ]
-  },
-  {
-    id:"trace",
-    label:"TRACE",
-    description:"See how a place, a person, or a song connects.",
-    entries:[
-      {label:"TRACE",target:"#trace",description:"Follow the connections.",symbol:"trace"},
-      {label:"GLASS EYE",target:"#glass-eye",description:"Look closer. Tell ESCIE what you noticed.",symbol:"aperture"},
+      {label:"VISUAL",target:"#art/visual",description:"Images and film.",symbol:"visual"}
     ]
   },
   {

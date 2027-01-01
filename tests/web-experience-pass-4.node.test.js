@@ -11,12 +11,14 @@ const style=fs.readFileSync(path.join(root,"style.css"),"utf8");
 const globe=fs.readFileSync(path.join(root,"entry-globe.js"),"utf8");
 
 test("Experience Pass 4 preserves the public journey as one simple surface",()=>{
+  // Labels stay as infra, but only HOME is public primary; WORLD and
+  // TRACE are held until they have something to show.
   const expected=["HOME","THE WORLD","TRACE"];
   expected.forEach(label=>assert.ok(nav.includes('label:"'+label+'"'),label));
-  assert.match(nav,/order:\["home","world","trace"\]/);
+  assert.match(nav,/order:\["home"\]/);
   assert.match(nav,/id:"home".*primary:true.*order:1/);
-  assert.match(nav,/id:"world".*primary:true.*order:2/);
-  assert.match(nav,/id:"trace".*primary:true.*order:3/);
+  assert.match(nav,/id:"world".*primary:false,public:false.*order:2/);
+  assert.match(nav,/id:"trace".*primary:false,public:false.*order:3/);
   assert.match(app,/renderNavigation\(\)/);
   assert.match(app,/syncRouteState|bindNavigationRuntime/);
 });
