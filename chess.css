@@ -299,3 +299,25 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 /* slab22: bullet pawn asset is wide solid base+cylinder — cap width too, gods tower */
 .chess-board .chess-piece-wrap.piece-p .chess-piece-img{max-width:58%!important}
 .chess-board .chess-piece-wrap{z-index:2}.chess-board .chess-piece-wrap.piece-p{z-index:3}
+
+/* Fix6 2027-01-01: visible 3D/FLAT, pawns stop hiding back rank, navy vs gold, no ghost lede. */
+.chess-slab.is-tilt .chess-board{transform:rotateX(16deg) scale(.94)!important;transform-origin:50% 92%}
+.chess-slab:not(.is-tilt) .chess-board{transform:none!important}
+.chess-slab.is-tilt{box-shadow:0 34px 70px rgba(0,0,0,.9),inset 0 0 0 2px #d8b25c}
+.chess-slab:not(.is-tilt){box-shadow:0 10px 28px rgba(0,0,0,.75),inset 0 0 0 2px #d8b25c}
+#chess-tilt[aria-pressed="true"]{background:rgba(216,178,92,.28)!important;color:#fff3d6!important}
+#chess-tilt[aria-pressed="false"]{background:transparent!important;color:#e8c877!important}
+/* Pawns short + behind gods, so gold/navy back ranks read over them. */
+.chess-board .chess-piece-wrap.piece-p{--h:.44;z-index:1!important}
+.chess-board .chess-piece-wrap:not(.piece-p){z-index:3!important}
+.chess-board .chess-piece-wrap.piece-p .chess-piece-img{max-width:46%!important}
+/* Navy pieces were rendering largely gold: deepen blue, cool gold side warm. Base discs reinforce side. */
+.chess-board .chess-piece-wrap.piece-b .chess-piece-img{filter:drop-shadow(0 6px 4px rgba(0,0,0,.8)) hue-rotate(18deg) saturate(1.9) brightness(.72) contrast(1.15)!important}
+.chess-board .chess-piece-wrap.piece-w .chess-piece-img{filter:drop-shadow(0 6px 4px rgba(0,0,0,.72)) saturate(1.25) brightness(1.12) sepia(.28)!important}
+.chess-board .chess-piece-wrap::after{content:"";position:absolute;left:50%;bottom:1%;transform:translateX(-50%);width:62%;height:10%;border-radius:50%;pointer-events:none;z-index:-1}
+.chess-board .chess-piece-wrap.piece-b::after{background:radial-gradient(ellipse,rgba(18,52,140,.95),rgba(8,20,64,.15) 72%);box-shadow:0 0 0 1px rgba(90,140,255,.65)}
+.chess-board .chess-piece-wrap.piece-w::after{background:radial-gradient(ellipse,rgba(240,195,92,.95),rgba(160,110,30,.15) 72%);box-shadow:0 0 0 1px rgba(240,195,92,.8)}
+/* Ghost duplicate lede: single clean line, no shadow/pseudo echo. */
+#chess-heading,#chess-lede{position:relative;z-index:2;text-shadow:none!important}
+#chess-heading::before,#chess-heading::after,#chess-lede::before,#chess-lede::after{content:none!important;display:none!important}
+.chess-section .section-lede{opacity:1}

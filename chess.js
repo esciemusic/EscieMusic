@@ -435,7 +435,7 @@
       if (lede) lede.textContent = s.lede;
       boardEl.setAttribute("aria-label", s.boardLabel);
       root.querySelector("#chess-new").textContent = s.newGame;
-      root.querySelector("#chess-undo").textContent = s.undo; root.querySelector("#chess-flip").textContent = s.flip; root.querySelector("#chess-tilt").textContent = s.tilt;
+      root.querySelector("#chess-undo").textContent = s.undo; root.querySelector("#chess-flip").textContent = s.flip; root.querySelector("#chess-tilt").textContent = tilt ? "3D \u2713 / " + s.tilt.split("/")[1].trim() : "3D / " + s.tilt.split("/")[1].trim() + " \u2713";
       root.querySelector("#chess-undo").disabled = busy || history.length === 0;
       root.querySelector("#chess-scenery-label").textContent = s.scenery; root.querySelector("#chess-level-label").textContent = s.level;
       root.querySelector("#chess-side-label").textContent = s.side; root.querySelector("#chess-level").value = String(depth);
@@ -560,7 +560,7 @@
     var levelSel=root.querySelector("#chess-level"); levelSel.value=String(depth);
     levelSel.addEventListener("change", function (e) { depth=Math.max(1,Math.min(3,+e.target.value||2)); saveAdaptive(); render(); });
     root.querySelector("#chess-flip").addEventListener("click", function(){ orientation = opp(orientation); selected=-1; targets=[]; render(); });
-    root.querySelector("#chess-tilt").addEventListener("click", function(e){ tilt=!tilt; root.querySelector("#chess-slab").classList.toggle("is-tilt",tilt); e.currentTarget.setAttribute("aria-pressed", tilt?"true":"false"); });
+    root.querySelector("#chess-tilt").addEventListener("click", function(e){ tilt=!tilt; root.querySelector("#chess-slab").classList.toggle("is-tilt",tilt); e.currentTarget.setAttribute("aria-pressed", tilt?"true":"false"); render(); });
     root.querySelector("#chess-side").addEventListener("change", function (e) { player = e.target.value; orientation = player; newGame(); });
     document.querySelectorAll("[data-language]").forEach(function (btn) {
       btn.addEventListener("click", function () { setTimeout(render, 0); });
@@ -582,7 +582,16 @@
     render();
   }
 
+  function paintHeading() {
+    var s = STR[lang()], title = document.getElementById("chess-heading"), lede = document.getElementById("chess-lede");
+    if (title) title.textContent = s.title;
+    if (lede) lede.textContent = s.lede;
+  }
   function boot() {
+    paintHeading();
+    document.querySelectorAll("[data-language]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setTimeout(paintHeading, 0); });
+    });
     var section = document.getElementById("chess");
     if (!section) return;
     if ("IntersectionObserver" in global) {
