@@ -39,7 +39,7 @@ function build(){
     the family needs room up (children clear the crown and the
     top bar) and to the left (video stays on screen). */
  function clamp(x,y){var minX=open?134:58,minY=open?276:72;return{
-  x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-52)),
+  x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-(open?84:52))),
   y:Math.min(Math.max(minY,y),Math.max(minY,window.innerHeight-76))};}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")
   pos={x:window.innerWidth-52,y:window.innerHeight-76};
