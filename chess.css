@@ -278,7 +278,7 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-board .chess-piece-wrap.piece-k .chess-piece-img{height:calc(var(--chess-sq)*1.52)!important}
 /* slab21 piece sizes: v6 hierarchy — gods are tall statues, pawns small bullets.
    Perspective row scale: far ranks smaller, near ranks larger, like v6 preview. */
-.chess-slab{margin-top:min(9vw,52px)}
+.chess-slab{margin-top:min(15vw,76px)}
 .chess-board .chess-sq{--row:1}
 .chess-board .chess-sq:nth-child(-n+8){--row:.80}
 .chess-board .chess-sq:nth-child(n+9):nth-child(-n+16){--row:.86}
@@ -288,10 +288,14 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 .chess-board .chess-sq:nth-child(n+41):nth-child(-n+48){--row:1.07}
 .chess-board .chess-sq:nth-child(n+49):nth-child(-n+56){--row:1.12}
 .chess-board .chess-sq:nth-child(n+57){--row:1.18}
-.chess-board .chess-piece-wrap.piece-p{--h:.74}
-.chess-board .chess-piece-wrap.piece-n{--h:1.72}
-.chess-board .chess-piece-wrap.piece-r{--h:1.78}
-.chess-board .chess-piece-wrap.piece-b{--h:1.92}
-.chess-board .chess-piece-wrap.piece-q{--h:2.05}
-.chess-board .chess-piece-wrap.piece-k{--h:2.18}
+.chess-board .chess-piece-wrap.piece-p{--h:.62}
+.chess-board .chess-piece-wrap.piece-n{--h:1.95}
+.chess-board .chess-piece-wrap.piece-r{--h:2.02}
+.chess-board .chess-piece-wrap.piece-b{--h:2.18}
+.chess-board .chess-piece-wrap.piece-q{--h:2.32}
+.chess-board .chess-piece-wrap.piece-k{--h:2.48}
 .chess-board .chess-piece-wrap .chess-piece-img{height:calc(var(--chess-sq)*var(--h)*var(--row))!important;max-width:96%!important}
+
+/* slab22: bullet pawn asset is wide solid base+cylinder — cap width too, gods tower */
+.chess-board .chess-piece-wrap.piece-p .chess-piece-img{max-width:58%!important}
+.chess-board .chess-piece-wrap{z-index:2}.chess-board .chess-piece-wrap.piece-p{z-index:3}
