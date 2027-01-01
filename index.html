@@ -48,7 +48,7 @@
   }
   </script>
   <link rel="preload" as="script" href="world-engine.js?v=world1">
-  <link rel="preload" as="script" href="language.js?v=world1">
+  <link rel="preload" as="script" href="language.js?v=fix8">
   <link rel="preload" as="script" href="app.js?v=world1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,7 @@
   <link rel="preload" as="style" href="page-rhythm.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="page-rhythm.css"></noscript>
   <link rel="stylesheet" href="hero-polish.css?v=doors1">
   <link rel="preload" as="style" href="glass-eye-polish.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="glass-eye-polish.css"></noscript>
-  <link rel="stylesheet" href="visual-language-reset.css?v=fix7">
+  <link rel="stylesheet" href="visual-language-reset.css?v=fix8">
   <link rel="stylesheet" href="accessibility-performance.css?v=a11y1">
 <link rel="preload" as="style" href="chess.css?v=fix7" onload="this.onload=null;this.rel='stylesheet'">
 </head>
@@ -213,7 +213,7 @@
       </div>
     </section>
 
-    <section id="world" class="site-section world-section door-held" hidden aria-hidden="true" aria-labelledby="world-heading"><div class="section-inner"><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Montréal places in the music.</p><div class="world-carousel" aria-label="Montréal neighbourhoods"><article class="world-slide" data-place="little-italy"><img data-place-img="place-little-italy.js" data-place-key="little-italy" alt="Little Italy arch at night"><p class="world-slide-kicker">CHILDHOOD</p><h3>LITTLE ITALY</h3><p class="world-slide-line">Held until unlock.</p><p>Saint-Laurent under the arch, Jean-Talon market crates, espresso cups and bakery boxes on the walk home.</p></article><article class="world-slide" data-place="parc-extension"><img data-place-img="street-hutchison.js" data-place-key="street-hutchison" alt="Hutchison Street walk-ups and spiral staircases at night"><p class="world-slide-kicker">TEEN YEARS</p><h3>PARC-EXTENSION</h3><p class="world-slide-line">Held until unlock.</p><p>Hutchison and Jean-Talon, walk-ups and spiral stairs, many languages on one winter block.</p></article></div><p class="world-swipe-hint">Swipe — more Montréal places unlock as their content lands.</p><div id="world-container" class="content-container" hidden aria-hidden="true"></div></div></section>
+    <section id="world" class="site-section world-section door-held" hidden aria-hidden="true" aria-labelledby="world-heading"><div class="section-inner"><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Montréal places in the music.</p><div class="world-carousel" aria-label="Montréal neighbourhoods"><article class="world-slide" data-place="little-italy"><img data-place-key="little-italy" alt="Little Italy arch at night"><h3>LITTLE ITALY</h3><p class="world-slide-line">Held until unlock.</p><p>Saint-Laurent under the arch, Jean-Talon market crates, espresso cups and bakery boxes on the walk home.</p></article><article class="world-slide" data-place="parc-extension"><img data-place-key="parc-extension" alt="Hutchison Street walk-ups and spiral staircases at night"><h3>PARC-EXTENSION</h3><p class="world-slide-line">Held until unlock.</p><p>Hutchison and Jean-Talon, walk-ups and spiral stairs, many languages on one winter block.</p></article></div><p class="world-swipe-hint">Swipe — more Montréal places unlock as their content lands.</p><div id="world-container" class="content-container" hidden aria-hidden="true"></div></div></section>
 
     <section id="trace" class="site-section trace-section door-held" hidden aria-hidden="true" aria-labelledby="trace-heading">
       <div class="section-inner">
@@ -820,7 +820,7 @@
   <script src="navigation.js?v=world1" defer></script>
   <script src="world-engine.js?v=world1" defer></script>
   
-  <script src="language.js?v=world1" defer></script>
+  <script src="language.js?v=fix8" defer></script>
   <script src="share-meta.js?v=share1" defer></script>
   <script src="narration.js" defer></script>
 
@@ -835,5 +835,5 @@
 <script src="app.js?v=world1" defer></script>
 <script src="performance-loader.js?v=perf1" defer></script>
 <script src="realistic-icons.js?v=perf1" defer></script>
-<div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div><script>(function(){var done={};function load(img){var f=img.dataset.placeImg,k=img.dataset.placeKey;if(done[f])return;done[f]=1;var sc=document.createElement("script");sc.src=f;sc.onload=function(){var src=(window.ESCIE_PLACE_IMAGES||{})[k];if(src)img.src=src;};document.head.appendChild(sc);}var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load(e.target);});},{rootMargin:"200px"}):null;document.querySelectorAll("[data-place-img]").forEach(function(img){if(io)io.observe(img);else load(img);});})();</script></body>
+<div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div><script>(function(){var done={};function load(img){var k=img.dataset.placeKey,f="place-"+k+".js";if(done[f])return;done[f]=1;var sc=document.createElement("script");sc.src=f;sc.onload=function(){var src=(window.ESCIE_PLACE_IMAGES||{})[k];if(src)img.src=src;};document.head.appendChild(sc);}var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load(e.target);});},{rootMargin:"200px"}):null;document.querySelectorAll("[data-place-key]").forEach(function(img){if(io)io.observe(img);else load(img);});})();</script></body>
 </html>
