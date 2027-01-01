@@ -368,8 +368,8 @@
     if (!root || root.dataset.ready) return;
     root.dataset.ready = "1";
 
-    var state = startState(), history = [], log = [];
-    var player = "w", depth = 2, adaptive = true, scenery = "city", tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null, inspected = null;
+    var state = startState(), history = [], log = [], gameSeq = 0;
+    var player = "w", orientation = "w", depth = 2, adaptive = true, scenery = "city", tilt = true, ratedGame = false, selected = -1, targets = [], busy = false, pendingPromo = null, inspected = null;
 
     root.innerHTML =
       '<p class="chess-status" id="chess-status" role="status" aria-live="polite"></p>' +
@@ -410,7 +410,7 @@
     function displayOrder() {
       var order = [];
       for (var r = 0; r < 8; r++) for (var f = 0; f < 8; f++)
-        order.push(player === "w" ? sq(f, r) : sq(7 - f, 7 - r));
+        order.push(orientation === "w" ? sq(f, r) : sq(7 - f, 7 - r));
       return order;
     }
     function statusText() {
@@ -438,7 +438,7 @@
       root.querySelector("#chess-undo").textContent = s.undo; root.querySelector("#chess-flip").textContent = s.flip; root.querySelector("#chess-tilt").textContent = s.tilt;
       root.querySelector("#chess-undo").disabled = busy || history.length === 0;
       root.querySelector("#chess-scenery-label").textContent = s.scenery; root.querySelector("#chess-level-label").textContent = s.level;
-      root.querySelector("#chess-side-label").textContent = s.side;
+      root.querySelector("#chess-side-label").textContent = s.side; root.querySelector("#chess-level").value = String(depth);
       var scn = root.querySelector("#chess-scenery");
       scn.options[0].textContent = s.easy; scn.options[1].textContent = s.medium; scn.options[2].textContent = s.hard;
       var side = root.querySelector("#chess-side");
@@ -497,7 +497,8 @@
     function houseMove() {
       if (status(state).over || state.turn === player) { busy = false; render(); return; }
       busy = true; render();
-      setTimeout(function () {
+      var seq = gameSeq;
+      setTimeout(function () { if (seq !== gameSeq) return;
         var m = bestMove(state, depth, Math.random);
         busy = false;
         if (m) doMove(m); else render();
@@ -538,6 +539,7 @@
       var first = promoEl.querySelector("button"); if (first) first.focus();
     }
     function newGame() {
+      gameSeq++;
       state = startState(); history = []; log = [];
       selected = -1; targets = []; busy = false; pendingPromo = null; promoEl.hidden = true; ratedGame = false;
       render(); houseMove();
@@ -556,10 +558,10 @@
     root.querySelector("#chess-scenery").addEventListener("change", function (e) { scenery=e.target.value; applyScenery(); /* scenery never affects CPU strength */ });
     /* Level sets starting strength only; adaptation continues after every rated game regardless. */
     var levelSel=root.querySelector("#chess-level"); levelSel.value=String(depth);
-    levelSel.addEventListener("change", function (e) { depth=Math.max(1,Math.min(3,+e.target.value||2)); saveAdaptive(); newGame(); });
-    root.querySelector("#chess-flip").addEventListener("click", function(){ player = opp(player); var sel=root.querySelector("#chess-side"); sel.value=player; newGame(); });
+    levelSel.addEventListener("change", function (e) { depth=Math.max(1,Math.min(3,+e.target.value||2)); saveAdaptive(); render(); });
+    root.querySelector("#chess-flip").addEventListener("click", function(){ orientation = opp(orientation); selected=-1; targets=[]; render(); });
     root.querySelector("#chess-tilt").addEventListener("click", function(e){ tilt=!tilt; root.querySelector("#chess-slab").classList.toggle("is-tilt",tilt); e.currentTarget.setAttribute("aria-pressed", tilt?"true":"false"); });
-    root.querySelector("#chess-side").addEventListener("change", function (e) { player = e.target.value; newGame(); });
+    root.querySelector("#chess-side").addEventListener("change", function (e) { player = e.target.value; orientation = player; newGame(); });
     document.querySelectorAll("[data-language]").forEach(function (btn) {
       btn.addEventListener("click", function () { setTimeout(render, 0); });
     });

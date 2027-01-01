@@ -89,7 +89,7 @@ test("neighbourhoods are not archive records or case files", () => {
 
 test("changed chain is cache-busted", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=browserfix1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=doors1", "world-engine.js?v=browserfix1", "language.js?v=browserfix1", "entry-globe.js?v=doors1", "app.js?v=browserfix1"]) {
+  for (const asset of ["entry-globe.css?v=retest1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=doors1", "world-engine.js?v=retest1", "language.js?v=retest1", "entry-globe.js?v=doors1", "app.js?v=retest1"]) {
     assert.ok(index.includes(asset), asset + " must be cache-busted");
   }
 });

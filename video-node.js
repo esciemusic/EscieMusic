@@ -55,7 +55,8 @@ function build(){
    '<a class="drop-spotify" target="_blank" rel="noopener noreferrer" hidden>SPOTIFY</a></div>'+
    '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
- if(DROPS.length)el.classList.add("has-drop");
+ if(DROPS.length)el.classList.add("has-drop"); else el.classList.add("is-lab");
+ if(!DROPS.length){el.querySelectorAll("[data-v='play'],[data-v='full'],.video-seek").forEach(function(b){b.disabled=true;b.setAttribute("aria-disabled","true");});}
  document.body.appendChild(el);
  var stage=el.querySelector(".video-stage"),
      video=el.querySelector(".video-screen"),

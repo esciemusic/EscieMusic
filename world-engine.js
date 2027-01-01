@@ -1497,6 +1497,31 @@ function draw(){
  }
  window.__ESCIE_WORLD_DRAW=draw;
  container.addEventListener("click",function(event){
+   const copyBtn=event.target.closest("[data-copy-node]");
+   if(copyBtn){
+     const url=location.href.split("#")[0]+"#world-node="+encodeURIComponent(String(state.selected||"world-montreal"));
+     const done=function(ok){copyBtn.textContent=ok?"COPIED":"COPY FAILED";setTimeout(function(){copyBtn.textContent="Copy link";},2200);};
+     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(function(){done(true);},function(){done(false);});
+     else done(false);
+     return;
+   }
+   const searchBtn=event.target.closest("[data-focus-search]");
+   if(searchBtn){
+     let panel=container.querySelector(".world-search-panel");
+     if(panel){panel.remove();return;}
+     panel=document.createElement("div");panel.className="world-search-panel";
+     panel.innerHTML='<label>Search places <input type="search" class="world-search-input" placeholder="Parc, Mile End, Rosemont…" autocomplete="off"></label><div class="world-search-results" role="listbox"></div>';
+     searchBtn.closest(".world-detail-actions").after(panel);
+     const input=panel.querySelector("input"),results=panel.querySelector(".world-search-results");
+     const places=records().filter(function(r){return ["PLACE","LOCATION"].includes(String(type(r)).toUpperCase());});
+     const paint=function(){
+       const q=input.value.trim().toLowerCase();
+       const hits=places.filter(function(r){return !q||searchText(r).includes(q);}).slice(0,12);
+       results.innerHTML=hits.length?hits.map(function(r){return '<button type="button" data-node="'+esc(r.id)+'">'+esc(title(r))+'</button>';}).join(""):'<span class="world-empty">No place found.</span>';
+     };
+     input.addEventListener("input",paint);paint();input.focus();
+     return;
+   }
    state.focusDetailRequest=event.detail===0;
    state.focusRestoreRequest=false;
    const traceBack=event.target.closest("[data-trace-back]");

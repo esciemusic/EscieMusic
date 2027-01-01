@@ -19,7 +19,7 @@ function build(){
  var el=document.createElement("button");
  el.type="button";
  el.className="parent-skull";
- el.setAttribute("aria-label","Open audio and video players");
+ el.setAttribute("aria-label",label(false));
  el.setAttribute("aria-expanded","false");
  el.innerHTML='<img class="parent-skull-art" alt="" aria-hidden="true" draggable="false" width="520" height="567">'+
   '<span class="parent-skull-hint" aria-hidden="true">AUDIO · VIDEO</span>'+
@@ -48,6 +48,7 @@ function build(){
   document.documentElement.style.setProperty("--skull-parent-y",c.y+"px");}
  place();
  window.addEventListener("resize",place);
+ function label(on){var l=(window.ESCIE_STATE&&window.ESCIE_STATE.language)||"en";var m={en:["Open audio and video players","Hide audio and video players"],fr:["Ouvrir les lecteurs audio et vidéo","Masquer les lecteurs audio et vidéo"],es:["Abrir los reproductores de audio y video","Ocultar los reproductores de audio y video"]};return (m[l]||m.en)[on?1:0];}
  function expanded(){return !audio.classList.contains("closed")||video.classList.contains("expanded");}
  function syncInert(){
   [audio,video].forEach(function(n){
@@ -63,7 +64,7 @@ function build(){
   else if(preOpenPos&&!draggedOpen){pos=preOpenPos;preOpenPos=null;place();}
   document.body.classList.toggle("parent-skull-open",on);
   el.setAttribute("aria-expanded",on?"true":"false");
-  el.setAttribute("aria-label",on?"Hide audio and video players":"Open audio and video players");
+  el.setAttribute("aria-label",label(on));
   syncInert();
  }
  setOpen(false);
@@ -110,11 +111,8 @@ function build(){
   if(moved){moved=false;return;}
   setOpen(!open);
  });
- document.addEventListener("pointerdown",function(e){
-  if(!open||expanded())return;
-  if(e.target.closest(".parent-skull,.player-node,.video-node"))return;
-  setOpen(false);
- },true);
+ /* Stays open across tab/language navigation; parent tap or Escape closes. */
+ document.querySelectorAll("[data-language]").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){el.setAttribute("aria-label",label(open));},0);});});
  document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&open&&!expanded()){setOpen(false);el.focus();}
  });
