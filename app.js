@@ -2167,7 +2167,7 @@ function renderClothing(){
             url: safeExternalURL(audio.url),
             sourceId: recordId(record)
           });
-          player.play();
+          if (typeof player.play === "function") player.play();
           return;
         }
       }

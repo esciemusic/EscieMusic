@@ -51,7 +51,10 @@ test("empty world layers get no door; deeper field hides when empty", () => {
 
 test("closing the open section returns to the contents list, never zero-visible", () => {
   const index = read("index.html");
-  assert.match(index, /other\.hidden=open\?!active:false;/);
+  // Tabs-closed accordion: every section stays visible as a row; only the
+  // open panel shows, closing returns to the contents list.
+  assert.match(index, /other\.hidden=false;/);
+  assert.match(index, /if\(p\)p\.hidden=!active;/);
 });
 
 test("Glass Eye buttons navigate and the form has an anchor", () => {
@@ -86,7 +89,7 @@ test("neighbourhoods are not archive records or case files", () => {
 
 test("changed chain is cache-busted", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=doors1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=doors1", "world-engine.js?v=doors1", "language.js?v=doors1", "entry-globe.js?v=doors1", "app.js?v=doors1"]) {
+  for (const asset of ["entry-globe.css?v=doors1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=doors1", "world-engine.js?v=doors1", "language.js?v=uxfix1", "entry-globe.js?v=doors1", "app.js?v=dropfix1"]) {
     assert.ok(index.includes(asset), asset + " must be cache-busted");
   }
 });
