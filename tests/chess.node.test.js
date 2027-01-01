@@ -89,8 +89,8 @@ test("board section is wired at the bottom, footer preserved, lazy init", () => 
   assert.ok(chessAt > footerAt && chessAt > bookingAt, "chess sits under the last booking, after the footer");
   assert.match(html, /id="footer-social"/);
   assert.match(html, /footer-booking/);
-  assert.match(read("performance-loader.js"), /chess\.js\?v=slab20/); assert.doesNotMatch(html, /<script src="chess/);
-  assert.match(html, /preload" as="style" href="chess\.css\?v=slab20"/);
+  assert.match(read("performance-loader.js"), /chess\.js\?v=slab21/); assert.doesNotMatch(html, /<script src="chess/);
+  assert.match(html, /preload" as="style" href="chess\.css\?v=slab21"/);
   const js = read("chess.js");
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /aria-live="polite"/);
@@ -103,6 +103,9 @@ test("board section is wired at the bottom, footer preserved, lazy init", () => 
   assert.doesNotMatch(js, /chess-headstamp/);
   assert.match(js, /chess-legend/);
   assert.match(css, /Integrated, not boxed/);
+  assert.match(css, /slab21 piece sizes/);
+  assert.match(css, /\.piece-p\{--h:\.74\}/);
+  assert.match(css, /\.piece-k\{--h:2\.18\}/);
 });
 
 test("level is starting strength only, scenery never affects CPU", () => {
