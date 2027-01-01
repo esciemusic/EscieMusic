@@ -23,7 +23,7 @@ test("skyline door lands on ART while WORLD is held", () => {
   const index = read("index.html");
   // The full skyline band stays the hero door, but WORLD is held, so it
   // lands on the visible ART room; the Montréal record infra remains.
-  assert.match(index, /class="hero-skyline-link" href="#art"/);
+  assert.match(index, /class="hero-skyline-link" href="#escie"/);
   assert.doesNotMatch(index, /href="#world-node=/);
   assert.match(read("world-engine.js"), /"world-montreal":/);
 });

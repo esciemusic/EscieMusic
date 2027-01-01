@@ -321,3 +321,16 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
 #chess-heading,#chess-lede{position:relative;z-index:2;text-shadow:none!important}
 #chess-heading::before,#chess-heading::after,#chess-lede::before,#chess-lede::after{content:none!important;display:none!important}
 .chess-section .section-lede{opacity:1}
+
+/* Fix7 mobile chess: no jump/clip on flip, scenery visibly changes. */
+.chess-section{overflow-x:clip}
+.chess-slab{max-width:calc(100vw - 16px);box-sizing:border-box;margin-top:min(18vw,84px)}
+.chess-controls{margin-top:30px;position:relative;z-index:6}
+#chess-root[data-scenery="street"]{background:linear-gradient(180deg,rgba(20,10,30,.18),rgba(5,8,20,.38) 55%,rgba(5,8,20,.72)),var(--chess-scenery,none) center 72%/cover no-repeat}
+#chess-root[data-scenery="city"]{background:linear-gradient(180deg,rgba(10,20,60,.22),rgba(5,8,20,.34) 55%,rgba(5,8,20,.72)),var(--chess-scenery,none) center 18%/cover no-repeat}
+#chess-root[data-scenery="house"]{background:linear-gradient(180deg,rgba(70,40,10,.20),rgba(5,8,20,.36) 55%,rgba(5,8,20,.72)),var(--chess-scenery,none) center 45%/cover no-repeat}
+@media(max-width:700px){
+ .chess-board{width:min(84vw,480px)!important}
+ .chess-slab{padding:10px 8px 14px}
+ #chess-root{padding-top:64px}
+}

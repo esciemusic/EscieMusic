@@ -952,3 +952,16 @@ body.parent-skull-open .player-label,body.parent-skull-open .video-label{max-wid
 /* 4 Expanded video: smaller, bottom-right, never a giant centred skull over chess controls. Close stays reachable. */
 .video-node.expanded{width:min(calc(100vw - 24px),300px,calc((100dvh - 220px)*.786))!important;left:auto!important;right:calc(12px + env(safe-area-inset-right))!important;transform:none!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;z-index:95}
 @media(max-width:700px){.video-node.expanded{width:min(calc(100vw - 24px),260px,calc((100dvh - 240px)*.786))!important}}
+
+/* Fix7 mobile 2027-01-01 */
+@media(max-width:700px){
+ .entry-section{padding-top:calc(58px + 38px)!important;min-height:auto!important}
+ .entry-section #entry-container h1{font-size:clamp(64px,20vw,92px)!important;line-height:.95!important}
+ .parent-skull-hint{display:none!important}
+ body.parent-skull-open .player-label,body.parent-skull-open .video-label{font-size:10px!important;padding:2px 6px!important;letter-spacing:.08em}
+ body:has(.parent-skull) .video-node.closed{left:calc(var(--skull-parent-x,calc(100vw - 84px)) - 124px)!important}
+ body:has(.parent-skull) .player-node.closed{left:calc(var(--skull-parent-x,calc(100vw - 84px)) - 24px)!important}
+}
+html[data-theme="light"] .entry-section #entry-tagline,html[data-theme="light"] .hero-tagline{color:#17171a!important}
+html[data-theme="light"] .section-lede,html[data-theme="light"] .art-category-note{color:rgba(23,23,26,.86)!important}
+html[data-theme="light"] .hero-scroll-cue{color:#26262b!important}

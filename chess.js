@@ -552,7 +552,7 @@
       for (var i = 0; i < steps; i++) { state = history.pop().state; log.pop(); }
       selected = -1; targets = []; render();
     });
-    function applyScenery(){ var slab=root; var a=(window.ESCIE_CHESS_ASSETS||{})["scenery-"+scenery]; if(slab&&a) slab.style.setProperty("--chess-scenery","url("+a+")"); try{localStorage.setItem("escie-chess-scenery",scenery);}catch(e){} }
+    function applyScenery(){ var slab=root; var a=(window.ESCIE_CHESS_ASSETS||{})["scenery-"+scenery]; if(slab){slab.dataset.scenery=scenery; if(a) slab.style.setProperty("--chess-scenery","url("+a+")");} try{localStorage.setItem("escie-chess-scenery",scenery);}catch(e){} }
     try{ var savedScenery=localStorage.getItem("escie-chess-scenery"); if(savedScenery==="street"||savedScenery==="city"||savedScenery==="house") scenery=savedScenery; }catch(e){}
     root.querySelector("#chess-scenery").value=scenery; applyScenery();
     root.querySelector("#chess-scenery").addEventListener("change", function (e) { scenery=e.target.value; applyScenery(); /* scenery never affects CPU strength */ });
@@ -573,7 +573,7 @@
         var p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));
         root.style.backgroundPosition="center, "+(50+p*4)+"% "+(50+p*7)+"%";
         var slab=root.querySelector("#chess-slab");
-        if(slab) slab.style.transform="translateZ(46px) translateY("+(p*-10)+"px)";
+        if(slab) slab.style.transform=window.innerWidth<=700?"none":"translateZ(46px) translateY("+(p*-10)+"px)";
         ticking=false;
       }
       window.addEventListener("scroll",function(){ if(!ticking){ticking=true;requestAnimationFrame(parallax);} },{passive:true});

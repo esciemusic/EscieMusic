@@ -19,7 +19,7 @@
     ["#investigation", "section-casefiles.js"],
     ["#glass-eye", "section-glasseye.js"],
     ["#escie", "section-escie.js"],
-    ["#chess", "chess-assets.js?v=slab22", "chess.js?v=fix6"]
+    ["#chess", "chess-assets.js?v=slab22", "chess.js?v=fix7"]
   ];
   var HIDDEN_DATA = ["data/clothing.js", "data/merch.js", "data/games.js"];
   var loaded = {};

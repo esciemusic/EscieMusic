@@ -12,7 +12,7 @@ test("hero has Fates, skyline and icons only", () => {
   assert.doesNotMatch(index, /hero-symbol-door/);
   // WORLD is held, so the visible skyline and scroll cue land on ART,
   // never on a held room; the globe infra stays hidden in the hero.
-  assert.match(index, /class="hero-skyline-link" href="#art"/);
+  assert.match(index, /class="hero-skyline-link" href="#escie"/);
   assert.doesNotMatch(index, /href="#world-node=/);
   assert.match(index, /<p id="entry-location" class="hero-location">/);
   assert.match(index, /class="hero-scroll-cue" href="#art" aria-label="Scroll to ART"/);

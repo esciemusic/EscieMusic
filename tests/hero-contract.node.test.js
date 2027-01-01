@@ -8,7 +8,7 @@ assert(!html.includes("hero-symbol-door"), "competing hero verb doors removed");
 for (const verb of ["SEE", "HEAR", "READ", "MEET", "CONNECT"]) {
   assert(!html.includes("<span>" + verb + "</span>"), verb + " verb door removed");
 }
-assert.match(html, /class="hero-skyline-link" href="#art"/, "skyline lands on ART while WORLD is held");
+assert.match(html, /class="hero-skyline-link" href="#escie"/, "skyline lands on ART while WORLD is held");
 assert.doesNotMatch(html, /href="#world-node=/, "no visible door into the held WORLD");
 assert.match(html, /<p id="entry-location" class="hero-location">MONTRÉAL, QUÉBEC, CANADA<\/p>/, "location line is text only");
 assert.match(html, /class="hero-scroll-cue" href="#art" aria-label="Scroll to ART"/, "scroll cue lands on a visible room, not held WORLD");

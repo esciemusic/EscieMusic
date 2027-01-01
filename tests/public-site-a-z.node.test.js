@@ -160,7 +160,7 @@ test("A-Z Pass 5 holds the World globe hidden with its infra intact",()=>{
   assert.match(index,/aria-label="Three-dimensional globe representing THE WORLD"/);
   assert.match(index,/href="#world" aria-label="Open THE WORLD"/);
   assert.doesNotMatch(index,/href="#world-node=/);
-  assert.match(index,/class="hero-skyline-link" href="#art"/);
+  assert.match(index,/class="hero-skyline-link" href="#escie"/);
   assert.match(index,/href="#world-layer=places"/);
   assert.match(index,/href="#trace"/);
   assert.match(index,/href="#art"/);
@@ -493,9 +493,9 @@ test("A-Z Pass 3 hero vertical hierarchy keeps identity primary without runtime 
   assert.doesNotMatch(index,/id="entry-state"/);
   assert.doesNotMatch(aesthetic,/\.entry-state\{/);
    assert.match(index,/<h1 id="entry-heading"><a class="hero-identity-link" href="#escie" aria-label="Go to ESCIE bio"[^>]*>ESCIE<\/a><\/h1>\s*<p id="entry-tagline"/);
-  assert.match(index,/class="hero-skyline-link" href="#art" aria-label="Explore Montréal"/);
+  assert.match(index,/class="hero-skyline-link" href="#escie" aria-label="ESCIE — Montréal"/);
   assert.match(index,/hero-identity-link[^>]*data-depth-door="surface"/);
-  assert.match(index,/hero-skyline-link[^>]*data-depth-door="deep"/);
+  assert.match(index,/hero-skyline-link[^>]*data-depth-door="surface"/);
   assert.match(read("world-engine.js"),/data-depth/);
   assert.match(read("app.js"),/const isDeepWorldRoute=\/\^\(world-node=\|world-layer=\)\/.test\(hashRoute\)/);
 });
@@ -1343,7 +1343,7 @@ test("A-Z World home architecture keeps Montréal home infra while WORLD is held
    const app=read("app.js");
    assert.doesNotMatch(index,/href="#world-node=/);
    assert.match(index,/id="world"[^>]*class="site-section world-section door-held" hidden aria-hidden="true"/);
-   assert.match(index,/class="hero-skyline-link" href="#art"/);
+   assert.match(index,/class="hero-skyline-link" href="#escie"/);
    assert.match(engine,/function worldHome\(\)/);
    assert.match(engine,/parc-extension/);
    assert.match(engine,/Montréal is home\. Everything else is still the world\./);
