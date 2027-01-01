@@ -3,14 +3,16 @@
    jaw opens into a full-width mouth screen; the real <video> plays in
    the mouth; fullscreen is the video itself filling the screen, no
    skull. Audio keeps the same original dark/gold colours bottom-right
-   (player-node.js); AUDIO / VIDEO labels tell them apart. Still-in-the-lab state
-   until video exists; add video URLs to VIDEOS when shot and play
-   becomes real. */
+   (player-node.js); AUDIO / VIDEO labels tell them apart. Still-in-the-lab
+   state until an approved drop exists. WATCH is the YouTube embed,
+   revealed by this skull only from the approved projection
+   (drop-projection.js). Counts come from YouTube or stay hidden. */
 (function(){
 "use strict";
-var VIDEOS=[
- {title:"Still in the lab",src:"",poster:""}
-];
+var DROPS=(window.ESCIE_DROP_PROJECTION?window.ESCIE_DROP_PROJECTION.currentDrops():[])
+ .filter(function(d){return !!d.youtube_id;});
+var VIDEOS=DROPS.length?DROPS.map(function(d){return {title:d.title,src:"",poster:d.cover||"",drop:d};})
+ :[{title:"Still in the lab",src:"",poster:""}];
 var pendingQueue=null,pendingLoad=null,buildApi=null;
 window.ESCIE_VIDEO_PLAYER={
  load:function(video){if(buildApi)buildApi.load(video);else pendingLoad=video;},
@@ -30,6 +32,7 @@ function build(){
    '<canvas class="video-smoke" aria-hidden="true"></canvas>'+
    '<div class="video-mouth" id="video-mouth">'+
     '<video class="video-screen" playsinline preload="none" aria-label="Video screen"></video>'+
+    '<iframe class="drop-embed drop-embed-video" title="WATCH on YouTube" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>'+
     '<span class="video-bigplay" aria-hidden="true">&#9654;</span>'+
    '</div>'+
    '<img class="video-openjaw" alt="" aria-hidden="true" draggable="false">'+
@@ -47,9 +50,12 @@ function build(){
    '</div>'+
    '<span class="video-time video-time-cur">0:00</span>'+
    '<span class="video-time video-time-dur">0:00</span>'+
-   '<div class="video-title"><b>Still in the lab</b><span>VIDEO</span></div>'+
+   '<div class="video-title"><b>Still in the lab</b><span class="video-kicker">VIDEO</span>'+
+   '<span class="drop-count" hidden></span>'+
+   '<a class="drop-spotify" target="_blank" rel="noopener noreferrer" hidden>SPOTIFY</a></div>'+
    '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
+ if(DROPS.length)el.classList.add("has-drop");
  document.body.appendChild(el);
  var stage=el.querySelector(".video-stage"),
      video=el.querySelector(".video-screen"),
@@ -57,7 +63,9 @@ function build(){
      seek=el.querySelector(".video-seek"),
      tcur=el.querySelector(".video-time-cur"),
      tdur=el.querySelector(".video-time-dur"),
-     title=el.querySelector(".video-title b");
+     title=el.querySelector(".video-title b"),
+     dropFrame=el.querySelector(".drop-embed-video"),
+     dropCount=el.querySelector(".drop-count");
  /* Lazy skull images: embedded WebP loads only when the node builds. */
  function setArt(){
    if(!window.ESCIE_SKULL_VIDEO_CLOSED)return false;
@@ -88,7 +96,7 @@ function build(){
    stage.setAttribute("aria-expanded",open?"true":"false");
    stage.setAttribute("aria-label",open?"Video player":"Open video player — drag to move");
    if(open){el.style.left="";el.style.top="";el.style.right="";el.style.bottom="";}
-   else{if(document.fullscreenElement)document.exitFullscreen();video.pause();place();}
+   else{if(document.fullscreenElement)document.exitFullscreen();video.pause();if(dropFrame.dataset.src){dropFrame.removeAttribute("src");dropFrame.dataset.src="";}place();}
  }
  place();
  window.addEventListener("resize",function(){if(el.classList.contains("closed"))place();});
@@ -108,6 +116,9 @@ function build(){
  function load(i,autoplay){
    cur=(i+VIDEOS.length)%VIDEOS.length;
    title.textContent=VIDEOS[cur].title;
+   if(VIDEOS[cur].drop){showDrop(VIDEOS[cur].drop,autoplay);return;}
+   dropFrame.hidden=true;video.hidden=false;
+   el.querySelector(".video-kicker").textContent="VIDEO";
    if(VIDEOS[cur].poster)video.poster=VIDEOS[cur].poster;else video.removeAttribute("poster");
    if(!VIDEOS[cur].src){
      video.removeAttribute("src");video.load();
@@ -118,7 +129,26 @@ function build(){
    }
    if(autoplay)video.play();
  }
+ function showDrop(drop,autoplay){
+   var url=window.ESCIE_DROP_PROJECTION?window.ESCIE_DROP_PROJECTION.youtubeEmbedUrl(drop):"";
+   if(!url){title.textContent="Still in the lab";setPlaying(false);return;}
+   video.pause();video.hidden=true;dropFrame.hidden=false;
+   el.querySelector(".video-kicker").textContent="WATCH — "+drop.date;
+   var spotify=el.querySelector(".drop-spotify");
+   if(drop.spotify_url){spotify.href=drop.spotify_url;spotify.hidden=false;}else{spotify.removeAttribute("href");spotify.hidden=true;}
+   /* Platform count only; hidden until YouTube itself returns one.
+      The embed shows YouTube's own count either way. */
+   dropCount.hidden=true;dropCount.textContent="";
+   if(window.ESCIE_DROP_PROJECTION)window.ESCIE_DROP_PROJECTION.fetchCount(drop,"youtube").then(function(count){
+     var label=window.ESCIE_DROP_PROJECTION.formatCount(count);
+     if(label&&VIDEOS[cur]&&VIDEOS[cur].drop===drop){dropCount.textContent=label+" VIEWS ON YOUTUBE";dropCount.hidden=false;}
+   });
+   var src=url+(autoplay?"&autoplay=1":"");
+   if(dropFrame.dataset.src!==src){dropFrame.dataset.src=src;dropFrame.src=src;}
+   setPlaying(!!autoplay);
+ }
  function toggle(){
+   if(VIDEOS[cur].drop){showDrop(VIDEOS[cur].drop,true);return;}
    if(!VIDEOS[cur].src){title.textContent=VIDEOS[cur].title;setPlaying(false);return;}
    if(video.paused)video.play();else video.pause();
  }
@@ -140,6 +170,7 @@ function build(){
    if(b.dataset.v==="full"){
      /* Fullscreen is the video itself, no skull around it. */
      if(document.fullscreenElement)document.exitFullscreen();
+     else if(VIDEOS[cur].drop&&dropFrame.requestFullscreen)dropFrame.requestFullscreen();
      else if(video.requestFullscreen)video.requestFullscreen();
      else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
    }
@@ -227,6 +258,12 @@ function build(){
   },
   load:function(v){
    if(!v)return;
+   var drop=window.ESCIE_DROP_PROJECTION?window.ESCIE_DROP_PROJECTION.normalizeDrop(v):null;
+   if(drop&&drop.youtube_id){
+     var di=VIDEOS.findIndex(function(x){return x.drop&&x.drop.youtube_id===drop.youtube_id;});
+     if(di<0){VIDEOS.push({title:drop.title,src:"",poster:drop.cover||"",drop:drop});di=VIDEOS.length-1;}
+     el.classList.add("has-drop");setExpanded(true);load(di,true);return;
+   }
    var src=String(v.src||v.url||"");
    var i=VIDEOS.findIndex(function(x){return x.src&&x.src===src;});
    if(i<0){VIDEOS.push({title:String(v.title||"Still in the lab"),src:src,poster:String(v.poster||"")});i=VIDEOS.length-1;}

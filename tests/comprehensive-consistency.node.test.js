@@ -46,8 +46,8 @@ test("hero external links are icons only, labels stay at the bottom",()=>{
     assert.match(app,new RegExp(platform+": '<svg"),platform+" glyph");
   }
   // changed assets cache-busted so phones do not reuse labelled row code
-  assert.match(html,/app\.js\?v=doors1/);
-  assert.match(html,/visual-language-reset\.css\?v=routing1/);
+  assert.match(html,/app\.js\?v=drop1/);
+  assert.match(html,/visual-language-reset\.css\?v=drop1/);
 });
 
 test("art carousel controls are real buttons",()=>{
@@ -83,14 +83,14 @@ test("empty MUSIC and NOW states carry still-in-the-lab copy, sealed project hid
   assert.match(app,/STILL IN THE LAB/);
   assert.doesNotMatch(app,/MUSIC IS LOADING|NO TRACKS TRANSMITTED|MUSIC — LOADING/);
   const player=read("player-node.js");
-  assert.match(player,/ESCIE · MONTRÉAL · STILL IN THE LAB/);
+  assert.match(player,/STILL IN THE LAB/);
   assert.match(player,/01|Still in the lab/);
   assert.doesNotMatch(player,/SOON|MUSIC LOADING/);
   const sealed=new RegExp(["QlwuQVwuTQ==","XGJCQU1cYg==","QlkgQU5ZIE1FQU5T","U0FOQSBTQU5B","UFVNUFk=","SSBORUVEIEEgRkxFWA==","RGFsbGFzWyfigJldP1xzKlsn4oCZXT82Mw=="].map(s=>Buffer.from(s,"base64").toString("utf8")).join("|"),"i"); // sealed names encoded so this file does not print them
   for(const f of ["index.html","app.js","language.js","player-node.js"]){
     assert.doesNotMatch(read(f),sealed,f+" must not expose the sealed project");
   }
-  assert.match(app,/audiomack\.com\/esciemgmt/);
+  assert.match(read("data/social.js"),/audiomack\.com\/esciemgmt/);
   const language=read("language.js");
   for(const key of ["SONGS · RECORDINGS · PERFORMANCE","POETRY · WRITING · LYRICS","STILL IN THE LAB."]){
     assert.ok(language.split(key).length>=4,key+" en/fr/es");

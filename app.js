@@ -847,15 +847,31 @@
       const stage = "WORK";
       const projectLabel = parentRecord ? recordTitle(parentRecord) : (track.project || "ESCIE");
       const number = track.number ? String(track.number).padStart(3, "0") : "—";
-      const listen = audio
-        ? '<button class="record-action record-card" type="button" data-record-id="' + escapeHTML(recordId(track)) + '">LISTEN</button>'
-        : '<span class="record-action is-muted">STILL IN THE LAB</span>';
+      /* Approved drop only (drop-projection.js): LISTEN = Audiomack
+         embed, WATCH = YouTube embed, both revealed by the skulls.
+         Unapproved or malformed platform IDs render nothing. */
+      const drop = window.ESCIE_DROP_PROJECTION
+        ? window.ESCIE_DROP_PROJECTION.normalizeDrop(track) : null;
+      const listen = drop && drop.audiomack_id
+        ? '<button class="record-action record-card" type="button" data-drop-listen="' + escapeHTML(drop.audiomack_id) + '">LISTEN</button>'
+        : audio
+          ? '<button class="record-action record-card" type="button" data-record-id="' + escapeHTML(recordId(track)) + '">LISTEN</button>'
+          : '<span class="record-action is-muted">STILL IN THE LAB</span>';
+      const watch = drop && drop.youtube_id
+        ? '<button class="record-action record-card" type="button" data-drop-watch="' + escapeHTML(drop.youtube_id) + '">WATCH</button>'
+        : "";
+      const spotify = drop && drop.spotify_url
+        ? '<a class="record-action record-card" href="' + escapeHTML(drop.spotify_url) + '" target="_blank" rel="noopener noreferrer">SPOTIFY</a>'
+        : "";
+      const cover = drop && drop.cover
+        ? '<img class="music-card-cover" src="' + escapeHTML(drop.cover) + '" alt="' + escapeHTML(recordTitle(track)) + ' cover" loading="lazy">'
+        : "";
       return '<article class="music-card" data-record-id="' + escapeHTML(recordId(track)) + '"' + narrationAttributes(track) + '>' +
         '<div class="music-card-top"><span class="eyebrow">' + escapeHTML(number) + ' / ' + escapeHTML(projectLabel) + '</span><span class="merch-status">' + escapeHTML(stage) + '</span></div>' +
-        '<div class="music-card-body"><h3>' + escapeHTML(recordTitle(track)) + '</h3>' +
+        cover + '<div class="music-card-body"><h3>' + escapeHTML(recordTitle(track)) + '</h3>' +
         '<p>' + escapeHTML(track.description || track.summary || "ESCIE music record.") + '</p>' +
-        '<div class="music-card-meta"><span>' + escapeHTML(track.release_date || "DATE WITHHELD") + '</span><span>' + escapeHTML((track.tags || []).slice(0, 3).join(" · ") || "MUSIC") + '</span></div>' +
-        listen + '</div></article>';
+        '<div class="music-card-meta"><span>' + escapeHTML((drop && drop.date) || track.release_date || "DATE WITHHELD") + '</span><span>' + escapeHTML((track.tags || []).slice(0, 3).join(" · ") || "MUSIC") + '</span></div>' +
+        listen + watch + spotify + '</div></article>';
     }).join("");
   }
 
@@ -2105,6 +2121,20 @@ function renderClothing(){
         return;
       }
 
+      const dropListen = event.target.closest("[data-drop-listen]");
+      const dropWatch = event.target.closest("[data-drop-watch]");
+      if (dropListen || dropWatch) {
+        const projection = window.ESCIE_DROP_PROJECTION;
+        const drops = projection ? projection.currentDrops() : [];
+        if (dropListen) {
+          const drop = drops.find(item => item.audiomack_id === dropListen.getAttribute("data-drop-listen"));
+          if (drop && window.ESCIE_UI_PLAYER) window.ESCIE_UI_PLAYER.load(drop);
+        } else {
+          const drop = drops.find(item => item.youtube_id === dropWatch.getAttribute("data-drop-watch"));
+          if (drop && window.ESCIE_VIDEO_PLAYER) window.ESCIE_VIDEO_PLAYER.load(drop);
+        }
+        return;
+      }
       if (event.target.closest(".nested-drop-trigger")) return;
       if (event.target.closest(".nested-drop-panel") && event.target.closest("a,button,input,select,textarea")) return;
       const trigger = event.target.closest("[data-record-id]");
