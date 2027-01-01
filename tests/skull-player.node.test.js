@@ -7,6 +7,15 @@ const skull = fs.readFileSync(path.join(root, "player-skull.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "atmosphere.css"), "utf8");
 const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
+// Player API: app.js calls load() then play(); both must exist on the
+// skull player, and play() resumes instead of toggle-pausing the track
+// load() just started.
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+assert(player.includes("play:function()"), "skull player exposes play()");
+assert(player.includes("pause:function()"), "skull player exposes pause()");
+assert(player.includes("if(audio.paused)"), "play() resumes only when paused, never toggle-pauses after load()");
+assert(app.includes('typeof player.play === "function"'), "app.js guards player.play before calling it");
+
 // Skull image is lazy: not in first paint, loaded by the player itself.
 assert(!index.includes("player-skull.js"), "skull image must not load in first paint");
 assert(player.includes('s.src="player-skull.js?v=nohands1"'), "player lazy-loads the skull image, cache-busted");
@@ -64,7 +73,7 @@ for (const [name, src] of [["player-node.js", player], ["player-skull.js", skull
 const video = fs.readFileSync(path.join(root, "video-node.js"), "utf8");
 const videoSkull = fs.readFileSync(path.join(root, "video-skull.js"), "utf8");
 assert(index.includes('<script src="video-node.js?v=nohair1" defer></script>'), "video node loads cache-busted, phone cannot reuse pre-accessory node");
-assert(index.includes('<script src="player-node.js?v=nohands1" defer></script>'), "audio node loads cache-busted, phone cannot reuse pre-accessory node");
+assert(index.includes('<script src="player-node.js?v=dropfix1" defer></script>'), "audio node loads cache-busted, phone cannot reuse stale node");
 assert(!index.includes('<script src="player-node.js" defer>') && !index.includes('<script src="video-node.js" defer>'), "no unversioned skull node scripts remain");
 assert(!index.includes("video-skull.js"), "video skull images must not load in first paint");
 assert(video.includes('s.src="video-skull.js?v=nohair1"'), "video node lazy-loads skull images, cache-busted");
@@ -120,7 +129,7 @@ assert(appSrc.includes("skulls-scrolling") && appSrc.includes("skulls-idle"), "s
 // video see-no-evil + audio hear-no-evil, same skull, labels kept.
 const parent = fs.readFileSync(path.join(root, "parent-skull.js"), "utf8");
 const parentArt = fs.readFileSync(path.join(root, "parent-skull-art.js"), "utf8");
-assert(index.includes('<script src="parent-skull.js?v=nohands1" defer></script>'), "parent skull loads, cache-busted");
+assert(index.includes('<script src="parent-skull.js?v=uxfix1" defer></script>'), "parent skull loads, cache-busted");
 assert(!index.includes("parent-skull-art.js"), "parent art lazy, not first paint");
 assert(parent.includes('s.src="parent-skull-art.js?v=nohands1"'), "parent lazy-loads speak art, cache-busted");
 assert(parentArt.includes("ESCIE_SKULL_PARENT"), "speak-no-evil art embedded");
@@ -153,7 +162,7 @@ assert(reset.includes("body.parent-skull-open .player-node.closed .player-skull-
 assert(reset.includes("body.parent-skull-open .video-node.closed .video-skullart"), "open video solid, shades read");
 assert(reset.includes("body:not(.parent-skull-open) .video-node.closed"), "children contained at rest");
 assert(parent.includes("escie-parent-skull-pos-v2"), "fresh family position, old big offset dropped");
-assert(index.includes("visual-language-reset.css?v=skullabove1"), "skull CSS cache-busted for phones");
+assert(index.includes("visual-language-reset.css?v=tabs1"), "skull CSS cache-busted for phones");
 console.log("skull family phone-fix guards pass");
 
 // Skull-moon background phone fix guards

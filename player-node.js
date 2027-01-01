@@ -22,10 +22,14 @@ var ICON={
 };
 /* One player: the skull player provides the player API app.js uses
    (load / setQueue / attach). The legacy dock no longer loads. */
-var pendingQueue=null,pendingLoad=null,buildApi=null;
+var pendingQueue=null,pendingLoad=null,pendingPlay=false,pendingPause=false,buildApi=null;
 window.ESCIE_UI_PLAYER={
- load:function(track){if(buildApi)buildApi.load(track);else pendingLoad=track;},
+ load:function(track){if(buildApi)return buildApi.load(track);pendingLoad=track;return true;},
  setQueue:function(queue){if(buildApi)buildApi.setQueue(queue);else pendingQueue=queue;},
+ /* app.js calls player.play() right after load(); load already starts
+    playback, so play() resumes and must never toggle-pause it. */
+ play:function(){if(buildApi)return buildApi.play();pendingPlay=true;pendingPause=false;return true;},
+ pause:function(){if(buildApi)return buildApi.pause();pendingPause=true;pendingPlay=false;return true;},
  attach:function(){/* skull player owns its audio element */}
 };
 function build(){
@@ -99,7 +103,7 @@ function build(){
    el.querySelectorAll(".player-track").forEach(function(r,j){r.classList.toggle("current",j===cur);r.setAttribute("aria-current",j===cur?"true":"false");});
    if(!TRACKS[cur].src){state.textContent=TRACKS[cur].title.toUpperCase();setPlaying(false);return;}
    if(audio.dataset.i===String(cur)&&!audio.paused){audio.pause();setPlaying(false);return;}
-   audio.dataset.i=String(cur);audio.src=TRACKS[cur].src;audio.play();setPlaying(true);state.textContent=TRACKS[cur].title.toUpperCase();
+   audio.dataset.i=String(cur);audio.src=TRACKS[cur].src;var attempt=audio.play();if(attempt&&attempt.catch)attempt.catch(function(){setPlaying(false);});setPlaying(true);state.textContent=TRACKS[cur].title.toUpperCase();
  }
  el.addEventListener("click",function(e){
    var row=e.target.closest("[data-track]");if(row){play(+row.dataset.track);return;}
@@ -158,15 +162,25 @@ function build(){
    cur=0;
   },
   load:function(track){
-   if(!track)return;
+   if(!track)return false;
    var src=String(track.src||track.url||"");
    var i=TRACKS.findIndex(function(t){return t.src&&t.src===src;});
    if(i<0){TRACKS.push({title:String(track.title||"Still in the lab"),src:src});i=TRACKS.length-1;}
    setExpanded(true);play(i);
-  }
+   return !!src;
+  },
+  play:function(){
+   if(!TRACKS[cur]||!TRACKS[cur].src){state.textContent=TRACKS[cur]?TRACKS[cur].title.toUpperCase():"STILL IN THE LAB";setPlaying(false);return false;}
+   if(audio.dataset.i!==String(cur)||!audio.src){play(cur);return true;}
+   if(audio.paused){var attempt=audio.play();if(attempt&&attempt.catch)attempt.catch(function(){setPlaying(false);});setPlaying(true);}
+   return true;
+  },
+  pause:function(){audio.pause();setPlaying(false);return true;}
  };
  if(pendingQueue)buildApi.setQueue(pendingQueue);
  if(pendingLoad)buildApi.load(pendingLoad);
+ if(pendingPlay)buildApi.play();
+ if(pendingPause)buildApi.pause();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
 })();
