@@ -47,7 +47,7 @@ test("empty world layers get no door; deeper field hides when empty", () => {
   // WORLD is held: the Index carries no door into it at all, while the
   // layer infra above stays ready in the engine.
   assert.doesNotMatch(read("navigation.js"), /#world-layer=/);
-  assert.match(read("navigation.js"), /id:"world"[^}]*primary:false,public:true/);
+  assert.match(read("navigation.js"), /id:"world"[^}]*primary:false,public:false/);
 });
 
 test("closing the open section returns to the contents list, never zero-visible", () => {
