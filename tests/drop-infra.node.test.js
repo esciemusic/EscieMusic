@@ -126,8 +126,8 @@ const video = fs.readFileSync(path.join(root, "video-node.js"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "visual-language-reset.css"), "utf8");
 assert(index.indexOf("drop-projection.js?v=drop1") > -1 &&
-  index.indexOf("drop-projection.js?v=drop1") < index.indexOf("player-node.js?v=drop1") &&
-  index.indexOf("drop-projection.js?v=drop1") < index.indexOf("video-node.js?v=drop1"),
+  index.indexOf("drop-projection.js?v=drop1") < index.indexOf("player-node.js?v=retest1") &&
+  index.indexOf("drop-projection.js?v=drop1") < index.indexOf("video-node.js?v=retest1"),
   "projection loads before both skulls");
 assert(player.includes("LISTEN") && player.includes("drop-embed-audio") &&
   player.includes("audiomackEmbedUrl") && player.includes("Still in the lab"),

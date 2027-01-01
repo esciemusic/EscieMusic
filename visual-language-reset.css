@@ -894,3 +894,34 @@ body.menu-open .video-node.closed{
   .art-category-note{margin:0 0 8px}
   .art-carousel-slide .empty-state{min-height:0;padding:14px 10px}
 }
+
+/* Retest fixes 2027-01-01 */
+.index-navigation{background:#050709!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:400!important}
+html[data-theme="light"] .index-navigation{background:#f0ede4!important}
+.site-header{z-index:350!important;background:rgba(5,5,5,.98)!important}
+html[data-theme="light"] .site-header{background:rgba(240,237,228,.98)!important}
+main>.site-section,.chess-section{scroll-margin-top:88px}
+@media(max-width:700px){main>.site-section,.chess-section{scroll-margin-top:74px}}
+/* Section headings never slide under fixed header visually: opaque header + padding */
+.site-section{padding-top:12px}
+/* Skull smaller, less overlap */
+body.parent-skull-open .parent-skull{transform:scale(2.9)}
+body.parent-skull-open .player-node.closed,body.parent-skull-open .video-node.closed{width:54px}
+body.parent-skull-open .player-node.closed .player-skull-btn{height:59px}
+body:has(.parent-skull) .video-node.closed{left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 104px)!important;top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 166px)!important}
+body:has(.parent-skull) .player-node.closed{left:calc(var(--skull-parent-x,calc(100vw - 52px)) - 10px)!important;top:calc(var(--skull-parent-y,calc(100dvh - 76px)) - 166px)!important}
+.player-node:not(.closed){width:min(220px,calc(100vw - 24px))!important}
+.player-node:not(.closed) .player-skull-btn{height:200px!important}
+.video-node.expanded{width:min(calc(100vw - 24px),420px,calc((100dvh - 300px)*.786))!important;bottom:calc(150px + env(safe-area-inset-bottom))!important}
+/* Honest lab placeholder: no fake play/time */
+.player-node.is-lab .player-times .player-now,.video-node.is-lab .video-time,.video-node.is-lab .video-bigplay,.video-node.is-lab .video-jawplay,.video-node.is-lab .video-timeline{display:none!important}
+.player-node.is-lab [data-a="play"],.player-node.is-lab [data-a="prev"],.player-node.is-lab [data-a="next"],.video-node.is-lab [data-v="play"],.video-node.is-lab [data-v="full"]{opacity:.35;pointer-events:none}
+.world-search-panel{margin:12px 0;padding:12px;border:1px solid rgba(240,195,92,.45);background:rgba(3,5,14,.94)}
+.world-search-panel label{display:grid;gap:8px;color:#f0c35c;font-size:12px;letter-spacing:.14em}
+.world-search-input{min-height:44px;padding:10px;background:#050709;color:#f7ead0;border:1px solid rgba(240,195,92,.5);font-size:16px}
+.world-search-results{display:grid;gap:6px;margin-top:10px}
+.world-search-results button{min-height:44px;text-align:left;padding:10px;background:transparent;color:#f7ead0;border:1px solid rgba(255,255,255,.18)}
+.press-door p span{display:inline-block;margin-right:.6em}
+.about-principles p span{display:inline-block;margin-right:.6em}
+.world-kicker{display:inline-block;margin-right:.7em}
+.world-now .world-kicker{margin-right:.7em}

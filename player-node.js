@@ -71,7 +71,8 @@ function build(){
    '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">STILL IN THE LAB</span></div>'+
    '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
- if(DROPS.length)el.classList.add("has-drop");
+ if(DROPS.length)el.classList.add("has-drop"); else el.classList.add("is-lab");
+ if(!DROPS.length){el.querySelectorAll("[data-a='play'],[data-a='prev'],[data-a='next'],[data-track]").forEach(function(b){b.disabled=true;b.setAttribute("aria-disabled","true");});}
  document.body.appendChild(el);
  /* Lazy skull image: embedded WebP loads only when the player builds. */
  var img=el.querySelector(".player-skull");
