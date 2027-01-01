@@ -925,3 +925,8 @@ body:has(.parent-skull) .player-node.closed{left:calc(var(--skull-parent-x,calc(
 .about-principles p span{display:inline-block;margin-right:.6em}
 .world-kicker{display:inline-block;margin-right:.7em}
 .world-now .world-kicker{margin-right:.7em}
+/* Quiet header fades controls only, never INDEX panel */
+.site-header--quiet{opacity:1!important;transform:none!important}
+.site-header--quiet .site-logo,.site-header--quiet .site-preferences,.site-header--quiet .index-trigger{opacity:.42}
+body.menu-open .site-header{opacity:1!important;transform:none!important}
+body.menu-open .site-header .site-logo,body.menu-open .site-header .site-preferences,body.menu-open .site-header .index-trigger{opacity:1}
