@@ -1434,7 +1434,38 @@ function renderClothing(){
       : "";
   }
 
+  // Booking / NOTIFY mailto doors: tapping one opens the visitor's mail
+  // app, which can look like nothing happened here. Show a visible
+  // in-page confirmation; the mailto itself is never blocked.
+  function bindMailtoFeedback() {
+    if (document.documentElement.dataset.mailtoFeedbackReady === "1") return;
+    document.documentElement.dataset.mailtoFeedbackReady = "1";
+    document.addEventListener("click", function (event) {
+      const link = event.target && event.target.closest
+        ? event.target.closest('a[href^="mailto:"]') : null;
+      if (!link) return;
+      let notice = byId("mailto-feedback");
+      if (!notice) {
+        notice = document.createElement("p");
+        notice.id = "mailto-feedback";
+        notice.className = "mailto-feedback";
+        notice.setAttribute("role", "status");
+        notice.setAttribute("aria-live", "polite");
+        document.body.appendChild(notice);
+      }
+      notice.textContent = "OPENING YOUR MAIL APP — escie.mgmt@gmail.com";
+      notice.hidden = false;
+      notice.classList.add("is-visible");
+      window.clearTimeout(notice.__mailtoTimer);
+      notice.__mailtoTimer = window.setTimeout(function () {
+        notice.classList.remove("is-visible");
+        notice.hidden = true;
+      }, 5000);
+    });
+  }
+
   function renderFooterSocial() {
+    bindMailtoFeedback();
     const container = byId("footer-social");
     if (!container) return;
     renderSocialLinks("footer-social", "footer-social-link", true);
@@ -1454,14 +1485,37 @@ function renderClothing(){
     }
     if (copyButton && !copyButton.dataset.copyReady) {
       copyButton.dataset.copyReady = "1";
+      copyButton.setAttribute("aria-live", "polite");
       copyButton.addEventListener("click", function () {
+        // The visible label itself carries the result, not only aria.
         const done = function (ok) {
           copyButton.textContent = ok ? "COPIED" : "COPY FAILED";
-          window.setTimeout(function () { copyButton.textContent = "COPY"; }, 2000);
+          copyButton.classList.toggle("is-copied", !!ok);
+          copyButton.dataset.copyState = ok ? "copied" : "failed";
+          window.clearTimeout(copyButton.__copyResetTimer);
+          copyButton.__copyResetTimer = window.setTimeout(function () {
+            copyButton.textContent = "COPY";
+            copyButton.classList.remove("is-copied");
+            delete copyButton.dataset.copyState;
+          }, 3000);
+        };
+        const fallbackCopy = function () {
+          try {
+            const field = document.createElement("textarea");
+            field.value = "escie.mgmt@gmail.com";
+            field.setAttribute("readonly", "");
+            field.style.position = "fixed";
+            field.style.opacity = "0";
+            document.body.appendChild(field);
+            field.select();
+            const ok = document.execCommand("copy");
+            field.remove();
+            done(!!ok);
+          } catch (error) { done(false); }
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText("escie.mgmt@gmail.com").then(function () { done(true); }, function () { done(false); });
-        } else { done(false); }
+          navigator.clipboard.writeText("escie.mgmt@gmail.com").then(function () { done(true); }, fallbackCopy);
+        } else { fallbackCopy(); }
       });
     }
   }
@@ -2525,7 +2579,7 @@ function renderClothing(){
       const isDeepWorldRoute=/^(world-node=|world-layer=)/.test(hashRoute);
       const route = isDeepWorldRoute ? "world" : hashRoute;
       const resolved = typeof router.resolve === "function" ? router.resolve(route) : null;
-      const knownRoute = resolved || isDeepWorldRoute || /^art\//.test(hashRoute) ||
+      const knownRoute = resolved || isDeepWorldRoute || /^(art|escie)\//.test(hashRoute) ||
         ["entry", "top", "main-content"].includes(hashRoute) || !!byId(hashRoute);
       const doorNotice = byId("door-notice");
       if (doorNotice) doorNotice.hidden = !!knownRoute;
@@ -2543,9 +2597,13 @@ function renderClothing(){
       const accordion = window.ESCIE_SECTION_ACCORDION;
       if (accordion && typeof accordion.open === "function" && activeRoute !== "entry") {
         accordion.open(activeRoute, false);
-        if (isDeepWorldRoute) {
+        // Fresh deep links (#escie/about, #art/music, #art/visual) land at
+        // the top of the page because no element carries that id; bring the
+        // opened section into view so the door is visibly open.
+        const isDeepSectionRoute = /^(art|escie)\//.test(hashRoute);
+        if (isDeepWorldRoute || isDeepSectionRoute) {
           window.requestAnimationFrame(function () {
-            const target = byId("world");
+            const target = byId(activeRoute);
             if (!target) return;
             const header = document.querySelector(".site-header");
             const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
