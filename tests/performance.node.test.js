@@ -36,8 +36,13 @@ assert(indexPerf.includes("Pirata+One"), "Pirata intact");
 assert(loaderPerf.includes("?r=1") && loaderPerf.includes("&r=1"), "lazy loader retries once cache-busted");
 const skylinePerf = fsPerf.readFileSync("skyline-atmosphere.js", "utf8");
 assert(skylinePerf.includes("?r=1"), "skyline layer retries once cache-busted");
-for (const big of ["world-engine.js?v=world1", "language.js?v=fix8", "app.js?v=world1"]) {
+for (const big of ["language.js?v=fix8", "app.js?v=held1"]) {
   assert(indexPerf.includes('<link rel="preload" as="script" href="' + big + '">'), big + " preloads ahead of the deferred chain");
   assert(indexPerf.includes('<script src="' + big + '" defer></script>'), big + " preload matches its script tag exactly");
 }
+// Held engine: never preloaded or tagged on the public host; it loads
+// only through the local-preview gate, in its original position.
+assert(!indexPerf.includes('<link rel="preload" as="script" href="world-engine.js'), "held engine must not preload publicly");
+assert(!indexPerf.includes('<script src="world-engine.js'), "held engine must not load eagerly");
+assert(indexPerf.includes('writeHeldScripts(["world-engine.js?v=world1"])'), "held engine loads via the local-preview gate");
 console.log("performance C guards: PASS eagerBytes=" + eagerBytes);

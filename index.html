@@ -47,9 +47,9 @@
     "sameAs": ["https://www.instagram.com/officialescie","https://audiomack.com/esciemgmt","https://soundcloud.com/escie-232784638"]
   }
   </script>
-  <link rel="preload" as="script" href="world-engine.js?v=world1">
+  <script src="held-gate.js?v=held1"></script>
   <link rel="preload" as="script" href="language.js?v=fix8">
-  <link rel="preload" as="script" href="app.js?v=world1">
+  <link rel="preload" as="script" href="app.js?v=held1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Orbitron:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap">
@@ -143,7 +143,7 @@
             </nav>
             <div id="entry-social" class="entry-social" role="group" aria-label="External signal"></div>
             <a class="hero-scroll-cue" href="#art" aria-label="Scroll to ART"><span>SCROLL</span><span aria-hidden="true"><svg class="escie-arrow" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#arrow-down"></use></svg></span></a>
-            <div class="entry-world-globe" hidden aria-hidden="true" role="group" aria-label="The World">
+            <template data-held-template="entry-globe"><div class="entry-world-globe" hidden aria-hidden="true" role="group" aria-label="The World">
               <div class="world-globe" tabindex="0" role="group" aria-label="Three-dimensional globe representing THE WORLD">
                 <span class="entry-globe-sphere" aria-hidden="true"></span>
                 <span class="entry-globe-meridian" aria-hidden="true"></span>
@@ -166,7 +166,7 @@
               </div>
               <a class="entry-globe-label" href="#world" aria-label="Open THE WORLD">THE WORLD</a>
               
-            </div>
+            </div></template>
           </div>
         </div>
       </div>
@@ -192,16 +192,16 @@
           <div id="art-forms" class="art-carousel" role="group" aria-label="Creative forms">
             <div class="art-carousel-nav" role="tablist" aria-label="Art categories">
               <button type="button" tabindex="0" class="art-carousel-tab is-active" role="tab" aria-selected="true" aria-controls="art-slide-music" id="art-tab-music" data-art-target="music">MUSIC</button>
-              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-words" id="art-tab-words" data-art-target="words" hidden aria-hidden="true">WORDS</button>
+              <template data-held-template="art-tab-words"><button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-words" id="art-tab-words" data-art-target="words" hidden aria-hidden="true">WORDS</button></template>
               <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-visual" id="art-tab-visual" data-art-target="visual">VISUAL</button>
-              <button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-projects" id="art-tab-projects" data-art-target="projects" hidden aria-hidden="true">PROJECTS</button>
+              <template data-held-template="art-tab-projects"><button type="button" tabindex="-1" class="art-carousel-tab" role="tab" aria-selected="false" aria-controls="art-slide-projects" id="art-tab-projects" data-art-target="projects" hidden aria-hidden="true">PROJECTS</button></template>
             </div>
             <div class="art-carousel-viewport" aria-live="polite" tabindex="0">
               <div class="art-carousel-track">
                 <article id="art-slide-music" class="art-category art-carousel-slide is-active" data-art-category="music" role="tabpanel" aria-labelledby="art-tab-music"><figure class="art-tab-image" data-art-image="music" data-art-image-file="art-music.js"><img alt="Empty recording corner at night, microphone waiting" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>MUSIC</h3><p class="art-category-note">SONGS · RECORDINGS · PERFORMANCE</p><div id="music-container" class="content-container"></div></article>
-                <article id="art-slide-words" class="art-category art-carousel-slide" data-art-category="words" role="tabpanel" aria-labelledby="art-tab-words" hidden aria-hidden="true"><figure class="art-tab-image" data-art-image="words" data-art-image-file="art-words.js"><img alt="Notebook on a gold chess table in a snowy alley at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>WORDS</h3><p class="art-category-note">POETRY · WRITING · LYRICS</p><div id="words-container" class="content-container"></div></article>
+                <template data-held-template="art-slide-words"><article id="art-slide-words" class="art-category art-carousel-slide" data-art-category="words" role="tabpanel" aria-labelledby="art-tab-words" hidden aria-hidden="true"><figure class="art-tab-image" data-art-image="words" data-art-image-file="art-words.js"><img alt="Notebook on a gold chess table in a snowy alley at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>WORDS</h3><p class="art-category-note">POETRY · WRITING · LYRICS</p><div id="words-container" class="content-container"></div></article></template>
                 <article id="art-slide-visual" class="art-category art-carousel-slide" data-art-category="visual" role="tabpanel" aria-labelledby="art-tab-visual" hidden><figure class="art-tab-image" data-art-image="visual" data-art-image-file="art-visual.js"><img alt="Graffiti piece on a concrete alley wall at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>VISUAL</h3><p class="art-category-note">DRAWING · PAINTING · PHOTOGRAPHY · FILM · IMAGE</p><div id="visual-container" class="content-container"></div></article>
-                <article id="art-slide-projects" class="art-category art-carousel-slide" data-art-category="projects" role="tabpanel" aria-labelledby="art-tab-projects" hidden aria-hidden="true"><figure class="art-tab-image" data-art-image="projects" data-art-image-file="art-projects.js"><img alt="Apartment hallway planning board at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>PROJECTS</h3><p class="art-category-note">BODIES OF WORK · COLLABORATIONS · CROSS-MEDIUM WORK</p><div id="projects-container" class="content-container"></div></article>
+                <template data-held-template="art-slide-projects"><article id="art-slide-projects" class="art-category art-carousel-slide" data-art-category="projects" role="tabpanel" aria-labelledby="art-tab-projects" hidden aria-hidden="true"><figure class="art-tab-image" data-art-image="projects" data-art-image-file="art-projects.js"><img alt="Apartment hallway planning board at night" width="1280" height="853" loading="lazy" decoding="async"></figure><h3>PROJECTS</h3><p class="art-category-note">BODIES OF WORK · COLLABORATIONS · CROSS-MEDIUM WORK</p><div id="projects-container" class="content-container"></div></article></template>
               </div>
             </div>
             <div class="art-carousel-controls">
@@ -214,9 +214,9 @@
       </div>
     </section>
 
-    <section id="world" class="site-section world-section door-held" hidden aria-hidden="true" aria-labelledby="world-heading"><div class="section-inner"><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Montréal places in the music.</p><div class="world-carousel" aria-label="Montréal neighbourhoods"><article class="world-slide" data-place="little-italy"><img data-place-key="little-italy" alt="Little Italy arch at night"><h3>LITTLE ITALY</h3><p class="world-slide-line">Held until unlock.</p><p>Saint-Laurent under the arch, Jean-Talon market crates, espresso cups and bakery boxes on the walk home.</p></article><article class="world-slide" data-place="parc-extension"><img data-place-key="parc-extension" alt="Hutchison Street walk-ups and spiral staircases at night"><h3>PARC-EXTENSION</h3><p class="world-slide-line">Held until unlock.</p><p>Hutchison and Jean-Talon, walk-ups and spiral stairs, many languages on one winter block.</p></article></div><p class="world-swipe-hint">Swipe — more Montréal places unlock as their content lands.</p><div id="world-container" class="content-container" hidden aria-hidden="true"></div></div></section>
-
-    <section id="trace" class="site-section trace-section door-held" hidden aria-hidden="true" aria-labelledby="trace-heading">
+    <template data-held-template="world"><section id="world" class="site-section world-section door-held" hidden aria-hidden="true" aria-labelledby="world-heading"><div class="section-inner"><h2 id="world-heading">THE WORLD</h2><p class="section-lede">Montréal places in the music.</p><div class="world-carousel" aria-label="Montréal neighbourhoods"><article class="world-slide" data-place="little-italy"><img data-place-key="little-italy" alt="Little Italy arch at night"><h3>LITTLE ITALY</h3><p class="world-slide-line">Held until unlock.</p><p>Saint-Laurent under the arch, Jean-Talon market crates, espresso cups and bakery boxes on the walk home.</p></article><article class="world-slide" data-place="parc-extension"><img data-place-key="parc-extension" alt="Hutchison Street walk-ups and spiral staircases at night"><h3>PARC-EXTENSION</h3><p class="world-slide-line">Held until unlock.</p><p>Hutchison and Jean-Talon, walk-ups and spiral stairs, many languages on one winter block.</p></article></div><p class="world-swipe-hint">Swipe — more Montréal places unlock as their content lands.</p><div id="world-container" class="content-container" hidden aria-hidden="true"></div></div></section>
+</template>
+    <template data-held-template="trace"><section id="trace" class="site-section trace-section door-held" hidden aria-hidden="true" aria-labelledby="trace-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-web" data-visual-section="web" aria-hidden="true"><span class="visual-key"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#key"></use></svg></span><span class="visual-node n1"></span><span class="visual-node n2"></span><span class="visual-node n3"></span><span class="visual-wire w1"></span><span class="visual-wire w2"></span><span class="visual-wire w3"></span></div>
         <h2 id="trace-heading">TRACE</h2>
@@ -224,8 +224,8 @@
         <div id="trace-container" class="content-container"></div>
       </div>
     </section>
-
-    <section id="archives" class="site-section archives-section door-held" hidden aria-hidden="true" aria-labelledby="archives-heading">
+</template>
+    <template data-held-template="archives"><section id="archives" class="site-section archives-section door-held" hidden aria-hidden="true" aria-labelledby="archives-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-archives" data-visual-section="archives" aria-hidden="true"><span class="visual-tape"></span><span class="visual-shoe"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#child-shoe"></use></svg></span><span class="visual-chair"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false" aria-hidden="true"><use href="./assets/escie-symbols.svg#empty-chair"></use></svg></span><span class="visual-date"></span></div>
         <h2 id="archives-heading">THE ARCHIVES</h2>
@@ -233,8 +233,8 @@
         <div id="archive-container" class="content-container"></div>
       </div>
     </section>
-
-    <section id="investigation" class="site-section investigation-section door-held" hidden aria-hidden="true" aria-labelledby="investigation-heading">
+</template>
+    <template data-held-template="investigation"><section id="investigation" class="site-section investigation-section door-held" hidden aria-hidden="true" aria-labelledby="investigation-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-investigation" data-visual-section="investigation" aria-hidden="true"><span class="visual-lens" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#case-files"></use></svg></span><span class="visual-cross"></span><span class="visual-evidence e1"></span><span class="visual-evidence e2"></span></div>
         <h2 id="investigation-heading">THE CASE FILES</h2>
@@ -242,8 +242,8 @@
         <div id="investigation-container" class="content-container"></div>
       </div>
     </section>
-
-    <section id="glass-eye" class="site-section glass-eye-section door-held" hidden aria-hidden="true" aria-labelledby="glass-eye-heading">
+</template>
+    <template data-held-template="glass-eye"><section id="glass-eye" class="site-section glass-eye-section door-held" hidden aria-hidden="true" aria-labelledby="glass-eye-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-glass-eye" data-visual-section="glass-eye" aria-hidden="true"><span class="visual-eye-ring" aria-hidden="true"><svg class="escie-symbol-glyph" viewBox="0 0 32 32" focusable="false"><use href="./assets/escie-symbols.svg#aperture"></use></svg></span><span class="visual-eye-dot"></span><span class="visual-glass-scan"></span></div>
         <h2 id="glass-eye-heading">GLASS EYE</h2>
@@ -251,7 +251,8 @@
         <div id="glass-eye-panel" role="region" aria-label="The Glass Eye"><div id="glass-eye-container" class="content-container"></div></div>
       </div>
     </section>
-
+</template>
+    <script>window.ESCIE_HELD_GATE&&window.ESCIE_HELD_GATE.mountHeldTemplates();</script>
     <section id="escie" class="site-section escie-section" aria-labelledby="escie-heading">
       <div class="section-inner">
         <div class="section-visual section-visual-escie" data-visual-section="escie" aria-hidden="true"><span class="visual-presence"></span><span class="visual-pulse"></span></div>
@@ -790,36 +791,23 @@
   <script src="data/projects.js" defer></script>
   <script src="data/music.js" defer></script>
   <script src="data/art.js" defer></script>
-  <script src="data/people.js" defer></script>
-  <script src="data/locations.js?v=world1" defer></script>
-  <script src="data/moments.js" defer></script>
-  <script src="data/objects.js" defer></script>
-  <script src="data/fragments.js" defer></script>
-  <script src="data/bodies.js" defer></script>
-  <script src="data/paths.js" defer></script>
-  <script src="data/proof.js" defer></script>
-  <script src="data/relationships.js" defer></script>
-  <script src="data/investigation.js" defer></script>
-  <script src="data/archive.js" defer></script>
-  <script src="data/signals.js" defer></script>
-  <script src="data/glass-eye-memory.js" defer></script>
-  <script src="data/glass-eye-video.js" defer></script>
-  <script src="data/glass-eye-journey.js" defer></script>
-  <script src="data/glass-eye-participation.js" defer></script>
+  <!-- Held-section scripts: loaded only in local preview (held-gate.js); never requested on the public host. -->
+  <script>window.ESCIE_HELD_GATE&&window.ESCIE_HELD_GATE.writeHeldScripts(["data/people.js","data/locations.js?v=world1","data/moments.js","data/objects.js","data/fragments.js","data/bodies.js","data/paths.js","data/proof.js","data/relationships.js","data/investigation.js","data/archive.js","data/signals.js","data/glass-eye-memory.js","data/glass-eye-video.js","data/glass-eye-journey.js","data/glass-eye-participation.js"]);</script>
   <script src="data/symbols.js" defer></script>
   <script src="data/visuals.js" defer></script>
-  <script src="data/nodes.js?v=world1" defer></script>
+  <!-- Held-section scripts: loaded only in local preview (held-gate.js); never requested on the public host. -->
+  <script>window.ESCIE_HELD_GATE&&window.ESCIE_HELD_GATE.writeHeldScripts(["data/nodes.js?v=world1"]);</script>
   <script src="data/release-runtime.js" defer></script>
   <script src="data/registry.js?v=routing1" defer></script>
   <script src="data/now.js" defer></script>
   <script src="data/public-live.js" defer></script>
-  <script src="data/unified-entities.js" defer></script>
-  <script src="data/trace-contract.js" defer></script>
-  <script src="data/world-live.js" defer></script>
+  <!-- Held-section scripts: loaded only in local preview (held-gate.js); never requested on the public host. -->
+  <script>window.ESCIE_HELD_GATE&&window.ESCIE_HELD_GATE.writeHeldScripts(["data/unified-entities.js","data/trace-contract.js","data/world-live.js"]);</script>
 
   <!-- Public navigation / language / narration -->
   <script src="navigation.js?v=world1" defer></script>
-  <script src="world-engine.js?v=world1" defer></script>
+  <!-- Held-section scripts: loaded only in local preview (held-gate.js); never requested on the public host. -->
+  <script>window.ESCIE_HELD_GATE&&window.ESCIE_HELD_GATE.writeHeldScripts(["world-engine.js?v=world1"]);</script>
   
   <script src="language.js?v=fix8" defer></script>
   <script src="share-meta.js?v=share1" defer></script>
@@ -827,15 +815,16 @@
 
 
   <!-- Application -->
-  <script src="entry-globe.js?v=doors1" defer></script>
+  <!-- Held-section scripts: loaded only in local preview (held-gate.js); never requested on the public host. -->
+  <script>window.ESCIE_HELD_GATE&&window.ESCIE_HELD_GATE.writeHeldScripts(["entry-globe.js?v=doors1"]);</script>
 <script src="skyline-atmosphere.js?v=perf1" defer></script>
                     <script src="drop-projection.js?v=drop1" defer></script>
                     <script src="preview-mode.js?v=preview1" defer></script>
                     <script src="player-node.js?v=retest2" defer></script>
 <script src="video-node.js?v=retest2" defer></script>
 <script src="parent-skull.js?v=fix7" defer></script>
-<script src="app.js?v=world1" defer></script>
-<script src="performance-loader.js?v=perf1" defer></script>
+<script src="app.js?v=held1" defer></script>
+<script src="performance-loader.js?v=held1" defer></script>
 <script src="realistic-icons.js?v=perf1" defer></script>
 <div id="escie-player-profile" class="escie-player-profile" hidden><span class="escie-player-label">THE WORLD PLAYER</span><strong data-player-name>PLAYER</strong></div><script>(function(){var done={};function load(img){var k=img.dataset.placeKey,f="place-"+k+".js";if(done[f])return;done[f]=1;var sc=document.createElement("script");sc.src=f;sc.onload=function(){var src=(window.ESCIE_PLACE_IMAGES||{})[k];if(src)img.src=src;};document.head.appendChild(sc);}var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)load(e.target);});},{rootMargin:"200px"}):null;document.querySelectorAll("[data-place-key]").forEach(function(img){if(io)io.observe(img);else load(img);});})();</script></body>
 </html>
