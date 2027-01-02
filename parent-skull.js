@@ -38,11 +38,11 @@ function build(){
     with the 62px children above its top corners, so while open
     the family needs room up (children clear the crown and the
     top bar) and to the left (video stays on screen). */
- function clamp(x,y){var minX=open?134:58,minY=open?276:72;return{
-  x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-(open?84:52))),
-  y:Math.min(Math.max(minY,y),Math.max(minY,window.innerHeight-76))};}
+ function clamp(x,y){var minX=open?134:56,minY=open?236:64;return{
+  x:Math.min(Math.max(minX,x),Math.max(minX,window.innerWidth-(open?84:56))),
+  y:Math.min(Math.max(minY,y),Math.max(minY,window.innerHeight-68))};}
  if(!pos||typeof pos.x!=="number"||typeof pos.y!=="number")
-  pos={x:window.innerWidth-52,y:window.innerHeight-76};
+  pos={x:window.innerWidth-56,y:window.innerHeight-68};
  function place(){var c=clamp(pos.x,pos.y);pos=c;
   document.documentElement.style.setProperty("--skull-parent-x",c.x+"px");
   document.documentElement.style.setProperty("--skull-parent-y",c.y+"px");}
@@ -115,6 +115,12 @@ function build(){
  document.querySelectorAll("[data-language]").forEach(function(b){b.addEventListener("click",function(){setTimeout(function(){el.setAttribute("aria-label",label(open));},0);});});
  document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&open&&!expanded()){setOpen(false);el.focus();}
+ });
+ /* Tap anywhere else folds the pair back inside the parent. */
+ document.addEventListener("pointerdown",function(e){
+  if(!open||expanded())return;
+  if(e.target.closest(".parent-skull,.player-node,.video-node"))return;
+  setOpen(false);
  });
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",build);else build();
