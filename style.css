@@ -2779,3 +2779,40 @@ body.inspector-open{overflow:hidden}
 .world-slide-line{font-size:1.25rem;line-height:1.35;color:#e8c766}
 .world-slide-kicker{letter-spacing:.18em;font-size:.75rem;color:#9db4ff}
 .world-swipe-hint{opacity:.75}
+
+/* Slice 4 fix9 (2027-01-02): footer layout, MUSIC note contrast.
+   body-prefixed selectors beat equal-specificity rules in later sheets. */
+
+/* Footer: wordmark never sits under the fixed header after a jump or
+   at page end; socials get their own full row instead of wrapping
+   awkwardly inside the space-between row. */
+body .site-footer{
+  flex-wrap:wrap;
+  row-gap:18px;
+  column-gap:30px;
+  scroll-margin-top:calc(clamp(64px,8vw,80px) + 18px);
+  padding-top:calc(clamp(64px,8vw,80px) + 28px);
+}
+body .site-footer > p{margin:0}
+body .footer-social{
+  flex:1 1 100%;
+  order:3;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px 22px;
+  margin-top:0;
+}
+body .footer-social-label{flex:0 0 100%;margin:0}
+body .footer-social-link{white-space:nowrap}
+body .footer-nav{order:4}
+body .footer-booking{order:5;margin:0}
+@media(max-width:700px){
+  body .site-footer{scroll-margin-top:82px;padding-top:96px;row-gap:14px}
+  body .footer-social{gap:4px 18px}
+}
+
+/* MUSIC slide note: readable, and no longer repeats SONGS from the
+   ART threshold line above the image. */
+body .art-carousel-slide .art-category-note{color:var(--muted)}
+html[data-theme="light"] body .art-carousel-slide .art-category-note{color:rgba(23,23,26,.86)}

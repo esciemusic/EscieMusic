@@ -40,3 +40,92 @@
 .index-trigger-glyph{display:none}
 .index-trigger-label{display:inline-block;font-size:10px}
 @media(max-width:700px){.index-trigger-label{display:inline-block}}
+
+/* Slice 4 fix9 (2027-01-02): INDEX sheet, CLOSE label, light header/hero.
+   header.css loads after aesthetic/atmosphere; rules below use higher
+   specificity (and !important only where a later sheet forces a value)
+   so the panel is opaque even if a later sheet is served stale. */
+
+/* INDEX panel: opaque sheet, not a translucent card over the hero. */
+.site-header .index-navigation{
+  background:#050709!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  width:min(430px,calc(100vw - 16px));
+  max-height:calc(100svh - clamp(64px,8vw,80px) - 16px);
+  border:1px solid rgba(216,212,202,.22);
+  box-shadow:0 24px 76px rgba(0,0,0,.58);
+}
+html[data-theme="light"] .site-header .index-navigation{
+  background:#f0ede4!important;
+  border-color:rgba(23,23,26,.28);
+  box-shadow:0 24px 62px rgba(40,35,28,.24);
+}
+
+/* Visible trigger reads CLOSE while the index is open
+   (aria-label already swaps to "Close index" in app.js). */
+.index-trigger[aria-expanded="true"]{opacity:1}
+.index-trigger[aria-expanded="true"] .index-trigger-label{font-size:0;letter-spacing:0}
+.index-trigger[aria-expanded="true"] .index-trigger-label::after{
+  content:"CLOSE";
+  font-size:10px;
+  letter-spacing:.16em;
+  line-height:1;
+}
+
+/* Number column: '01' gets its own track with room, never over the label.
+   Later sheets turn primary links into flex rows, which crushed the
+   number against HOME; restore an explicit grid here. */
+.site-header .index-navigation .index-map-primary .nav-link{
+  display:grid;
+  grid-template-columns:36px minmax(0,1fr) 24px;
+  column-gap:14px;
+  align-items:center;
+  padding:10px 14px;
+  min-width:0;
+}
+.site-header .index-navigation .nav-link::before{
+  content:attr(data-nav-number);
+  width:auto;
+  min-width:2.2ch;
+  white-space:nowrap;
+  overflow:visible;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.08em;
+}
+.site-header .index-navigation .nav-link .node-link-label{
+  min-width:0;
+  overflow:visible;
+  white-space:normal;
+  text-overflow:clip;
+}
+@media(max-width:700px){
+  .site-header .index-navigation{width:calc(100vw - 16px);max-height:calc(100svh - 74px)}
+  .site-header .index-navigation .index-map-primary .nav-link{grid-template-columns:32px minmax(0,1fr) 22px;column-gap:12px;padding:10px 12px}
+}
+
+/* Light mode: header/logo/preferences coherent with the cream ground.
+   The dark logo block and dark preferences pill were dark-theme values
+   leaking into light mode; the hero wordmark used near-white hero ink
+   (blue only on hover) on cream. */
+html[data-theme="light"] .site-header::after{background:linear-gradient(180deg,rgba(240,237,228,.5),rgba(240,237,228,0));opacity:1}
+html[data-theme="light"] .site-header .site-logo{
+  background:rgba(240,237,228,.72);
+  border:1px solid rgba(23,23,26,.28);
+  box-shadow:0 4px 18px rgba(40,35,28,.14);
+  opacity:1;
+}
+html[data-theme="light"] .site-header .site-logo:hover{background:rgba(240,237,228,.95)}
+html[data-theme="light"] .site-header .site-preferences{
+  background:rgba(240,237,228,.92);
+  border-color:rgba(23,23,26,.28);
+}
+html[data-theme="light"] .site-header .preference-button{color:rgba(23,23,26,.78)}
+html[data-theme="light"] .site-header .preference-button:hover,
+html[data-theme="light"] .site-header .preference-button:focus-visible{color:#17171a;background:rgba(11,79,168,.08)}
+html[data-theme="light"] .site-header .index-trigger{color:#17171a;opacity:1}
+html[data-theme="light"] .entry-section #entry-container h1 .hero-identity-link{color:#17171a}
+html[data-theme="light"] .entry-section #entry-container h1 .hero-identity-link:hover{color:#0b4fa8;filter:none}
+html[data-theme="light"] .entry-section #entry-container .hero-tagline,
+html[data-theme="light"] .entry-section #entry-container .hero-identity-line{color:#17171a}
+html[data-theme="light"] .entry-section #entry-container .hero-location{color:rgba(23,23,26,.82)}
