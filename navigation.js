@@ -53,7 +53,7 @@ const ESCIE_INDEX=[
     label:"ESCIE",
     description:"ESCIE — Montréal rapper and artist.",
     entries:[
-      {label:"ABOUT ESCIE",target:"#escie",description:"ESCIE — Montréal rapper and artist.",symbol:"escie"},
+      {label:"ABOUT ESCIE",target:"#escie/about",description:"ESCIE — Montréal rapper and artist.",symbol:"escie"},
       {label:"BOOK / CONTACT",target:"mailto:escie.mgmt@gmail.com?subject=ESCIE%20booking%20%2F%20contact",description:"escie.mgmt@gmail.com",symbol:"connection"}
     ]
   }

@@ -21,10 +21,17 @@ const ESCIE_UI_ROUTER = {
     if (this.routes.has(raw)) return raw;
     const normalized = raw.charAt(0) === "#" ? raw.slice(1) : raw;
     if (this.routes.has(normalized)) return normalized;
-    const aliases = { work: "art", archive: "archives", cases: "investigation", web: "trace" };
-    // Art category deep links are presentation routes into the ART section.
-    // The carousel owns the category state; the shared router only resolves the section.
-    if (/^art\/(music|words|visual|projects)$/i.test(normalized) && this.routes.has("art")) return "art";
+    const aliases = { work: "art", archive: "archives", cases: "investigation", web: "trace", about: "escie" };
+    // Deep links into a public section resolve to that section even before
+    // the shell registers its routes, so a fresh load (the accordion runs
+    // before route registration) opens the right door instead of showing
+    // the unknown-door notice. The carousel owns the art category state;
+    // the shared router only resolves the section. Held art categories
+    // still need a registered ART route, so they stay hidden in public.
+    if (/^escie\/(about|booking|contact)$/i.test(normalized)) return "escie";
+    if (/^art\/(music|visual)$/i.test(normalized)) return "art";
+    if (/^art\/(words|projects)$/i.test(normalized) && this.routes.has("art")) return "art";
+    if (normalized === "about") return "escie";
     const alias = aliases[normalized];
     return alias && this.routes.has(alias) ? alias : null;
   },

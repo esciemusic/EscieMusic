@@ -388,3 +388,9 @@ main > .site-section.door-held.section-collapsed{display:none !important}
 .press-door a{display:inline-flex;align-items:center;min-height:44px;color:#f2efe9}
 .skull-door-out{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#e0aa3e;font-family:var(--escie-font-signal);font-size:18px;letter-spacing:.06em;text-decoration:none}
 .video-node.closed .skull-door-out,.player-node.closed .skull-door-out{display:none}
+
+/* Slice 1 feedback: COPY result and mailto confirmation stay visible. */
+.footer-booking-copy.is-copied{background:rgba(224,170,62,.16);color:#f2efe9}
+.mailto-feedback{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);z-index:1200;max-width:min(92vw,560px);margin:0;padding:12px 18px;border:1px solid rgba(224,170,62,.65);border-radius:999px;background:rgba(5,5,5,.94);color:#f2efe9;font-family:var(--escie-font-signal);font-size:17px;letter-spacing:.06em;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.mailto-feedback.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.mailto-feedback{transition:none}}
