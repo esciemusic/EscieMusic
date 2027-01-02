@@ -317,7 +317,9 @@
   function pieceSVG(t,c,v){
     var key = (c === "w" ? "gold-" : "blue-") + (v || {k:"kukulkan",q:"isis",r:"sekhmet",b:"horus",n:"anubis",p:"pawn"}[t]);
     var a=(window.ESCIE_CHESS_ASSETS||{})[key]||"";
-    return '<span class="chess-piece-wrap piece-'+t+' piece-'+c+'" aria-hidden="true"><img class="chess-piece-img" src="'+a+'" alt="" draggable="false"></span>';
+    var wrap = 'chess-piece-wrap piece-'+t+' piece-'+c+' ptype-'+t+' pcolor-'+c;
+    if (!a) return '<span class="'+wrap+'" aria-hidden="true"><span class="chess-piece is-'+c+'">'+GLYPH[t]+'</span></span>';
+    return '<span class="'+wrap+'" aria-hidden="true"><img class="chess-piece-img" src="'+a+'" alt="" draggable="false"></span>';
   }
   var STR = {
     en: { title: "Escie Chess", lede: "You made it to the end. Make your move.",
@@ -328,7 +330,7 @@
       newGame: "NEW GAME", undo: "UNDO", level: "LEVEL", adaptive:"ADAPTIVE", flip:"FLIP BOARD", tilt:"3D / FLAT",
       easy: "STREET", medium: "CITY", hard: "HOUSE", scenery: "SCENERY",
       side: "PLAY AS", white: "GOLD", black: "NAVY",
-      promote: "Promote to", boardLabel: "Chess board",
+      promote: "Promote to", to: "to", boardLabel: "Chess board",
       piece: { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" },
       colour: { w: "gold", b: "navy" }, empty: "empty",
       legalTarget: "legal move", selected: "selected", moves: "Moves", legend: "THE GODS", caliber: { k: "8\u00d768mm", q: ".30-06", r: "12 gauge", b: ".223", n: ".45 hollow point", p: "9mm" } },
@@ -340,7 +342,7 @@
       newGame: "NOUVELLE PARTIE", undo: "ANNULER", level: "NIVEAU", adaptive:"ADAPTATIF", flip:"RETOURNER", tilt:"3D / PLAT",
       easy: "RUE", medium: "VILLE", hard: "MAISON", scenery: "DÉCOR",
       side: "JOUER", white: "OR", black: "MARINE",
-      promote: "Promouvoir en", boardLabel: "Échiquier",
+      promote: "Promouvoir en", to: "en", boardLabel: "Échiquier",
       piece: { k: "roi", q: "dame", r: "tour", b: "fou", n: "cavalier", p: "pion" },
       colour: { w: "blanc", b: "noir" }, empty: "vide",
       legalTarget: "coup légal", selected: "sélectionné", moves: "Coups", legend: "LES DIEUX", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 pointe creuse", p: "9mm" } },
@@ -352,7 +354,7 @@
       newGame: "NUEVA PARTIDA", undo: "DESHACER", level: "NIVEL", adaptive:"ADAPTATIVO", flip:"GIRAR", tilt:"3D / PLANO",
       easy: "CALLE", medium: "CIUDAD", hard: "CASA", scenery: "ESCENA",
       side: "JUGAR COMO", white: "ORO", black: "AZUL",
-      promote: "Coronar como", boardLabel: "Tablero de ajedrez",
+      promote: "Coronar como", to: "a", boardLabel: "Tablero de ajedrez",
       piece: { k: "rey", q: "dama", r: "torre", b: "alfil", n: "caballo", p: "peón" },
       colour: { w: "blanco", b: "negro" }, empty: "vacío",
       legalTarget: "jugada legal", selected: "seleccionado", moves: "Jugadas", legend: "LOS DIOSES", caliber: { k: "8\u00d768mm", q: ".30-06", r: "calibre 12", b: ".223", n: ".45 punta hueca", p: "9mm" } }
@@ -433,7 +435,7 @@
       var lede = document.getElementById("chess-lede");
       if (title) title.textContent = s.title;
       if (lede) lede.textContent = s.lede;
-      boardEl.setAttribute("aria-label", s.boardLabel);
+      boardEl.setAttribute("aria-label", s.boardLabel); boardEl.dataset.orientation = orientation;
       root.querySelector("#chess-new").textContent = s.newGame;
       root.querySelector("#chess-undo").textContent = s.undo; root.querySelector("#chess-flip").textContent = s.flip; root.querySelector("#chess-tilt").textContent = tilt ? "3D \u2713 / " + s.tilt.split("/")[1].trim() : "3D / " + s.tilt.split("/")[1].trim() + " \u2713";
       root.querySelector("#chess-undo").disabled = busy || history.length === 0;
@@ -446,12 +448,14 @@
       movesEl.setAttribute("aria-label", s.moves);
       statusEl.textContent = inspected ? inspected : statusText() + (log.length ? "  " + log[log.length-1] : "");
       var legendEl = root.querySelector("#chess-legend");
+      var legendKey = lang() + "|" + player;
+      if (legendEl.dataset.key !== legendKey) { legendEl.dataset.key = legendKey;
       legendEl.innerHTML = '<span class="chess-legend-title">' + s.legend + '</span>' +
         [["k","kukulkan"],["q","isis"],["r","sekhmet"],["r","chaac"],["b","horus"],["b","itzamna"],["n","anubis"],["n","jaguar"],["p","pawn"]].map(function(e){
           var pt=e[0], v=e[1], nm = s.piece[pt]; nm = nm.charAt(0).toUpperCase() + nm.slice(1);
           var sub = v === "pawn" ? s.caliber.p : GOD[v];
           return '<span class="chess-legend-item">' + pieceSVG(pt, player, v) + '<span>' + nm + '<small>' + sub + '</small></span></span>';
-        }).join("");
+        }).join(""); }
 
       var targetSet = {};
       targets.forEach(function (m) { targetSet[m.to] = m; });
@@ -466,7 +470,8 @@
           (targetSet[idx] ? " is-target" + (targetSet[idx].capture ? " is-capture" : "") : "") +
           (last && (idx === last.from || idx === last.to) ? " is-last" : "") +
           (idx === checkSq ? " is-check" : "");
-        btn.innerHTML = p ? pieceSVG(p.t,p.c,p.v) : "";
+        var pieceKey = p ? p.c + p.t + (p.v || "") : "";
+        if (btn.dataset.pieceKey !== pieceKey) { btn.dataset.pieceKey = pieceKey; btn.innerHTML = p ? pieceSVG(p.t,p.c,p.v) : ""; }
         var label = nameOf(idx) + ", " + (p ? s.colour[p.c] + " " + s.piece[p.t] : s.empty);
         if (idx === selected) label += ", " + s.selected;
         if (targetSet[idx]) label += ", " + s.legalTarget;
@@ -489,7 +494,7 @@
       var colourName = mp.c === "w" ? s2.white : s2.black;
       var pieceName = s2.piece[m.promotion || mp.t];
       pieceName = pieceName.charAt(0).toUpperCase() + pieceName.slice(1);
-      log.push(colourName + " \u2014 " + pieceName + " \u2014 to " + nameOf(m.to));
+      log.push(colourName + " \u2014 " + pieceName + " \u2014 " + s2.to + " " + nameOf(m.to));
       state = applyMove(state, m);
       selected = -1; targets = []; pendingPromo = null; promoEl.hidden = true; inspected = null;
       render();
@@ -572,8 +577,6 @@
         var r=root.getBoundingClientRect(), vh=window.innerHeight||800;
         var p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));
         root.style.backgroundPosition="center, "+(50+p*4)+"% "+(50+p*7)+"%";
-        var slab=root.querySelector("#chess-slab");
-        if(slab) slab.style.transform=window.innerWidth<=700?"none":"translateZ(46px) translateY("+(p*-10)+"px)";
         ticking=false;
       }
       window.addEventListener("scroll",function(){ if(!ticking){ticking=true;requestAnimationFrame(parallax);} },{passive:true});
