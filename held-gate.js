@@ -18,7 +18,15 @@
   "use strict";
 
   var LOCAL_HOSTS = { "localhost": true, "127.0.0.1": true, "::1": true, "[::1]": true };
-  var SAFE_SRC = /^[A-Za-z0-9\/._-]+(\?v=[A-Za-z0-9]+)?$/;
+  /* Same-origin relative script paths only: no scheme, no protocol-
+     relative or absolute path, no parent-directory segment, and the
+     only query allowed is a simple ?v=<token> cache version. */
+  var SAFE_SRC = /^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)*\.js(\?v=[A-Za-z0-9]+)?$/;
+
+  function isSafeHeldSrc(src) {
+    return typeof src === "string" && SAFE_SRC.test(src) &&
+      src.indexOf("..") === -1;
+  }
 
   function isLocalPreview(loc) {
     if (!loc) return false;
@@ -52,13 +60,31 @@
     return templates.length;
   }
 
-  /* Parser-inserted deferred scripts, in list order, local preview only.
-     On the public host nothing is written and nothing is requested. */
+  /* Held scripts, in list order, local preview only. On the public
+     host nothing is inserted and nothing is requested.
+     DOM insertion with async=false keeps these scripts in the same
+     in-order execution queue as the parser-inserted deferred scripts
+     around the call site, so list order and position relative to the
+     public deferred scripts are preserved without document.write
+     (which blocks parsing and can be refused on slow connections).
+     The function name is kept: index.html calls it. */
   function writeHeldScripts(list) {
     if (!localPreview || !root || !root.document) return false;
+    var doc = root.document;
+    var anchor = doc.currentScript || null;
+    var parent = (anchor && anchor.parentNode) || doc.head || doc.documentElement;
+    if (!parent || !doc.createElement) return false;
     (list || []).forEach(function (src) {
-      if (typeof src !== "string" || !SAFE_SRC.test(src)) return;
-      root.document.write('<script src="' + src + '" defer><\/script>');
+      if (!isSafeHeldSrc(src)) return;
+      var script = doc.createElement("script");
+      script.src = src;
+      script.async = false;
+      if (anchor && anchor.parentNode === parent && parent.insertBefore) {
+        parent.insertBefore(script, anchor.nextSibling);
+        anchor = script;
+      } else if (parent.appendChild) {
+        parent.appendChild(script);
+      }
     });
     return true;
   }
@@ -67,7 +93,8 @@
     isLocalPreview: isLocalPreview,
     localPreview: localPreview,
     mountHeldTemplates: mountHeldTemplates,
-    writeHeldScripts: writeHeldScripts
+    writeHeldScripts: writeHeldScripts,
+    isSafeHeldSrc: isSafeHeldSrc
   };
   if (root) root.ESCIE_HELD_GATE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
