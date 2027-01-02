@@ -6,14 +6,20 @@ const root = path.resolve(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 
 // Routing audit 2026-12-29: broken doors must stay fixed.
-test("globe centre and its label both open THE WORLD by tap", () => {
+test("held globe shell is inert: stripped labels inside the held template", () => {
   const css = read("entry-globe.css");
   const reset = read("visual-language-reset.css");
   const index = read("index.html");
   assert.match(css, /\.entry-globe-enter\{[^}]*pointer-events:auto/);
   assert.doesNotMatch(css, /\.entry-globe-enter\{[^}]*pointer-events:none/);
   assert.doesNotMatch(reset, /\.entry-globe-enter\{pointer-events:none\}/);
-  assert.match(index, /<a class="entry-globe-label" href="#world" aria-label="Open THE WORLD">THE WORLD<\/a>/);
+  // WORLD is held: the globe lives in a held template, hidden from the
+  // public page, with its centre/label text and aria labels stripped so
+  // the shell carries no door copy until it is unlocked.
+  assert.match(index, /<template data-held-template="entry-globe"><div class="entry-world-globe" hidden aria-hidden="true"/);
+  assert.match(index, /<a class="entry-globe-enter" href="#world" aria-label=""><\/a>/);
+  assert.match(index, /<a class="entry-globe-label" href="#world" aria-label=""><\/a>/);
+  assert.doesNotMatch(index, /<a class="entry-globe-label"[^>]*>THE WORLD<\/a>/);
   assert.match(css, /\.entry-globe-label\{[^}]*pointer-events:auto/);
   // Medallion points sit above the centre circle so they stay tappable.
   assert.match(css, /\.entry-globe-point\{[^}]*z-index:6/);
@@ -90,7 +96,7 @@ test("neighbourhoods are not archive records or case files", () => {
 
 test("changed chain is cache-busted", () => {
   const index = read("index.html");
-  for (const asset of ["entry-globe.css?v=world1", "hero-polish.css?v=doors1", "data/social.js?v=doors1", "navigation.js?v=world1", "world-engine.js?v=world1", "language.js?v=fix8", "entry-globe.js?v=doors1", "app.js?v=held1"]) {
+  for (const asset of ["entry-globe.css?v=world1", "hero-polish.css?v=fix10", "data/social.js?v=doors1", "navigation.js?v=fix10", "world-engine.js?v=world1", "language.js?v=fix10", "entry-globe.js?v=doors1", "app.js?v=fix10"]) {
     assert.ok(index.includes(asset), asset + " must be cache-busted");
   }
 });
