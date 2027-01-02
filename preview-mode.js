@@ -160,8 +160,21 @@
       "<rect width='960' height='540' fill='url(#g)'/>" +
       "<circle cx='480' cy='220' r='90' fill='none' stroke='#e0aa3e' stroke-width='4'/>" +
       "<text x='480' y='390' fill='#e0aa3e' font-family='monospace' font-size='34' text-anchor='middle'>" +
-      label + "</text></svg>";
+      escText(label) + "</text></svg>";
     return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  /* Titles/labels are text, never markup. bodyHTML below is trusted
+     only because every caller passes a static literal from this file;
+     never pass visitor or stored input through fixture(). */
+  function escText(value) {
+    var sanitize = root.ESCIE_SECURITY_SANITIZE;
+    if (sanitize && typeof sanitize.escapeHTML === "function") {
+      return sanitize.escapeHTML(value);
+    }
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   function fixture(id, title, bodyHTML) {
@@ -169,7 +182,7 @@
     el.className = "preview-fixture";
     el.dataset.previewFixture = id;
     el.innerHTML = '<p class="preview-fixture-kicker">PREVIEW FAKE — NOT PUBLIC, NOT A RELEASE</p>' +
-      "<h3>" + title + "</h3>" + bodyHTML;
+      "<h3>" + escText(title) + "</h3>" + bodyHTML;
     return el;
   }
 
@@ -232,9 +245,16 @@
       var banner = document.createElement("div");
       banner.className = "preview-banner";
       banner.setAttribute("role", "status");
-      banner.innerHTML = "<strong>PREVIEW — LOCAL ONLY</strong>" +
-        "<span>Fake content for testing. The public site hides all of this.</span>" +
-        '<a href="' + loc.pathname + '">Exit preview</a>';
+      var bannerTitle = document.createElement("strong");
+      bannerTitle.textContent = "PREVIEW — LOCAL ONLY";
+      var bannerNote = document.createElement("span");
+      bannerNote.textContent = "Fake content for testing. The public site hides all of this.";
+      var bannerExit = document.createElement("a");
+      bannerExit.href = loc.pathname;
+      bannerExit.textContent = "Exit preview";
+      banner.appendChild(bannerTitle);
+      banner.appendChild(bannerNote);
+      banner.appendChild(bannerExit);
       document.body.insertBefore(banner, document.body.firstChild);
       document.body.classList.add("preview-full");
     }
