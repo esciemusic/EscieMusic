@@ -972,3 +972,100 @@ html[data-theme="light"] .hero-scroll-cue{color:#26262b!important}
 .entry-section{align-items:flex-start!important;justify-content:center!important;padding-top:calc(clamp(64px,8vw,80px) + 56px)!important}
 .entry-section #entry-container h1{line-height:.98!important;padding-top:.1em;overflow:visible}
 @media(max-width:700px){.entry-section{padding-top:calc(64px + 44px)!important}}
+
+/* Slice 3 skull players (2027-01-02): expanded skulls are contained
+   panels capped inside the viewport (390 / 540 / desktop), close
+   always reachable, honest lab state with NOTIFY and no fake chrome.
+   Parent stays the small ghost; children crown it, nothing covers
+   page text without a dark panel behind it. */
+.parent-skull-art{transform:scale(.82)}
+body.skulls-idle .parent-skull{opacity:.42}
+body.parent-skull-open .parent-skull-art{transform:scale(.9)}
+
+/* AUDIO expanded: bottom-right panel, never a tall transparent stack. */
+.player-node:not(.closed){
+  position:fixed!important;left:auto!important;top:auto!important;
+  right:calc(12px + env(safe-area-inset-right))!important;
+  bottom:calc(12px + env(safe-area-inset-bottom))!important;
+  width:min(280px,calc(100vw - 24px))!important;
+  max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;box-sizing:border-box;z-index:1300;
+  padding:8px 12px 14px;text-align:center;
+  background:rgba(3,5,14,.95);border:1px solid rgba(240,195,92,.45);
+  border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.75)}
+.player-node.has-drop:not(.closed){width:min(340px,calc(100vw - 24px))!important}
+.player-node:not(.closed) .player-skull-btn{height:150px!important;flex:0 0 auto}
+.player-node.is-lab:not(.closed) .player-skull-btn{height:118px!important}
+.player-node.has-drop:not(.closed) .player-skull-btn{height:110px!important}
+.player-close-x{display:none}
+.player-node:not(.closed) .player-close-x{
+  order:-1;align-self:flex-end;position:sticky;top:0;z-index:6;
+  display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;
+  margin:0 0 -44px;padding:10px;cursor:pointer;color:#f0c35c;
+  background:rgba(3,5,14,.92);border:1px solid rgba(240,195,92,.6);border-radius:50%}
+.player-close-x svg{width:18px;height:18px;display:block}
+.player-node:not(.closed) .player-toggle{display:none!important}
+.player-node:not(.closed) .player-controls button[data-a="next"]{right:8px}
+.player-node:not(.closed) .skull-door-out{margin:8px auto 0;justify-content:center}
+.drop-embed-audio{height:min(252px,42dvh)}
+
+/* Honest lab state: no disabled play/prev/next, no 0:00, no timeline. */
+.player-node.is-lab .player-controls,.player-node.is-lab .player-tracks,
+.player-node.is-lab .player-times,.player-node.is-lab .player-teeth,
+.video-node.is-lab .video-timeline,.video-node.is-lab .video-time,
+.video-node.is-lab .video-bigplay,.video-node.is-lab .video-jawplay,
+.video-node.is-lab [data-v="play"],.video-node.is-lab [data-v="full"]{display:none!important}
+.skull-lab-msg,.skull-notify{display:none}
+.player-node.is-lab:not(.closed) .skull-lab-msg,
+.video-node.is-lab.expanded .skull-lab-msg{
+  display:block;margin:6px 0 2px;color:#f7ead0;
+  font:400 20px/1.2 var(--escie-font-signal,serif);letter-spacing:.04em}
+.player-node.is-lab:not(.closed) .skull-notify,
+.video-node.is-lab.expanded .skull-notify{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  margin:8px auto 0;padding:8px 18px;color:#f0c35c;text-decoration:none;
+  font:700 12px/1 var(--escie-font-tiny,Orbitron,sans-serif);letter-spacing:.24em;
+  border:1px solid rgba(240,195,92,.65);border-radius:999px;background:rgba(3,5,14,.9)}
+
+/* VIDEO expanded: panel reserves room below the stage for timeline,
+   controls, title and follow, so nothing overflows past the bottom
+   edge and the close button is always on screen. */
+.video-node.expanded{
+  width:min(calc(100vw - 24px),300px,calc((100dvh - 186px)*.786))!important;
+  left:auto!important;right:calc(12px + env(safe-area-inset-right))!important;
+  bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:none!important;
+  max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;
+  box-sizing:border-box;z-index:1300;padding:8px 8px 176px;
+  background:rgba(3,5,14,.95);border:1px solid rgba(240,195,92,.45);
+  border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.75)}
+.video-node.is-lab.expanded{
+  width:min(calc(100vw - 24px),260px,calc((100dvh - 150px)*.786))!important;
+  padding-bottom:148px}
+.video-node.expanded .video-mouth{top:56%;width:92%}
+.video-node.expanded .video-timeline{top:calc(100% + 4px);height:36px}
+.video-node.expanded .video-timeline input{height:36px}
+.video-node.expanded .video-jaw-controls{top:calc(100% + 42px);padding:0 2%}
+.video-node.expanded .video-jaw-controls button{
+  background:rgba(3,5,14,.92);border:1px solid rgba(240,195,92,.6);border-radius:50%}
+.video-node.expanded .video-title{top:calc(100% + 90px);padding:0 4px}
+.video-node.expanded .video-time{top:calc(100% + 90px)}
+.video-node.expanded .skull-door-out{
+  position:absolute;left:50%;transform:translateX(-50%);
+  top:calc(100% + 128px);justify-content:center;white-space:nowrap}
+.video-node.is-lab.expanded .video-title{top:calc(100% + 10px)}
+.video-node.is-lab.expanded .video-jaw-controls{top:calc(100% + 44px);justify-content:flex-end}
+.video-node.is-lab.expanded .skull-lab-msg{
+  position:absolute;left:0;right:0;top:72%;margin:0;text-align:center;z-index:5}
+.video-node.is-lab.expanded .skull-notify{
+  position:absolute;left:50%;transform:translateX(-50%);
+  top:calc(100% + 92px);margin:0;white-space:nowrap}
+.video-node.is-lab.expanded .skull-door-out{top:calc(100% + 140px)}
+/* Lab panel bottom padding must contain notify + follow rows. */
+.video-node.is-lab.expanded{padding-bottom:192px}
+@media(max-width:700px){
+  .player-node:not(.closed){width:min(260px,calc(100vw - 24px))!important}
+  .player-node.has-drop:not(.closed){width:min(320px,calc(100vw - 24px))!important}
+  .player-node.is-lab:not(.closed) .player-skull-btn{height:104px!important}
+  .video-node.expanded{width:min(calc(100vw - 24px),260px,calc((100dvh - 186px)*.786))!important}
+  .video-node.is-lab.expanded{width:min(calc(100vw - 24px),230px,calc((100dvh - 196px)*.786))!important}
+}

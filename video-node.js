@@ -53,6 +53,8 @@ function build(){
    '<div class="video-title"><b>Still in the lab</b><span class="video-kicker">VIDEO</span>'+
    '<span class="drop-count" hidden></span>'+
    '<a class="drop-spotify" target="_blank" rel="noopener noreferrer" hidden>SPOTIFY</a></div>'+
+   '<p class="skull-lab-msg">Still in the lab</p>'+
+   '<a class="skull-notify" href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20notify%20me">NOTIFY ME</a>'+
    '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
  if(DROPS.length)el.classList.add("has-drop"); else el.classList.add("is-lab");
@@ -255,6 +257,7 @@ function build(){
      VIDEOS.push({title:String(v&&v.title||"Still in the lab"),
        src:String(v&&(v.src||v.url)||""),poster:String(v&&v.poster||"")});
    });
+   if(VIDEOS.some(function(v){return !!v.src;}))el.classList.remove("is-lab");
    load(0,false);
   },
   load:function(v){
@@ -263,14 +266,18 @@ function build(){
    if(drop&&drop.youtube_id){
      var di=VIDEOS.findIndex(function(x){return x.drop&&x.drop.youtube_id===drop.youtube_id;});
      if(di<0){VIDEOS.push({title:drop.title,src:"",poster:drop.cover||"",drop:drop});di=VIDEOS.length-1;}
-     el.classList.add("has-drop");setExpanded(true);load(di,true);return;
+     el.classList.add("has-drop");el.classList.remove("is-lab");setExpanded(true);load(di,true);return;
    }
    var src=String(v.src||v.url||"");
    var i=VIDEOS.findIndex(function(x){return x.src&&x.src===src;});
    if(i<0){VIDEOS.push({title:String(v.title||"Still in the lab"),src:src,poster:String(v.poster||"")});i=VIDEOS.length-1;}
+   if(src)el.classList.remove("is-lab");
    setExpanded(true);load(i,true);
   }
  };
+ document.addEventListener("keydown",function(e){
+   if(e.key==="Escape"&&el.classList.contains("expanded")){setExpanded(false);stage.focus();}
+ });
  if(pendingQueue)buildApi.setQueue(pendingQueue);
  if(pendingLoad)buildApi.load(pendingLoad);
 }

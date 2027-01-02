@@ -51,6 +51,7 @@ function build(){
     '<span class="player-eye right" aria-hidden="true"><span class="player-eye-layer smoke"></span><span class="player-eye-layer stars"></span><span class="player-eye-layer moonglow"></span></span>'+
    '</span>'+
   '</button>'+
+  '<button type="button" class="player-close-x" data-a="close" aria-label="Close player">'+ICON.close+'</button>'+
   '<div class="player-body" id="player-body" aria-hidden="true">'+
    '<div class="player-teeth" aria-hidden="true"><i></i></div>'+
    '<div class="player-controls">'+
@@ -69,6 +70,8 @@ function build(){
     '<a class="drop-spotify" target="_blank" rel="noopener noreferrer" hidden>SPOTIFY</a></p>'+
    '</div>'+
    '<div class="player-times"><span class="player-now">0:00</span><span class="player-state" aria-live="polite">STILL IN THE LAB</span></div>'+
+   '<p class="skull-lab-msg">Still in the lab</p>'+
+   '<a class="skull-notify" href="mailto:escie.mgmt@gmail.com?subject=ESCIE%20notify%20me">NOTIFY ME</a>'+
    '<a class="skull-door-out" href="https://www.instagram.com/officialescie" target="_blank" rel="noopener noreferrer">FOLLOW @officialescie</a>'+
   '</div>';
  if(DROPS.length)el.classList.add("has-drop"); else el.classList.add("is-lab");
@@ -146,7 +149,7 @@ function build(){
  el.addEventListener("click",function(e){
    var row=e.target.closest("[data-track]");if(row){play(+row.dataset.track);return;}
    var b=e.target.closest("[data-a]");if(!b)return;
-   if(b.dataset.a==="minimize"){setExpanded(false);skullBtn.focus();return;}
+   if(b.dataset.a==="minimize"||b.dataset.a==="close"){setExpanded(false);skullBtn.focus();return;}
    if(b.dataset.a==="play")play(cur);
    if(b.dataset.a==="next")play(cur+1);
    if(b.dataset.a==="prev")play(cur-1);
@@ -162,6 +165,7 @@ function build(){
  var drag=null,moved=false;
  skullBtn.addEventListener("dragstart",function(e){e.preventDefault();});
  skullBtn.addEventListener("pointerdown",function(e){
+   if(!el.classList.contains("closed"))return;
    e.preventDefault();
    el.classList.add("touched");el.classList.add("dragging");
    var r=el.getBoundingClientRect();
@@ -197,6 +201,7 @@ function build(){
    queue.forEach(function(t){TRACKS.push({title:String(t&&t.title||"Still in the lab"),src:String(t&&(t.src||t.url)||"")});});
    var list=el.querySelector(".player-tracks");
    list.innerHTML=TRACKS.map(function(t,i){return '<button type="button" class="player-track'+(i===0?" current":"")+'" data-track="'+i+'" aria-current="'+(i===0?"true":"false")+'"><span>0'+(i+1)+'</span>'+t.title.replace(/</g,"&lt;")+'</button>';}).join("");
+   if(TRACKS.some(function(t){return !!t.src;}))el.classList.remove("is-lab");
    cur=0;
   },
   load:function(track){
@@ -205,11 +210,12 @@ function build(){
    if(drop&&drop.audiomack_id){
      var di=TRACKS.findIndex(function(t){return t.drop&&t.drop.audiomack_id===drop.audiomack_id;});
      if(di<0){TRACKS.push({title:drop.title,src:"",drop:drop});di=TRACKS.length-1;}
-     el.classList.add("has-drop");setExpanded(true);play(di);return true;
+     el.classList.add("has-drop");el.classList.remove("is-lab");setExpanded(true);play(di);return true;
    }
    var src=String(track.src||track.url||"");
    var i=TRACKS.findIndex(function(t){return t.src&&t.src===src;});
    if(i<0){TRACKS.push({title:String(track.title||"Still in the lab"),src:src});i=TRACKS.length-1;}
+   if(src)el.classList.remove("is-lab");
    setExpanded(true);play(i);
    return !!src;
   },
@@ -222,6 +228,9 @@ function build(){
   },
   pause:function(){audio.pause();setPlaying(false);return true;}
  };
+ document.addEventListener("keydown",function(e){
+   if(e.key==="Escape"&&!el.classList.contains("closed")){setExpanded(false);skullBtn.focus();}
+ });
  if(pendingQueue)buildApi.setQueue(pendingQueue);
  if(pendingLoad)buildApi.load(pendingLoad);
  if(pendingPlay)buildApi.play();
