@@ -334,3 +334,40 @@ html[data-theme="light"] .chess-field, html[data-theme="light"] .chess-promo-lab
  .chess-slab{padding:10px 8px 14px}
  #chess-root{padding-top:64px}
 }
+
+/* slice2 geometry: full 8x8 always, pieces contained in their square.
+   Gods no longer tower over (and hide) their own pawn row; 9mm bullet
+   pawns are large enough to read on cream and on midnight blue, in
+   FLAT and 3D, both orientations. No mask over the board, no vw board
+   overflowing its slab, no long empty tail under the section. */
+.chess-section{padding:40px 0 calc(36px + env(safe-area-inset-bottom))!important;overflow-x:clip;min-height:0!important;height:auto!important}
+.chess-section .section-inner{width:100%;max-width:640px;box-sizing:border-box;padding:0 8px;min-height:0!important}
+#chess-heading{font-size:clamp(44px,13vw,76px);max-width:96vw;margin-left:auto;margin-right:auto;overflow-wrap:break-word}
+#chess-root{width:100%;max-width:100%;box-sizing:border-box;padding:20px 4px 4px!important;gap:12px;perspective:none!important;-webkit-mask-image:none!important;mask-image:none!important;min-height:0!important;height:auto!important;overflow-x:clip}
+.chess-slab{width:min(96vw,512px)!important;max-width:96vw!important;box-sizing:border-box;margin:8px auto 0!important;padding:10px!important;transform:none!important;perspective:900px}
+.chess-board{width:100%!important;max-width:100%!important;box-sizing:border-box;flex:none;display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;grid-template-rows:repeat(8,minmax(0,1fr))!important;aspect-ratio:1/1!important;height:auto!important;overflow:hidden!important}
+.chess-slab.is-tilt .chess-board{transform:rotateX(10deg) scale(.98)!important;transform-origin:50% 50%!important}
+.chess-slab:not(.is-tilt) .chess-board{transform:none!important}
+.chess-board .chess-sq{--row:1!important;position:relative!important;min-width:0!important;min-height:0!important;aspect-ratio:1/1;overflow:hidden!important;box-sizing:border-box}
+.chess-board .chess-piece-wrap{position:absolute!important;inset:2%!important;left:2%!important;right:2%!important;top:2%!important;bottom:2%!important;width:auto!important;height:auto!important;display:flex!important;align-items:flex-end;justify-content:center;z-index:2!important;pointer-events:none}
+.chess-board .chess-piece-img{position:relative!important;left:auto!important;bottom:auto!important;transform:none!important;width:auto!important;height:auto!important;max-width:94%!important;max-height:98%!important;object-fit:contain!important}
+.chess-board .chess-piece-wrap.ptype-p .chess-piece-img{height:70%!important;max-width:74%!important}
+.chess-board .chess-piece-wrap.ptype-n .chess-piece-img{height:84%!important}
+.chess-board .chess-piece-wrap.ptype-r .chess-piece-img{height:86%!important}
+.chess-board .chess-piece-wrap.ptype-b .chess-piece-img{height:92%!important}
+.chess-board .chess-piece-wrap.ptype-q .chess-piece-img{height:96%!important}
+.chess-board .chess-piece-wrap.ptype-k .chess-piece-img{height:98%!important}
+.chess-board .chess-piece-wrap.ptype-p.pcolor-w .chess-piece-img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)) drop-shadow(0 0 5px rgba(120,80,10,.65)) saturate(1.25) brightness(1.08)!important}
+.chess-board .chess-piece-wrap.ptype-p.pcolor-b .chess-piece-img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(120,170,255,.8)) hue-rotate(14deg) saturate(1.8) brightness(.95) contrast(1.12)!important}
+.chess-board .chess-sq.is-selected .chess-piece-img{transform:translateY(-4%) scale(1.04)!important}
+.chess-controls{max-width:96vw!important;box-sizing:border-box;margin-top:4px!important;transform:none!important}
+.chess-status,.chess-moves{transform:none!important}
+.chess-legend{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));width:min(96vw,540px)!important;max-width:96vw!important;box-sizing:border-box;gap:8px}
+.chess-legend-title{grid-column:1/-1}
+.chess-legend-item{min-width:0}
+.chess-moves{width:min(96vw,540px)!important;max-width:96vw!important;box-sizing:border-box;max-height:120px}
+@media (prefers-reduced-motion:reduce){.chess-slab.is-tilt .chess-board{transform:none!important}}
+.chess-board .chess-piece-wrap.pcolor-b .chess-piece-img{filter:drop-shadow(0 5px 4px rgba(0,0,0,.8)) hue-rotate(16deg) saturate(1.85) brightness(.82) contrast(1.12)!important}
+.chess-board .chess-piece-wrap.pcolor-w .chess-piece-img{filter:drop-shadow(0 5px 4px rgba(0,0,0,.72)) saturate(1.25) brightness(1.1) sepia(.24)!important}
+.chess-board .chess-piece-wrap.ptype-p.pcolor-w .chess-piece-img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)) drop-shadow(0 0 5px rgba(120,80,10,.65)) saturate(1.3) brightness(1.1)!important}
+.chess-board .chess-piece-wrap.ptype-p.pcolor-b .chess-piece-img{filter:drop-shadow(0 3px 3px rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(120,170,255,.85)) hue-rotate(14deg) saturate(1.9) brightness(1) contrast(1.12)!important}

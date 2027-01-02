@@ -118,3 +118,46 @@ test("level is starting strength only, scenery never affects CPU", () => {
   assert.match(js, /rateIfOver/);
   assert.match(js, /Escie Chess/); assert.match(js, /kukulkan/); assert.match(js, /sekhmet/); assert.match(js, /THE GODS/);
 });
+
+test("slice2 geometry guards: contained pieces, visible pawns, no clip/tail", () => {
+  const css = read("chess.css");
+  const js = read("chess.js");
+  const slice = css.slice(css.indexOf("slice2 geometry"));
+  assert.ok(slice.length > 500, "slice2 block present at end of chess.css");
+  // full 8x8 grid, board fits its slab at phone widths, no right clipping
+  assert.match(slice, /grid-template-columns:repeat\(8,minmax\(0,1fr\)\)!important/);
+  assert.match(slice, /grid-template-rows:repeat\(8,minmax\(0,1fr\)\)!important/);
+  assert.match(slice, /\.chess-slab\{width:min\(96vw,512px\)!important;max-width:96vw!important;box-sizing:border-box/);
+  assert.match(slice, /\.chess-board\{width:100%!important;max-width:100%!important/);
+  assert.match(slice, /overflow-x:clip/);
+  // no mask fading board rows, no perspective/translateZ slab scaling
+  assert.match(slice, /mask-image:none!important/);
+  assert.match(slice, /perspective:none!important/);
+  // pieces contained in their square so gods cannot hide the pawn rows
+  assert.match(slice, /\.chess-board \.chess-sq\{[^}]*overflow:hidden!important/);
+  assert.match(slice, /\.chess-board \.chess-piece-wrap\{position:absolute!important;inset:2%!important/);
+  assert.match(slice, /max-height:98%!important;object-fit:contain!important/);
+  // 9mm bullet pawns clearly visible; gods still the tall back row
+  assert.match(slice, /ptype-p \.chess-piece-img\{height:70%!important;max-width:74%!important\}/);
+  assert.match(slice, /ptype-k \.chess-piece-img\{height:98%!important\}/);
+  assert.match(slice, /--row:1!important/);
+  // gentle tilt only; FLAT is transform-free
+  assert.match(slice, /rotateX\(10deg\) scale\(\.98\)!important/);
+  assert.match(slice, /:not\(\.is-tilt\) \.chess-board\{transform:none!important\}/);
+  // THE GODS grid fits, tail under chess trimmed
+  assert.match(slice, /\.chess-legend\{display:grid!important;grid-template-columns:repeat\(auto-fit,minmax\(92px,1fr\)\)/);
+  assert.match(slice, /\.chess-section\{padding:40px 0 calc\(36px/);
+  assert.match(slice, /margin:8px auto 0!important/);
+  // render never rebuilds unchanged squares/legend on a move (no collapse)
+  assert.match(js, /btn\.dataset\.pieceKey !== pieceKey/);
+  assert.match(js, /legendEl\.dataset\.key !== legendKey/);
+  assert.doesNotMatch(js, /slab\.style\.transform/);
+  // move list player-piece-to in EN/FR/ES; missing asset falls back to glyph
+  assert.match(js, /to: "to"/); assert.match(js, /to: "en"/); assert.match(js, /to: "a"/);
+  assert.match(js, /s2\.to \+ " " \+ nameOf\(m\.to\)/);
+  assert.match(js, /if \(!a\) return/);
+  assert.match(js, /ptype-.*pcolor-/);
+  // locked design still present
+  assert.match(js, /Escie Chess/); assert.match(css, /Pinyon Script/);
+  assert.match(js, /sekhmet/); assert.match(js, /kukulkan/); assert.match(js, /chaac/);
+});
