@@ -20,6 +20,15 @@ for (const src of ["data/clothing.js", "data/merch.js", "data/games.js", "data/w
   assert(fs.existsSync(src), src + " data must be preserved");
 }
 
+// Held-section scripts load only in local preview (held-gate.js);
+// their globals are guarded reads on the public host, like lazy ones.
+const gatedScripts = [...html.matchAll(/writeHeldScripts\(\[([^\]]+)\]\)/g)]
+  .flatMap((m) => [...m[1].matchAll(/"([^"]+\.js)(?:\?[^"]*)?"/g)].map((x) => x[1]));
+for (const src of gatedScripts) {
+  assert(!scripts.includes(src), src + " must not load eagerly on the public host");
+  assert(fs.existsSync(src), src + " held infrastructure must be preserved");
+}
+
 const providers = new Map();
 
 [...html.matchAll(/(?:window|root)\.(ESCIE_[A-Z0-9_]+)\s*=/g)].forEach((match) => {
@@ -27,7 +36,7 @@ const providers = new Map();
 });
 
 const lazyProviders = new Set();
-lazyScripts.forEach((src) => {
+gatedScripts.concat(lazyScripts).forEach((src) => {
   if (!fs.existsSync(src)) return;
   const content = fs.readFileSync(src, "utf8");
   [...content.matchAll(/(?:window|root)\.(ESCIE_[A-Z0-9_]+)\s*=/g)].forEach((m) => lazyProviders.add(m[1]));

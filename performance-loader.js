@@ -5,10 +5,14 @@
    graph (data/world-city.js) are preserved in the repo but no longer
    eager: hidden data loads only if its container exists (or on explicit
    ESCIE_LOAD_HIDDEN_DATA()), and the street graph loads near #world or
-   on a world deep link. This is option B (lazy-load): it removes the
+   on a world deep link. Held-section payloads and those loaders run in
+   local preview only (held-gate.js); on the public host they are never
+   requested and the loader functions are not exposed. This removes the
    per-visit cost, it does not make the files private. */
 (function () {
   "use strict";
+  var localPreview = !!(window.ESCIE_HELD_GATE && window.ESCIE_HELD_GATE.localPreview);
+  var PUBLIC_PAIRS = { "#entry": true, "#now": true, "#art": true, "#escie": true, "#chess": true };
   var MAP = [
     ["#entry", "globe-photo.js"],
     ["#now", "now-clock.js"],
@@ -20,7 +24,7 @@
     ["#glass-eye", "section-glasseye.js"],
     ["#escie", "section-escie.js"],
     ["#chess", "chess-assets.js?v=slab22", "chess.js?v=fix7"]
-  ];
+  ].filter(function (pair) { return localPreview || PUBLIC_PAIRS[pair[0]] === true; });
   var HIDDEN_DATA = ["data/clothing.js", "data/merch.js", "data/games.js"];
   var loaded = {};
   var pending = {};
@@ -63,18 +67,20 @@
     });
   }
   function loadHiddenData(done) {
+    if (!localPreview) { if (done) done(); return; }
     loadAll(HIDDEN_DATA, function () {
       window.dispatchEvent(new Event("escie:hidden-data-loaded"));
       if (done) done();
     });
   }
-  window.ESCIE_LOAD_HIDDEN_DATA = loadHiddenData;
+  if (localPreview) window.ESCIE_LOAD_HIDDEN_DATA = loadHiddenData;
   function loadWorldCity() {
+    if (!localPreview) return;
     load("data/world-city.js", function () {
       window.dispatchEvent(new Event("escie:world-city-loaded"));
     });
   }
-  window.ESCIE_LOAD_WORLD_CITY = loadWorldCity;
+  if (localPreview) window.ESCIE_LOAD_WORLD_CITY = loadWorldCity;
   function idle(fn) {
     if ("requestIdleCallback" in window) requestIdleCallback(fn, { timeout: 800 });
     else setTimeout(fn, 1200);

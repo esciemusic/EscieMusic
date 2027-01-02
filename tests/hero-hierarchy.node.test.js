@@ -58,7 +58,7 @@ assert(!index.includes("hero-fates.js"), "Fate payload must not block first pain
 
 // Cache-bust chain + translations for the new hero copy.
 assert(index.includes('src="language.js?v=fix8"'), "language.js cache-busted with the hero chain");
-assert(index.includes('src="performance-loader.js?v=perf1"'), "performance-loader cache-busted with the hero chain");
+assert(index.includes('src="performance-loader.js?v=held1"'), "performance-loader cache-busted with the hero chain");
 assert(index.includes('src="skyline-atmosphere.js?v=perf1"'), "skyline atmosphere cache-busted with the hero chain");
 for (const copy of ['"WATCH":"REGARDER"', '"BOOKING":"RÉSERVER"', '"WATCH":"MIRAR"', '"BOOKING":"RESERVAR"',
                     '"Watch, listen and booking":"Regarder, écouter et réserver"',

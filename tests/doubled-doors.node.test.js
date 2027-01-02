@@ -96,7 +96,7 @@ test("changed loading chain carries the doors1 marker", () => {
   const index = read("index.html");
   for (const asset of ["entry-globe.css?v=world1", "hero-polish.css?v=doors1", "data/social.js?v=doors1",
     "navigation.js?v=world1", "world-engine.js?v=world1", "language.js?v=fix8",
-    "entry-globe.js?v=doors1", "app.js?v=world1"]) {
+    "entry-globe.js?v=doors1", "app.js?v=held1"]) {
     assert.ok(index.includes(asset), asset);
   }
 });

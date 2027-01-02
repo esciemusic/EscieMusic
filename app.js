@@ -530,6 +530,14 @@
     });
   }
 
+  function indexTargetExists(target) {
+    const value = String(target || "");
+    if (!value.startsWith("#")) return true;
+    const id = value.slice(1).split("/")[0];
+    if (!id || id === "entry" || id === "top") return true;
+    return !!byId(id);
+  }
+
   function renderNavigation() {
     const nav = byId("main-navigation");
     if (!nav) return;
@@ -567,7 +575,7 @@
       : index;
     const sectionMarkup = indexGroups.map(section => {
       if (!section || !section.label) return "";
-      const entries = normalizeCollection(section.entries).filter(entry => entry && entry.target && entry.label);
+      const entries = normalizeCollection(section.entries).filter(entry => entry && entry.target && entry.label && indexTargetExists(entry.target));
       if (!entries.length) return "";
       const sectionName=String(section.label||"INDEX");
       const entryCount=entries.length;
